@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IELTS Ngôn Tình</title>
+<title>IELTS Tu Tiên</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
 <style>
@@ -80,6 +80,12 @@ details>summary{cursor:pointer;font-weight:600}
 .hb.on::after{content:"♥";font-size:11px}
 .hb.on span{display:none}
 .hb.lock{opacity:.35;cursor:not-allowed}
+.layers{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:10px 0 6px}
+.layers i{display:block;height:14px;border-radius:4px;background:var(--line)}
+.layers i.on{background:linear-gradient(90deg,var(--pink),var(--gold));box-shadow:0 0 6px var(--gold)}
+.sk{display:grid;grid-template-columns:118px 1fr 40px;gap:8px;align-items:center;font-size:.85rem;margin:3px 0}
+#trBubble{position:fixed;z-index:96;display:none;pointer-events:none;background:var(--card);color:var(--muted);opacity:.88;font-style:italic;font-size:.92rem;line-height:1.45;padding:6px 10px;border-radius:10px;border:1px dashed var(--line);box-shadow:var(--shadow)}
+.story p{margin:0 0 .9em}
 .gate{margin-top:12px;padding:12px;border:2px dashed var(--pink);border-radius:14px;background:var(--bg)}
 .crit{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
 .crit:last-of-type{border-bottom:none}
@@ -150,7 +156,7 @@ th{background:var(--rose)}
 <body>
 <header class="top">
   <div class="brand">
-    <div class="logo">💌 IELTS Ngôn Tình <span class="muted small">3.5 → 7.5</span></div>
+    <div class="logo">☯️ IELTS Tu Tiên <span class="muted small">3.5 → 7.5</span></div>
     <div class="mini" id="miniStats"></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
@@ -161,33 +167,22 @@ th{background:var(--rose)}
 <!-- HOME -->
 <section class="page" id="p-home">
   <div class="card hero">
-    <div class="row">
-      <div>
-        <div class="muted small">Vai diễn hiện tại</div>
-        <h1 id="levelTitle" style="margin:0">Nữ phụ pháo hôi</h1>
-      </div>
-      <div class="right" style="text-align:right">
-        <div class="muted small">Band đã qua màn</div>
-        <div class="stat" id="bandEst">3.5</div>
-      </div>
-    </div>
-    <div style="margin:12px 0 6px" class="bar"><i id="totalBar" style="width:0"></i></div>
-    <div class="row small">
-      <span><b id="hDone">0</b> / 950 giờ</span>
-      <span>🔥 Streak: <b id="streakN">0</b> ngày</span>
-      <span>✨ XP: <b id="xpN">0</b></span>
-      <span class="right" id="nextChap"></span>
-    </div>
+    <div class="muted small">Cảnh giới hiện tại</div>
+    <h1 id="levelTitle" style="margin:0">🌱 Luyện Khí Kỳ · tầng 1</h1>
+    <div class="small" id="bandLine"></div>
+    <div class="layers" id="layerBar"></div>
+    <div id="skillBars"></div>
+    <div class="row small" style="margin-top:8px"><span>✦ <b id="hDone">0</b>/950 giờ tu luyện</span><span>🔥 Tu luyện liên tục: <b id="streakN">0</b> ngày</span><span>💎 Linh thạch: <b id="xpN">0</b></span></div>
     <p class="msg" id="dramaMsg" style="margin:12px 0 0"></p>
   </div>
 
   <div class="grid2">
     <div class="card">
-      <h2>🎯 Giờ tiếp theo nên học</h2>
+      <h2>🎯 Giờ tu luyện tiếp theo</h2>
       <div id="nextHour"></div>
     </div>
     <div class="card">
-      <h2>⏱ Đồng hồ tập trung</h2>
+      <h2>⏱ Bế quan (đồng hồ tập trung)</h2>
       <p class="small muted" style="margin-top:0">Dễ nản? Chỉ cần bấm <b>“5 phút thôi”</b>. Bắt đầu là phần khó nhất. Cứ đủ 60 phút tập trung, app sẽ tự tick 1 ô giờ cho bạn.</p>
       <div class="focusclock" id="fClock">00:00</div>
       <div class="bar" style="height:8px"><i id="fBar" style="width:0"></i></div>
@@ -216,15 +211,15 @@ th{background:var(--rose)}
   </div>
 
   <div class="card">
-    <h2>📌 Quy tắc chống nản (đọc 1 lần thôi)</h2>
+    <h2>📜 Môn quy (đọc 1 lần thôi)</h2>
     <ol style="margin:0;padding-left:20px">
-      <li><b>Đơn vị học = 1 giờ = 1 ô tim ♥.</b> Không cần nghĩ về 950 giờ. Chỉ nghĩ về ô tiếp theo.</li>
-      <li><b>Quy tắc 5 phút:</b> không muốn học thì cam kết đúng 5 phút. 80% trường hợp bạn sẽ học tiếp.</li>
-      <li><b>Không bao giờ bỏ 2 ngày liên tiếp.</b> Bỏ 1 ngày là chuyện bình thường, bỏ 2 ngày là bắt đầu thói quen mới.</li>
-      <li><b>Hóng drama = học:</b> mỗi lần muốn lướt drama tiếng Việt, đọc 1 bài <i>Drama Tea</i> hoặc 1 chương truyện tiếng Anh trước.</li>
-      <li><b>Câu sai không phải thất bại.</b> Nó tự vào <b>Sổ Báo Thù</b>. Trả lời đúng 2 lần là “báo thù” xong.</li>
-      <li><b>Truyện chỉ mở khi đủ giờ.</b> Muốn biết tổng tài có bị ngược không? Học đủ giờ đi 😏</li>
-      <li><b>Lịch 1 giờ gợi ý:</b> 10' truyện/từ vựng → 40' kỹ năng theo gợi ý → 10' Sổ Báo Thù.</li>
+      <li><b>1 giờ học = 1 ô ✦ tu luyện.</b> Mỗi cảnh giới có 9 tầng (sơ kỳ 1–3, trung kỳ 4–6, hậu kỳ 7–9). Học đều các kỹ năng thì tầng tăng.</li>
+      <li><b>Bình cảnh:</b> kỹ năng nào bị bỏ bê sẽ kéo chân, bạn bị kẹt tầng cho tới khi luyện bù kỹ năng đó.</li>
+      <li><b>Độ lôi kiếp:</b> hậu kỳ đại viên mãn rồi phải vượt bài test cả Listening, Reading, Writing, Speaking, Vocabulary, Grammar mới lên cảnh giới mới. Task khó (Section 3–4, Part 2–3, Task 2…) chỉ mở khi đột phá.</li>
+      <li><b>Quy tắc 5 phút:</b> không muốn học thì cam kết bế quan đúng 5 phút. 80% trường hợp bạn sẽ học tiếp.</li>
+      <li><b>Không bỏ 2 ngày liên tiếp.</b> Bỏ 1 ngày là chuyện thường, bỏ 2 ngày là linh lực bắt đầu tiêu tán.</li>
+      <li><b>Câu sai = tâm ma.</b> Vào 👹 Tâm ma để trảm: trả lời đúng 2 lần liên tiếp là diệt.</li>
+      <li><b>Giải trí cũng là tu luyện:</b> đọc truyện ngôn tình tiếng Anh ở 📖 Reading, bôi đen là hiện nghĩa.</li>
     </ol>
   </div>
 
@@ -240,8 +235,8 @@ th{background:var(--rose)}
 <!-- PLAN -->
 <section class="page" id="p-plan">
   <div class="card">
-    <h1>🗺️ Lộ trình 950 giờ: 3.5 → 7.5</h1>
-    <p>Lộ trình có <b>5 màn (5 level)</b>. Mỗi ô ♥ = <b>1 giờ học thật</b> (có thể chia 2×30'). Mỗi giờ có <b>“công thức 1 giờ”</b>, cứ làm đúng là được.</p><p>⚠️ <b>Học đủ giờ chưa đủ để lên level.</b> Cuối mỗi màn có <b>🏁 Điều kiện qua màn</b>: test ngữ pháp, test từ vựng Reading, bài viết ít lỗi, điểm đọc/nghe… Đạt hết mới mở khóa màn sau. Vì Writing yếu ngữ pháp và Reading thiếu từ vựng nên mỗi màn đều có giờ riêng cho 🧩 Ngữ pháp và 📚 Từ vựng.</p>
+    <h1>🗺️ Lộ trình tu luyện 950 giờ: 3.5 → 7.5</h1>
+    <p><b>5 cảnh giới:</b> 🌱 Luyện Khí (3.5→4.5) → 🪨 Trúc Cơ (4.5→5.5) → 🟡 Kim Đan (5.5→6.5) → 👶 Nguyên Anh (6.5→7.0) → 🔥 Hóa Thần (7.0→7.5) → ☁️ Phi Thăng. Mỗi ô ✦ = <b>1 giờ học thật</b>, theo đúng <b>“công thức 1 giờ”</b>.</p><p>⚠️ <b>Đủ giờ chưa đủ để đột phá.</b> Cuối mỗi cảnh giới là <b>🌩️ lôi kiếp</b>: test Grammar, Vocabulary, bài viết ít lỗi, điểm Reading/Listening, số lượt Speaking… Vượt hết mới lên cảnh giới sau và mở task khó hơn.</p>
     <div class="tw"><table id="planTable"></table></div>
     <p class="small muted">Lưu ý: số giờ là ước tính trung bình (~200–250 giờ / 1 band). Nghe yếu thì giai đoạn đầu đã được dồn nhiều giờ Nghe hơn. Từ giai đoạn 3, dùng thêm sách <b>Cambridge IELTS 14–19</b> để luyện đề thật; app này lo phần “làm cho vui và nhớ lâu”.</p>
   </div>
@@ -249,71 +244,23 @@ th{background:var(--rose)}
   <div id="planPhases"></div>
 </section>
 
-<!-- STORY -->
-<section class="page" id="p-story">
-  <div class="card">
-    <h1>💌 “The Contract Heiress”</h1>
-    <p class="muted" style="margin-top:0">Truyện ngôn tình tiếng Anh viết riêng cho bạn. Nữ chính Linh cũng bắt đầu từ band 3.5. Mỗi chương mở khóa theo <b>số giờ bạn đã học</b>. Chữ <span class="gl">màu hồng</span> bấm vào để xem nghĩa và lưu vào bộ từ.</p>
-  </div>
-  <div class="grid2">
-    <div class="card"><h2>Mục lục</h2><div id="chapList"></div></div>
-    <div class="card" id="chapView"><p class="muted">← Chọn một chương để đọc.</p></div>
-  </div>
-</section>
-
-<!-- FUN -->
-<section class="page" id="p-fun">
-  <div class="card">
-    <h1>🍿 Cày truyện mà vẫn học</h1>
-    <p style="margin-top:0">Không cần bỏ thói quen đọc ngôn tình, nghe truyện audio, xem drama. Chỉ cần <b>đổi ngôn ngữ</b> và <b>cày đúng 4 nguyên tắc</b>. Cày đúng phương pháp đủ 60 phút thì app tính 1 giờ Đọc/Nghe (tối đa 1/3 số giờ Đọc/Nghe của mỗi màn).</p>
-    <div class="tpl"><b>4 nguyên tắc biến cày thành học:</b>
-1. 🇬🇧 Phụ đề / bản dịch <b>TIẾNG ANH</b>, không phải tiếng Việt.
-2. ⭐ Lưu ít nhất <b>5 từ</b> mỗi buổi (ưu tiên từ 📡 Radar đánh dấu là từ IELTS).
-3. 🗣️ <b>Nhại lại</b> 3 câu thoại hay, hoặc tự <b>tóm tắt</b> 2–3 câu bằng tiếng Anh.
-4. 📡 Dán 1 đoạn sub/chương vào <b>IELTS Radar</b> để app nhắc chỗ nào hay ra đề.</div>
-    <details><summary>🪜 Lên level thì đổi “món cày” thế nào?</summary><div class="tw"><table id="ladder"></table></div><p class="small muted">Mẹo: truyện audio Trung đang nghe → thay 1/3 thời gian bằng drama ngắn tiếng Anh hoặc Reddit stories. Truyện đã biết cốt rồi thì đọc bản tiếng Anh dễ gấp đôi.</p></details>
-  </div>
-  <div class="card">
-    <h2>📡 IELTS Radar: dán gì cũng soi</h2>
-    <p class="small muted" style="margin-top:0">Dán phụ đề tiếng Anh, 1 chương truyện, lời thoại audio… Radar sẽ <b>nhắc bạn</b>: từ nào hay có trong đề, cấu trúc ngữ pháp ăn điểm, và <b>chủ đề nào đang ra trong IELTS Speaking/Writing</b> kèm đề mẫu để nói thử ngay.</p>
-    <textarea id="radarIn" placeholder="Dán đoạn tiếng Anh vào đây… (sub phim, chương truyện, transcript podcast)"></textarea>
-    <div class="row"><button class="btn" onclick="radarScan()">📡 Soi IELTS</button><button class="btn ghost sm" onclick="radarSample()">Thử với đoạn mẫu</button></div>
-  </div>
-  <div id="radarOut"></div>
-  <div class="card">
-    <h2>⏱ Phiên cày & nhật ký</h2>
-    <div class="row"><input type="text" id="funTitle" placeholder="Tên phim/truyện" style="flex:1;min-width:160px"><select id="funType"><option value="L">🎧📺 Nghe / Xem</option><option value="R">📖 Đọc</option></select></div>
-    <div class="row" style="margin-top:6px"><button class="btn soft" id="funBtn" onclick="funToggle()">▶ Bắt đầu cày (nhắc mỗi 15')</button><b id="funClock" class="muted"></b></div>
-    <div class="row" style="margin-top:6px">Số phút: <input type="number" id="funMin" min="5" max="600" style="width:90px"></div>
-    <div id="funChecks" class="small" style="margin:8px 0"><label style="display:block"><input type="checkbox"> Dùng phụ đề/bản TIẾNG ANH</label><label style="display:block"><input type="checkbox"> Đã lưu ≥ 5 từ</label><label style="display:block"><input type="checkbox"> Đã nhại 3 câu hoặc tóm tắt bằng tiếng Anh</label><label style="display:block"><input type="checkbox"> Đã dán 1 đoạn vào 📡 Radar</label></div>
-    <button class="btn" onclick="funLog()">📓 Ghi nhật ký</button><span class="small muted"> (cần tick ≥ 3/4 ô thì mới tính vào giờ học)</span>
-    <div id="funLog"></div>
-  </div>
-  <div class="card"><h2>📚 Gợi ý “món cày” có tiếng Anh</h2><div class="row" id="recFilter"></div><div class="row" style="margin-top:6px"><select id="recTrope" onchange="renderRecs()"></select></div><p class="small muted">💡 Ngôn tình Trung có bản dịch tiếng Anh CHÍNH THỨC rất hiếm; phần lớn bản trên mạng là dịch “chui” của fan. Vì vậy app gợi ý các truyện <b>viết bằng tiếng Anh nhưng cùng “trope” ngôn tình</b>: tổng tài, tuyển phi, xuyên không, ngược, hào môn, tiên hiệp… Chọn thể loại bạn mê ở ô trên. Lịch chiếu & bản sub khác nhau tùy quốc gia, nên kiểm tra trên app trước khi xem. Bộ có ghi 18+ thì cân nhắc nhé.</p></div>
-  <div id="recList" class="grid2"></div>
-</section>
-
 <!-- VOCAB -->
 <section class="page" id="p-vocab">
   <div class="card">
-    <h1>📚 Từ vựng drama</h1>
-    <div class="row">
-      <select id="deckSel" onchange="vocabStart()"></select>
-      <button class="btn soft sm" onclick="vocabQuiz()">🧠 Quiz 10 câu</button>
-      <span class="muted small right" id="deckInfo"></span>
-    </div>
-    <p class="small muted" style="margin:8px 0 4px">📖 Reading thiếu từ? Học bộ <b>📖 Reading Lv</b> đúng level của bạn (Lv1 cơ bản → Lv4 đồng nghĩa/paraphrase → Lv5 nâng cao). Mục tiêu: <b>+10 từ mỗi giờ</b>, từ “thuộc” = bấm Nhớ ≥ 3 lần.</p>
-    <div class="row"><select id="vtLv"></select><button class="btn sm" onclick="vTest()">🏁 Test qua màn từ vựng</button></div>
+    <h1>📚 Vocabulary</h1>
+    <p class="small muted" style="margin-top:0">Chia theo <b>cảnh giới</b> và <b>chủ đề IELTS chuẩn</b> (Daily Routine, Work, Environment, Society…). Mỗi từ có <b>phiên âm IPA, loại từ, họ từ, cụm hay gặp, câu ví dụ</b>. Bộ của cảnh giới cao bị phong ấn 🔒. Từ “thuộc” = bấm Nhớ ≥ 3 lần.</p>
+    <div class="row"><select id="deckSel" onchange="vocabStart()" style="max-width:100%"></select><button class="btn soft sm" onclick="vocabQuiz()">🧠 Quiz 10 câu</button><span class="muted small right" id="deckInfo"></span></div>
+    <div class="row" style="margin-top:6px"><select id="vtLv"></select><button class="btn sm" onclick="vTest()">🌩️ Test độ kiếp Vocabulary</button></div>
   </div>
   <div class="card flash" id="flash" onclick="flipCard()"></div>
   <div class="row" style="justify-content:center">
     <button class="btn bad" onclick="vocabAns(false)">😵 Quên</button>
-    <button class="btn ok" onclick="if(cur)openYG(cur[0])">🎬 Người thật nói</button><button class="btn soft" onclick="speakCur()">🤖 Giọng máy</button>
+    <button class="btn ok" onclick="if(cur)openYG(cur.w)">🎬 Người thật nói</button><button class="btn soft" onclick="speakCur()">🤖 Giọng máy</button>
     <button class="btn ok" onclick="vocabAns(true)">😎 Nhớ</button>
   </div>
   <div id="vocabQuizBox"></div>
   <div class="card">
-    <h3>➕ Thêm từ của tôi (gặp khi hóng drama, đọc truyện…)</h3>
+    <h3>➕ Thêm từ của tôi</h3>
     <div class="row"><input type="text" id="myW" placeholder="từ / cụm từ"><input type="text" id="myM" placeholder="nghĩa"><button class="btn sm" onclick="addMyWord()">Lưu</button></div>
   </div>
 </section>
@@ -321,7 +268,7 @@ th{background:var(--rose)}
 <!-- LISTEN -->
 <section class="page" id="p-listen">
   <div class="card">
-    <h1>🎧 Nghe: “Giải mã câu ghép”</h1>
+    <h1>🎧 Listening</h1>
     <p style="margin-top:0">Bạn không hiểu khi người ta nói câu ghép vì <b>não đang dịch từng từ</b>. Người bản xứ nói theo <b>cụm (chunk)</b>, và các cụm được nối bằng <b>từ nối</b>. Bí kíp: <span class="hl">nghe được TỪ NỐI → đoán được cụm sau nói về gì</span>.</p>
     <div class="row"><span class="small">Tốc độ đọc:</span><input type="range" id="rate" min="0.7" max="1.2" step="0.05" value="0.85" oninput="setRate(this.value)"><b id="rateV">0.85</b><span class="small muted">(bắt đầu 0.75, mục tiêu 1.0)</span><button class="btn ghost sm" onclick="stopSpeak()">⏹ Dừng đọc</button></div>
     <div class="row" style="margin-top:6px"><span class="small">🗣️ Giọng A:</span><select id="voiceA" onchange="setVoice()" style="max-width:220px"></select><span class="small">Giọng B:</span><select id="voiceB" onchange="setVoice()" style="max-width:220px"></select><button class="btn soft sm" onclick="testVoice()">🔊 Thử giọng</button></div>
@@ -338,7 +285,7 @@ th{background:var(--rose)}
 <li><a href="https://ielts.idp.com/srilanka/prepare/listening/free-practice-tests" target="_blank" rel="noopener">IDP: đề Listening miễn phí có audio</a> (nội dung tùy trang quốc gia)</li>
 <li><a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" target="_blank" rel="noopener">BBC Learning English: 6 Minute English</a> (podcast 6 phút, có transcript & quiz)</li>
 <li><a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener">British Council LearnEnglish</a> (bài nghe theo trình độ)</li></ul>
-<p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, chép transcript vào tab 🍿 Cày truyện → 📡 Radar để lọc từ & cấu trúc. Sách Cambridge IELTS có bản quyền nên app không chép vào được, bạn mua sách/bản điện tử chính hãng nhé.</p></details>
+<p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, dùng Phòng nghe ở tab Listening để chép chính tả câu sai. Sách Cambridge IELTS có bản quyền nên app không chép vào được, bạn mua sách/bản điện tử chính hãng nhé.</p></details>
     <details><summary>📖 Bảng từ nối “cứu mạng” (học thuộc trước!)</summary><div class="tw"><table id="connTable"></table></div></details>
   </div>
   <div class="card" style="border:2px solid var(--ok)">
@@ -361,7 +308,7 @@ th{background:var(--rose)}
     <div id="decoder"></div>
   </div>
   <div class="card">
-    <h2>🎙️ Bước 2: Bài nghe drama tự soạn <span class="pill">🤖 giọng máy (dự phòng)</span></h2><p class="small muted" style="margin-top:0">Các bài này chưa có bản thu người thật nên dùng giọng máy. Hãy luyện bài người thật ở trên trước; phần này để luyện thêm dạng câu hỏi & bẫy IELTS.</p>
+    <h2>📝 IELTS Listening Test (Section 1 → 4) <span class="pill">🤖 giọng máy (dự phòng)</span></h2><p class="small muted" style="margin-top:0">Các bài này chưa có bản thu người thật nên dùng giọng máy. Hãy luyện bài người thật ở trên trước; phần này để luyện đúng format & bẫy IELTS. Section khó hơn mở theo cảnh giới.</p>
     <div class="row"><select id="lSel" onchange="renderListen()"></select>
       <button class="btn sm" onclick="playScript()">▶ Nghe cả bài</button>
     </div>
@@ -373,7 +320,7 @@ th{background:var(--rose)}
 <!-- SPEAK -->
 <section class="page" id="p-speak">
   <div class="card">
-    <h1>🗣️ Nói: “Phao cứu sinh” + Phản xạ</h1>
+    <h1>🗣️ Speaking (IELTS)</h1><p class="small" id="speakLv"></p>
     <p style="margin-top:0">Vấn đề của bạn: <b>bị hỏi xong không nhớ cụm để trả lời</b>. Giải pháp: học thuộc 1 <b>khung câu cố định</b>, dùng cho MỌI câu hỏi. Não không phải nghĩ “nói gì”, chỉ cần “điền vào chỗ trống”.</p>
     <div class="tpl"><b>Công thức A.R.E. = Đáp – Vì – Ví dụ</b> (+ Chốt)
 <span class="hl">A</span>nswer: “Yes, definitely. / Not really, to be honest. / It depends, actually.”
@@ -387,7 +334,7 @@ th{background:var(--rose)}
     <div id="phrases"></div>
   </div>
   <div class="card">
-    <h2>⚡ Phản xạ Part 1 / Part 3</h2>
+    <h2>⚡ Part 1 / Part 3: phản xạ có đếm giờ</h2>
     <div class="row">
       <select id="drillSet"><option value="p1">Part 1 (5s nghĩ, 30s nói)</option><option value="p3">Part 3 (10s nghĩ, 45s nói)</option></select>
       <button class="btn" onclick="drillNext()">🎲 Câu hỏi mới</button>
@@ -395,13 +342,7 @@ th{background:var(--rose)}
     <div id="drill"></div>
   </div>
   <div class="card">
-    <h2>💬 Phản xạ giao tiếp hằng ngày (Việt → Anh trong 5 giây)</h2>
-    <p class="small muted" style="margin-top:0">Đọc câu tiếng Việt → <b>nói to</b> câu tiếng Anh trước khi hết 5 giây → app đọc đáp án → nhại lại 2 lần.</p>
-    <button class="btn" onclick="reflexNext()">▶ Câu tiếp</button>
-    <div id="reflex"></div>
-  </div>
-  <div class="card">
-    <h2>🎤 Part 2: Kể chuyện 2 phút</h2>
+    <h2>🎤 Part 2: Kể chuyện 2 phút</h2><div id="cueLock"></div><div id="cueBox">
     <div class="tpl"><b>Công thức kể chuyện “Phim ngắn 5 cảnh”:</b>
 1. Mở: “I'd like to talk about…, which…”
 2. Bối cảnh: When? Where? Who?
@@ -409,27 +350,47 @@ th{background:var(--rose)}
 4. Cảm xúc: “I was absolutely…/ I couldn't believe…”
 5. Kết: “Looking back,… / To cut a long story short,…”</div>
     <div class="row" style="margin-top:8px"><select id="cueSel"></select><button class="btn" onclick="cueStart()">⏱ Bắt đầu (1' chuẩn bị + 2' nói)</button></div>
-    <div id="cue"></div>
+    <div id="cue"></div></div>
   </div>
+  <div class="card">
+    <h2>🎤 Full Speaking Test (Part 1 → 2 → 3)</h2><div id="fullLock"></div>
+    <div id="fullBox"><p class="small muted" style="margin-top:0">4 câu Part 1 → 1 cue card Part 2 (1' chuẩn bị + 2' nói) → 3 câu Part 3, tự chạy giờ như thi thật. Nên ghi âm bằng điện thoại để nghe lại.</p><button class="btn" onclick="fullStart()">▶ Bắt đầu</button><div id="fullRun" style="margin-top:8px"></div></div>
+  </div>
+</section>
+
+<!-- COMM -->
+<section class="page" id="p-comm">
+  <div class="card">
+    <h1>💬 Giao tiếp hằng ngày</h1>
+    <p style="margin-top:0">Tách riêng khỏi IELTS Speaking: chỉ luyện <b>phản xạ</b> theo tình huống đời thường (đi làm, đi học, đi chơi, ăn uống, mua sắm, hỏi đường…). Nhìn câu tiếng Việt → <b>nói to</b> tiếng Anh trước khi hết giờ → xem đáp án → bấm 🎬 để nghe người thật nói.</p>
+    <div class="row"><select id="cmSel" onchange="commNext()"></select><select id="cmMode"><option value="speak">⚡ Phản xạ nói (Việt → Anh)</option><option value="listen">👂 Nghe hiểu nhanh (Anh → Việt)</option></select><button class="btn" onclick="commNext()">▶ Câu tiếp</button></div>
+    <div class="small muted" id="cmInfo" style="margin-top:6px"></div>
+  </div>
+  <div class="card" id="cmBox"><p class="muted">Chọn chủ đề rồi bấm ▶ Câu tiếp.</p></div>
+  <p class="small muted">Nguồn câu song ngữ: <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba.org</a> (giấy phép CC BY 2.0 FR), lấy qua <a href="https://www.manythings.org/anki/" target="_blank" rel="noopener">ManyThings.org</a>. Mỗi câu ghi mã tatoeba #id của người đóng góp.</p>
 </section>
 
 <!-- READ -->
 <section class="page" id="p-read">
   <div class="card">
-    <h1>📖 Đọc: Drama Tea ☕</h1>
-    <p class="muted" style="margin-top:0">Bài đọc kiểu IELTS về drama, ngôn tình, scandal, tin đồn. Từ dễ đến khó. Làm xong sai câu nào sẽ vào Sổ Báo Thù.</p>
-    <div class="row"><select id="rSel" onchange="renderRead()"></select><button class="btn ghost sm" onclick="readTimer()">⏱ Bấm giờ 20'</button><b id="rTime" class="muted"></b></div>
+    <h1>📖 Reading</h1>
+    <div class="row"><button class="btn sm" id="rdTabLib" onclick="rdMode('lib')">📚 Tàng Thư Các (truyện tiếng Anh)</button><button class="btn ghost sm" id="rdTabTest" onclick="rdMode('test')">📝 IELTS Reading Test</button></div>
   </div>
-  <div class="split">
-    <div class="card scroll"><div id="rText"></div></div>
-    <div class="card scroll"><div id="rQ"></div></div>
+  <div id="rdLib">
+    <div class="card"><p class="small" style="margin-top:0">Truyện ngôn tình tiếng Anh xếp theo cảnh giới: <b>truyện gốc viết riêng</b> (dễ) → <b>truyện tình kinh điển bản gốc</b> (public domain) có <b>audio người thật đọc từng chương</b> (LibriVox). Truyện ở cảnh giới cao bị phong ấn, chỉ được đọc thử chương 1.</p><div id="bookList" class="grid2"></div></div>
+    <div id="reader"></div>
+  </div>
+  <div id="rdTest" style="display:none">
+    <div class="card"><p class="small muted" style="margin-top:0">Đề mô phỏng đúng format IELTS (True/False/Not Given, Multiple choice, Sentence completion…). Đề khó hơn mở theo cảnh giới. Đề thật miễn phí: British Council, IDP (link ở tab Listening) và sách Cambridge IELTS.</p>
+    <div class="row"><select id="rSel" onchange="renderRead()"></select><button class="btn ghost sm" onclick="readTimer()">⏱ Bấm giờ 20'</button><b id="rTime" class="muted"></b></div></div>
+    <div class="split"><div class="card scroll"><div id="rText"></div></div><div class="card scroll"><div id="rQ"></div></div></div>
   </div>
 </section>
 
 <!-- WRITE -->
 <section class="page" id="p-write">
   <div class="card">
-    <h1>✍️ Viết</h1>
+    <h1>✍️ Writing</h1><p class="small muted" style="margin-top:0">Task mở theo cảnh giới: Luyện Khí viết câu → Trúc Cơ viết đoạn & Task 1 → Kim Đan Task 2 → Nguyên Anh mọi dạng Task 2 → Hóa Thần full test 60 phút.</p>
     <details open><summary>📐 Template Task 2 (chọn đúng dạng đề, điền vào chỗ trống)</summary><div id="tpls"></div></details>
     <details><summary>📊 Cụm từ Task 1 (biểu đồ)</summary><div id="t1"></div></details>
     <details><summary>🚫 Lỗi ngữ pháp người Việt hay mắc (app soi được)</summary><div id="errRef"></div></details>
@@ -457,13 +418,13 @@ th{background:var(--rose)}
 <!-- GRAMMAR -->
 <section class="page" id="p-grammar">
   <div class="card">
-    <h1>🧩 Ngữ pháp cho Writing: 5 level</h1>
+    <h1>🧩 Grammar: 5 cảnh giới</h1>
     <p style="margin-top:0">Writing kẹt điểm thường do <b>lỗi ngữ pháp lặp đi lặp lại</b>. Học đúng level của bạn: <b>📘 đọc bài học → ✏️ luyện tập → 🏁 Test qua màn (≥ 8/10)</b>. Rồi dùng ngay trong bài viết và bấm <b>🔍 Soi lỗi</b> ở tab Viết.</p>
     <div class="row"><select id="gLv" onchange="renderGrammarLv()"></select><button class="btn soft sm" onclick="gPractice()">✏️ Luyện tập</button><button class="btn sm" onclick="gTest()">🏁 Test qua màn</button><span id="gBest" class="small muted right"></span></div>
   </div>
   <div class="card">
     <h2>🎰 Luyện vô hạn: máy tự ra đề, không bao giờ hết câu</h2>
-    <p class="small muted" style="margin-top:0">8 dạng ngữ pháp nền tảng người Việt hay sai. Mỗi lần bấm là 10 câu mới trộn ngẫu nhiên. Câu sai vẫn vào Sổ Báo Thù.</p>
+    <p class="small muted" style="margin-top:0">8 dạng ngữ pháp nền tảng người Việt hay sai. Mỗi lần bấm là 10 câu mới trộn ngẫu nhiên. Câu sai vẫn vào Tâm ma.</p>
     <div class="row"><select id="genMode"></select><button class="btn" onclick="genStart()">🎲 10 câu mới</button></div>
     <div id="genBox"></div>
   </div>
@@ -474,7 +435,7 @@ th{background:var(--rose)}
 <!-- MOCK -->
 <section class="page" id="p-mock">
   <div class="card">
-    <h1>📝 Luyện đề mini (Nghe + Đọc)</h1>
+    <h1>📝 Mock Test (Listening + Reading)</h1>
     <p style="margin-top:0">30 phút, giống thi thật: <b>bài nghe chỉ được phát 2 lần</b>, không xem script, không có đáp án tới khi nộp bài. Kết quả quy đổi band tham khảo. Từ giai đoạn 3 hãy làm thêm đề <b>Cambridge IELTS</b> thật.</p>
     <div class="row"><select id="mSel"></select><button class="btn" onclick="mockStart()">🚀 Bắt đầu thi</button><b id="mTime" class="right" style="font-size:1.2rem;color:var(--pink)"></b></div>
     <div id="mHist" class="small muted" style="margin-top:8px"></div>
@@ -484,7 +445,7 @@ th{background:var(--rose)}
 <li><a href="https://ielts.idp.com/srilanka/prepare/listening/free-practice-tests" target="_blank" rel="noopener">IDP: đề Listening miễn phí có audio</a> (nội dung tùy trang quốc gia)</li>
 <li><a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" target="_blank" rel="noopener">BBC Learning English: 6 Minute English</a> (podcast 6 phút, có transcript & quiz)</li>
 <li><a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener">British Council LearnEnglish</a> (bài nghe theo trình độ)</li></ul>
-<p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, chép transcript vào tab 🍿 Cày truyện → 📡 Radar để lọc từ & cấu trúc. Sách Cambridge IELTS có bản quyền nên app không chép vào được, bạn mua sách/bản điện tử chính hãng nhé.</p></details>
+<p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, dùng Phòng nghe ở tab Listening để chép chính tả câu sai. Sách Cambridge IELTS có bản quyền nên app không chép vào được, bạn mua sách/bản điện tử chính hãng nhé.</p></details>
   </div>
   <div id="mBody"></div>
 </section>
@@ -492,16 +453,17 @@ th{background:var(--rose)}
 <!-- WRONG -->
 <section class="page" id="p-wrong">
   <div class="card">
-    <h1>😤 Sổ Báo Thù</h1>
-    <p style="margin-top:0">Mọi câu bạn làm sai đều được ghi lại ở đây. Ôn lại: trả lời đúng <b>2 lần liên tiếp</b> = “báo thù thành công”, câu đó bị gạch khỏi sổ. Sai lại thì đếm lại từ đầu.</p>
+    <h1>👹 Tâm ma</h1>
+    <p style="margin-top:0">Mỗi câu làm sai sinh ra 1 <b>tâm ma</b>. Trảm tâm ma: trả lời đúng <b>2 lần liên tiếp</b> là tâm ma bị diệt. Sai lại thì nó hồi sinh, đếm lại từ đầu. Tâm ma quá nhiều sẽ cản đường độ kiếp!</p>
     <div class="row" id="wFilter"></div>
-    <div class="row" style="margin-top:8px"><button class="btn" onclick="reviewStart()">⚔️ Báo thù 15 câu</button><button class="btn ghost sm" onclick="showWrongList()">📋 Xem danh sách</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" onclick="reviewStart()">⚔️ Trảm 15 tâm ma</button><button class="btn ghost sm" onclick="showWrongList()">📋 Xem danh sách</button></div>
   </div>
   <div id="wBody"></div>
 </section>
 
 </div>
 <div id="toast"></div>
+<div id="trBubble"></div>
 <div id="pop"></div>
 
 <script>
@@ -511,49 +473,49 @@ th{background:var(--rose)}
 const PHASES=[
  {name:"Tập 1: Nữ phụ tỉnh giấc",from:3.5,to:4.5,goal:"Vốn từ ~1500 từ (trong app: thuộc 60 từ). Ngữ pháp Lv1: viết đúng câu đơn, chia đúng hiện tại/quá khứ đơn, không thiếu “to be”. Nghe hiểu câu ghép ngắn ở tốc độ chậm. Trả lời Part 1 theo A.R.E (2–3 câu).",
   res:"Sách: English Grammar in Use (Murphy, sách xanh) unit 1–40 · Nghe: BBC Learning English “6 Minute English” (bật script)",
-  skills:{V:[35,"15' flashcard 📖 Reading Lv1 + 10' flashcard bộ drama + 10' quiz 10 câu. Mục tiêu: +10 từ mới/giờ"],
-          G:[35,"15' đọc 1 bài học Ngữ pháp Lv1 (tab Ngữ pháp) + 20' 1 unit Grammar in Use + 15' luyện tập Lv1 + 10' tự viết 5 câu dùng điểm ngữ pháp vừa học → 🔍 Soi lỗi"],
+  skills:{V:[35,"25' flashcard 📚 Vocabulary Luyện Khí (Daily Routine, Family, Food…: đọc IPA, họ từ, cụm hay gặp) + 10' Quiz + 10' trảm tâm ma từ vựng. Mục tiêu: +10 từ/giờ"],
+          G:[35,"15' đọc 1 bài học Grammar Luyện Khí + 20' 1 unit Grammar in Use + 15' luyện tập / 🎰 luyện vô hạn + 10' tự viết 5 câu → 🔍 Soi lỗi"],
           L:[45,"20' 🎙️ nghe 1 bài VOA Learning English (người thật) từng câu trong Phòng nghe + 15' chép chính tả 5 câu + 10' Bộ giải mã câu ghép + 15' nhại theo giọng thật"],
-          R:[30,"10' học 🔑 từ khóa của bài → 30' đọc chậm 1 bài Drama Tea hoặc 1 chương truyện → 20' lưu & ôn từ mới"],
-          S:[35,"15' học 6 cụm phao cứu sinh + 25' Phản xạ Part 1 (10 câu) + 20' phản xạ giao tiếp Việt→Anh"],
-          W:[20,"10' ghép câu + 30' viết 5–8 câu về drama hôm nay → 🔍 Soi lỗi → 20' sửa hết lỗi & chép lại bản đúng"]}},
+          R:[30,"40' đọc 1 chương “One Black Coffee, No Sugar” ở Tàng Thư Các (bôi đen xem nghĩa, ⭐ lưu 5 từ) + 20' Reading Test (T/F/NG)"],
+          S:[35,"15' học 6 cụm phao cứu sinh + 25' Speaking Part 1 (10 câu, A.R.E) + 20' 💬 Giao tiếp phản xạ Việt→Anh"],
+          W:[20,"10' ghép câu + 30' Writing task “Sentences” (6–8 câu) → 🔍 Soi lỗi → 20' sửa hết lỗi & chép lại bản đúng"]}},
  {name:"Tập 2: Gặp gỡ định mệnh",from:4.5,to:5.5,goal:"Vốn từ ~2500–3000 (trong app: thuộc 110 từ). Ngữ pháp Lv2: câu phức cơ bản (although, because, which, if), bị động, hiện tại hoàn thành. Nghe Section 1–2. Đọc dạng True/False/Not Given. Viết đoạn 150 từ ít lỗi.",
   res:"Grammar in Use unit 40–100 · Cambridge IELTS 10–13 (Section 1–2, Passage 1) · Podcast “All Ears English” · YouTube: IELTS Liz",
-  skills:{V:[30,"📖 Reading Lv2 (từ chủ đề IELTS: môi trường, giáo dục, công nghệ…) + quiz. Mục tiêu: +10 từ/giờ"],
-          G:[30,"Bài học Ngữ pháp Lv2 + 1 unit Grammar in Use + luyện tập + viết 5 câu phức → 🔍 Soi lỗi"],
+  skills:{V:[30,"📚 Vocabulary Trúc Cơ (Work, Travel, Health, Technology, Media, People, Environment, Education) + quiz. Mục tiêu: +10 từ/giờ"],
+          G:[30,"Bài học Grammar Trúc Cơ + 1 unit Grammar in Use + luyện tập + viết 5 câu phức → 🔍 Soi lỗi"],
           L:[40,"1 Section 1/2 Cambridge hoặc British Council (người thật) → dò transcript → nạp audio + transcript vào 🎙️ Phòng nghe → chép chính tả câu sai → 10' shadowing"],
-          R:[35,"Học từ khóa → 1 passage dễ (không giới hạn giờ) → gạch chân paraphrase câu hỏi ↔ bài đọc → lưu 10 từ mới"],
-          S:[35,"Part 1 (15') + Part 2 theo công thức 5 cảnh (30') + thu âm nghe lại (15')"],
-          W:[30,"1 đoạn thân bài 150 từ theo template → 🔍 Soi lỗi → viết lại bản sạch lỗi"]}},
+          R:[35,"30' đọc The Contract Heiress / The Gift of the Magi (có audio người thật) + 30' 1 Reading Test, gạch chân paraphrase"],
+          S:[35,"Part 1 (15') + Part 2 theo công thức 5 cảnh (30') + 💬 Giao tiếp (15')"],
+          W:[30,"Writing “Paragraph” 100–120 từ hoặc Task 1 → 🔍 Soi lỗi → viết lại bản sạch lỗi"]}},
  {name:"Tập 3: Ngược tâm",from:5.5,to:6.5,goal:"Vốn từ ~4000–4500 (trong app: thuộc 160 từ). Ngữ pháp Lv3: câu phức đa dạng, không nối câu bằng dấu phẩy, chủ–vị hòa hợp. Làm full đề Cambridge 14–17. Task 2 đủ 250 từ / 40'.",
   res:"Cambridge IELTS 14–17 · Academic Word List · TED-Ed (phụ đề tiếng Anh) · Simon IELTS (Writing)",
-  skills:{V:[30,"📖 Reading Lv3 (Academic Word List) + luyện paraphrase 10 câu"],
+  skills:{V:[30,"📚 Vocabulary Kim Đan (Society, Science, Crime, Culture, Business, Government, Academic verbs) + paraphrase 10 câu"],
           G:[20,"Ngữ pháp Lv3: comma splice, chủ–vị, song song, điều kiện loại 3 → soi lỗi lại 1 bài viết cũ"],
-          L:[50,"1 bài full 4 section có bấm giờ → chữa kỹ từng câu sai → ghi vào Sổ Báo Thù"],
-          R:[50,"1 passage 20' → chữa → lưu MỌI từ không biết trong câu chứa đáp án"],
+          L:[50,"1 bài full 4 section có bấm giờ → chữa kỹ từng câu sai → ghi vào Tâm ma"],
+          R:[50,"1 Reading Test 20' → chữa → lưu MỌI từ lạ trong câu chứa đáp án · thư giãn: 1 chương Anne of Green Gables / The Enchanted April"],
           S:[45,"Part 2 + Part 3 cùng chủ đề, nói 2 phút liền, ghi âm và tự chấm"],
           W:[45,"1 Task 2 (40') hoặc Task 1 (20') → 🔍 Soi lỗi → sửa → so với bài mẫu"],
-          M:[10,"Thi thử (tab Luyện đề + đề Cambridge) có bấm giờ"]}},
+          M:[10,"📝 Mock Test (tab Mock Test + đề Cambridge/British Council) có bấm giờ"]}},
  {name:"Tập 4: Phản công",from:6.5,to:7.0,goal:"Vốn từ ~5000–5500 (trong app: thuộc 190 từ). Từ đồng nghĩa/paraphrase để Reading lên 30/40. Ngữ pháp Lv4: câu học thuật (bị động tường thuật, danh từ hóa, rút gọn mệnh đề). Phần lớn câu viết không lỗi.",
   res:"Cambridge IELTS 17–19 · BBC Global News Podcast · nhờ giáo viên/AI chấm Writing",
-  skills:{V:[15,"📖 Reading Lv4: đồng nghĩa & paraphrase (chìa khóa Reading 7.0)"],
+  skills:{V:[15,"📚 Vocabulary Nguyên Anh: Trends (Task 1), Opinion (Task 2), Psychology, Globalisation, Collocations"],
           G:[10,"Ngữ pháp Lv4 + viết lại 5 câu của mình theo kiểu học thuật"],
           L:[25,"Đề Cambridge 17–19 tốc độ 1.0, phân tích bẫy: đáp án bị sửa lại giữa chừng"],
-          R:[30,"Full test 60' + phân tích dạng câu hỏi yếu nhất"],
+          R:[30,"Full Reading test 60' + phân tích dạng câu yếu nhất · thư giãn: A Room with a View / Persuasion (nghe người thật đọc)"],
           S:[30,"Mock speaking với bạn/AI, luyện mở rộng ý Part 3 (vì sao, so sánh, tương lai)"],
           W:[30,"Viết → 🔍 Soi lỗi → nhờ chấm → viết lại phiên bản tốt hơn"],
           M:[10,"Thi thử full test"]}},
  {name:"Tập 5: Happy Ending",from:7.0,to:7.5,goal:"Vốn từ 6000+ (trong app: thuộc 210 từ). Ngữ pháp Lv5: chính xác ở mức chi tiết (mạo từ, giới từ, chủ ngữ phức). Ổn định: Listening 8.0, Reading 7.5–8.0, Writing 6.5–7.0, Speaking 7.0.",
   res:"Cambridge IELTS 18–19 · TED Talks không phụ đề · The Guardian / BBC News",
-  skills:{V:[10,"📖 Reading Lv5 + dọn sạch từ vựng trong Sổ Báo Thù"],
+  skills:{V:[10,"📚 Vocabulary Hóa Thần: less common lexis, idioms, hedging + dọn sạch tâm ma từ vựng"],
           G:[5,"Ngữ pháp Lv5 + soi lỗi toàn bộ bài viết cũ"],
           L:[25,"Section 4 khó, podcast/TED không phụ đề, chép chính tả câu dài"],
-          R:[25,"Đề khó, luyện chiến lược 17–18'/passage"],
+          R:[25,"Đề khó, chiến lược 17–18'/passage · thư giãn: Pride and Prejudice / Jane Eyre bản gốc"],
           S:[30,"Shadowing TED 15' + mock speaking, chú ý ngữ điệu và độ trôi chảy"],
           W:[30,"1 bài/ngày, tập trung coherence & câu phức đa dạng"],
           M:[25,"Thi thử full test đúng giờ thật, 2 lần/tuần"]}}
 ];
-const SK={V:"📚 Từ vựng",G:"🧩 Ngữ pháp",L:"🎧 Nghe",R:"📖 Đọc",S:"🗣️ Nói",W:"✍️ Viết",M:"📝 Thi thử"};
+const SK={V:"📚 Vocabulary",G:"🧩 Grammar",L:"🎧 Listening",R:"📖 Reading",S:"🗣️ Speaking",W:"✍️ Writing",M:"📝 Mock Test"};
 const SK_TAB={V:"vocab",G:"grammar",L:"listen",R:"read",S:"speak",W:"write",M:"mock"};
 const LEVELS=[[0,"Nữ phụ pháo hôi"],[30,"Thực tập sinh vụng về"],[100,"Trợ lý bị bắt nạt"],[200,"Thư ký được tổng tài để ý"],[400,"Nữ chính thức tỉnh"],[550,"Đối thủ đáng gờm của Vivian"],[700,"Nữ cường"],[950,"Phu nhân Tổng tài 7.5 👑"]];
 
@@ -562,13 +524,13 @@ const DRAMA_MSGS=[
  "Mai: “Bà ơi học xong 1 giờ rồi lên kể drama cho tui nghe!”",
  "Ethan: “Người khác lướt TikTok, em học. Đó là lý do em sẽ thắng.”",
  "Vivian: “Con bé 3.5 đó sẽ bỏ cuộc thôi.” Chứng minh cô ta sai đi!",
- "Daniel: “Sai không sao. Sai là để ghi vào Sổ Báo Thù.”",
+ "Daniel: “Sai không sao. Sai là để ghi vào Tâm ma.”",
  "Ethan: “5 phút thôi. Bắt đầu đi, rồi tính tiếp.”",
  "Mai: “Nghe nói chương sau có cảnh che ô… học đủ giờ đi rồi mở!”",
  "Ethan: “Anh không cần em giỏi ngay. Anh cần em không bỏ cuộc.”",
  "Linh (nhật ký): “Hôm nay mình hiểu được 1 câu ghép. Đó là 1 câu nhiều hơn hôm qua.”"
 ];
-const PRAISE=["+1 giờ! Tổng tài đã thấy 👀","Nữ chính không bao giờ bỏ cuộc 💪","Vivian đang tức điên 😤","Thêm 1 bước tới 7.5 ✨","Mai đang hét lên vì tự hào 📣","Daniel gửi bạn 1 ly trà sữa 🧋"];
+const PRAISE=["+1 giờ! Tổng tài đã thấy 👀","Đạo hữu không bao giờ bỏ cuộc 💪","Vivian đang tức điên 😤","Thêm 1 bước tới 7.5 ✨","Mai đang hét lên vì tự hào 📣","Daniel gửi bạn 1 ly trà sữa 🧋"];
 
 /* ---------- STORY ---------- */
 const STORY=[
@@ -950,7 +912,7 @@ const LINKERS=["however","moreover","furthermore","in addition","therefore","con
 
 /* ---------- GRAMMAR theo level ---------- */
 const GRAMMAR_LV=[
- {name:"Lv1 · Nền móng (3.5 → 4.5)",lessons:[
+ {name:"🌱 Luyện Khí · Nền móng (3.5 → 4.5)",lessons:[
    ["Câu luôn cần động từ (đặc biệt là to be)","Tiếng Việt nói “Cô ấy rất đẹp”, không cần chữ “là”. Tiếng Anh BẮT BUỘC: S + am/is/are + tính từ/danh từ.","She very beautiful.","She is very beautiful."],
    ["Không dùng to be + động từ thường","Đã có động từ thường (agree, like, want…) thì KHÔNG thêm am/is/are.","I am agree with you. / She is like dramas.","I agree with you. / She likes dramas."],
    ["Ngôi thứ 3 số ít thêm -s/-es","He/She/It/danh từ số ít + V-s/es ở hiện tại đơn. Phủ định/nghi vấn: does + V nguyên mẫu.","He go to work by bus. / She doesn't likes it.","He goes to work by bus. / She doesn't like it."],
@@ -972,7 +934,7 @@ const GRAMMAR_LV=[
    {q:"She doesn't ___ horror films.",o:["likes","like","liked","liking"],a:1,ex:"Sau doesn't dùng V nguyên mẫu."},
    {q:"Câu nào đúng?",o:["He is a teacher kind.","He is a kind teacher.","He a kind teacher.","He kind teacher is."],a:1,ex:"Tính từ đứng trước danh từ, câu cần to be."},
    {q:"He is ___ honest man.",o:["a","an","the","(không dùng)"],a:1,ex:"honest có h câm → âm nguyên âm → an."}]},
- {name:"Lv2 · Câu phức cơ bản (4.5 → 5.5)",lessons:[
+ {name:"🪨 Trúc Cơ · Câu phức cơ bản (4.5 → 5.5)",lessons:[
    ["Hiện tại hoàn thành","since/for/already/yet/ever/never/so far → have/has + V3.","I know her since 2020.","I have known her since 2020."],
    ["Although/Because KHÔNG đi cặp với but/so","Tiếng Việt “Mặc dù… nhưng…”, “Vì… nên…”. Tiếng Anh chỉ dùng MỘT liên từ.","Although it rained, but we went out. / Because it rained, so we stayed home.","Although it rained, we went out. / Because it rained, we stayed home."],
    ["Despite / In spite of + danh từ hoặc V-ing","Sau despite KHÔNG có mệnh đề (S+V) và KHÔNG có “of”.","Despite it rained, … / Despite of the rain, …","Despite the rain, … / Despite being tired, …"],
@@ -996,7 +958,7 @@ const GRAMMAR_LV=[
    {q:"I enjoy ___ romance novels.",o:["to read","reading","read","to reading"],a:1,ex:"enjoy + V-ing."},
    {q:"He made me ___ for an hour.",o:["wait","to wait","waiting","waited"],a:0,ex:"make sb do sth."},
    {q:"The film was ___ boring that I fell asleep.",o:["so","such","too","very"],a:0,ex:"so + adj + that."}]},
- {name:"Lv3 · Viết câu phức không lỗi (5.5 → 6.5)",lessons:[
+ {name:"🟡 Kim Đan · Câu phức không lỗi (5.5 → 6.5)",lessons:[
    ["Không nối 2 câu hoàn chỉnh bằng dấu phẩy (comma splice)","Lỗi số 1 khiến Writing kẹt ở 5.5–6.0. Dùng dấu chấm, chấm phẩy, hoặc liên từ.","Social media is useful, it helps people connect.","Social media is useful because it helps people connect. / …useful; it helps people connect."],
    ["Mệnh đề quan hệ có dấu phẩy không dùng “that”","Thông tin bổ sung (có dấu phẩy) → which/who, không that.","Hanoi, that is the capital, is crowded.","Hanoi, which is the capital, is crowded."],
    ["Quá khứ hoàn thành & điều kiện loại 3","Việc xảy ra trước 1 việc quá khứ: had + V3. Giả định trái quá khứ: If + had V3, would have V3.","If she studied harder last year, she would pass.","If she had studied harder last year, she would have passed."],
@@ -1017,7 +979,7 @@ const GRAMMAR_LV=[
    {q:"Câu nào đúng (cấu trúc song song)?",o:["She likes reading, to swim and cooking.","She likes reading, swimming and cooking.","She likes to read, swimming and cook.","She likes read, swim and cooking."],a:1,ex:"Các vế cùng dạng V-ing."},
    {q:"The number of viewers ___ increased.",o:["has","have","are","were"],a:0,ex:"The number of + N số nhiều → số ít."},
    {q:"People ___ worried about fake news.",o:["is","are","was","has"],a:1,ex:"people là số nhiều."}]},
- {name:"Lv4 · Câu học thuật (6.5 → 7.0)",lessons:[
+ {name:"👶 Nguyên Anh · Câu học thuật (6.5 → 7.0)",lessons:[
    ["Bị động tường thuật","Thay “People think/believe…” bằng cấu trúc khách quan hơn.","People believe that gossip is harmful.","It is widely believed that gossip is harmful. / Gossip is believed to be harmful."],
    ["Danh từ hóa (nominalisation)","Biến động từ/tính từ thành danh từ để câu học thuật và gọn hơn.","Because social media develops quickly, couples meet differently.","The rapid development of social media has changed how couples meet."],
    ["Rút gọn mệnh đề","Bỏ “which was/who is” hoặc dùng V-ing/Having V3 để nối câu cùng chủ ngữ.","Mills & Boon, which was founded in 1908, became famous.","Founded in 1908, Mills & Boon became famous. / Having heard the news, she cried."],
@@ -1036,7 +998,7 @@ const GRAMMAR_LV=[
    {q:"What surprised me most ___ his confession.",o:["was","were","is being","be"],a:0,ex:"Câu chẻ: What… was…"},
    {q:"___ the news, she burst into tears.",o:["Hear","Heard","Having heard","To hearing"],a:2,ex:"Having + V3: hành động xảy ra trước."},
    {q:"The ___ growth of social media has changed how couples meet.",o:["rapid","rapidly","rapidity","rapider"],a:0,ex:"Trước danh từ (growth) dùng tính từ."}]},
- {name:"Lv5 · Chính xác tuyệt đối (7.0 → 7.5)",lessons:[
+ {name:"🔥 Hóa Thần · Chính xác tuyệt đối (7.0 → 7.5)",lessons:[
    ["Mạo từ trong văn học thuật","Danh từ nói chung chung (society, technology, nature) KHÔNG dùng the. Nhóm người: the elderly, the young.","The technology has changed the society.","Technology has changed society."],
    ["Chủ ngữ phức tạp","Tìm danh từ chính của chủ ngữ: One of the reasons IS; Each of them HAS; A proportion of the population READS.","One of the main reasons are the lack of sleep.","One of the main reasons is the lack of sleep."],
    ["Giới từ đi kèm (collocation)","have an impact on · contribute to + V-ing · be responsible for · depend on · discuss sth (không about).","It has an impact to young people. / We discussed about it.","It has an impact on young people. / We discussed it."],
@@ -1079,52 +1041,52 @@ const BAND_TABLE=[
 
 /* ---------- ĐIỀU KIỆN QUA MÀN ---------- */
 const GATES=[
- [{t:"Học ≥ 180/200 giờ của Tập 1",f:()=>[phaseDone(0),180]},
+ [{t:"Học ≥ 180/200 giờ tu luyện ở cảnh giới này",f:()=>[phaseDone(0),180]},
   {t:"Thuộc ≥ 60 từ trong app (bấm “Nhớ” ≥ 3 lần)",f:()=>[learned(),60],go:"vocab"},
-  {t:"🧩 Test qua màn Ngữ pháp Lv1 ≥ 8/10",f:()=>[S.test.g1||0,8],go:"g1"},
-  {t:"📖 Test qua màn Từ vựng Reading Lv1 ≥ 8/10",f:()=>[S.test.v1||0,8],go:"v1"},
+  {t:"🧩 Test Grammar (Luyện Khí) ≥ 8/10",f:()=>[S.test.g1||0,8],go:"g1"},
+  {t:"📚 Test Vocabulary (Luyện Khí) ≥ 8/10",f:()=>[S.test.v1||0,8],go:"v1"},
   {t:"✍️ Có 1 bài viết đã lưu ≥ 100 từ và 🔍 Soi lỗi còn ≤ 3 lỗi",f:()=>[essayOK(100,3),1],go:"write"},
-  {t:"Bài đọc “Why Can't We Stop Watching Drama?” ≥ 5/7",f:()=>[S.best.r1||0,5],go:"read"},
+  {t:"Reading Test “Why Can't We Stop Watching Drama?” ≥ 5/7",f:()=>[S.best.r1||0,5],go:"read"},
   {t:"Bộ giải mã câu ghép: đúng ý chính ≥ 8/10 câu",f:()=>[Object.keys(S.decOk).length,8],go:"listen"},
   {t:"Chép chính tả 1 bài 🎙️ NGƯỜI THẬT trong Phòng nghe (hoặc bài “Mai spills the tea”): trung bình ≥ 70%",f:()=>[Math.max(dictAvg("l1"),realBestAvg()),70],go:"listen",u:"%"},
   {t:"(Tự đánh giá) Trả lời 10 câu Part 1 theo A.R.E, mỗi câu ≥ 3 câu, không im lặng quá 5 giây",self:1}],
- [{t:"Học ≥ 180/200 giờ của Tập 2",f:()=>[phaseDone(1),180]},
+ [{t:"Học ≥ 180/200 giờ tu luyện ở cảnh giới này",f:()=>[phaseDone(1),180]},
   {t:"Thuộc ≥ 110 từ trong app",f:()=>[learned(),110],go:"vocab"},
-  {t:"🧩 Test qua màn Ngữ pháp Lv2 ≥ 8/10",f:()=>[S.test.g2||0,8],go:"g2"},
-  {t:"📖 Test qua màn Từ vựng Reading Lv2 ≥ 8/10",f:()=>[S.test.v2||0,8],go:"v2"},
+  {t:"🧩 Test Grammar (Trúc Cơ) ≥ 8/10",f:()=>[S.test.g2||0,8],go:"g2"},
+  {t:"📚 Test Vocabulary (Trúc Cơ) ≥ 8/10",f:()=>[S.test.v2||0,8],go:"v2"},
   {t:"✍️ Có 1 bài viết ≥ 150 từ, Soi lỗi ≤ 3 lỗi",f:()=>[essayOK(150,3),1],go:"write"},
-  {t:"Bài đọc “The Rise of Web Novels” ≥ 5/7",f:()=>[S.best.r2||0,5],go:"read"},
-  {t:"Bài nghe “Booking a table for a date” ≥ 6/7",f:()=>[S.best.l2||0,6],go:"listen"},
-  {t:"Sổ Báo Thù còn ≤ 30 câu",f:()=>[Object.keys(S.wrong).length,30],le:1,go:"wrong"},
+  {t:"Reading Test “The Rise of Web Novels” ≥ 5/7",f:()=>[S.best.r2||0,5],go:"read"},
+  {t:"Listening Test “Booking a table for a date” ≥ 6/7",f:()=>[S.best.l2||0,6],go:"listen"},
+  {t:"Tâm ma còn ≤ 30 câu",f:()=>[Object.keys(S.wrong).length,30],le:1,go:"wrong"},
   {t:"(Tự đánh giá) 1 đề Cambridge: Listening ≥ 18/40 và Reading ≥ 19/40",self:1},
   {t:"(Tự đánh giá) Part 2 nói đủ 1.5 phút, không dừng quá 3 giây",self:1}],
- [{t:"Học ≥ 225/250 giờ của Tập 3",f:()=>[phaseDone(2),225]},
+ [{t:"Học ≥ 225/250 giờ tu luyện ở cảnh giới này",f:()=>[phaseDone(2),225]},
   {t:"Thuộc ≥ 160 từ trong app",f:()=>[learned(),160],go:"vocab"},
-  {t:"🧩 Test qua màn Ngữ pháp Lv3 ≥ 8/10",f:()=>[S.test.g3||0,8],go:"g3"},
-  {t:"📖 Test qua màn Từ vựng Reading Lv3 ≥ 8/10",f:()=>[S.test.v3||0,8],go:"v3"},
+  {t:"🧩 Test Grammar (Kim Đan) ≥ 8/10",f:()=>[S.test.g3||0,8],go:"g3"},
+  {t:"📚 Test Vocabulary (Kim Đan) ≥ 8/10",f:()=>[S.test.v3||0,8],go:"v3"},
   {t:"✍️ Có 1 bài Task 2 ≥ 250 từ, Soi lỗi ≤ 2 lỗi",f:()=>[essayOK(250,2),1],go:"write"},
-  {t:"Bài đọc “Celebrity Privacy in the Digital Age” ≥ 5/7",f:()=>[S.best.r3||0,5],go:"read"},
-  {t:"Bài nghe “Ethan's voicemail” ≥ 5/6",f:()=>[S.best.l3||0,5],go:"listen"},
+  {t:"Reading Test “Celebrity Privacy in the Digital Age” ≥ 5/7",f:()=>[S.best.r3||0,5],go:"read"},
+  {t:"Listening Test “Ethan's voicemail” ≥ 5/6",f:()=>[S.best.l3||0,5],go:"listen"},
   {t:"Đề mini (Luyện đề) đạt ≥ 6.0",f:()=>[mockBest(),6],go:"mock"},
   {t:"(Tự đánh giá) 1 đề Cambridge: Listening ≥ 26/40 và Reading ≥ 27/40",self:1},
   {t:"(Tự đánh giá) Viết Task 2 trong 40 phút đủ 250 từ",self:1}],
- [{t:"Học ≥ 135/150 giờ của Tập 4",f:()=>[phaseDone(3),135]},
+ [{t:"Học ≥ 135/150 giờ tu luyện ở cảnh giới này",f:()=>[phaseDone(3),135]},
   {t:"Thuộc ≥ 190 từ trong app",f:()=>[learned(),190],go:"vocab"},
-  {t:"🧩 Test qua màn Ngữ pháp Lv4 ≥ 8/10",f:()=>[S.test.g4||0,8],go:"g4"},
-  {t:"📖 Test qua màn Từ vựng Reading Lv4 (paraphrase) ≥ 8/10",f:()=>[S.test.v4||0,8],go:"v4"},
+  {t:"🧩 Test Grammar (Nguyên Anh) ≥ 8/10",f:()=>[S.test.g4||0,8],go:"g4"},
+  {t:"📚 Test Vocabulary (Nguyên Anh) ≥ 8/10",f:()=>[S.test.v4||0,8],go:"v4"},
   {t:"✍️ Có 1 bài ≥ 250 từ, Soi lỗi ≤ 1 lỗi",f:()=>[essayOK(250,1),1],go:"write"},
-  {t:"Bài đọc “The Surprising Science of Gossip” ≥ 6/7",f:()=>[S.best.r4||0,6],go:"read"},
-  {t:"Bài nghe “A brief history of romance fiction” ≥ 5/6",f:()=>[S.best.l4||0,5],go:"listen"},
+  {t:"Reading Test “The Surprising Science of Gossip” ≥ 6/7",f:()=>[S.best.r4||0,6],go:"read"},
+  {t:"Listening Test “A brief history of romance fiction” ≥ 5/6",f:()=>[S.best.l4||0,5],go:"listen"},
   {t:"Đề mini đạt ≥ 7.0",f:()=>[mockBest(),7],go:"mock"},
-  {t:"Sổ Báo Thù còn ≤ 20 câu",f:()=>[Object.keys(S.wrong).length,20],le:1,go:"wrong"},
+  {t:"Tâm ma còn ≤ 20 câu",f:()=>[Object.keys(S.wrong).length,20],le:1,go:"wrong"},
   {t:"(Tự đánh giá) 1 đề Cambridge: Listening ≥ 30/40 và Reading ≥ 30/40",self:1},
   {t:"(Tự đánh giá) Part 3 nói 45 giây có lý do + ví dụ + mặt trái",self:1}],
- [{t:"Học ≥ 135/150 giờ của Tập 5",f:()=>[phaseDone(4),135]},
+ [{t:"Học ≥ 135/150 giờ tu luyện ở cảnh giới này",f:()=>[phaseDone(4),135]},
   {t:"Thuộc ≥ 210 từ trong app",f:()=>[learned(),210],go:"vocab"},
-  {t:"🧩 Test qua màn Ngữ pháp Lv5 ≥ 9/10",f:()=>[S.test.g5||0,9],go:"g5"},
-  {t:"📖 Test qua màn Từ vựng Reading Lv5 ≥ 9/10",f:()=>[S.test.v5||0,9],go:"v5"},
+  {t:"🧩 Test Grammar (Hóa Thần) ≥ 9/10",f:()=>[S.test.g5||0,9],go:"g5"},
+  {t:"📚 Test Vocabulary (Hóa Thần) ≥ 9/10",f:()=>[S.test.v5||0,9],go:"v5"},
   {t:"Cả 2 đề mini đều đạt ≥ 7.5",f:()=>[Math.min(mockBest("m1"),mockBest("m2")),7.5],go:"mock"},
-  {t:"Sổ Báo Thù còn ≤ 10 câu",f:()=>[Object.keys(S.wrong).length,10],le:1,go:"wrong"},
+  {t:"Tâm ma còn ≤ 10 câu",f:()=>[Object.keys(S.wrong).length,10],le:1,go:"wrong"},
   {t:"(Tự đánh giá) 2 đề Cambridge liên tiếp: Listening ≥ 32/40, Reading ≥ 33/40",self:1},
   {t:"(Tự đánh giá) Writing được giáo viên/AI chấm ≥ 7.0 ở 3 bài liên tiếp",self:1},
   {t:"(Tự đánh giá) Mock Speaking (với giáo viên/bạn/AI) ≥ 7.0",self:1}]
@@ -1201,18 +1163,18 @@ Several strategies have been proposed to slow the spread. Some platforms now add
 
 const GACHA=[
  ["Nghe 1 bài VOA/6 Minute English trong 🎙️ Phòng nghe, chép chính tả 5 câu","listen"],
- ["Xem 1 tập drama yêu thích với sub TIẾNG ANH, dán 3 câu thoại vào 📡 Radar","fun"],
- ["Viết 5 câu về drama hôm nay rồi bấm 🔍 Soi lỗi","write"],["Học 1 bài Ngữ pháp ở level hiện tại","grammar"],["Học 10 từ bộ 📖 Reading level hiện tại","vocab"],["Học 🔑 từ khóa + đọc 1 bài Drama Tea","read"],
- ["Học 10 flashcard trong bộ “💘 Tình yêu”","vocab"],["Giải mã 3 câu ghép ở tab Nghe","listen"],["Chép chính tả 5 câu bài “Mai spills the tea”","listen"],["Trả lời 3 câu Part 1 có dùng A.R.E","speak"],["Phản xạ giao tiếp 10 câu Việt→Anh","speak"],["Đọc 1 chương truyện mới nhất đã mở","story"],["Làm 1 bài Drama Tea","read"],["Ghép đúng 5 câu ở tab Viết","write"],["Báo thù 10 câu trong Sổ Báo Thù","wrong"],["Làm 10 câu ngữ pháp drama","grammar"],["Nghe 1 bài 2 lần ở tốc độ 0.7 rồi 0.9","listen"],["Kể 1 cue card Part 2, thu âm nghe lại","speak"]
+ ["Phản xạ Giao tiếp 15 câu chủ đề bất kỳ","comm"],
+ ["Viết 5 câu về drama hôm nay rồi bấm 🔍 Soi lỗi","write"],["Học 1 bài Grammar ở cảnh giới hiện tại","grammar"],["Học 10 từ Vocabulary ở cảnh giới hiện tại","vocab"],["Làm 1 Reading Test","read"],
+ ["Quiz Vocabulary 10 câu","vocab"],["Giải mã 3 câu ghép ở tab Listening","listen"],["Chép chính tả 5 câu bài “Mai spills the tea”","listen"],["Trả lời 3 câu Part 1 có dùng A.R.E","speak"],["Phản xạ giao tiếp 10 câu Việt→Anh","comm"],["Đọc 1 chương truyện ở Tàng Thư Các","read"],["Bôi đen & lưu 5 từ mới trong truyện","read"],["Ghép đúng 5 câu ở tab Viết","write"],["Trảm 10 tâm ma","wrong"],["🎰 Luyện vô hạn Grammar 10 câu","grammar"],["Nghe 1 bài 2 lần ở tốc độ 0.7 rồi 0.9","listen"],["Kể 1 cue card Part 2, thu âm nghe lại","speak"]
 ];
 
 /* =========================================================
    STATE
    ========================================================= */
 const KEY="ieltsNgonTinhV1";
-let S={hours:{},xp:0,streak:{last:null,n:0},wrong:{},vbox:{},myWords:[],focusTotal:0,focusBank:0,essays:[],mocks:[],read:{},rate:0.85,draft:"",hpd:2,best:{},dict:{},test:{},gate:{},gself:{},decOk:{},fun:[],funBank:{},funTicks:{},recSt:{},tracks:[],realDict:{},realRate:1};
+let S={hours:{},xp:0,streak:{last:null,n:0},wrong:{},vbox:{},myWords:[],focusTotal:0,focusBank:0,essays:[],mocks:[],read:{},rate:0.85,draft:"",hpd:2,bookPos:{},chDone:{},spkR:{},commOk:0,best:{},dict:{},test:{},gate:{},gself:{},decOk:{},fun:[],funBank:{},funTicks:{},recSt:{},tracks:[],realDict:{},realRate:1};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
-["best","dict","test","gate","gself","decOk","funBank","funTicks","recSt","realDict"].forEach(k=>{if(!S[k])S[k]={};});if(!S.fun)S.fun=[];if(!S.tracks)S.tracks=[];S.tracks.forEach(t=>delete t._blob);
+["best","dict","test","gate","gself","decOk","funBank","funTicks","recSt","realDict","bookPos","chDone","spkR"].forEach(k=>{if(!S[k])S[k]={};});if(!S.fun)S.fun=[];if(!S.tracks)S.tracks=[];S.tracks.forEach(t=>delete t._blob);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 const $=s=>document.querySelector(s);
@@ -1226,20 +1188,17 @@ function gl(t){return esc(t).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class
 function plain(t){return t.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g,"$1").replace(/\*/g,"");}
 
 function toast(m,ms){const t=h("div",null,m);$("#toast").append(t);setTimeout(()=>t.remove(),ms||2600);}
-function hearts(n){for(let i=0;i<(n||14);i++){const e=h("div","heart",pick(["💗","💖","✨","🌸","💕"]));e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.6+"s";document.body.append(e);setTimeout(()=>e.remove(),3200);}}
+function hearts(n){for(let i=0;i<(n||14);i++){const e=h("div","heart",pick(["✨","💎","⚡","🌟","☯️"]));e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.6+"s";document.body.append(e);setTimeout(()=>e.remove(),3200);}}
 function touch(){const t=dayStr();if(S.streak.last===t)return;const y=new Date();y.setDate(y.getDate()-1);S.streak.n=(S.streak.last===dayStr(y))?S.streak.n+1:1;S.streak.last=t;save();}
 function addXP(n){S.xp+=n;touch();save();updateStats();}
 
 const hoursDone=()=>Object.keys(S.hours).length;
-function levelTitle(hd){let t=LEVELS[0][1];LEVELS.forEach(l=>{if(hd>=l[0])t=l[1];});return t;}
-function bandOf(hd){const cut=[0,200,400,650,800,950],b=[3.5,4.5,5.5,6.5,7.0,7.5];for(let i=0;i<5;i++){if(hd<=cut[i+1]){const v=b[i]+(b[i+1]-b[i])*(hd-cut[i])/(cut[i+1]-cut[i]);return Math.floor(v*2)/2;}}return 7.5;}
-
 /* =========================================================
    NAV
    ========================================================= */
-const TABS=[["home","🏠 Nhà"],["plan","🗺️ Lộ trình"],["story","💌 Truyện"],["fun","🍿 Cày truyện"],["vocab","📚 Từ vựng"],["listen","🎧 Nghe"],["speak","🗣️ Nói"],["read","📖 Đọc"],["write","✍️ Viết"],["grammar","🧩 Ngữ pháp"],["mock","📝 Luyện đề"],["wrong","😤 Sổ Báo Thù"]];
+const TABS=[["home","🏯 Động phủ"],["plan","🗺️ Lộ trình tu luyện"],["read","📖 Reading"],["listen","🎧 Listening"],["speak","🗣️ Speaking"],["write","✍️ Writing"],["vocab","📚 Vocabulary"],["grammar","🧩 Grammar"],["comm","💬 Giao tiếp"],["mock","📝 Mock Test"],["wrong","👹 Tâm ma"]];
 function go(id){stopSpeak();document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
-  if(id==="wrong")renderWrongHead(); if(id==="story")renderChapters(); if(id==="home")renderHome();if(id==="plan")renderPlan();
+  if(id==="wrong")renderWrongHead(); if(id==="read"&&rdView==="lib")renderBookList(); if(id==="home")renderHome();if(id==="plan")renderPlan();
   try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
 TABS.forEach(([id,l])=>{const b=h("button",null,l);b.dataset.id=id;b.onclick=()=>go(id);$("#tabs").append(b);});
 
@@ -1257,13 +1216,13 @@ function setRate(v){S.rate=+v;$("#rateV").textContent=(+v).toFixed(2);save();}
 /* =========================================================
    QUIZ ENGINE + SỔ BÁO THÙ
    ========================================================= */
-const SKN={vocab:"Từ vựng",grammar:"Ngữ pháp",listen:"Nghe",read:"Đọc",speak:"Nói",write:"Viết",mock:"Thi thử"};
+const SKN={vocab:"Vocabulary",grammar:"Grammar",listen:"Listening",read:"Reading",speak:"Speaking",write:"Writing",mock:"Mock Test",comm:"Giao tiếp"};
 function prep(list,prefix,skill,ctx){return list.map((x,i)=>({id:prefix+"-"+i,skill,ctx,q:x.q,opts:x.tf?["TRUE","FALSE","NOT GIVEN"]:x.o||null,a:x.tf?{T:0,F:1,NG:2}[x.tf]:x.a,ex:x.ex||"",audio:x.at||x.audio||null,type:x.type||null,ans:x.ans||null}));}
 function answerText(q){return q.opts?q.opts[q.a]:[].concat(q.a)[0];}
 function isRight(q,val){if(q.opts)return val===q.a;return [].concat(q.a).some(a=>norm(a)===norm(val));}
 function addWrong(q){const w=S.wrong[q.id]||{id:q.id,skill:q.skill,ctx:q.ctx,q:q.q,opts:q.opts,a:q.a,ex:q.ex,audio:q.audio,type:q.type,ans:q.ans,miss:0};w.miss++;w.rights=0;w.t=Date.now();S.wrong[q.id]=w;save();updateStats();}
 function onResult(q,ok,opt){touch();
-  if(opt.review){const w=S.wrong[q.id];if(w){if(ok){w.rights=(w.rights||0)+1;if(w.rights>=2){delete S.wrong[q.id];toast("⚔️ Báo thù thành công! Câu này đã bị gạch khỏi sổ.");hearts(8);addXP(10);}else toast("Đúng 1/2 – lần sau đúng nữa là xóa sổ!");}else{w.rights=0;w.miss++;}save();updateStats();}}
+  if(opt.review){const w=S.wrong[q.id];if(w){if(ok){w.rights=(w.rights||0)+1;if(w.rights>=2){delete S.wrong[q.id];toast("⚔️ Trảm tâm ma thành công!");hearts(8);addXP(10);}else toast("Đúng 1/2 – lần sau đúng nữa là xóa sổ!");}else{w.rights=0;w.miss++;}save();updateStats();}}
   else if(!ok)addWrong(q);
   if(ok)addXP(5);}
 function renderQuiz(el,qs,opt){opt=opt||{};el.innerHTML="";const st=qs.map(()=>({done:false,val:null}));let nD=0,nO=0;const track=ok=>{nD++;if(ok)nO++;if(nD===qs.length&&opt.set){S.best[opt.set]=Math.max(S.best[opt.set]||0,nO);save();toast(`📊 Kết quả: ${nO}/${qs.length}`,3500);}};
@@ -1298,7 +1257,7 @@ function gacha(){const g=pick(GACHA);$("#gachaOut").innerHTML=`<div class="msg" 
 /* focus timer */
 let fInt=null,fLeft=0,fTot=0;
 function startFocus(m){stopFocus(true);fLeft=fTot=m*60;touch();tickFocus();fInt=setInterval(()=>{fLeft--;tickFocus();if(fLeft<=0)endFocus(m);},1000);toast(m===5?"Chỉ 5 phút thôi. Bắt đầu nào! 💪":"Bắt đầu tập trung! Điện thoại úp xuống nhé 📵");}
-function tickFocus(){const m=Math.floor(fLeft/60),s=fLeft%60;$("#fClock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("#fBar").style.width=fTot?((fTot-fLeft)/fTot*100)+"%":"0";document.title=fInt?$("#fClock").textContent+" · IELTS Ngôn Tình":"IELTS Ngôn Tình";}
+function tickFocus(){const m=Math.floor(fLeft/60),s=fLeft%60;$("#fClock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("#fBar").style.width=fTot?((fTot-fLeft)/fTot*100)+"%":"0";document.title=fInt?$("#fClock").textContent+" · IELTS Tu Tiên":"IELTS Tu Tiên";}
 function stopFocus(silent){if(fInt){clearInterval(fInt);fInt=null;const used=(fTot-fLeft)/60;if(!silent&&used>=1){bank(used);}}fLeft=0;tickFocus();}
 function endFocus(m){clearInterval(fInt);fInt=null;bank(m);fLeft=0;tickFocus();hearts();
   toast(m===5?"Xong 5 phút! Thấy chưa, bắt đầu là khó nhất. Làm thêm 25' nữa không? 😉":"🍅 Hoàn thành! Nghỉ 5 phút, uống nước, rồi quay lại nhé.",5000);
@@ -1312,19 +1271,9 @@ try{const th=localStorage.getItem(KEY+"-theme");if(th)document.documentElement.s
 /* =========================================================
    PLAN
    ========================================================= */
-function setHour(id,on){const before=hoursDone();const lv=levelTitle(before);if(on){S.hours[id]=1;S.xp+=20;touch();}else{delete S.hours[id];S.xp=Math.max(0,S.xp-20);}save();
-  const after=hoursDone();if(on){toast(pick(PRAISE));hearts(6);const ch=STORY.find(c=>c.h>before&&c.h<=after);if(ch){setTimeout(()=>{toast("📖 Mở khóa: "+ch.t+"!",4000);hearts(20);},700);}
-    if(levelTitle(after)!==lv)setTimeout(()=>toast("👑 Lên cấp: "+levelTitle(after),4000),1400);}
-  updateStats();updatePlanCounts();}
 /* =========================================================
    STORY
    ========================================================= */
-function renderChapters(){const hd=hoursDone();const L=$("#chapList");L.innerHTML="";STORY.forEach((c,i)=>{const lock=hd<c.h;const d=h("div","chap"+(lock?" lock":""),`<span>${lock?"🔒":(S.read[i]?"💖":"💌")} ${c.t}</span><span class="small muted">${lock?"còn "+(c.h-hd)+"h":c.h+"h"}</span>`);
-  d.onclick=()=>{if(lock){toast(`🔒 Học thêm ${c.h-hd} giờ để mở chương này. Tổng tài đang đợi đó 😏`);return;}openChap(i);};L.append(d);});}
-function openChap(i){const c=STORY[i];const v=$("#chapView");v.innerHTML=`<h2>${c.t}</h2><div class="row"><button class="btn sm" id="chRead">🔊 Nghe đọc</button><button class="btn ghost sm" onclick="stopSpeak()">⏹</button><button class="btn soft sm" id="chVi">🇻🇳 Tóm tắt</button></div><p class="msg small" id="chViT" style="display:none">${c.vi}</p><div class="story">${gl(c.x).split("\n\n").map(p=>"<p>"+p+"</p>").join("")}</div><button class="btn" id="chDone">✅ Đọc xong (+10 XP)</button>`;
-  $("#chRead").onclick=()=>chain(plain(c.x).split(/\n\n/).map(t=>({t,v:0})),300);$("#chVi").onclick=()=>{const t=$("#chViT");t.style.display=t.style.display==="none"?"block":"none";};
-  $("#chDone").onclick=()=>{if(!S.read[i]){S.read[i]=1;addXP(10);hearts();}toast("💖 Đã đọc! Từ hồng nào chưa thuộc thì bấm vào để lưu nhé.");renderChapters();};
-  if(window.innerWidth<760)v.scrollIntoView({behavior:"smooth"});}
 /* glossary popup */
 document.addEventListener("click",e=>{const g=e.target.closest(".gl");const pop=$("#pop");if(!g){if(!e.target.closest("#pop"))pop.style.display="none";return;}
   const w=g.dataset.w,m=g.dataset.m;pop.innerHTML=`<b>${esc(w)}</b>: ${esc(m)}<div class="row" style="margin-top:6px"><a class="btn ok sm" href="${yg(w)}" target="_blank" rel="noopener">🎬 Người thật</a><button class="btn ghost sm" id="pSay">🤖</button><button class="btn soft sm" id="pAdd">➕ Lưu vào Từ của tôi</button></div>`;
@@ -1335,20 +1284,6 @@ window.addEventListener("scroll",()=>{$("#pop").style.display="none";},{passive:
 /* =========================================================
    VOCAB
    ========================================================= */
-let deck=[],cur=null,flipped=false;
-function decks(){const d=Object.assign({},VOCAB);d["⭐ Từ của tôi"]=S.myWords.map(x=>[x[0],x[1],x[2]||""]);return d;}
-function initDecks(){const sel=$("#deckSel");sel.innerHTML="";Object.keys(decks()).forEach(k=>{const o=h("option",null,k+" ("+decks()[k].length+")");o.value=k;sel.append(o);});}
-function vocabStart(){deck=decks()[$("#deckSel").value]||[];$("#vocabQuizBox").innerHTML="";nextCard();}
-function nextCard(){if(!deck.length){$("#flash").innerHTML="<p class='muted'>Bộ này chưa có từ. Bấm vào chữ hồng trong Truyện/Đọc để lưu từ nhé!</p>";cur=null;return;}
-  const minB=Math.min(...deck.map(w=>S.vbox[w[0]]||0));const pool=deck.filter(w=>(S.vbox[w[0]]||0)===minB);cur=pick(pool);flipped=false;drawCard();
-  const learned=deck.filter(w=>(S.vbox[w[0]]||0)>=3).length;$("#deckInfo").textContent=`Đã thuộc ${learned}/${deck.length} (nhớ ≥3 lần)`;}
-function drawCard(){if(!cur)return;const b=S.vbox[cur[0]]||0;$("#flash").innerHTML=flipped?`<div class="w" style="font-size:1.4rem">${esc(cur[0])}</div><div style="font-size:1.2rem;margin:6px 0"><b>${esc(cur[1])}</b></div><div class="muted"><i>${esc(cur[2])}</i></div>`:`<div class="w">${esc(cur[0])}</div><div class="muted small" style="margin-top:8px">Bấm để lật · Hộp nhớ: ${"♥".repeat(b)}${"♡".repeat(5-b)}</div>`;}
-function flipCard(){if(!cur)return;flipped=!flipped;drawCard();if(flipped&&cur[2])say(cur[2]);}
-function speakCur(){if(cur)say(cur[0]);}
-function vocabAns(ok){if(!cur)return;const w=cur[0];if(ok){S.vbox[w]=Math.min(5,(S.vbox[w]||0)+1);addXP(2);}else{S.vbox[w]=0;addWrong({id:"v-"+w,skill:"vocab",ctx:"Flashcard",q:`Nghĩa của <b>“${esc(w)}”</b> là gì?`,type:"self",ans:`<b>${esc(cur[1])}</b><br><i>${esc(cur[2])}</i>`,audio:w,ex:""});touch();}save();nextCard();}
-function vocabQuiz(){const all=Object.values(decks()).flat();const d=deck.length>=4?deck:all;const qs=shuffle(d).slice(0,10).map(w=>{const wrong=shuffle(all.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]);const opts=shuffle([w[1],...wrong]);return {q:`<b>${esc(w[0])}</b> nghĩa là?`,o:opts,a:opts.indexOf(w[1]),ex:esc(w[2]),at:w[0]};});
-  const box=$("#vocabQuizBox");box.innerHTML="<div class='card'><h3>🧠 Quiz từ vựng</h3><div></div></div>";renderQuiz(box.querySelector(".card > div"),prep(qs,"vq-"+Date.now(),"vocab","Quiz từ vựng"));}
-function addMy(w,m,ex){if(!w)return;if(S.myWords.some(x=>x[0].toLowerCase()===w.toLowerCase())){toast("Từ này đã có trong bộ của bạn");return;}S.myWords.push([w,m,ex||""]);save();initDecks();toast("⭐ Đã lưu “"+w+"”");}
 function addMyWord(){addMy($("#myW").value.trim(),$("#myM").value.trim(),"");$("#myW").value=$("#myM").value="";}
 
 /* =========================================================
@@ -1368,8 +1303,6 @@ function renderDecoder(){const box=$("#decoder");box.innerHTML="";DECODER.forEac
     if(ch){say(d.c[+ch.dataset.k]);return;}if(!a)return;const t=a.dataset.a;if(t==="full")say(full);else if(t==="slow"){stopSpeak();setTimeout(()=>speak(full,{rate:0.6}),60);}else if(t==="chunks")chain(d.c.map(x=>({t:x,v:0,r:Math.max(.6,S.rate-.1)})),700);});
   box.append(c);});}
 let lMode="q";
-function initListen(){const s=$("#lSel");LISTENS.forEach((l,i)=>{const o=h("option",null,`${l.title} — ${l.lvl}`);o.value=i;s.append(o);});
-  const m=$("#lModes");[["q","❓ Nghe & trả lời"],["chunk","🔪 Tách cụm"],["dict","✍️ Chép chính tả"],["script","📜 Xem script"]].forEach(([k,l])=>{const b=h("button","btn ghost sm",l);b.dataset.m=k;b.onclick=()=>{lMode=k;renderListen();};m.append(b);});}
 function curL(){return LISTENS[+$("#lSel").value||0];}
 function speakerIdx(l){const sp=[];l.lines.forEach(x=>{if(!sp.includes(x[0]))sp.push(x[0]);});return n=>sp.indexOf(n);}
 function playScript(){const l=curL();const si=speakerIdx(l);chain(l.lines.map(x=>({t:x[1],v:si(x[0])})),450);}
@@ -1378,7 +1311,7 @@ function renderListen(){const l=curL();const si=speakerIdx(l);document.querySele
   else if(lMode==="chunk"){B.innerHTML=`<p class="small muted">Mỗi câu được tách theo dấu phẩy & từ nối (tô hồng). Bấm từng cụm để nghe → bấm ▶ để nghe cả câu. Mẹo: chỉ cần hiểu cụm CHÍNH, cụm sau “which/who/that” là thông tin phụ.</p>`;
     l.lines.forEach((x,k)=>{const d=h("div","line");const ch=chunkify(x[1]);d.innerHTML=`<span class="sp">${esc(x[0])}</span><button class="btn sm" data-k="${k}">▶</button><br>${ch.map((c,j)=>`<span class="chunk" data-c="${esc(c)}">${markConn(c)}</span>`).join(" / ")}`;
       d.onclick=e=>{const c=e.target.closest(".chunk");if(c){say(c.dataset.c);return;}if(e.target.closest("[data-k]")){stopSpeak();setTimeout(()=>speak(x[1],{voice:si(x[0])}),60);}};B.append(d);});}
-  else if(lMode==="dict"){B.innerHTML=`<p class="small muted">Nghe từng câu (bấm ▶ bao nhiêu lần cũng được) → gõ lại → Kiểm tra. Từ <span class="dw x">đỏ</span> là từ bạn nghe sót/sai. Câu chưa đúng 100% sẽ vào Sổ Báo Thù.</p>`;
+  else if(lMode==="dict"){B.innerHTML=`<p class="small muted">Nghe từng câu (bấm ▶ bao nhiêu lần cũng được) → gõ lại → Kiểm tra. Từ <span class="dw x">đỏ</span> là từ bạn nghe sót/sai. Câu chưa đúng 100% sẽ vào Tâm ma.</p>`;
     l.lines.forEach((x,k)=>{const d=h("div","line");d.innerHTML=`<div class="row"><button class="btn sm">▶ Câu ${k+1}</button><button class="btn soft sm">🐢</button></div><div class="ans-in" style="margin-top:6px"><input type="text" placeholder="Gõ những gì bạn nghe được…"><button class="btn sm">Kiểm tra</button></div><div class="fb"></div>`;
       const [p1,p2]=d.querySelectorAll(".row button");p1.onclick=()=>{stopSpeak();setTimeout(()=>speak(x[1],{voice:si(x[0])}),60);};p2.onclick=()=>{stopSpeak();setTimeout(()=>speak(x[1],{voice:si(x[0]),rate:0.6}),60);};
       const inp=d.querySelector("input"),chk=d.querySelector(".ans-in button"),fb=d.querySelector(".fb");const run=()=>{if(!inp.value.trim())return;const r=diffWords(x[1],inp.value);fb.innerHTML=`<div>${r.html}</div><span class="ex">Đúng ${r.ok}/${r.n} từ (${Math.round(r.ok/r.n*100)}%)</span>`;
@@ -1416,22 +1349,16 @@ function drillNext(){const set=$("#drillSet").value;const pool=set==="p1"?P1:P3;
   $("#dShow").onclick=()=>{clearInterval(tInt);if(SR){SR.stop();}const used=q[2].filter(c=>norm(said).includes(norm(c))).length;let m=esc(q[1]);q[2].forEach(c=>{m=m.split(esc(c)).join(`<span class="hl">${esc(c)}</span>`);});
     $("#dModel").innerHTML=`<div class="tpl" style="margin-top:8px">${m}</div>${said?`<p class="small">🎯 Bạn đã dùng <b>${used}/${q[2].length}</b> cụm gợi ý.</p>`:""}<div class="row"><button class="btn soft sm" id="dPlay">▶ Nghe mẫu (shadowing)</button><button class="btn ok sm" id="dOk">😎 Trôi chảy</button><button class="btn bad sm" id="dNo">😵 Bí / ngập ngừng</button></div>`;
     $("#dPlay").onclick=()=>say(q[1]);const item={id:"sp-"+norm(q[0]).slice(0,30),skill:"speak",ctx:$("#drillSet").value==="p1"?"Part 1":"Part 3",q:`🗣️ Trả lời: <b>${esc(q[0])}</b><br><span class="small muted">Nói to theo A-R-E rồi mới xem đáp án</span>`,type:"self",ans:m,audio:q[1]};
-    $("#dOk").onclick=()=>{onResult(item,true,{});toast("Ngon! +5 XP");drillNext();};$("#dNo").onclick=()=>{onResult(item,false,{});toast("Đã ghi vào Sổ Báo Thù, ôn lại sau nhé 😤");drillNext();};};}
-let rfQ=null,rfT=null;
-function reflexNext(){clearTimeout(rfT);rfQ=pick(REFLEX);const R=$("#reflex");R.innerHTML=`<div class="bigq">🇻🇳 ${esc(rfQ[0])}</div><div id="rfBar"></div><div id="rfAns"></div>`;bar($("#rfBar"),5,"⚡ Nói tiếng Anh!",showReflex);}
-function showReflex(){const q=rfQ;$("#rfBar").innerHTML="";$("#rfAns").innerHTML=`<div class="msg" style="font-style:normal">🇬🇧 <b>${esc(q[1])}</b></div><div class="row" style="margin-top:6px"><a class="btn ok sm" href="${yg(q[1].split(/[,.!?]/)[0])}" target="_blank" rel="noopener">🎬 Người thật</a><button class="btn soft sm" id="rfP">🤖 Nghe lại</button><button class="btn ok sm" id="rfOk">😎 Nói được</button><button class="btn bad sm" id="rfNo">😵 Bí</button></div>`;say(q[1]);
-  $("#rfP").onclick=()=>say(q[1]);const item={id:"rf-"+norm(q[1]).slice(0,30),skill:"speak",ctx:"Phản xạ giao tiếp",q:`💬 Nói bằng tiếng Anh: <b>${esc(q[0])}</b>`,type:"self",ans:`<b>${esc(q[1])}</b>`,audio:q[1]};
-  $("#rfOk").onclick=()=>{onResult(item,true,{});reflexNext();};$("#rfNo").onclick=()=>{onResult(item,false,{});reflexNext();};}
+    $("#dOk").onclick=()=>{onResult(item,true,{});spkPlus();toast("Ngon! +5 💎");drillNext();};$("#dNo").onclick=()=>{onResult(item,false,{});toast("Đã ghi vào Tâm ma, ôn lại sau nhé 😤");drillNext();};};}
 function initCue(){const s=$("#cueSel");CUES.forEach((c,i)=>{const o=h("option",null,c.t);o.value=i;s.append(o);});}
 function cueStart(){const c=CUES[+$("#cueSel").value];const C=$("#cue");C.innerHTML=`<div class="tpl" style="margin-top:8px"><b>${esc(c.t)}</b>\nYou should say:\n${c.b.map(x=>"• "+esc(x)).join("\n")}</div><div id="cBar"></div><textarea id="cNote" placeholder="Ghi chú từ khóa (không viết cả câu!)" style="min-height:80px"></textarea><div class="row"><button class="btn ghost sm" id="cRec">⏺ Thu âm</button><button class="btn sm" id="cShow">⭐ Xem bài mẫu</button></div><div id="cRecO"></div><div id="cModel"></div>`;
-  say(c.t);bar($("#cBar"),60,"📝 1 phút chuẩn bị",()=>{toast("Bắt đầu nói! 2 phút 🎤");bar($("#cBar"),120,"🎤 Nói liên tục 2 phút",()=>{$("#cBar").innerHTML="<b class='small'>⏰ Hết giờ! Giỏi lắm.</b>";addXP(10);});});
+  say(c.t);bar($("#cBar"),60,"📝 1 phút chuẩn bị",()=>{toast("Bắt đầu nói! 2 phút 🎤");bar($("#cBar"),120,"🎤 Nói liên tục 2 phút",()=>{$("#cBar").innerHTML="<b class='small'>⏰ Hết giờ! Giỏi lắm. +1 lượt Speaking</b>";addXP(10);spkPlus();});});
   $("#cRec").onclick=e=>recToggle(e.target,$("#cRecO"));$("#cShow").onclick=()=>{$("#cModel").innerHTML=`<div class="tpl" style="margin-top:8px">${esc(c.m)}</div><button class="btn soft sm" id="cPlay">▶ Nghe mẫu</button>`;$("#cPlay").onclick=()=>say(c.m);};}
 
 /* =========================================================
    READING
    ========================================================= */
 let rInt=null;
-function initRead(){const s=$("#rSel");READS.forEach((r,i)=>{const o=h("option",null,`${r.title} — ${r.lvl}`);o.value=i;s.append(o);});}
 function readTimer(){clearInterval(rInt);let left=20*60;const tick=()=>{$("#rTime").textContent="⏱ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left--<=0){clearInterval(rInt);toast("⏰ Hết 20 phút!");}};tick();rInt=setInterval(tick,1000);}
 
 /* =========================================================
@@ -1470,8 +1397,8 @@ function mockStart(){const mv=$("#mSel").value;const M=mv==="rand"?randomMock():
   const lq=renderQuiz($("#mLQ"),prep(M.lq,M.id+"L","mock",M.title+" · Nghe"),{mock:true});const rq=renderQuiz($("#mRQ"),prep(M.rq,M.id+"R","mock",M.title+" · Đọc"),{mock:true});
   let left=30*60;const tick=()=>{$("#mTime").textContent="⏱ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left--<=0){clearInterval(mInt);toast("⏰ Hết giờ! Tự động nộp bài.");submit();}};tick();mInt=setInterval(tick,1000);
   let done=false;const submit=()=>{if(done)return;done=true;clearInterval(mInt);stopSpeak();const l=lq.grade(),r=rq.grade();const lt=M.lq.length,rt=M.rq.length;const b=pctBand((l+r)/(lt+rt));S.mocks.unshift({id:M.id,d:dayStr(),l,r,b,lt,rt});save();renderMockHist();
-    $("#mRes").innerHTML=`<h2>Kết quả: 🎧 ${l}/${lt} · 📖 ${r}/${rt}</h2><div class="stat">Band tham khảo ~${b}</div><p class="small muted">Câu sai đã vào Sổ Báo Thù (có kèm đoạn audio/giải thích). Kéo lên để xem đáp án từng câu.</p>`;
-    $("#mSubmit").disabled=true;hearts(b>=6?25:10);toast(b>=6.5?"Tổng tài: “Không tệ.” (= khen rất nhiều đấy) 😳":"Mỗi câu sai là 1 bài học. Vào Sổ Báo Thù trả thù thôi! 😤",4500);};
+    $("#mRes").innerHTML=`<h2>Kết quả: 🎧 ${l}/${lt} · 📖 ${r}/${rt}</h2><div class="stat">Band tham khảo ~${b}</div><p class="small muted">Câu sai đã vào Tâm ma (có kèm đoạn audio/giải thích). Kéo lên để xem đáp án từng câu.</p>`;
+    $("#mSubmit").disabled=true;hearts(b>=6?25:10);toast(b>=6.5?"Tổng tài: “Không tệ.” (= khen rất nhiều đấy) 😳":"Mỗi câu sai là 1 bài học. Vào Tâm ma trả thù thôi! 😤",4500);};
   $("#mSubmit").onclick=()=>{if(confirm("Nộp bài?"))submit();};B.scrollIntoView({behavior:"smooth"});}
 
 /* =========================================================
@@ -1480,9 +1407,9 @@ function mockStart(){const mv=$("#mSel").value;const M=mv==="rand"?randomMock():
 let wF="all";
 function renderWrongHead(){const all=Object.values(S.wrong);const cnt={};all.forEach(w=>cnt[w.skill]=(cnt[w.skill]||0)+1);const F=$("#wFilter");F.innerHTML="";
   [["all","Tất cả",all.length],...Object.keys(SKN).map(k=>[k,SKN[k],cnt[k]||0])].forEach(([k,l,n])=>{if(k!=="all"&&!n)return;const b=h("button","btn sm "+(wF===k?"":"ghost"),`${l} (${n})`);b.onclick=()=>{wF=k;renderWrongHead();showWrongList();};F.append(b);});
-  if(!all.length)$("#wBody").innerHTML=`<div class="card" style="text-align:center"><h2>🕊️ Sổ trống trơn!</h2><p class="muted">Không có kẻ thù nào. Đi làm bài tập để… tạo kẻ thù mới nhé 😏</p></div>`;}
+  if(!all.length)$("#wBody").innerHTML=`<div class="card" style="text-align:center"><h2>🕊️ Tâm cảnh trong sạch!</h2><p class="muted">Không còn tâm ma nào. Đi tu luyện tiếp thôi đạo hữu.</p></div>`;}
 function wrongList(){return Object.values(S.wrong).filter(w=>wF==="all"||w.skill===wF);}
-function reviewStart(){const list=shuffle(wrongList()).slice(0,15);if(!list.length){toast("Không có câu nào để ôn 🎉");return;}const B=$("#wBody");B.innerHTML=`<div class="card"><h2>⚔️ Báo thù!</h2><p class="small muted">Đúng 2 lần liên tiếp (qua các lượt ôn) là câu đó bị gạch khỏi sổ.</p><div></div><button class="btn" onclick="reviewStart()">🔄 Lượt mới</button></div>`;
+function reviewStart(){const list=shuffle(wrongList()).slice(0,15);if(!list.length){toast("Không có câu nào để ôn 🎉");return;}const B=$("#wBody");B.innerHTML=`<div class="card"><h2>⚔️ Trảm tâm ma!</h2><p class="small muted">Đúng 2 lần liên tiếp (qua các lượt ôn) là câu đó bị gạch khỏi sổ.</p><div></div><button class="btn" onclick="reviewStart()">🔄 Lượt mới</button></div>`;
   renderQuiz(B.querySelector(".card div"),list,{review:true});}
 function showWrongList(){const list=wrongList().sort((a,b)=>b.miss-a.miss);const B=$("#wBody");if(!list.length){renderWrongHead();return;}
   B.innerHTML=`<div class="card"><h2>📋 ${list.length} câu trong sổ</h2>${list.map(w=>`<div class="wrongitem"><div><span class="pill">${SKN[w.skill]||""}</span> <span class="small muted">${esc(w.ctx||"")}</span><br>${w.q}<br><span class="small">✔ ${w.type==="self"?(w.ans||""):esc(answerText(w))} · sai ${w.miss} lần · đúng ${w.rights||0}/2</span></div><button class="btn ghost sm" data-del="${esc(w.id)}">✕</button></div>`).join("")}</div>`;
@@ -1505,30 +1432,24 @@ function gateBand(){let k=0;while(k<PHASES.length&&S.gate[k])k++;return BANDS[k]
 function nextHour(){const p=curPhase();if(p<0)return null;let best=null;Object.keys(PHASES[p].skills).forEach(k=>{const n=PHASES[p].skills[k][0];let d=0,first=-1;for(let i=0;i<n;i++){if(S.hours[p+"-"+k+"-"+i])d++;else if(first<0)first=i;}if(first<0)return;const r=d/n;if(!best||r<best.r)best={p,k,i:first,r};});return best||{p,gate:true};}
 function gateGo(x){if(/^g\d$/.test(x)){go("grammar");$("#gLv").value=+x[1]-1;renderGrammarLv();gTest();}else if(/^v\d$/.test(x)){go("vocab");$("#vtLv").value=+x[1]-1;vTest();}else go(x);}
 function gateHTML(p){const st=gateState(p);const passed=!!S.gate[p];
-  let h_=`<div class="gate"><h3 style="margin:0 0 4px">🏁 Điều kiện qua màn → band ${PHASES[p].to} <span class="pill ${st.all?"ok":"gold"}">${st.ok}/${st.items.length}</span></h3><p class="small muted" style="margin:0 0 6px">Đạt hết mới được sang Tập sau. Điều kiện có ✅ do app tự chấm, điều kiện “Tự đánh giá” bạn tự tick (thật lòng nhé 😉).</p>`;
+  let h_=`<div class="gate"><h3 style="margin:0 0 4px">🌩️ Lôi kiếp → ${REALMS[p+1]?REALMS[p+1].n+" Kỳ":"☁️ Phi Thăng"} (band ${PHASES[p].to}) <span class="pill ${st.all?"ok":"gold"}">${st.ok}/${st.items.length}</span></h3><p class="small muted" style="margin:0 0 6px">Vượt hết mới đột phá được cảnh giới sau. Điều kiện có ✅ do app tự chấm, điều kiện “Tự đánh giá” bạn tự tick (thật lòng nhé 😉).</p>`;
   st.items.forEach(x=>{let right="";if(x.self){right=`<input type="checkbox" data-gs="${p}-${x.i}" ${x.ok?"checked":""}>`;}else{right=`<span class="small ${x.ok?"":"muted"}">${typeof x.v==="number"&&x.v%1?x.v.toFixed(1):x.v}${x.g.u||""} / ${x.g.le?"≤ ":""}${x.t}${x.g.u||""}</span>`+(x.g.go&&!x.ok?` <button class="btn soft sm" onclick="gateGo('${x.g.go}')">Làm →</button>`:"");}
     h_+=`<div class="crit"><span>${x.ok?"✅":"⬜"}</span><span style="flex:1">${x.g.t}</span><span style="text-align:right">${right}</span></div>`;});
-  if(passed)h_+=`<p><span class="pill ok">✅ Đã qua màn, band ${PHASES[p].to} unlocked</span></p>`;
-  else h_+=`<div class="row" style="margin-top:8px"><button class="btn" ${st.all?"":"disabled"} onclick="passGate(${p})">🎉 Qua màn!</button><button class="btn ghost sm" onclick="passGate(${p},true)">🎓 Tôi đã thi thật ≥ ${PHASES[p].to}</button></div>`;
+  if(passed)h_+=`<p><span class="pill ok">✅ Đã độ kiếp thành công (band ${PHASES[p].to})</span></p>`;
+  else h_+=`<div class="row" style="margin-top:8px"><button class="btn" ${st.all?"":"disabled"} onclick="passGate(${p})">⚡ Độ kiếp!</button><button class="btn ghost sm" onclick="passGate(${p},true)">🎓 Tôi đã thi thật ≥ ${PHASES[p].to}</button></div>`;
   return h_+"</div>";}
 function passGate(p,force){if(force&&!confirm(`Bạn đã có điểm thi IELTS thật (hoặc thi thử có chấm) ≥ ${PHASES[p].to}? Bỏ qua màn này?`))return;if(!force&&!gateState(p).all)return;
-  S.gate[p]=true;save();hearts(40);toast(`👑 QUA MÀN! Chính thức band ${PHASES[p].to}. Mở khóa ${PHASES[p+1]?PHASES[p+1].name:"Happy Ending"}!`,5000);addXP(200);renderPlan();renderHome();}
+  S.gate[p]=true;save();hearts(40);toast(`⚡⚡ Độ kiếp thành công! Tiến vào ${PHASES[p+1]?PHASES[p+1].name+" tầng 1":"☁️ Phi Thăng"} (band ≥ ${PHASES[p].to}). Task mới đã mở khóa!`,6000);addXP(200);renderPlan();renderHome();initListen();initReadTests();initDecks();initVTest();applyLocks();renderBookList();}
 
 /* =========================================================
    HOME
    ========================================================= */
-function updateStats(){const hd=hoursDone();
-  $("#miniStats").innerHTML=`<span>🎯 <b>${gateBand().toFixed(1)}</b></span><span>♥ <b>${hd}</b>/950h</span><span>🔥 <b>${S.streak.n}</b></span><span>✨ <b>${S.xp}</b></span><span>😤 <b>${Object.keys(S.wrong).length}</b></span>`;
-  $("#hDone").textContent=hd;$("#streakN").textContent=S.streak.n;$("#xpN").textContent=S.xp;$("#totalBar").style.width=(hd/950*100)+"%";
-  $("#bandEst").textContent=gateBand().toFixed(1);$("#levelTitle").textContent=levelTitle(hd);
-  const nx=STORY.find(c=>c.h>hd);$("#nextChap").innerHTML=nx?`📖 Chương mới sau <b>${nx.h-hd}</b> giờ`:"📖 Đã mở hết truyện!";
-  $("#fBank").textContent=Math.floor(S.focusBank);$("#fTotal").textContent=Math.floor(S.focusTotal);}
-function renderHome(){updateStats();$("#dramaMsg").textContent=pick(DRAMA_MSGS);const nh=nextHour();const p=curPhase();
+function renderHome(){updateStats();$("#dramaMsg").textContent=cheer();const nh=nextHour();const p=curPhase();
   let html="";
   if(!nh)html="<h3>🎉 Bạn đã qua cả 5 màn! Đăng ký thi thật thôi!</h3>";
-  else if(nh.gate)html=`<div class="pill gold">${PHASES[p].name}</div><h3 style="margin:8px 0 4px">✅ Đã học đủ giờ! Giờ chỉ còn hoàn thành điều kiện qua màn.</h3><button class="btn" onclick="go('plan')">🏁 Xem điều kiện qua màn</button>`;
+  else if(nh.gate)html=`<div class="pill gold">${PHASES[p].name}</div><h3 style="margin:8px 0 4px">✅ Hậu kỳ đại viên mãn! Chỉ còn độ lôi kiếp nữa thôi.</h3><button class="btn" onclick="go('plan')">🌩️ Xem điều kiện độ kiếp</button>`;
   else html=`<div class="pill gold">${PHASES[nh.p].name} (${PHASES[nh.p].from} → ${PHASES[nh.p].to})</div><h3 style="margin:8px 0 4px">${SK[nh.k]} – giờ thứ ${nh.i+1}/${PHASES[nh.p].skills[nh.k][0]}</h3><p class="tpl" style="margin:6px 0">🧾 Công thức 1 giờ: ${PHASES[nh.p].skills[nh.k][1]}</p><button class="btn" onclick="go('${SK_TAB[nh.k]}')">🚀 Đi học luôn</button><button class="btn ghost" onclick="tickNext()">♥ Tôi đã học xong giờ này</button>`;
-  if(p>=0){const st=gateState(p);html+=`<div style="margin-top:12px"><div class="row small"><b>🏁 Qua màn → band ${PHASES[p].to}:</b><span>${st.ok}/${st.items.length} điều kiện</span><button class="btn soft sm right" onclick="go('plan')">Xem →</button></div><div class="bar" style="height:8px;margin-top:4px"><i style="width:${st.ok/st.items.length*100}%"></i></div><div class="small muted" style="margin-top:4px">Còn thiếu: ${st.items.filter(x=>!x.ok).slice(0,3).map(x=>x.g.t.replace(/^\(Tự đánh giá\) /,"")).join(" · ")||"không còn gì, bấm Qua màn!"}</div></div>`;}
+  if(p>=0){const st=gateState(p);html+=`<div style="margin-top:12px"><div class="row small"><b>🌩️ Lôi kiếp → ${REALMS[p+1]?REALMS[p+1].n+" Kỳ":"Phi Thăng"}:</b><span>${st.ok}/${st.items.length} điều kiện</span><button class="btn soft sm right" onclick="go('plan')">Xem →</button></div><div class="bar" style="height:8px;margin-top:4px"><i style="width:${st.ok/st.items.length*100}%"></i></div><div class="small muted" style="margin-top:4px">Còn thiếu: ${st.items.filter(x=>!x.ok).slice(0,3).map(x=>x.g.t.replace(/^\(Tự đánh giá\) /,"")).join(" · ")||"không còn gì, bấm Độ kiếp!"}</div></div>`;}
   $("#nextHour").innerHTML=html;$("#hpd").value=S.hpd;eta();}
 function tickNext(){const nh=nextHour();if(!nh||nh.gate)return;setHour(nh.p+"-"+nh.k+"-"+nh.i,true);renderHome();renderPlan();}
 function bank(min){S.focusTotal+=min;S.focusBank+=min;addXP(Math.round(min/5));while(S.focusBank>=60){S.focusBank-=60;const nh=nextHour();if(nh&&!nh.gate){setHour(nh.p+"-"+nh.k+"-"+nh.i,true);toast("⏱ Đủ 60 phút tập trung → tự tick 1 ô giờ: "+SK[nh.k]);}}save();updateStats();}
@@ -1556,10 +1477,10 @@ function updatePlanCounts(){PHASES.forEach((p,pi)=>{let pd=0,pt=0;Object.entries
 /* =========================================================
    TEST QUA MÀN (dùng chung)
    ========================================================= */
-function runTest(el,qs,key,title,pass){el.innerHTML=`<div class="card"><h2>🏁 ${title}</h2><p class="small muted">Không có gợi ý, nộp bài mới xem đáp án. Đạt ≥ ${pass}/${qs.length} để qua. Câu sai vào Sổ Báo Thù.</p><div></div><div style="text-align:center"><button class="btn">📮 Nộp bài</button><div></div></div></div>`;
+function runTest(el,qs,key,title,pass){el.innerHTML=`<div class="card"><h2>🏁 ${title}</h2><p class="small muted">Không có gợi ý, nộp bài mới xem đáp án. Đạt ≥ ${pass}/${qs.length} để qua. Câu sai vào Tâm ma.</p><div></div><div style="text-align:center"><button class="btn">📮 Nộp bài</button><div></div></div></div>`;
   const qBox=el.querySelector(".card > div"),btn=el.querySelector(".card > div:last-child button"),res=el.querySelector(".card > div:last-child div");const t=renderQuiz(qBox,qs,{mock:true});
   btn.onclick=()=>{const sc=t.grade();btn.disabled=true;S.test[key]=Math.max(S.test[key]||0,sc);save();const ok=sc>=pass;
-    res.innerHTML=`<h2>${sc}/${qs.length} ${ok?"🎉 ĐẠT!":"😤 Chưa đạt"}</h2><p class="small muted">${ok?"Điều kiện này đã được tick trong Lộ trình.":"Ôn lại bài học + Sổ Báo Thù rồi làm lại nhé. Mỗi lần làm câu hỏi được trộn mới."}</p>`;if(ok)hearts(25);};
+    res.innerHTML=`<h2>${sc}/${qs.length} ${ok?"🎉 ĐẠT!":"😤 Chưa đạt"}</h2><p class="small muted">${ok?"Điều kiện này đã được tick trong Lộ trình.":"Ôn lại bài học + Tâm ma rồi làm lại nhé. Mỗi lần làm câu hỏi được trộn mới."}</p>`;if(ok)hearts(25);};
   el.scrollIntoView({behavior:"smooth"});}
 
 /* =========================================================
@@ -1576,11 +1497,6 @@ function gTest(){const lv=+$("#gLv").value;runTest($("#gQ"),shuffle(gLvQs(lv)).s
 /* =========================================================
    VOCAB test qua màn
    ========================================================= */
-function initVTest(){const s=$("#vtLv");RV.forEach((x,i)=>{const o=h("option",null,"Reading Lv"+(i+1)+" ("+x[0]+")");o.value=i;s.append(o);});const p=curPhase();s.value=p<0?4:p;}
-function vTest(){const lv=+$("#vtLv").value;const words=RV[lv][1];const all=RV.flatMap(x=>x[1]);
-  const qs=shuffle(words).slice(0,10).map((w,i)=>{const pool=lv===3?words:all;const wrong=shuffle(pool.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]);const opts=shuffle([w[1],...wrong]);return {id:"vt"+(lv+1)+"-"+norm(w[0]),skill:"vocab",ctx:"Test Reading Lv"+(lv+1),q:`<b>${esc(w[0])}</b> ${lv===3?"đồng nghĩa với?":"nghĩa là?"}`,opts,a:opts.indexOf(w[1]),ex:esc(w[2]),audio:w[0]};});
-  runTest($("#vocabQuizBox"),qs,"v"+(lv+1),"Test qua màn Từ vựng Reading Lv"+(lv+1),lv===4?9:8);}
-
 /* =========================================================
    WRITING: SOI LỖI
    ========================================================= */
@@ -1591,7 +1507,7 @@ function runCheck(){const t=$("#essay").value;if(wordCount(t)<3){toast("Viết v
   (r.length?r.map(x=>`<div class="crit"><span>${x.warn?"⚠️":"❌"}</span><div style="flex:1"><b>${esc(x.msg)}</b><br><span class="small muted">…${esc(x.snip)}<span class="hl" style="color:var(--bad)">${esc(x.hit)}</span>${esc(x.after)}…</span>${x.good?`<br><span class="small" style="color:var(--ok)">✅ VD đúng: ${esc(x.good)}</span>`:""}</div></div>`).join(""):"<p>🎉 Không thấy lỗi quen thuộc nào. Giỏi lắm!</p>")+"</div>";
   touch();if(!errs.length)addXP(5);}
 function renderErrRef(){$("#errRef").innerHTML=`<div class="tw"><table><tr><th>Lỗi</th><th>❌ Sai</th><th>✅ Đúng</th></tr>${RULES.filter(r=>!r[4]).map(r=>`<tr><td>${esc(r[1])}</td><td style="color:var(--bad)">${esc(r[2])}</td><td style="color:var(--ok)">${esc(r[3])}</td></tr>`).join("")}</table></div>`;}
-function saveEssay(){const t=$("#essay").value.trim();if(wordCount(t)<20){toast("Viết thêm chút nữa đã nhé ✍️");return;}const p=PROMPTS[+$("#wSel").value||0];const err=checkGrammar(t).filter(x=>!x.warn).length;S.essays.unshift({d:dayStr(),p:p[0],t,err});S.draft="";$("#essay").value="";save();addXP(30);hearts();toast(`💾 Đã lưu bài (${wordCount(t)} từ, ${err} lỗi soi được). +30 XP`);wCount();renderEssays();$("#chkOut").innerHTML="";}
+function saveEssay(){const t=$("#essay").value.trim();if(wordCount(t)<20){toast("Viết thêm chút nữa đã nhé ✍️");return;}const p=PROMPTS[+$("#wSel").value||0];const err=checkGrammar(t).filter(x=>!x.warn).length;S.essays.unshift({d:dayStr(),p:p[0],t,err});S.draft="";$("#essay").value="";save();addXP(30);hearts();toast(`💾 Đã lưu bài (${wordCount(t)} từ, ${err} lỗi soi được). +30 💎`);wCount();renderEssays();$("#chkOut").innerHTML="";}
 
 /* =========================================================
    READING: từ khóa trước khi đọc
@@ -1608,38 +1524,6 @@ function renderRead(){const r=READS[+$("#rSel").value||0];clearInterval(rInt);$(
 /* =========================================================
    🍿 CÀY TRUYỆN: gợi ý + IELTS Radar + nhật ký
    ========================================================= */
-const RECS=[
- {tr:"👔 Tổng tài",t:"Drama ngắn “tổng tài” bản tiếng Anh (ReelShort, DramaBox…)",ty:"watch",b:"3.5–5.0",where:"App ReelShort / DramaBox (xem tập free) + clip chính thức trên YouTube/TikTok",why:"Y hệt drama tổng tài bạn hay xem, nhưng diễn viên nói TIẾNG ANH bản xứ. Tập 1–2 phút, câu ngắn, cảm xúc mạnh nên dễ nhớ.",ielts:"Từ chủ đề Relationships, Work, Money · câu giao tiếp phản xạ (Speaking)",how:"Bật phụ đề tiếng Anh → chọn 1 cảnh hay nhất → nhại lại 3 câu (shadowing) → dán phụ đề vào 📡 Radar.",warn:"Nhiều tập phải trả phí; nội dung đôi khi rất “cẩu huyết”, đừng bắt chước văn phong vào Writing."},
- {tr:"📜 Kinh điển",t:"Truyện kinh điển bản rút gọn (Penguin Readers / Oxford Bookworms): Pride and Prejudice, Jane Eyre…",ty:"read",b:"3.5–5.0",where:"Sách giấy/ebook graded readers, nhiều bộ có kèm audio",why:"Ngôn tình gốc của nước Anh (tổng tài Mr Darcy kiêu ngạo 😏), viết lại bằng từ vựng giới hạn theo level. Đọc mà không phải tra từ liên tục.",ielts:"Từ cơ bản Reading Lv1–2, chủ đề Family, Marriage, Society",how:"Chọn level vừa sức (không quá 3–4 từ lạ/trang). Đọc + nghe audio cùng lúc, mỗi chương lưu 5 từ.",warn:""},
- {tr:"🌸 Hiện đại chữa lành",t:"The First Frost (难哄)",ty:"watch",b:"4.5+ (có sub)",where:"Netflix (bộ C-drama được xem nhiều nhất trên Netflix năm 2025 theo các bảng tổng hợp)",why:"Ngôn tình hiện đại, chữa lành, cùng tác giả với “Hidden Love” (Trúc Dĩ). Bạn đã quen cốt truyện thì đọc sub tiếng Anh rất dễ.",ielts:"Work & career, City life, Relationships, Mental health",how:"Lần 1: sub Anh. Lần 2 (cảnh yêu thích): tắt sub, nghe lại. Chép 3 câu thoại vào 📡 Radar.",warn:"Sub tiếng Anh là bản dịch, đọc để hiểu và học từ; phần Nghe vẫn là tiếng Trung."},
- {tr:"🏫 Thanh xuân vườn trường",t:"Hidden Love (偷偷藏不住)",ty:"watch",b:"4.5+ (có sub)",where:"Tùy khu vực: Netflix / Youku / iQIYI (bản có sub Anh)",why:"Thanh xuân vườn trường → đi làm, crush anh trai của bạn thân. Thoại đời thường, dễ đọc sub.",ielts:"Education, University life, Family, Friendship",how:"Dừng ở mỗi cảnh “thả thính”, tự nói lại câu đó bằng tiếng Anh (luyện phản xạ).",warn:"Sub là bản dịch, ưu tiên học từ vựng, không dùng để luyện nghe."},
- {tr:"💼 Công sở",t:"Only for Love · Ski Into Love · Love in the Clouds",ty:"watch",b:"4.5+ (có sub)",where:"Only for Love: Viki · Ski Into Love & Love in the Clouds: Netflix (theo các bảng 2025)",why:"Ba vibe khác nhau: tình yêu công sở, thể thao, cổ trang huyền huyễn. Chọn bộ hợp gu.",ielts:"Work (Only for Love) · Sports & Health (Ski Into Love) · Culture & Tradition (Love in the Clouds)",how:"Mỗi tập ghi 1 câu “quote” hay bằng tiếng Anh vào nhật ký cày.",warn:"Lịch chiếu và bản sub thay đổi theo quốc gia, kiểm tra trên app."},
- {tr:"🏯 Cổ trang ngược",t:"The Legend of Shen Li · The Prisoner of Beauty",ty:"watch",b:"5.0+ (có sub)",where:"Viki",why:"Cổ trang ngược luyến, liên minh rồi yêu (slow burn), đúng chất ngôn tình cổ đại.",ielts:"History, Tradition, Power & Leadership: hay ra trong Speaking Part 3 & Writing (preserving traditions)",how:"Sub cổ trang nhiều từ khó → chỉ lưu từ xuất hiện ≥ 3 lần.",warn:""},
- {tr:"💎 Hào môn",t:"Bridgerton",ty:"watch",b:"5.5+",where:"Netflix (phim TIẾNG ANH gốc) · có tiểu thuyết gốc của Julia Quinn",why:"Ngôn tình cổ trang bản Anh + có hẳn một “tòa soạn hóng drama”: Lady Whistledown viết báo bóc phốt cả xã hội thượng lưu. Giọng Anh-Anh giống giọng trong đề IELTS Listening!",ielts:"Gossip & Media, Marriage, Social class, History · luyện nghe giọng Anh",how:"Xem với sub TIẾNG ANH (không phải tiếng Việt). Mỗi tập chọn 1 lá thư Lady Whistledown → dán vào 📡 Radar → nhại lại.",warn:"Có cảnh nóng (18+)."},
- {tr:"☕ Drama đời thực",t:"Reddit stories (r/AmItheAsshole, relationship drama) bản kể audio",ty:"listen",b:"5.0+",where:"YouTube / TikTok, nhiều kênh đọc kèm chữ chạy trên màn hình",why:"Drama đời thật 100%: mẹ chồng, bạn trai cắm sừng, đám cưới loạn… Văn nói tiếng Anh tự nhiên, có chữ để dò.",ielts:"Family, Relationships, Ethics (đúng/sai): cực hợp Speaking Part 3 “Do you think…?”",how:"Nghe 1 lần, nghe lần 2 nhìn chữ. Tự trả lời câu “Am I the a-hole?” bằng A.R.E trong 30 giây!",warn:"Nhiều kênh dùng giọng máy và có từ ngữ thô tục, chọn kênh có giọng người."},
- {tr:"☕ Drama đời thực",t:"Podcast “Normal Gossip”",ty:"listen",b:"6.0+",where:"Spotify / Apple Podcasts",why:"Podcast chuyên kể chuyện drama (đã đổi tên, ẩn danh) của người bình thường: nhóm bạn tan rã, hàng xóm drama… Đúng gu hóng chuyện!",ielts:"Storytelling: mẫu hoàn hảo cho Speaking Part 2 (kể chuyện 2 phút) · Listening tốc độ thật",how:"Nghe 10 phút → kể lại câu chuyện trong 2 phút theo công thức “Phim ngắn 5 cảnh” (tab Nói).",warn:"Tốc độ nói nhanh, từ band 6.0 mới nên nghe không sub."},
- {tr:"🎭 Hẹn hò giả / hợp đồng",t:"Ali Hazelwood: The Love Hypothesis",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook (Audible)",why:"Nữ nghiên cứu sinh “hẹn hò giả” với giáo sư lạnh lùng, kiểu tổng tài phiên bản học đường.",ielts:"🔥 Rất hợp IELTS: bối cảnh đại học & nghiên cứu khoa học → từ học thuật (research, experiment, data, evidence…)",how:"Đọc 1 chương → chạy 📡 Radar → lưu từ học thuật AWL.",warn:"Có cảnh nóng (18+)."},
- {tr:"⚔️ Oan gia",t:"Emily Henry: Book Lovers / Funny Story",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook",why:"Rom-com người lớn, thoại hài hước, nhịp nhanh, nhân vật nữ cá tính.",ielts:"City vs countryside (Book Lovers), Work-life balance: đề Writing Task 2 kinh điển",how:"Nghe audiobook tốc độ 0.9x + đọc sách song song 1 chương/ngày.",warn:"Có cảnh nóng (18+)."},
- {tr:"👔 Tổng tài",t:"Ana Huang: Twisted Love / King of Wrath",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook",why:"“Billionaire romance”, chính là tổng tài phiên bản Mỹ: lạnh lùng, giàu có, chiếm hữu.",ielts:"Business, Wealth & Money, Relationships",how:"Chỉ dùng để luyện ĐỌC NHANH: đọc lướt, đoán nghĩa, không tra từng từ.",warn:"Nhiều cảnh nóng & bạo lực (18+). Văn phong đời thường, đừng đưa vào Writing."},
- {tr:"👔 Tổng tài",t:"Bản dịch tiếng Anh của truyện tổng tài Trung trên app Webnovel",ty:"read",b:"5.0+",where:"App Webnovel (có bản dịch chính thức)",why:"Đúng thể loại ngôn tình Trung bạn đang đọc, chỉ đổi sang tiếng Anh.",ielts:"Relationships, Business, Family",how:"Đọc để quen phản xạ đọc tiếng Anh. Chạy 📡 Radar để lọc từ đáng học.",warn:"⚠️ Chất lượng dịch không đều, có bộ dịch máy sai ngữ pháp. KHÔNG học cấu trúc câu từ đây cho Writing."}
-];
-RECS.push(
- {tr:"🏫 Thanh xuân vườn trường",t:"Jenny Han: To All the Boys I've Loved Before",ty:"read",b:"4.5–5.5",where:"Sách/ebook, audiobook · có phim trên Netflix",why:"Thư tình bí mật gửi 5 chàng trai bị gửi nhầm đi hết → “hẹn hò giả” với một anh. Ngọt, dễ thương, tiếng Anh ĐƠN GIẢN, rất hợp người mới.",ielts:"Family, Friendship, School life",how:"Đọc 1 chương → xem lại cảnh đó trong phim với sub Anh. Cuốn đầu tiên nên đọc!",warn:""},
- {tr:"💔 Tam giác tình yêu",t:"Jenny Han: The Summer I Turned Pretty",ty:"read",b:"4.5–5.5",where:"Sách/ebook · có phim bộ trên Prime Video",why:"Mùa hè ở biển, cô gái kẹt giữa 2 anh em nhà hàng xóm. Tam giác tình yêu kinh điển, câu văn ngắn, dễ đọc.",ielts:"Family, Holidays & Travel, Childhood memories (Speaking Part 2!)",how:"Mỗi chương ghi 1 câu tả cảm xúc hay → dùng cho Speaking “Describe a happy memory”.",warn:""},
- {tr:"👑 Tuyển phi / cung đấu",t:"Kiera Cass: The Selection",ty:"read",b:"5.0+",where:"Sách/ebook, audiobook",why:"35 cô gái vào cung thi làm vợ thái tử, đúng chất TUYỂN PHI. Có đấu đá, có tình cũ, có hoàng tử dịu dàng. Tiếng Anh dễ, chương ngắn.",ielts:"Society & Inequality (nữ chính thuộc tầng lớp nghèo), Media (cuộc thi được truyền hình)",how:"Đọc nhanh để quen tốc độ, chỉ lưu từ xuất hiện ≥ 3 lần.",warn:""},
- {tr:"💎 Hào môn",t:"Kevin Kwan: Crazy Rich Asians",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook · có phim điện ảnh",why:"Cô giáo bình thường theo bạn trai về Singapore, phát hiện anh là thiếu gia gia tộc siêu giàu. Mẹ chồng phản đối, tiểu thư ganh ghét: hào môn chính hiệu.",ielts:"Wealth & Money, Family values, Generation gap, Travel & Culture",how:"Rất nhiều từ tả đồ xa xỉ, bỏ qua được. Tập trung đoạn hội thoại mẹ chồng–con dâu.",warn:"Nhiều tên riêng & từ địa phương, đừng tra hết."},
- {tr:"😭 Ngược tâm",t:"Jojo Moyes: Me Before You",ty:"read",b:"5.5–6.5",where:"Sách/ebook, audiobook · có phim điện ảnh",why:"Cô gái quê đi chăm sóc thiếu gia giàu có bị liệt, lạnh lùng, khó tính. Ngược đúng nghĩa, chuẩn bị khăn giấy.",ielts:"Health & Disability, Work, Life choices (Part 3: “Should people follow their dreams?”)",how:"Đọc kèm audiobook giọng Anh-Anh, rất giống giọng IELTS Listening.",warn:"Kết buồn; có chủ đề nặng (quyền được chết)."},
- {tr:"⚔️ Oan gia",t:"Sally Thorne: The Hating Game",ty:"read",b:"6.0+",where:"Sách/ebook · có phim điện ảnh",why:"Hai trợ lý CEO ngồi đối diện nhau và ghét nhau ra mặt… rồi tranh cùng một chức. Oan gia công sở, thoại cãi nhau cực hài.",ielts:"Work & Career, Competition, Promotion",how:"Học các câu “cãi nhau lịch sự” để luyện phản xạ Speaking.",warn:"Có cảnh nóng (18+)."},
- {tr:"🌙 Tiên hiệp",t:"Sue Lynn Tan: Daughter of the Moon Goddess",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook",why:"Viết thẳng bằng TIẾNG ANH nhưng lấy cảm hứng từ truyền thuyết Hằng Nga: nữ chính là con gái giấu mặt của Hằng Nga, vào Thiên cung, dính tới thái tử… Hợp gu tiên hiệp.",ielts:"Myths & Traditions, Family, Courage (Part 2: “Describe a story you like”)",how:"Bạn đã quen bối cảnh tiên hiệp nên đoán nghĩa từ ngữ cảnh rất dễ, cứ luyện đoán, đừng tra.",warn:""},
- {tr:"🧵 Nữ giả nam",t:"Elizabeth Lim: Spin the Dawn",ty:"read",b:"5.5+",where:"Sách/ebook",why:"Cô gái giả trai để thi làm thợ may hoàng gia, bối cảnh kiểu Trung Hoa cổ, có chàng pháp sư bí ẩn.",ielts:"Jobs & Skills, Family duty, Gender roles",how:"Mỗi chương tóm tắt 2 câu bằng tiếng Anh vào nhật ký cày.",warn:""},
- {tr:"🏯 Cổ trang ngược",t:"Renée Ahdieh: The Wrath and the Dawn",ty:"read",b:"6.0+",where:"Sách/ebook",why:"Vị vua trẻ cưới vợ mỗi đêm rồi giết vào sáng hôm sau. Nữ chính tình nguyện vào cung để trả thù… rồi phát hiện bí mật của hắn. Đế vương ngược luyến!",ielts:"Power & Leadership, Justice, Revenge vs Forgiveness (Part 3)",how:"Văn đẹp, nhiều từ miêu tả: lưu tính từ hay để nâng điểm Writing.",warn:""},
- {tr:"🧚 Cung đấu huyền huyễn",t:"Holly Black: The Cruel Prince",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook",why:"Cô gái người phàm lớn lên trong cung đình tiên tộc, đấu trí với hoàng tử tàn nhẫn. Oan gia, cung đấu, mưu quyền.",ielts:"Power, Politics, Belonging",how:"Theo dõi các âm mưu: tự viết lại 3 câu “ai làm gì, vì sao” mỗi chương.",warn:""},
- {tr:"🎭 Hẹn hò giả / hợp đồng",t:"Helen Hoang: The Kiss Quotient",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook",why:"Tác giả người Mỹ gốc Việt! Nữ chính thông minh thuê bạn trai “hợp đồng”, nam chính là trai lai Việt. Có cả văn hóa Việt trong truyện.",ielts:"Work, Family expectations, Cultural identity",how:"Tìm những đoạn tả gia đình Việt, tập kể lại bằng tiếng Anh: rất có ích cho Speaking về gia đình/văn hóa.",warn:"Có cảnh nóng (18+)."},
- {tr:"⏳ Xuyên không",t:"Diana Gabaldon: Outlander",ty:"read",b:"7.0+",where:"Sách/ebook, audiobook · có phim bộ",why:"Nữ y tá năm 1945 xuyên không về Scotland thế kỷ 18, yêu chàng chiến binh. Xuyên không phiên bản phương Tây, cực dài & cực cuốn.",ielts:"History, War, Medicine, Tradition",how:"Sách rất dài và khó, xem phim bộ (sub Anh) trước rồi mới đọc.",warn:"Nhiều cảnh nóng & bạo lực (18+). Chỉ nên đọc khi đã band 7."}
-);
-const LADDER=[["3.5–4.5","Xem lại phim Trung ĐÃ XEM với sub TIẾNG ANH · drama ngắn tiếng Anh · truyện rút gọn (graded readers)"],["4.5–5.0","Ngôn tình tiếng Anh dễ: To All the Boys I've Loved Before, The Summer I Turned Pretty, The Selection"],["4.5–5.5","C-drama mới với sub Anh · Reddit stories có chữ chạy · graded readers level cao"],["5.5–6.5","Bridgerton (sub Anh) · The Love Hypothesis · Normal Gossip (nghe 2 lần)"],["6.5–7.5","Audiobook không nhìn chữ · tiểu thuyết dài: Crazy Rich Asians, Outlander…"]];
-
-const IELTS_EXTRA=[["relationship","mối quan hệ"],["marriage","hôn nhân"],["divorce","ly hôn"],["generation","thế hệ"],["colleague","đồng nghiệp"],["career","sự nghiệp"],["salary","lương"],["promotion","sự thăng chức"],["interview","phỏng vấn"],["deadline","hạn chót"],["responsibility","trách nhiệm"],["decision","quyết định"],["attitude","thái độ"],["behaviour","hành vi"],["behavior","hành vi"],["confidence","sự tự tin"],["independent","độc lập"],["achieve","đạt được"],["succeed","thành công"],["failure","thất bại"],["challenge","thử thách"],["effort","nỗ lực"],["risk","rủi ro"],["stress","căng thẳng"],["anxiety","lo âu"],["lifestyle","lối sống"],["wealthy","giàu có"],["luxury","xa xỉ"],["poverty","nghèo đói"],["crime","tội phạm"],["punishment","hình phạt"],["justice","công lý"],["witness","nhân chứng"],["heritage","di sản"],["tradition","truyền thống"],["custom","phong tục"],["festival","lễ hội"],["culture","văn hóa"],["inherit","thừa kế"],["architecture","kiến trúc"],["landscape","phong cảnh"],["destination","điểm đến"],["accommodation","chỗ ở"],["communication","giao tiếp"],["memory","ký ức, trí nhớ"],["childhood","tuổi thơ"],["influence","ảnh hưởng"],["support","ủng hộ, hỗ trợ"],["argument","cuộc cãi vã; lập luận"],["forgive","tha thứ"],["trust","tin tưởng"],["honest","trung thực"],["generous","hào phóng"],["selfish","ích kỷ"],["patient","kiên nhẫn"],["competition","sự cạnh tranh"],["pressure","áp lực"],["mental health","sức khỏe tinh thần"],["social media","mạng xã hội"],["privacy","quyền riêng tư"],["advertisement","quảng cáo"],["consumer","người tiêu dùng"],["employee","nhân viên"],["employer","chủ, người tuyển dụng"],["unemployment","thất nghiệp"],["experience","kinh nghiệm, trải nghiệm"],["opportunity","cơ hội"],["environment","môi trường"],["community","cộng đồng"],["neighbour","hàng xóm"],["elderly","người cao tuổi"],["teenager","thiếu niên"]];
 const PATTERNS=[
  [/\bnot only\b[^.?!]*\bbut\b/i,"Not only… but (also)…","Cấu trúc nhấn mạnh, ăn điểm Writing (band 7: Not only is it…, but it is also…)."],
  [/(^|[.!?]\s+)(had|were|should)\s+(he|she|i|they|we|you|it)\b/i,"Đảo ngữ câu điều kiện (Had she known… / Were I you…)","Grammar Lv4: dùng trong Writing để thay “If”."],
@@ -1668,13 +1552,6 @@ const TOPICS=[
 ];
 
 let RADAR=null;
-function buildRadar(){const d={};const add=(term,m,cat)=>{term=term.toLowerCase().replace(/\(.*?\)/g,"").replace(/\b(someone|somebody|sb|sth)\b/g,"").replace(/\s+/g," ").trim();if(term.length<3||["yet","around","key","nearly","tough"].includes(term)||term.includes("...")||term.includes("…")||d[term])return;d[term]={m,cat};};
-  Object.entries(VOCAB).forEach(([deck,list])=>{let cat="Từ chủ đề drama (Reading/Speaking)";
-    if(/Lv1|Lv2/.test(deck))cat="Từ IELTS cơ bản (Reading)";else if(/Lv3/.test(deck))cat="Từ học thuật AWL (Reading & Writing)";else if(/Lv5/.test(deck))cat="Từ band 7.5+";else if(deck.includes("🔗"))cat="Từ nối: bí kíp Listening";else if(deck.includes("🗣️"))cat="Cụm ăn điểm Speaking";else if(deck.includes("🎓"))cat="Từ học thuật (Reading & Writing)";
-    list.forEach(w=>{if(/Lv4/.test(deck)){w[1].replace(/^≈\s*/,"").split("·").forEach(sy=>add(sy.trim(),`≈ ${w[0]}: Reading hay paraphrase bằng từ này`,"Từ đồng nghĩa (paraphrase)"));}else add(w[0],w[1],cat);});});
-  IELTS_EXTRA.forEach(x=>add(x[0],x[1],"Từ chủ đề IELTS"));
-  const terms=Object.keys(d).sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
-  RADAR={d,re:new RegExp("\\b("+terms.join("|")+")(?:s|es|ed|d|ing)?\\b","gi")};}
 function radarScan(){if(!RADAR)buildRadar();const text=$("#radarIn").value.trim();if(wordCount(text)<3){toast("Dán 1 đoạn tiếng Anh (sub phim, chương truyện…) vào trước nhé");return;}
   const hits={};let html="",last=0;const re=new RegExp(RADAR.re.source,"gi");let m;
   while((m=re.exec(text))){const key=m[1].toLowerCase();const e=RADAR.d[key];if(!e)continue;html+=esc(text.slice(last,m.index))+`<span class="gl" data-w="${esc(key)}" data-m="${esc(e.m)}">${esc(m[0])}</span>`;last=m.index+m[0].length;(hits[e.cat]=hits[e.cat]||{})[key]=e.m;}
@@ -1688,42 +1565,13 @@ function radarScan(){if(!RADAR)buildRadar();const text=$("#radarIn").value.trim(
    ${pats.length?`<div class="card"><h3>🧩 Cấu trúc hay gặp trong đề</h3>${pats.map(p=>`<div class="crit"><span>⭐</span><div style="flex:1"><b>${esc(p.n)}</b><br><span class="small">${esc(p.note)}</span><br><i class="small muted">“${esc(p.ex.slice(0,160))}”</i></div></div>`).join("")}</div>`:""}
    ${nW?`<div class="card"><h3>📚 Từ IELTS theo nhóm</h3>${Object.entries(hits).map(([c,o])=>`<div style="margin:6px 0"><b class="small">${esc(c)}</b><br>${Object.entries(o).map(([w,mm])=>`<span class="chip" data-say="${esc(w)}">${esc(w)} <small>· ${esc(mm)}</small></span>`).join("")}</div>`).join("")}<button class="btn sm" id="radarSave">⭐ Lưu tất cả vào Từ của tôi</button></div>`:""}`;
   $("#radarOut").querySelectorAll("[data-say]").forEach(c=>c.onclick=()=>say(c.dataset.say));
-  $("#radarOut").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{say(b.dataset.q);const box=h("div");b.after(box);bar(box,60,"🗣️ Nói 1 phút theo A.R.E",()=>{box.innerHTML="<b class='small'>⏰ Xong! +5 XP</b>";addXP(5);});});
+  $("#radarOut").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{say(b.dataset.q);const box=h("div");b.after(box);bar(box,60,"🗣️ Nói 1 phút theo A.R.E",()=>{box.innerHTML="<b class='small'>⏰ Xong! +5 💎</b>";addXP(5);});});
   const sv=$("#radarSave");if(sv)sv.onclick=()=>{let n=0;Object.values(hits).forEach(o=>Object.entries(o).forEach(([w,mm])=>{if(!S.myWords.some(x=>x[0].toLowerCase()===w)){S.myWords.push([w,mm,"📡 Radar"]);n++;}}));save();initDecks();toast(`⭐ Đã lưu ${n} từ mới`);};
   touch();addXP(3);toast(`📡 Radar: ${nW} từ IELTS, ${pats.length} cấu trúc, ${tops.length} chủ đề đề thi!`,3500);}
 function radarSample(){$("#radarIn").value=plain(STORY[4].x);radarScan();}
 
 /* recs */
-let recF="all";
-function renderRecs(){const box=$("#recList");box.innerHTML="";const F=$("#recFilter");F.innerHTML="";const TS=$("#recTrope");if(!TS.options.length){TS.innerHTML=`<option value="">💘 Mọi thể loại ngôn tình</option>`+[...new Set(RECS.map(r=>r.tr))].map(t=>`<option>${t}</option>`).join("");}const tw=TS.value;
-  [["all","Tất cả"],["watch","📺 Xem"],["listen","🎧 Nghe"],["read","📖 Đọc"],["mine","📌 Đang cày"]].forEach(([k,l])=>{const b=h("button","btn sm "+(recF===k?"":"ghost"),l);b.onclick=()=>{recF=k;renderRecs();};F.append(b);});
-  RECS.forEach((r,i)=>{const st=S.recSt[i]||"";if(recF==="mine"?!st:(recF!=="all"&&r.ty!==recF))return;if(tw&&r.tr!==tw)return;const ic={watch:"📺",listen:"🎧",read:"📖"}[r.ty];
-    const c=h("div","card",`<div class="row"><span class="pill">${ic} ${r.ty==="watch"?"Xem":r.ty==="listen"?"Nghe":"Đọc"}</span><span class="pill blue">${r.tr}</span><span class="pill gold">Band ${r.b}</span>${st?`<span class="pill ok">${st==="doing"?"📌 Đang cày":"✅ Xong"}</span>`:""}</div>
-     <h3 style="margin:8px 0 4px">${esc(r.t)}</h3><div class="small muted">📍 ${esc(r.where)}</div><p style="margin:6px 0">${esc(r.why)}</p>
-     <div class="small"><b>🎯 IELTS học được:</b> ${esc(r.ielts)}</div><div class="small"><b>🧾 Cày kiểu học:</b> ${esc(r.how)}</div>${r.warn?`<div class="small" style="color:var(--gold)">⚠️ ${esc(r.warn)}</div>`:""}
-     <div class="row" style="margin-top:8px"><button class="btn soft sm" data-s="doing">📌 Đang cày</button><button class="btn ghost sm" data-s="done">✅ Cày xong</button><button class="btn ghost sm" data-s="">↺</button><button class="btn sm" data-log="1">⏱ Cày bộ này</button></div>`);
-    c.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(b.dataset.s)S.recSt[i]=b.dataset.s;else delete S.recSt[i];save();renderRecs();});
-    c.querySelector("[data-log]").onclick=()=>{$("#funTitle").value=r.t.split(":")[0].slice(0,60);$("#funType").value=r.ty==="read"?"R":"L";$("#funTitle").scrollIntoView({behavior:"smooth"});};
-    box.append(c);});}
-
 /* binge session + diary */
-let funInt=null,funStart=0;
-function funToggle(){if(funInt){clearInterval(funInt);funInt=null;const min=Math.max(1,Math.round((Date.now()-funStart)/60000));$("#funMin").value=min;$("#funBtn").textContent="▶ Bắt đầu cày (nhắc mỗi 15')";$("#funClock").textContent="";toast(`⏹ Đã cày ${min} phút. Tick các ô phương pháp rồi bấm Ghi nhật ký nhé!`,4000);return;}
-  funStart=Date.now();$("#funBtn").textContent="⏹ Dừng cày";const tips=["Dừng 30 giây: chép 1 câu hay vừa nghe/đọc vào 📡 Radar","Câu vừa rồi có từ nối nào không? (although / which / turned out…)","Nhại lại câu thoại vừa nghe 2 lần (shadowing)","Tự tóm tắt cảnh vừa xem bằng 2 câu tiếng Anh","Từ nào xuất hiện lần thứ 3 rồi? Lưu nó lại!"];
-  funInt=setInterval(()=>{const m=Math.floor((Date.now()-funStart)/60000),s=Math.floor((Date.now()-funStart)/1000)%60;$("#funClock").textContent=`⏱ ${m}:${String(s).padStart(2,"0")}`;if(m>0&&m%15===0&&s===0){toast("🔔 "+pick(tips),7000);hearts(4);try{if(window.Notification&&Notification.permission==="granted")new Notification("IELTS Ngôn Tình",{body:pick(tips)});}catch(e){}}},1000);
-  try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission();}catch(e){}toast("🍿 Cày vui nhé! Cứ 15 phút app sẽ nhắc bạn 1 việc nhỏ để biến cày thành học.",4000);}
-function funLog(){const title=$("#funTitle").value.trim()||"(không tên)",min=parseInt($("#funMin").value)||0,ty=$("#funType").value;const checks=[...document.querySelectorAll("#funChecks input")].filter(c=>c.checked).length;
-  if(min<5){toast("Nhập số phút đã cày (≥ 5)");return;}const ok=checks>=3;S.fun.unshift({d:dayStr(),title,min,ty,ok});
-  let msg=`📓 Đã ghi ${min} phút “${title}”.`;
-  if(ok){S.funBank[ty]=(S.funBank[ty]||0)+min;const p=curPhase();
-    while(p>=0&&S.funBank[ty]>=60){const n=(PHASES[p].skills[ty]||[0])[0];const cap=Math.floor(n/3);const key=p+ty;if((S.funTicks[key]||0)>=cap){msg+=` Đã đạt giới hạn ${cap} giờ cày truyện được tính cho ${SK[ty]} ở màn này (tối đa 1/3).`;break;}
-      let idx=-1;for(let i=0;i<n;i++)if(!S.hours[p+"-"+ty+"-"+i]){idx=i;break;}if(idx<0)break;S.funBank[ty]-=60;S.funTicks[key]=(S.funTicks[key]||0)+1;setHour(p+"-"+ty+"-"+idx,true);msg+=` 🎉 Đủ 60 phút cày đúng phương pháp → tick 1 giờ ${SK[ty]}!`;}
-    addXP(Math.round(min/5));}else msg+=" (Chưa đủ 3/4 ô phương pháp nên chỉ ghi nhật ký, chưa tính giờ học 😉)";
-  save();document.querySelectorAll("#funChecks input").forEach(c=>c.checked=false);toast(msg,5500);renderFunLog();}
-function renderFunLog(){const tot=S.fun.reduce((a,f)=>a+f.min,0),ok=S.fun.filter(f=>f.ok).reduce((a,f)=>a+f.min,0);
-  $("#funLog").innerHTML=`<p class="small">Tổng đã cày: <b>${tot}</b> phút · trong đó cày đúng phương pháp: <b>${ok}</b> phút · đang tích lũy: Đọc ${Math.floor(S.funBank.R||0)}/60', Nghe ${Math.floor(S.funBank.L||0)}/60'</p>`+S.fun.slice(0,8).map(f=>`<div class="wrongitem"><span>${f.ok?"✅":"🍿"} ${esc(f.title)}</span><span class="small muted">${f.d} · ${f.min}' · ${f.ty==="R"?"Đọc":"Nghe/Xem"}</span></div>`).join("");}
-function initFun(){renderRecs();renderFunLog();$("#ladder").innerHTML=LADDER.map(l=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td></tr>`).join("");}
-
 /* =========================================================
    NGÂN HÀNG MỞ RỘNG: từ vựng chủ đề, động từ bất quy tắc,
    bài đọc/nghe thêm, bộ sinh câu hỏi ngữ pháp vô hạn
@@ -1959,11 +1807,193 @@ function renderTrack(){const t=curTrack;if(!t)return;const B=$("#realTrack");
     R.append(d);});}
 
 /* =========================================================
+   ☯️ HỆ THỐNG TU TIÊN: cảnh giới, tầng, linh thạch, tâm ma
+   ========================================================= */
+function J(id){try{const e=document.getElementById(id);return e?JSON.parse(e.textContent):null;}catch(e){return null;}}
+const VDATA=J("data-vocab")||[];
+const COMM=J("data-comm")||[];
+const BOOKS_META=J("data-books-meta")||[];
+const REALMS=[{n:"Luyện Khí",en:"Qi Refining",ic:"🌱"},{n:"Trúc Cơ",en:"Foundation",ic:"🪨"},{n:"Kim Đan",en:"Golden Core",ic:"🟡"},{n:"Nguyên Anh",en:"Nascent Soul",ic:"👶"},{n:"Hóa Thần",en:"Spirit Transformation",ic:"🔥"}];
+PHASES.forEach((p,i)=>{p.name=`${REALMS[i].ic} ${REALMS[i].n} Kỳ`;});
+function realm(){const p=curPhase();return p<0?REALMS.length:p;}
+function realmName(i){return i>=REALMS.length?"☁️ Phi Thăng":`${REALMS[i].ic} ${REALMS[i].n} Kỳ`;}
+function lockTag(r){return r>realm()?` 🔒 (mở ở ${REALMS[r].n} Kỳ)`:"";}
+function skillFrac(p){return Object.entries(PHASES[p].skills).map(([k,s])=>{let d=0;for(let i=0;i<s[0];i++)if(S.hours[p+"-"+k+"-"+i])d++;return {k,f:d/s[0]};});}
+function layerInfo(){const p=curPhase();if(p<0)return {done:true};const fr=skillFrac(p);const avg=fr.reduce((a,x)=>a+x.f,0)/fr.length;const mn=fr.reduce((a,x)=>x.f<a.f?x:a,fr[0]);
+  const raw=Math.min(9,1+Math.floor(avg*9));const cap=Math.min(9,1+Math.floor(mn.f*9)+2);const t=Math.min(raw,cap);
+  return {p,t,avg,fr,stuck:raw>cap?mn:null,stage:t<=3?"Sơ kỳ":t<=6?"Trung kỳ":"Hậu kỳ",full:avg>=0.9&&mn.f>=0.9};}
+function levelTitle(){const L=layerInfo();if(L.done)return "☁️ Phi Thăng: IELTS 7.5";return `${REALMS[L.p].ic} ${REALMS[L.p].n} Kỳ · tầng ${L.t}`;}
+function layerText(L){return L.full?"Đại viên mãn":L.stage;}
+const TU_MSGS=["Đạo tâm kiên định, tâm ma tự tan.","Tích tiểu thành đại: 1 giờ tu luyện hôm nay là 1 bước gần Phi Thăng.","Sư phụ dặn: bế quan 5 phút cũng là bế quan.","Một ngày không tu luyện, linh lực hao một phần.","Thiên đạo thù cần (trời thưởng người chăm). Bắt đầu thôi đạo hữu!","Vạn trượng cao lâu bình địa khởi: band 7.5 cũng xây từ từng chữ cái.","Tâm ma lớn nhất là câu “mai học”. Trảm nó ngay hôm nay!"];
+function cheer(){const L=layerInfo();if(L.done)return "☁️ Đạo hữu đã Phi Thăng! Đăng ký thi IELTS thật thôi!";const nx=REALMS[L.p+1]?REALMS[L.p+1].n+" Kỳ":"Phi Thăng";
+  if(L.stuck)return `⚠️ Gặp bình cảnh! ${SK[L.stuck.k]} mới ${Math.round(L.stuck.f*100)}%, đang kéo chân. Tu luyện thêm ${SK[L.stuck.k]} mới phá được tầng ${L.t+1}.`;
+  if(L.full)return `⚡ Đại viên mãn! Lôi kiếp đang tụ trên đỉnh đầu. Hoàn thành điều kiện độ kiếp để đột phá ${nx}!`;
+  if(L.t>=7)return `🔥 Cố lên đạo hữu! Đã đến hậu kỳ, sắp vượt lôi kiếp tiến vào ${nx}!`;
+  if(L.t>=4)return `🌀 Trung kỳ: linh lực đang tăng đều. Giữ vững đạo tâm, ${9-L.t} tầng nữa là hậu kỳ đại viên mãn.`;
+  return pick(["🌱 Sơ kỳ: vạn sự khởi đầu nan. Mỗi giờ tu luyện là một viên gạch đạo cơ.",...TU_MSGS]);}
+const PRAISE_TT=["+1 giờ tu luyện, linh lực tăng! ✨","Đạo tâm vững như bàn thạch 💪","Linh khí hội tụ ⚡","Tông môn tự hào về đạo hữu 🏯","Tâm ma đang run sợ 👹"];
+
+function updateStats(){const hd=hoursDone();const L=layerInfo();
+  $("#miniStats").innerHTML=`<span>${L.done?"☁️ Phi Thăng":`${REALMS[L.p].ic} <b>${REALMS[L.p].n} ${L.t}</b>`}</span><span>💎 <b>${S.xp}</b></span><span>🔥 <b>${S.streak.n}</b></span><span>👹 <b>${Object.keys(S.wrong).length}</b></span>`;
+  if(!$("#levelTitle"))return;$("#levelTitle").textContent=levelTitle();$("#hDone").textContent=hd;$("#streakN").textContent=S.streak.n;$("#xpN").textContent=S.xp;
+  if(L.done){$("#bandLine").textContent="≈ IELTS 7.5+";$("#layerBar").innerHTML="";$("#skillBars").innerHTML="";}
+  else{$("#bandLine").innerHTML=`<b>${layerText(L)}</b> · ≈ IELTS band ${PHASES[L.p].from} → ${PHASES[L.p].to} · cảnh giới ${L.p+1}/5`;
+    $("#layerBar").innerHTML=Array.from({length:9},(_,i)=>`<i class="${i<L.t?"on":""}" title="Tầng ${i+1}"></i>`).join("");
+    $("#skillBars").innerHTML=L.fr.map(x=>`<div class="sk"><span>${SK[x.k]}</span><div class="bar" style="height:8px"><i style="width:${x.f*100}%"></i></div><span class="small">${Math.round(x.f*100)}%</span></div>`).join("");}
+  $("#fBank").textContent=Math.floor(S.focusBank);$("#fTotal").textContent=Math.floor(S.focusTotal);}
+
+function setHour(id,on){const before=layerInfo();if(on){S.hours[id]=1;S.xp+=20;touch();}else{delete S.hours[id];S.xp=Math.max(0,S.xp-20);}save();
+  const after=layerInfo();if(on){toast(pick(PRAISE_TT));hearts(6);if(!after.done&&!before.done&&after.p===before.p&&after.t>before.t)setTimeout(()=>{toast(`🌟 Đột phá! ${REALMS[after.p].n} Kỳ tầng ${after.t}!`,4000);hearts(25);},600);
+    if(!after.done&&after.stuck&&(!before.stuck||before.stuck.k!==after.stuck.k))setTimeout(()=>toast(`⚠️ Bình cảnh: ${SK[after.stuck.k]} đang tụt lại!`,4000),1200);}
+  updateStats();updatePlanCounts();}
+
+function spkPlus(){const r=Math.min(realm(),4);S.spkR[r]=(S.spkR[r]||0)+1;save();}
+/* thêm điều kiện độ kiếp cho Speaking & Giao tiếp */
+[[15,"Part 1"],[15,"Part 1 & Part 2"],[15,"Part 2 & Part 3"],[15,"Full test / Part 3"],[15,"Full test"]].forEach(([n,lbl],p)=>{GATES[p].splice(2,0,{t:`🗣️ Speaking: tự chấm “Trôi chảy” ≥ ${n} lượt (${lbl}) ở cảnh giới này`,f:()=>[S.spkR[p]||0,n],go:"speak"});});
+GATES[0].splice(3,0,{t:"💬 Giao tiếp: phản xạ đúng ≥ 60 câu",f:()=>[S.commOk||0,60],go:"comm"});
+GATES[1].splice(3,0,{t:"💬 Giao tiếp: phản xạ đúng ≥ 150 câu",f:()=>[S.commOk||0,150],go:"comm"});
+
+/* =========================================================
+   📚 VOCABULARY theo cảnh giới
+   ========================================================= */
+function vDecks(){const r=realm();const out=VDATA.map((d,i)=>({key:"d"+i,name:`${d.t}`,r:d.r,words:d.w,lock:d.r>r}));
+  out.push({key:"irr",name:"🔁 Irregular verbs (động từ bất quy tắc)",r:0,words:IRREG.map(v=>({w:v[0],pos:"v.",vi:v[3],fam:`V2: ${v[1]} · V3: ${v[2]}`,col:[],ex:"",ipa:""})),lock:false});
+  out.push({key:"my",name:"⭐ Từ của tôi",r:-1,words:S.myWords.map(x=>({w:x[0],vi:x[1],pos:"",fam:"",col:[],ex:x[2]||"",ipa:""})),lock:false});return out;}
+function initDecks(){const sel=$("#deckSel");const keep=sel.value;sel.innerHTML="";const D=vDecks();const r=realm();
+  [-1,0,1,2,3,4].forEach(g=>{const ds=D.filter(d=>d.r===g);if(!ds.length)return;const og=document.createElement("optgroup");og.label=g<0?"⭐ Của tôi":realmName(g)+(g>r?" 🔒":"");ds.forEach(d=>{const o=h("option",null,`${d.name} (${d.words.length})${d.lock?" 🔒":""}`);o.value=d.key;o.disabled=d.lock;og.append(o);});sel.append(og);});
+  const first=D.find(d=>d.r===Math.min(r,4)&&!d.lock);sel.value=keep&&D.find(d=>d.key===keep&&!d.lock)?keep:(first?first.key:"irr");}
+let deck=[],cur=null,flipped=false;
+function vocabStart(){const d=vDecks().find(x=>x.key===$("#deckSel").value);deck=d?d.words:[];$("#vocabQuizBox").innerHTML="";nextCard();}
+function nextCard(){if(!deck.length){$("#flash").innerHTML="<p class='muted'>Bộ này chưa có từ. Bôi đen chữ trong truyện rồi bấm ⭐ để lưu nhé!</p>";cur=null;return;}
+  const minB=Math.min(...deck.map(w=>S.vbox[w.w]||0));const pool=deck.filter(w=>(S.vbox[w.w]||0)===minB);let c;do{c=pick(pool);}while(pool.length>1&&cur&&c.w===cur.w);cur=c;flipped=false;drawCard();
+  const learned=deck.filter(w=>(S.vbox[w.w]||0)>=3).length;$("#deckInfo").textContent=`Đã thuộc ${learned}/${deck.length}`;}
+function hiWord(ex,w){const base=w.split(" ")[0].replace(/[^a-z'-]/gi,"");if(!base)return esc(ex);return esc(ex).replace(new RegExp("\\b("+base.slice(0,Math.max(3,base.length-2))+"[a-z]*)","i"),"<b class='hl'>$1</b>");}
+function drawCard(){if(!cur)return;const b=S.vbox[cur.w]||0;const head=`<div class="w">${esc(cur.w)}</div><div class="muted">${cur.ipa?esc(cur.ipa)+" · ":""}<i>${esc(cur.pos||"")}</i></div>`;
+  $("#flash").innerHTML=flipped?`${head}<div style="font-size:1.2rem;margin:8px 0"><b>${esc(cur.vi)}</b></div>${cur.fam?`<div class="small"><b>🌳 Họ từ:</b> ${esc(cur.fam)}</div>`:""}${cur.col&&cur.col.length?`<div class="small" style="margin-top:4px"><b>🔗 Cụm hay gặp:</b> ${cur.col.map(c=>`<span class="chip">${esc(c)}</span>`).join(" ")}</div>`:""}${cur.ex?`<div class="small" style="margin-top:6px">📝 ${hiWord(cur.ex,cur.w)}</div>`:""}`
+   :`${head}<div class="muted small" style="margin-top:8px">Bấm để lật · Thuần thục: ${"✦".repeat(b)}${"✧".repeat(5-b)}</div>`;}
+function flipCard(){if(!cur)return;flipped=!flipped;drawCard();}
+function speakCur(){if(cur)say(cur.w);}
+function vocabAns(ok){if(!cur)return;const w=cur.w;if(ok){S.vbox[w]=Math.min(5,(S.vbox[w]||0)+1);addXP(2);}else{S.vbox[w]=0;addWrong({id:"v-"+w,skill:"vocab",ctx:"Flashcard",q:`Nghĩa của <b>“${esc(w)}”</b> ${cur.ipa?esc(cur.ipa):""} là gì?`,type:"self",ans:`<b>${esc(cur.vi)}</b>${cur.col&&cur.col.length?"<br>🔗 "+esc(cur.col.join(" · ")):""}${cur.ex?"<br><i>"+esc(cur.ex)+"</i>":""}`,audio:w,ex:""});touch();}save();nextCard();}
+function vQs(words,pool,n,prefix,ctx){return shuffle(words).slice(0,n).map(w=>{const kind=w.ex&&Math.random()<.4?"gap":Math.random()<.5?"en":"vi";
+   if(kind==="gap"){const base=w.w.split(" ")[0];const re=new RegExp("\\b"+base.slice(0,Math.max(3,base.length-2)).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[a-z]*","i");if(re.test(w.ex)){const others=shuffle(pool.filter(x=>x.w!==w.w&&x.pos===w.pos)).slice(0,3).map(x=>x.w);if(others.length===3){const opts=shuffle([w.w,...others]);return {id:prefix+norm(w.w),skill:"vocab",ctx,q:`Điền từ: <i>${esc(w.ex.replace(re,"______"))}</i>`,opts,a:opts.indexOf(w.w),ex:`${esc(w.w)} = ${esc(w.vi)}`,audio:null};}}}
+   if(kind==="vi"){const opts=shuffle([w.w,...shuffle(pool.filter(x=>x.w!==w.w)).slice(0,3).map(x=>x.w)]);return {id:prefix+norm(w.w),skill:"vocab",ctx,q:`Từ tiếng Anh của “<b>${esc(w.vi)}</b>”?`,opts,a:opts.indexOf(w.w),ex:`${esc(w.w)} ${esc(w.ipa||"")}`,audio:null};}
+   const opts=shuffle([w.vi,...shuffle(pool.filter(x=>x.vi!==w.vi)).slice(0,3).map(x=>x.vi)]);return {id:prefix+norm(w.w),skill:"vocab",ctx,q:`<b>${esc(w.w)}</b> ${esc(w.ipa||"")} nghĩa là?`,opts,a:opts.indexOf(w.vi),ex:w.ex?esc(w.ex):"",audio:null};});}
+function vocabQuiz(){const all=VDATA.flatMap(d=>d.w);const qs=vQs(deck.length>=4?deck:all,all,10,"vq-","Quiz Vocabulary");const box=$("#vocabQuizBox");box.innerHTML="<div class='card'><h3>🧠 Quiz 10 câu</h3><div></div></div>";renderQuiz(box.querySelector(".card > div"),qs,{set:"vq"});}
+function initVTest(){const s=$("#vtLv");s.innerHTML="";REALMS.forEach((R,i)=>{const o=h("option",null,`${R.ic} ${R.n} Kỳ${lockTag(i)}`);o.value=i;o.disabled=i>realm();s.append(o);});s.value=Math.min(realm(),4);}
+function vTest(){const lv=+$("#vtLv").value;if(lv>realm()){toast("🔒 Chưa tới cảnh giới này");return;}const words=VDATA.filter(d=>d.r===lv).flatMap(d=>d.w);const all=VDATA.flatMap(d=>d.w);
+  runTest($("#vocabQuizBox"),vQs(words,words.length>=8?words:all,10,"vt"+(lv+1)+"-","Test Vocabulary "+REALMS[lv].n),"v"+(lv+1),`Độ kiếp Vocabulary: ${REALMS[lv].n} Kỳ`,lv===4?9:8);}
+function addMy(w,m,ex){if(!w)return;if(S.myWords.some(x=>x[0].toLowerCase()===w.toLowerCase())){toast("Từ này đã có trong bộ của bạn");return;}S.myWords.push([w,m,ex||""]);save();initDecks();toast("⭐ Đã lưu “"+w+"”");}
+function buildRadar(){const d={};const add=(term,m,cat)=>{term=term.toLowerCase().replace(/\(.*?\)/g,"").replace(/\s+/g," ").trim();if(term.length<3||["yet","around","key","nearly","tough","close","move","pass","fail","local","public","fit","fund","law","ban","cook","dish","save","spend","rush","story","news","cheap","shy"].includes(term)||d[term])return;d[term]={m,cat};};
+  VDATA.forEach(dk=>dk.w.forEach(w=>add(w.w,w.vi+(w.pos?` (${w.pos})`:""),`${REALMS[dk.r].n} · ${dk.t}`)));
+  const terms=Object.keys(d).sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));RADAR={d,re:new RegExp("\\b("+terms.join("|")+")(?:s|es|ed|d|ing)?\\b","gi")};}
+
+/* =========================================================
+   📖 READING: Tàng Thư Các + dịch khi bôi đen
+   ========================================================= */
+const READ_REALM={r1:0,r5:0,r2:1,r6:1,r3:2,r7:2,r4:3,r8:3};
+const BOOK_CACHE={};
+function allBooks(){const coffee=J("data-story-coffee");const list=[];
+  if(coffee)list.push({id:"coffee",title:coffee.title,author:coffee.author,realm:0,vi:coffee.vi,nch:coffee.chapters.length,orig:1});
+  list.push({id:"contract",title:"The Contract Heiress",author:"Truyện gốc (viết riêng cho app)",realm:1,vi:"Linh trượt phỏng vấn vì tiếng Anh 3.5, gặp CEO lạnh lùng trong thang máy: “Đạt 7.5, anh tự tay tuyển em”. Tình địch, scandal, hiểu lầm… và một cái kết có hậu. (B1)",nch:STORY.length,orig:1});
+  BOOKS_META.forEach(b=>list.push(Object.assign({},b)));return list.sort((a,b)=>a.realm-b.realm);}
+function getBook(id){if(BOOK_CACHE[id])return BOOK_CACHE[id];let b=null;
+  if(id==="coffee")b=J("data-story-coffee");else if(id==="contract")b={id,title:"The Contract Heiress",chapters:STORY.map(c=>({t:c.t,p:c.x.split(/\n\n/),g:1}))};else b=J("data-book-"+id);
+  if(b){b.meta=allBooks().find(x=>x.id===id);BOOK_CACHE[id]=b;}return b;}
+let rdView="lib";
+function rdMode(m){rdView=m;$("#rdLib").style.display=m==="lib"?"block":"none";$("#rdTest").style.display=m==="test"?"block":"none";$("#rdTabLib").className="btn sm "+(m==="lib"?"":"ghost");$("#rdTabTest").className="btn sm "+(m==="test"?"":"ghost");if(m==="lib")renderBookList();}
+function renderBookList(){const r=realm();const L=$("#bookList");if(!L)return;
+  L.innerHTML=allBooks().map(b=>{const lock=b.realm>r;const pos=S.bookPos[b.id];const done=Object.keys(S.chDone).filter(k=>k.startsWith(b.id+":")).length;
+    return `<div class="card" style="margin:0"><div class="row"><span class="pill ${lock?"":"ok"}">${realmName(b.realm)}${lock?" 🔒":""}</span>${b.orig?`<span class="pill gold">✍️ Truyện gốc</span>`:`<span class="pill blue">📜 Kinh điển</span>`}${b.reader?`<span class="pill">🎙️ có audio người thật</span>`:""}</div>
+      <h3 style="margin:8px 0 2px">${esc(b.title)}</h3><div class="small muted">${esc(b.author)} · ${b.nch} chương${b.words?` · ${Math.round(b.words/1000)}k từ`:""}</div><p class="small" style="margin:6px 0">${esc(b.vi)}</p>
+      <div class="small muted">Đã đọc ${done}/${b.nch} chương</div>
+      <button class="btn sm" onclick="openBook('${b.id}',${pos||0})">${lock?"👀 Đọc thử chương 1":pos?"📖 Đọc tiếp chương "+(pos+1):"📖 Bắt đầu đọc"}</button></div>`;}).join("");}
+let curBook=null,curCh=0;
+function openBook(id,ch){const b=getBook(id);if(!b){toast("Không tải được truyện (hãy dùng bản app đầy đủ ielts-tu-tien.html)");return;}const lock=b.meta.realm>realm();if(lock&&ch>0){toast(`🔒 Truyện này bị phong ấn tới ${REALMS[b.meta.realm].n} Kỳ. Đọc thử chương 1 thôi nhé!`);ch=0;}
+  curBook=b;curCh=Math.max(0,Math.min(ch,b.chapters.length-1));if(!lock){S.bookPos[id]=curCh;save();}renderReader();}
+function renderReader(){const b=curBook,c=b.chapters[curCh],lock=b.meta.realm>realm();const fs=S.readFs||1.08;const R=$("#reader");
+  R.innerHTML=`<div class="card" id="readerCard"><div class="row"><button class="btn ghost sm" onclick="$('#reader').innerHTML='';renderBookList();$('#bookList').scrollIntoView()">← Tàng Thư Các</button><h2 style="margin:0">${esc(b.title)}</h2></div>
+   <div class="row" style="margin-top:8px"><select id="chSel" style="max-width:100%">${b.chapters.map((x,i)=>`<option value="${i}" ${i===curCh?"selected":""} ${lock&&i>0?"disabled":""}>${i+1}. ${esc(x.t)}${lock&&i>0?" 🔒":""}</option>`).join("")}</select>
+   <button class="btn ghost sm" onclick="S.readFs=Math.max(.9,(S.readFs||1.08)-.08);save();renderReader()">A−</button><button class="btn ghost sm" onclick="S.readFs=Math.min(1.6,(S.readFs||1.08)+.08);save();renderReader()">A+</button></div>
+   ${c.a?`<div class="tpl small" style="margin-top:8px">🎙️ <b>Người thật đọc</b>: ${esc(b.meta.reader||"LibriVox")} (LibriVox, public domain) ${c.an?esc(c.an):""}<audio controls preload="none" src="${c.a}" style="width:100%;margin-top:4px" id="chAudio"></audio><div class="row"><span class="small">Tốc độ:</span>${[0.8,0.9,1,1.1].map(r=>`<button class="btn ghost sm" onclick="$('#chAudio').playbackRate=${r};toast('Tốc độ ${r}×')">${r}×</button>`).join("")}</div></div>`:""}
+   <p class="small muted">💡 <b>Bôi đen</b> chữ/câu bất kỳ → hiện nghĩa tiếng Việt mờ mờ; <b>thả tay</b> là ẩn (điện thoại: chạm chỗ khác để ẩn). Bôi đen xong bấm ⭐ để lưu từ.</p>
+   <div class="row"><button class="btn soft sm" onclick="saveSel()">⭐ Lưu từ đang bôi đen</button><button class="btn ghost sm" onclick="radarChapter()">📡 Soi IELTS chương này</button></div>
+   <div class="story" id="readText" style="font-size:${fs}rem">${c.p.map(p=>`<p>${c.g||b.chapters[0].g?gl(p):esc(p)}</p>`).join("")}</div>
+   <div class="row"><button class="btn ghost sm" ${curCh===0?"disabled":""} onclick="openBook('${b.id}',${curCh-1})">← Chương trước</button><button class="btn" onclick="chapterDone()">✅ Đọc xong chương (+10 💎)</button><button class="btn ghost sm" ${curCh>=b.chapters.length-1||lock?"disabled":""} onclick="openBook('${b.id}',${curCh+1})">Chương sau →</button></div>
+   <div id="radarOut"></div><textarea id="radarIn" style="display:none"></textarea></div>`;
+  $("#chSel").onchange=e=>openBook(b.id,+e.target.value);R.scrollIntoView({behavior:"smooth"});}
+function chapterDone(){const k=curBook.id+":"+curCh;if(!S.chDone[k]){S.chDone[k]=1;addXP(10);hearts(8);}save();toast("📖 Xong chương! "+(curCh<curBook.chapters.length-1?"Chương sau đang chờ…":"Hết truyện rồi! 🎉"));renderBookList();}
+function radarChapter(){const c=curBook.chapters[curCh];$("#radarIn").value=plain(c.p.join("\n\n")).slice(0,8000);radarScan();$("#radarOut").scrollIntoView({behavior:"smooth"});}
+/* dịch khi bôi đen */
+const TR_CACHE={};let trTimer=null,ptrDown=false,ptrType="mouse",lastSel="";
+async function translateVi(t){t=t.slice(0,600);if(TR_CACHE[t])return TR_CACHE[t];
+  try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q="+encodeURIComponent(t));const j=await r.json();const out=j[0].map(x=>x[0]).join("");if(out){TR_CACHE[t]=out;return out;}}catch(e){}
+  try{const r=await fetch("https://api.mymemory.translated.net/get?langpair=en|vi&q="+encodeURIComponent(t.slice(0,480)));const j=await r.json();const out=j.responseData&&j.responseData.translatedText;if(out){TR_CACHE[t]=out;return out;}}catch(e){}
+  const w=t.toLowerCase().trim();const hit=VDATA.flatMap(d=>d.w).find(x=>x.w.toLowerCase()===w)||S.myWords.find(x=>x[0].toLowerCase()===w);return hit?(hit.vi||hit[1]):"(Cần mạng để dịch)";}
+function trHide(){const b=$("#trBubble");if(b)b.style.display="none";}
+function inReader(node){const r=$("#readText");return r&&node&&r.contains(node.nodeType===3?node.parentNode:node);}
+document.addEventListener("pointerdown",e=>{ptrType=e.pointerType||"mouse";if(inReader(e.target))ptrDown=true;});
+document.addEventListener("pointerup",()=>{if(ptrDown&&ptrType==="mouse"){trHide();}ptrDown=false;});
+document.addEventListener("selectionchange",()=>{clearTimeout(trTimer);trTimer=setTimeout(async()=>{const sel=getSelection();const t=sel.toString().replace(/\s+/g," ").trim();
+  if(!t||!sel.rangeCount||!inReader(sel.anchorNode)){trHide();return;}if(ptrType==="mouse"&&!ptrDown)return;lastSel=t;
+  const rect=sel.getRangeAt(0).getBoundingClientRect();const b=$("#trBubble");b.textContent="…";b.style.display="block";
+  const place=()=>{const bw=Math.min(340,window.innerWidth-24);b.style.maxWidth=bw+"px";const x=Math.max(12,Math.min(window.innerWidth-bw-12,rect.left));const y=rect.top-b.offsetHeight-8;b.style.left=x+"px";b.style.top=(y<8?rect.bottom+8:y)+"px";};place();
+  const vi=await translateVi(t);if(lastSel===t&&b.style.display==="block"){b.textContent=vi;place();}},220);});
+function saveSel(){const t=(getSelection().toString()||lastSel).replace(/\s+/g," ").trim();if(!t){toast("Bôi đen 1 từ/cụm trước đã");return;}if(t.split(" ").length>6){toast("Chọn từ hoặc cụm ngắn (≤ 6 chữ) để lưu nhé");return;}
+  translateVi(t).then(vi=>{addMy(t,vi,curBook?curBook.title:"");});}
+function initReadTests(){const s=$("#rSel");s.innerHTML="";READS.forEach((r,i)=>{const rr=READ_REALM[r.id]||0;const o=h("option",null,`${r.title} — ${r.lvl}${lockTag(rr)}`);o.value=i;o.disabled=rr>realm();s.append(o);});const f=[...s.options].find(o=>!o.disabled);if(f)s.value=f.value;}
+
+/* =========================================================
+   🎧 LISTENING / 🗣️ SPEAKING / ✍️ WRITING / 📝 MOCK: khóa theo cảnh giới
+   ========================================================= */
+const LISTEN_REALM={l1:0,l2:0,l5:0,l3:1,l6:1,l7:2,l4:3,l8:3};
+const LISTEN_SEC={l1:"Warm-up",l2:"Section 1",l5:"Section 1",l3:"Section 2 (monologue)",l6:"Section 2",l7:"Section 3",l4:"Section 4",l8:"Section 4"};
+function initListen(){const s=$("#lSel");s.innerHTML="";LISTENS.forEach((l,i)=>{const rr=LISTEN_REALM[l.id]||0;const o=h("option",null,`[${LISTEN_SEC[l.id]||""}] ${l.title}${lockTag(rr)}`);o.value=i;o.disabled=rr>realm();s.append(o);});
+  if(!$("#lModes").children.length)[["q","❓ Nghe & trả lời"],["chunk","🔪 Tách cụm"],["dict","✍️ Dictation"],["script","📜 Script"]].forEach(([k,l])=>{const b=h("button","btn ghost sm",l);b.dataset.m=k;b.onclick=()=>{lMode=k;renderListen();};$("#lModes").append(b);});}
+const WRITE_REALM=[];
+function setupPrompts(){PROMPTS.unshift(
+  ["Sentences · Daily routine (Luyện Khí)","Write 6–8 sentences about your daily routine. Use the present simple and at least 3 time words (usually, every day, after that…).",15,60],
+  ["Sentences · My hometown (Luyện Khí)","Write 6–8 sentences describing your hometown. Use there is / there are and at least 3 adjectives.",15,60],
+  ["Sentences · Last weekend (Luyện Khí)","Write 6–8 sentences about what you did last weekend. Use the past simple (regular and irregular verbs).",15,60],
+  ["Paragraph · Books or films? (Trúc Cơ)","Write one paragraph (100–120 words): Do you prefer reading books or watching films? Give one reason and one example.",20,100]);
+  PROMPTS.push(["Full Writing Test · Task 1 + Task 2 (Hóa Thần)","TASK 1 (20 minutes, 150+ words): The table below shows the average number of hours per week spent watching dramas by four age groups in 2010 and 2020.\nAge group | 2010 | 2020\n15–24 | 6 | 12\n25–34 | 5 | 9\n35–49 | 4 | 5\n50+ | 7 | 6\n\nTASK 2 (40 minutes, 250+ words): Some people think that the government should spend more money on public libraries, while others believe this money should be spent on the internet. Discuss both views and give your opinion.",60,400]);
+  PROMPTS.forEach(p=>{const l=p[0];WRITE_REALM.push(/Luyện Khí/.test(l)?0:/Trúc Cơ|Task 1 · Table/.test(l)?1:/Discuss both|Opinion/.test(l)?2:/Hóa Thần/.test(l)?4:3);});}
+function lockSelect(sel,realmOf){[...sel.options].forEach((o,i)=>{const rr=realmOf(i);o.disabled=rr>realm();if(rr>realm()&&!o.textContent.includes("🔒"))o.textContent+=lockTag(rr);});const f=[...sel.options].find(o=>!o.disabled);if(sel.selectedOptions[0]&&sel.selectedOptions[0].disabled&&f)sel.value=f.value;}
+function applyLocks(){lockSelect($("#wSel"),i=>WRITE_REALM[i]||0);lockSelect($("#gLv"),i=>i);lockSelect($("#mSel"),i=>[1,2,3][i]);
+  const r=realm();[...$("#drillSet").options].forEach(o=>{const rr=o.value==="p3"?2:0;o.disabled=rr>r;});
+  $("#cueLock").innerHTML=r<1?`<p class="msg small" style="font-style:normal">🔒 Part 2 mở ở <b>Trúc Cơ Kỳ</b>. Hiện tại luyện Part 1 cho vững đạo cơ đã!</p>`:"";$("#cueBox").style.display=r<1?"none":"block";
+  $("#fullLock").innerHTML=r<3?`<p class="msg small" style="font-style:normal">🔒 Full Speaking Test mở ở <b>Nguyên Anh Kỳ</b>.</p>`:"";$("#fullBox").style.display=r<3?"none":"block";
+  $("#speakLv").innerHTML=`Cảnh giới hiện tại: <b>${realmName(Math.min(r,4))}</b> → ${r<1?"Part 1":r<2?"Part 1 + Part 2":r<3?"Part 1 + 2 + 3":"Part 1 + 2 + 3 + Full test"}`;}
+/* Full Speaking Test */
+let fullQ=[],fullI=0;
+function fullStart(){fullQ=[...shuffle(P1).slice(0,4).map(q=>({p:"Part 1",q:q[0],think:5,talk:30})),(c=>({p:"Part 2",q:c.t+"\nYou should say:\n"+c.b.map(x=>"• "+x).join("\n"),think:60,talk:120}))(pick(CUES)),...shuffle(P3).slice(0,3).map(q=>({p:"Part 3",q:q[0],think:5,talk:45}))];fullI=0;fullStep();}
+function fullStep(){const B=$("#fullRun");if(fullI>=fullQ.length){B.innerHTML=`<h3>🎉 Hoàn thành Full Speaking Test!</h3><p class="small">Nghe lại bản thu âm và tự chấm theo 4 tiêu chí: Fluency, Vocabulary, Grammar, Pronunciation.</p><button class="btn ok sm" onclick="spkPlus();spkPlus();spkPlus();addXP(30);toast('+30 💎, +3 lượt Speaking');this.disabled=true">😎 Tôi nói trôi chảy</button>`;return;}
+  const x=fullQ[fullI];B.innerHTML=`<div class="pill">${x.p} · câu ${fullI+1}/${fullQ.length}</div><div class="bigq" style="white-space:pre-line">${esc(x.q)}</div><div id="fBar2"></div><button class="btn sm" onclick="fullI++;fullStep()">Tiếp →</button>`;say(x.q.split("\n")[0]);
+  setTimeout(()=>bar($("#fBar2"),x.think,x.p==="Part 2"?"📝 1 phút chuẩn bị":"🤔 Nghĩ",()=>bar($("#fBar2"),x.talk,"🗣️ Nói!",()=>{fullI++;fullStep();})),1500);}
+
+/* =========================================================
+   💬 GIAO TIẾP: phản xạ hằng ngày (Tatoeba CC BY 2.0 FR)
+   ========================================================= */
+let cmTopic=0,cmItem=null,cmTimer=null;
+function commTopics(){const own={n:"⭐ Câu cửa miệng (app soạn)",s:REFLEX.map(x=>[x[1],x[0],""])};return [own,...COMM];}
+function initComm(){const s=$("#cmSel");if(!s)return;s.innerHTML=commTopics().map((t,i)=>`<option value="${i}">${t.n} (${t.s.length})</option>`).join("");renderCommHead();}
+function renderCommHead(){const r=realm();const sec=[5,8,10,12,12][Math.min(r,4)];$("#cmInfo").innerHTML=`Đã phản xạ đúng: <b>${S.commOk||0}</b> câu · Thời gian nghĩ ở cảnh giới của bạn: <b>${sec} giây</b> (càng lên cao câu càng dài).`;}
+function commPool(){const T=commTopics()[+$("#cmSel").value||0];const r=Math.min(realm(),4);const n=T.s.length;const lo=Math.floor(n*[0,.15,.3,.45,.6][r]),hi=Math.max(lo+20,Math.floor(n*[.35,.55,.75,.9,1][r]));return T.s.slice(lo,Math.min(n,hi));}
+function commNext(){clearTimeout(cmTimer);const pool=commPool();if(!pool.length)return;cmItem=pick(pool);const mode=$("#cmMode").value;const B=$("#cmBox");const sec=Math.max(5,Math.min(12,Math.round(cmItem[0].split(" ").length*1.1)));
+  if(mode==="speak"){B.innerHTML=`<div class="bigq">🇻🇳 ${esc(cmItem[1])}</div><div id="cmBar"></div><div id="cmAns"></div>`;bar($("#cmBar"),sec,"⚡ Nói tiếng Anh thành tiếng!",commShow);}
+  else{const opts=shuffle([cmItem[1],...shuffle(pool.filter(x=>x!==cmItem)).slice(0,3).map(x=>x[1])]);B.innerHTML=`<p class="small muted">🤖 Nghe câu tiếng Anh (giọng máy) rồi chọn nghĩa đúng. Bấm 🎬 để nghe người thật nói các từ trong câu.</p><button class="btn sm" id="cmPlay">▶ Nghe lại</button><div class="opts" style="margin-top:8px">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="cmAns"></div>`;
+    say(cmItem[0]);$("#cmPlay").onclick=()=>say(cmItem[0]);B.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.i]===cmItem[1];b.classList.add(ok?"right":"wrong");commShow(ok);});}}
+function commShow(auto){const x=cmItem;$("#cmBar")&&($("#cmBar").innerHTML="");const listen=$("#cmMode").value!=="speak";
+  $("#cmAns").innerHTML=`<div class="msg" style="font-style:normal;margin-top:8px">🇬🇧 <b>${esc(x[0])}</b><br><span class="small">🇻🇳 ${esc(x[1])}</span>${x[2]?`<br><span class="small muted">tatoeba #${x[2]}</span>`:""}</div><div class="row" style="margin-top:6px"><a class="btn ok sm" href="${yg(x[0].split(/[,.!?]/)[0])}" target="_blank" rel="noopener">🎬 Người thật</a><button class="btn soft sm" id="cmTts">🤖 Nghe</button>${listen?`<button class="btn sm" id="cmNx">Câu tiếp →</button>`:`<button class="btn ok sm" id="cmOk">😎 Nói được</button><button class="btn bad sm" id="cmNo">😵 Bí</button>`}</div>`;
+  $("#cmTts").onclick=()=>say(x[0]);const item={id:"cm-"+norm(x[0]).slice(0,40),skill:"comm",ctx:"Giao tiếp",q:`💬 Nói bằng tiếng Anh: <b>${esc(x[1])}</b>`,type:"self",ans:`<b>${esc(x[0])}</b>`,audio:x[0]};
+  const fin=ok=>{if(ok){S.commOk=(S.commOk||0)+1;save();}onResult(item,ok,{});renderCommHead();commNext();};
+  if(listen){if(auto===false)addWrong(item);else if(auto===true){S.commOk=(S.commOk||0)+1;addXP(2);renderCommHead();}$("#cmNx").onclick=()=>commNext();}else{$("#cmOk").onclick=()=>fin(true);$("#cmNo").onclick=()=>fin(false);}}
+
+/* =========================================================
    INIT
    ========================================================= */
-function renderAll(){initDecks();vocabStart();renderPlan();renderHome();renderChapters();renderWrongHead();renderEssays();updateStats();}
+function renderAll(){initDecks();vocabStart();initVTest();renderPlan();renderHome();renderBookList();renderWrongHead();renderEssays();applyLocks();updateStats();}
 $("#rate").value=S.rate;$("#rateV").textContent=(+S.rate).toFixed(2);
-renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initRead();renderRead();renderWriteStatic();renderBuilder();initGrammar();initVTest();renderErrRef();initMock();initFun();initGen();fillVoiceSel();realInit();
+renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initReadTests();renderRead();setupPrompts();renderWriteStatic();renderBuilder();initGrammar();initVTest();renderErrRef();initMock();initGen();fillVoiceSel();realInit();initComm();applyLocks();
 renderAll();
 let startTab="home";try{startTab=localStorage.getItem(KEY+"-tab")||"home";}catch(e){}
 go(TABS.some(t=>t[0]===startTab)?startTab:"home");
