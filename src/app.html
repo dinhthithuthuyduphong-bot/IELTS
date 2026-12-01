@@ -418,18 +418,21 @@ th{background:var(--rose)}
 <!-- GRAMMAR -->
 <section class="page" id="p-grammar">
   <div class="card">
-    <h1>🧩 Grammar: 5 cảnh giới</h1>
-    <p style="margin-top:0">Writing kẹt điểm thường do <b>lỗi ngữ pháp lặp đi lặp lại</b>. Học đúng level của bạn: <b>📘 đọc bài học → ✏️ luyện tập → 🏁 Test qua màn (≥ 8/10)</b>. Rồi dùng ngay trong bài viết và bấm <b>🔍 Soi lỗi</b> ở tab Viết.</p>
-    <div class="row"><select id="gLv" onchange="renderGrammarLv()"></select><button class="btn soft sm" onclick="gPractice()">✏️ Luyện tập</button><button class="btn sm" onclick="gTest()">🏁 Test qua màn</button><span id="gBest" class="small muted right"></span></div>
+    <h1>🧩 Grammar</h1>
+    <p style="margin-top:0">Lộ trình <b>35 bài theo khung CEFR</b> (A1 → C1), chia theo cảnh giới. Mỗi bài gồm <b>lý thuyết đầy đủ</b> (công thức, cách dùng, dấu hiệu, lỗi người Việt hay mắc, ứng dụng IELTS) và <b>10–12 bài tập 5 dạng</b>: trắc nghiệm · điền dạng đúng · tìm lỗi sai · viết lại câu · sắp xếp câu.</p>
+    <p class="small muted">⚡ Tích tiểu thành đại: đạt ≥ 80% mới mở bài tiếp theo. Xong hết bài của cảnh giới → <b>Đại khảo 15 câu</b> (≥ 12 đạt) → điều kiện độ kiếp. Câu sai vào 👹 Tâm ma.</p>
+    <div id="guOverview"></div>
+    <div class="row" style="margin-top:8px"><button class="btn soft sm" onclick="guReview()">🔁 Ôn tập trộn 12 câu</button></div>
   </div>
+  <div id="guMap"></div>
+  <div id="guView"></div>
+  <div id="gQ"></div>
   <div class="card">
     <h2>🎰 Luyện vô hạn: máy tự ra đề, không bao giờ hết câu</h2>
     <p class="small muted" style="margin-top:0">8 dạng ngữ pháp nền tảng người Việt hay sai. Mỗi lần bấm là 10 câu mới trộn ngẫu nhiên. Câu sai vẫn vào Tâm ma.</p>
     <div class="row"><select id="genMode"></select><button class="btn" onclick="genStart()">🎲 10 câu mới</button></div>
     <div id="genBox"></div>
   </div>
-  <div class="card" id="gLessons"></div>
-  <div id="gQ"></div>
 </section>
 
 <!-- MOCK -->
@@ -474,7 +477,7 @@ const PHASES=[
  {name:"Tập 1: Nữ phụ tỉnh giấc",from:3.5,to:4.5,goal:"Vốn từ ~1500 từ (trong app: thuộc 60 từ). Ngữ pháp Lv1: viết đúng câu đơn, chia đúng hiện tại/quá khứ đơn, không thiếu “to be”. Nghe hiểu câu ghép ngắn ở tốc độ chậm. Trả lời Part 1 theo A.R.E (2–3 câu).",
   res:"Sách: English Grammar in Use (Murphy, sách xanh) unit 1–40 · Nghe: BBC Learning English “6 Minute English” (bật script)",
   skills:{V:[35,"25' flashcard 📚 Vocabulary Luyện Khí (Daily Routine, Family, Food…: đọc IPA, họ từ, cụm hay gặp) + 10' Quiz + 10' trảm tâm ma từ vựng. Mục tiêu: +10 từ/giờ"],
-          G:[35,"15' đọc 1 bài học Grammar Luyện Khí + 20' 1 unit Grammar in Use + 15' luyện tập / 🎰 luyện vô hạn + 10' tự viết 5 câu → 🔍 Soi lỗi"],
+          G:[35,"20' học lý thuyết 1 bài Grammar Luyện Khí (công thức, lỗi hay mắc) + 25' bài tập tới khi ≥ 80% + 15' 🎰 luyện vô hạn hoặc tự viết 5 câu → 🔍 Soi lỗi"],
           L:[45,"20' 🎙️ nghe 1 bài VOA Learning English (người thật) từng câu trong Phòng nghe + 15' chép chính tả 5 câu + 10' Bộ giải mã câu ghép + 15' nhại theo giọng thật"],
           R:[30,"40' đọc 1 chương “One Black Coffee, No Sugar” ở Tàng Thư Các (bôi đen xem nghĩa, ⭐ lưu 5 từ) + 20' Reading Test (T/F/NG)"],
           S:[35,"15' học 6 cụm phao cứu sinh + 25' Speaking Part 1 (10 câu, A.R.E) + 20' 💬 Giao tiếp phản xạ Việt→Anh"],
@@ -482,7 +485,7 @@ const PHASES=[
  {name:"Tập 2: Gặp gỡ định mệnh",from:4.5,to:5.5,goal:"Vốn từ ~2500–3000 (trong app: thuộc 110 từ). Ngữ pháp Lv2: câu phức cơ bản (although, because, which, if), bị động, hiện tại hoàn thành. Nghe Section 1–2. Đọc dạng True/False/Not Given. Viết đoạn 150 từ ít lỗi.",
   res:"Grammar in Use unit 40–100 · Cambridge IELTS 10–13 (Section 1–2, Passage 1) · Podcast “All Ears English” · YouTube: IELTS Liz",
   skills:{V:[30,"📚 Vocabulary Trúc Cơ (Work, Travel, Health, Technology, Media, People, Environment, Education) + quiz. Mục tiêu: +10 từ/giờ"],
-          G:[30,"Bài học Grammar Trúc Cơ + 1 unit Grammar in Use + luyện tập + viết 5 câu phức → 🔍 Soi lỗi"],
+          G:[30,"20' lý thuyết 1 bài Grammar Trúc Cơ + 25' bài tập ≥ 80% + 15' viết 5 câu phức dùng cấu trúc vừa học → 🔍 Soi lỗi"],
           L:[40,"1 Section 1/2 Cambridge hoặc British Council (người thật) → dò transcript → nạp audio + transcript vào 🎙️ Phòng nghe → chép chính tả câu sai → 10' shadowing"],
           R:[35,"30' đọc The Contract Heiress / The Gift of the Magi (có audio người thật) + 30' 1 Reading Test, gạch chân paraphrase"],
           S:[35,"Part 1 (15') + Part 2 theo công thức 5 cảnh (30') + 💬 Giao tiếp (15')"],
@@ -490,7 +493,7 @@ const PHASES=[
  {name:"Tập 3: Ngược tâm",from:5.5,to:6.5,goal:"Vốn từ ~4000–4500 (trong app: thuộc 160 từ). Ngữ pháp Lv3: câu phức đa dạng, không nối câu bằng dấu phẩy, chủ–vị hòa hợp. Làm full đề Cambridge 14–17. Task 2 đủ 250 từ / 40'.",
   res:"Cambridge IELTS 14–17 · Academic Word List · TED-Ed (phụ đề tiếng Anh) · Simon IELTS (Writing)",
   skills:{V:[30,"📚 Vocabulary Kim Đan (Society, Science, Crime, Culture, Business, Government, Academic verbs) + paraphrase 10 câu"],
-          G:[20,"Ngữ pháp Lv3: comma splice, chủ–vị, song song, điều kiện loại 3 → soi lỗi lại 1 bài viết cũ"],
+          G:[20,"1 bài Grammar Kim Đan (lý thuyết + bài tập ≥ 80%) + soi lỗi lại 1 bài viết cũ theo checklist"],
           L:[50,"1 bài full 4 section có bấm giờ → chữa kỹ từng câu sai → ghi vào Tâm ma"],
           R:[50,"1 Reading Test 20' → chữa → lưu MỌI từ lạ trong câu chứa đáp án · thư giãn: 1 chương Anne of Green Gables / The Enchanted April"],
           S:[45,"Part 2 + Part 3 cùng chủ đề, nói 2 phút liền, ghi âm và tự chấm"],
@@ -499,7 +502,7 @@ const PHASES=[
  {name:"Tập 4: Phản công",from:6.5,to:7.0,goal:"Vốn từ ~5000–5500 (trong app: thuộc 190 từ). Từ đồng nghĩa/paraphrase để Reading lên 30/40. Ngữ pháp Lv4: câu học thuật (bị động tường thuật, danh từ hóa, rút gọn mệnh đề). Phần lớn câu viết không lỗi.",
   res:"Cambridge IELTS 17–19 · BBC Global News Podcast · nhờ giáo viên/AI chấm Writing",
   skills:{V:[15,"📚 Vocabulary Nguyên Anh: Trends (Task 1), Opinion (Task 2), Psychology, Globalisation, Collocations"],
-          G:[10,"Ngữ pháp Lv4 + viết lại 5 câu của mình theo kiểu học thuật"],
+          G:[10,"1 bài Grammar Nguyên Anh + viết lại 5 câu của mình theo cấu trúc học thuật vừa học"],
           L:[25,"Đề Cambridge 17–19 tốc độ 1.0, phân tích bẫy: đáp án bị sửa lại giữa chừng"],
           R:[30,"Full Reading test 60' + phân tích dạng câu yếu nhất · thư giãn: A Room with a View / Persuasion (nghe người thật đọc)"],
           S:[30,"Mock speaking với bạn/AI, luyện mở rộng ý Part 3 (vì sao, so sánh, tương lai)"],
@@ -508,7 +511,7 @@ const PHASES=[
  {name:"Tập 5: Happy Ending",from:7.0,to:7.5,goal:"Vốn từ 6000+ (trong app: thuộc 210 từ). Ngữ pháp Lv5: chính xác ở mức chi tiết (mạo từ, giới từ, chủ ngữ phức). Ổn định: Listening 8.0, Reading 7.5–8.0, Writing 6.5–7.0, Speaking 7.0.",
   res:"Cambridge IELTS 18–19 · TED Talks không phụ đề · The Guardian / BBC News",
   skills:{V:[10,"📚 Vocabulary Hóa Thần: less common lexis, idioms, hedging + dọn sạch tâm ma từ vựng"],
-          G:[5,"Ngữ pháp Lv5 + soi lỗi toàn bộ bài viết cũ"],
+          G:[5,"1 bài Grammar Hóa Thần + 🔁 ôn tập trộn + soi lỗi toàn bộ bài viết cũ"],
           L:[25,"Section 4 khó, podcast/TED không phụ đề, chép chính tả câu dài"],
           R:[25,"Đề khó, chiến lược 17–18'/passage · thư giãn: Pride and Prejudice / Jane Eyre bản gốc"],
           S:[30,"Shadowing TED 15' + mock speaking, chú ý ngữ điệu và độ trôi chảy"],
@@ -911,115 +914,6 @@ const BUILD=["Although she was tired, she kept studying.","The man who lives nex
 const LINKERS=["however","moreover","furthermore","in addition","therefore","consequently","as a result","for example","for instance","on the other hand","on the one hand","although","whereas","while","despite","in conclusion","firstly","secondly","finally","nevertheless","because","which","such as","in contrast","overall"];
 
 /* ---------- GRAMMAR theo level ---------- */
-const GRAMMAR_LV=[
- {name:"🌱 Luyện Khí · Nền móng (3.5 → 4.5)",lessons:[
-   ["Câu luôn cần động từ (đặc biệt là to be)","Tiếng Việt nói “Cô ấy rất đẹp”, không cần chữ “là”. Tiếng Anh BẮT BUỘC: S + am/is/are + tính từ/danh từ.","She very beautiful.","She is very beautiful."],
-   ["Không dùng to be + động từ thường","Đã có động từ thường (agree, like, want…) thì KHÔNG thêm am/is/are.","I am agree with you. / She is like dramas.","I agree with you. / She likes dramas."],
-   ["Ngôi thứ 3 số ít thêm -s/-es","He/She/It/danh từ số ít + V-s/es ở hiện tại đơn. Phủ định/nghi vấn: does + V nguyên mẫu.","He go to work by bus. / She doesn't likes it.","He goes to work by bus. / She doesn't like it."],
-   ["Quá khứ đơn cho việc đã xong","Có yesterday, last…, ago, in 2020 → V-ed hoặc cột 2.","Yesterday I watch a drama.","Yesterday I watched a drama."],
-   ["“Có” = There is / There are","Đừng dịch “có” thành have khi nói về sự tồn tại.","In my city have many parks.","In my city, there are many parks."],
-   ["Danh từ số nhiều & không đếm được","Đếm được số nhiều thêm -s. Không đếm được (information, advice, news…) không thêm -s, không đi với a/an.","two book / many informations / an advice","two books / much information / some advice"],
-   ["a / an / the","Danh từ đếm được số ít luôn cần a/an/the. “an” trước ÂM nguyên âm (an hour, a university).","She is student. / He bought a umbrella.","She is a student. / He bought an umbrella."],
-   ["Tính từ đứng TRƯỚC danh từ","Ngược với tiếng Việt: “người đàn ông giàu” = a rich man.","a man rich / a drama interesting","a rich man / an interesting drama"]],
-  qs:[
-   {q:"She ___ very beautiful.",o:["is","are","(không cần)","be"],a:0,ex:"Trước tính từ phải có to be."},
-   {q:"I ___ with your opinion.",o:["am agree","agree","agreeing","am agreed"],a:1,ex:"agree là động từ thường, không đi với am."},
-   {q:"He ___ to work every day.",o:["go","goes","going","is go"],a:1,ex:"Ngôi 3 số ít hiện tại đơn: goes."},
-   {q:"Yesterday they ___ a new drama.",o:["watch","watched","watching","watches"],a:1,ex:"yesterday → quá khứ đơn."},
-   {q:"There ___ many people at the party.",o:["is","are","have","has"],a:1,ex:"“Có” = there are (people số nhiều)."},
-   {q:"___ people think gossip is harmful.",o:["Many","Much","A","Every"],a:0,ex:"people đếm được số nhiều → many."},
-   {q:"She gave me some useful ___.",o:["advices","advice","an advice","advise"],a:1,ex:"advice không đếm được. advise là động từ."},
-   {q:"He bought ___ umbrella.",o:["a","an","the","(không dùng)"],a:1,ex:"umbrella bắt đầu bằng âm nguyên âm → an."},
-   {q:"Câu nào đúng?",o:["My friend she likes dramas.","My friend likes dramas.","My friend like dramas.","My friend liking dramas."],a:1,ex:"Không lặp chủ ngữ (my friend she); ngôi 3 thêm -s."},
-   {q:"She doesn't ___ horror films.",o:["likes","like","liked","liking"],a:1,ex:"Sau doesn't dùng V nguyên mẫu."},
-   {q:"Câu nào đúng?",o:["He is a teacher kind.","He is a kind teacher.","He a kind teacher.","He kind teacher is."],a:1,ex:"Tính từ đứng trước danh từ, câu cần to be."},
-   {q:"He is ___ honest man.",o:["a","an","the","(không dùng)"],a:1,ex:"honest có h câm → âm nguyên âm → an."}]},
- {name:"🪨 Trúc Cơ · Câu phức cơ bản (4.5 → 5.5)",lessons:[
-   ["Hiện tại hoàn thành","since/for/already/yet/ever/never/so far → have/has + V3.","I know her since 2020.","I have known her since 2020."],
-   ["Although/Because KHÔNG đi cặp với but/so","Tiếng Việt “Mặc dù… nhưng…”, “Vì… nên…”. Tiếng Anh chỉ dùng MỘT liên từ.","Although it rained, but we went out. / Because it rained, so we stayed home.","Although it rained, we went out. / Because it rained, we stayed home."],
-   ["Despite / In spite of + danh từ hoặc V-ing","Sau despite KHÔNG có mệnh đề (S+V) và KHÔNG có “of”.","Despite it rained, … / Despite of the rain, …","Despite the rain, … / Despite being tired, …"],
-   ["Mệnh đề quan hệ who / which / where","who = người, which = vật, where = nơi chốn.","The man which helped me was kind.","The man who helped me was kind."],
-   ["Câu bị động: be + V3","Chủ ngữ “được/bị” làm gì → be + V3 (chia be theo thì).","The photo was post online.","The photo was posted online."],
-   ["Câu điều kiện loại 1 & 2","Loại 1: If + hiện tại, will + V. Loại 2 (không có thật): If + quá khứ (were), would + V.","If I will have time, I will call you.","If I have time, I will call you."],
-   ["V-ing hay to V","enjoy/avoid/suggest/mind/finish + V-ing; want/decide/plan/hope + to V.","I enjoy to read novels. / I want going out.","I enjoy reading novels. / I want to go out."],
-   ["So sánh hơn / nhất","Không dùng more + -er; tính từ ngắn: -er/-est; dài: more/most.","more better / the most smart","better / the smartest"]],
-  qs:[
-   {q:"She ___ Ethan since 2020.",o:["knows","has known","is knowing","knew"],a:1,ex:"since + mốc → hiện tại hoàn thành."},
-   {q:"If I ___ you, I would forgive him.",o:["were","am","will be","have been"],a:0,ex:"Điều kiện loại 2: If + S + were."},
-   {q:"The novel ___ I bought yesterday is amazing.",o:["who","which","where","what"],a:1,ex:"Chỉ vật → which/that."},
-   {q:"The photo ___ by a journalist last night.",o:["posted","was posted","has posted","is posting"],a:1,ex:"Bị động quá khứ: was + V3."},
-   {q:"___ the rain, they went on their date.",o:["Although","Despite","Because","However"],a:1,ex:"Despite + danh từ."},
-   {q:"I'm looking forward to ___ you.",o:["see","seeing","saw","be seen"],a:1,ex:"look forward to + V-ing."},
-   {q:"She is the ___ student in the class.",o:["most smart","smartest","more smart","smarter"],a:1,ex:"So sánh nhất tính từ ngắn: the + -est."},
-   {q:"She suggested ___ to the café.",o:["go","to go","going","gone"],a:2,ex:"suggest + V-ing."},
-   {q:"If it ___ tomorrow, we will stay home.",o:["rains","will rain","rained","raining"],a:0,ex:"Loại 1: mệnh đề If dùng hiện tại đơn, không dùng will."},
-   {q:"Câu nào đúng?",o:["Although she was tired, but she studied.","Although she was tired, she studied.","She although was tired, studied.","Although tired, but she studied."],a:1,ex:"Although không đi với but."},
-   {q:"Câu nào đúng?",o:["Because it rained, so we stayed home.","Because it rained, we stayed home.","Because of it rained, we stayed home.","It rained, because so we stayed home."],a:1,ex:"Because không đi với so; because of + danh từ."},
-   {q:"I enjoy ___ romance novels.",o:["to read","reading","read","to reading"],a:1,ex:"enjoy + V-ing."},
-   {q:"He made me ___ for an hour.",o:["wait","to wait","waiting","waited"],a:0,ex:"make sb do sth."},
-   {q:"The film was ___ boring that I fell asleep.",o:["so","such","too","very"],a:0,ex:"so + adj + that."}]},
- {name:"🟡 Kim Đan · Câu phức không lỗi (5.5 → 6.5)",lessons:[
-   ["Không nối 2 câu hoàn chỉnh bằng dấu phẩy (comma splice)","Lỗi số 1 khiến Writing kẹt ở 5.5–6.0. Dùng dấu chấm, chấm phẩy, hoặc liên từ.","Social media is useful, it helps people connect.","Social media is useful because it helps people connect. / …useful; it helps people connect."],
-   ["Mệnh đề quan hệ có dấu phẩy không dùng “that”","Thông tin bổ sung (có dấu phẩy) → which/who, không that.","Hanoi, that is the capital, is crowded.","Hanoi, which is the capital, is crowded."],
-   ["Quá khứ hoàn thành & điều kiện loại 3","Việc xảy ra trước 1 việc quá khứ: had + V3. Giả định trái quá khứ: If + had V3, would have V3.","If she studied harder last year, she would pass.","If she had studied harder last year, she would have passed."],
-   ["Chủ ngữ – động từ hòa hợp","The number of + N số nhiều → động từ số ít. People/police → số nhiều. Everyone/each → số ít.","The number of viewers have increased. / People is worried.","The number of viewers has increased. / People are worried."],
-   ["Cấu trúc song song","Các vế nối bằng and/or phải cùng dạng.","She likes reading, to swim and cooking.","She likes reading, swimming and cooking."],
-   ["rise/raise · fewer/less · so/such","rise (tự tăng) – raise (nâng cái gì). fewer + đếm được, less + không đếm được. so + adj, such + (a) adj + N.","The price raised. / less people","The price rose. / fewer people"]],
-  qs:[
-   {q:"By the time she arrived, the party ___.",o:["ended","has ended","had ended","ends"],a:2,ex:"Việc xảy ra trước việc quá khứ khác → had + V3."},
-   {q:"If she had studied harder, she ___ the exam.",o:["would pass","will pass","would have passed","passed"],a:2,ex:"Điều kiện loại 3."},
-   {q:"Neither Linh nor her friends ___ the truth.",o:["knows","know","knowing","is knowing"],a:1,ex:"Chia theo chủ ngữ gần nhất (friends)."},
-   {q:"The number of drama viewers ___ significantly in 2020.",o:["rose","raised","arose","risen"],a:0,ex:"rise – rose – risen (không cần tân ngữ)."},
-   {q:"There are ___ people at the premiere than last year.",o:["less","fewer","little","few"],a:1,ex:"people đếm được → fewer."},
-   {q:"The CEO, ___ was rumoured to be single, announced his engagement.",o:["that","who","which","whom"],a:1,ex:"Có dấu phẩy → không dùng that; người làm chủ ngữ → who."},
-   {q:"It was ___ a shocking scandal that everyone talked about it.",o:["so","such","too","very"],a:1,ex:"such + a + adj + N."},
-   {q:"He apologised ___ being late.",o:["for","about","of","to"],a:0,ex:"apologise for sth."},
-   {q:"The rumour, ___ turned out to be false, spread quickly.",o:["that","which","what","who"],a:1,ex:"Vật + dấu phẩy → which."},
-   {q:"Câu nào đúng (không phải comma splice)?",o:["Social media is useful, it helps people connect.","Social media is useful because it helps people connect.","Social media is useful it helps people connect.","Social media useful, helps people connect."],a:1,ex:"Không nối 2 mệnh đề độc lập bằng dấu phẩy."},
-   {q:"Câu nào đúng (cấu trúc song song)?",o:["She likes reading, to swim and cooking.","She likes reading, swimming and cooking.","She likes to read, swimming and cook.","She likes read, swim and cooking."],a:1,ex:"Các vế cùng dạng V-ing."},
-   {q:"The number of viewers ___ increased.",o:["has","have","are","were"],a:0,ex:"The number of + N số nhiều → số ít."},
-   {q:"People ___ worried about fake news.",o:["is","are","was","has"],a:1,ex:"people là số nhiều."}]},
- {name:"👶 Nguyên Anh · Câu học thuật (6.5 → 7.0)",lessons:[
-   ["Bị động tường thuật","Thay “People think/believe…” bằng cấu trúc khách quan hơn.","People believe that gossip is harmful.","It is widely believed that gossip is harmful. / Gossip is believed to be harmful."],
-   ["Danh từ hóa (nominalisation)","Biến động từ/tính từ thành danh từ để câu học thuật và gọn hơn.","Because social media develops quickly, couples meet differently.","The rapid development of social media has changed how couples meet."],
-   ["Rút gọn mệnh đề","Bỏ “which was/who is” hoặc dùng V-ing/Having V3 để nối câu cùng chủ ngữ.","Mills & Boon, which was founded in 1908, became famous.","Founded in 1908, Mills & Boon became famous. / Having heard the news, she cried."],
-   ["Đảo ngữ nhấn mạnh","Not only / Hardly / Had (thay If) → đảo trợ động từ lên trước chủ ngữ.","Not only he is rich, but he is also kind.","Not only is he rich, but he is also kind. / Had she known, she would have forgiven him."],
-   ["Câu chẻ (cleft sentence)","What + mệnh đề + is/was + điều muốn nhấn mạnh.","The thing surprised me most his confession.","What surprised me most was his confession."],
-   ["used to / be used to","used to + V (thói quen cũ). be/get used to + V-ing (quen với).","I am used to get up early.","I am used to getting up early."]],
-  qs:[
-   {q:"Hardly ___ the room when the reporters arrived.",o:["she had entered","had she entered","she entered","did she entered"],a:1,ex:"Hardly + had + S + V3."},
-   {q:"___ in 1908, Mills & Boon became a famous publisher.",o:["Founding","Founded","Having founding","Found"],a:1,ex:"Rút gọn bị động → V3."},
-   {q:"It's essential that he ___ the truth.",o:["knows","know","knew","will know"],a:1,ex:"Giả định: It's essential that + S + V nguyên mẫu."},
-   {q:"She's used to ___ up early.",o:["get","getting","got","gets"],a:1,ex:"be used to + V-ing."},
-   {q:"It is widely ___ that gossip spreads quickly.",o:["believe","believed","believing","belief"],a:1,ex:"Bị động tường thuật: It is believed that…"},
-   {q:"Not only ___ rich, but he is also kind.",o:["he is","is he","he was","does he"],a:1,ex:"Not only đầu câu → đảo ngữ."},
-   {q:"___ she known the truth, she would have forgiven him.",o:["If","Had","Has","Should"],a:1,ex:"Đảo ngữ điều kiện loại 3: Had + S + V3."},
-   {q:"The ___ of social media has changed relationships.",o:["develop","developed","development","developing"],a:2,ex:"Danh từ hóa: development."},
-   {q:"What surprised me most ___ his confession.",o:["was","were","is being","be"],a:0,ex:"Câu chẻ: What… was…"},
-   {q:"___ the news, she burst into tears.",o:["Hear","Heard","Having heard","To hearing"],a:2,ex:"Having + V3: hành động xảy ra trước."},
-   {q:"The ___ growth of social media has changed how couples meet.",o:["rapid","rapidly","rapidity","rapider"],a:0,ex:"Trước danh từ (growth) dùng tính từ."}]},
- {name:"🔥 Hóa Thần · Chính xác tuyệt đối (7.0 → 7.5)",lessons:[
-   ["Mạo từ trong văn học thuật","Danh từ nói chung chung (society, technology, nature) KHÔNG dùng the. Nhóm người: the elderly, the young.","The technology has changed the society.","Technology has changed society."],
-   ["Chủ ngữ phức tạp","Tìm danh từ chính của chủ ngữ: One of the reasons IS; Each of them HAS; A proportion of the population READS.","One of the main reasons are the lack of sleep.","One of the main reasons is the lack of sleep."],
-   ["Giới từ đi kèm (collocation)","have an impact on · contribute to + V-ing · be responsible for · depend on · discuss sth (không about).","It has an impact to young people. / We discussed about it.","It has an impact on young people. / We discussed it."],
-   ["Điều kiện hỗn hợp & the more… the more","Quá khứ → hiện tại: If + had V3, would + V. “Càng… càng…”: The + so sánh hơn…, the + so sánh hơn…","If she didn't lie, they would be together now. / More you practise, more you improve.","If she hadn't lied, they would be together now. / The more you practise, the more you improve."],
-   ["Hedging – nói giảm độ chắc chắn","Band 7+ tránh khẳng định tuyệt đối: is likely to, tend to, could be argued, may.","Social media destroys all relationships.","Social media can damage some relationships. / It could be argued that…"],
-   ["Đảo ngữ Not until / Only when","Not until/Only when… + trợ động từ + S + V.","Not until she read the article she realised the truth.","Not until she read the article did she realise the truth."]],
-  qs:[
-   {q:"The more you practise, ___ confident you become.",o:["the more","more","most","the most"],a:0,ex:"The + so sánh hơn…, the + so sánh hơn…"},
-   {q:"If she hadn't lied, they ___ together now.",o:["would be","would have been","will be","are"],a:0,ex:"Điều kiện hỗn hợp: quá khứ → hiện tại (now)."},
-   {q:"Social media has a huge impact ___ young people.",o:["on","to","for","with"],a:0,ex:"impact on."},
-   {q:"Reading novels contributes ___ vocabulary.",o:["to improving","to improve","for improving","improving"],a:0,ex:"contribute to + V-ing."},
-   {q:"One of the main reasons ___ the lack of sleep.",o:["are","is","were","be"],a:1,ex:"Chủ ngữ chính là “One”."},
-   {q:"A large proportion of the population ___ online news.",o:["read","reads","reading","have read"],a:1,ex:"A proportion of + N không đếm được → số ít."},
-   {q:"___ often struggle with new technology.",o:["The elderly","Elderly","An elderly","The elderlies"],a:0,ex:"the + adj = nhóm người (số nhiều)."},
-   {q:"This trend is likely ___ in the future.",o:["continue","to continue","continuing","continued"],a:1,ex:"be likely to + V."},
-   {q:"Not until she read the article ___ the truth.",o:["she realised","did she realise","she did realise","realised she"],a:1,ex:"Not until… + did + S + V."},
-   {q:"Câu nào đúng?",o:["Despite of the rumours, they married.","Despite the rumours, they married.","Despite the rumours were false, they married.","In despite the rumours, they married."],a:1,ex:"Despite + N, không of, không mệnh đề."},
-   {q:"Each of the characters ___ a secret.",o:["have","has","having","are having"],a:1,ex:"Each of + N số nhiều → động từ số ít."},
-   {q:"Câu nào tự nhiên nhất trong bài học thuật?",o:["The technology has changed the society.","Technology has changed society.","A technology has changed a society.","Technologies has changed societies."],a:1,ex:"Danh từ chung chung không dùng the."}]}
-];
-
 /* ---------- TỪ VỰNG READING theo level ---------- */
 const RV=[
  ["3.5→4.5",[["increase","tăng","The number of tourists increased last year."],["decrease","giảm","Sales decreased in winter."],["improve","cải thiện","Reading every day improves your vocabulary."],["reduce","giảm bớt","We should reduce plastic waste."],["provide","cung cấp","The library provides free books."],["protect","bảo vệ","Laws protect people's privacy."],["prefer","thích hơn","Many teenagers prefer online novels."],["compare","so sánh","Compare the two charts."],["describe","mô tả","Describe your favourite book."],["include","bao gồm","The price includes breakfast."],["government","chính phủ","The government built new schools."],["environment","môi trường","Plastic harms the environment."],["pollution","sự ô nhiễm","Air pollution is serious in big cities."],["population","dân số","The population of Hanoi is growing."],["education","giáo dục","Education is the key to success."],["health","sức khỏe","Lack of sleep affects your health."],["research","nghiên cứu","Research shows that gossip is common."],["scientist","nhà khoa học","Scientists studied the brain."],["result","kết quả","As a result, prices rose."],["reason","lý do","There are several reasons for this."],["solution","giải pháp","We need a solution to this problem."],["benefit","lợi ích","Exercise has many benefits."],["cost","chi phí","The cost of living is rising."],["area","khu vực","People in rural areas earn less."],["species","loài","Many species are in danger."],["century","thế kỷ","In the 18th century, novels became popular."],["ancient","cổ đại","Ancient people told love stories too."],["modern","hiện đại","Modern technology changed dating."],["common","phổ biến, thường gặp","It is common to use dating apps."],["popular","được ưa chuộng","Romance is the most popular genre."],["local","thuộc địa phương","Local people complained about tourists."]]],
@@ -1172,7 +1066,7 @@ const GACHA=[
    STATE
    ========================================================= */
 const KEY="ieltsNgonTinhV1";
-let S={hours:{},xp:0,streak:{last:null,n:0},wrong:{},vbox:{},myWords:[],focusTotal:0,focusBank:0,essays:[],mocks:[],read:{},rate:0.85,draft:"",hpd:2,bookPos:{},chDone:{},spkR:{},commOk:0,best:{},dict:{},test:{},gate:{},gself:{},decOk:{},fun:[],funBank:{},funTicks:{},recSt:{},tracks:[],realDict:{},realRate:1};
+let S={gu:{},hours:{},xp:0,streak:{last:null,n:0},wrong:{},vbox:{},myWords:[],focusTotal:0,focusBank:0,essays:[],mocks:[],read:{},rate:0.85,draft:"",hpd:2,bookPos:{},chDone:{},spkR:{},commOk:0,best:{},dict:{},test:{},gate:{},gself:{},decOk:{},fun:[],funBank:{},funTicks:{},recSt:{},tracks:[],realDict:{},realRate:1};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
 ["best","dict","test","gate","gself","decOk","funBank","funTicks","recSt","realDict","bookPos","chDone","spkR"].forEach(k=>{if(!S[k])S[k]={};});if(!S.fun)S.fun=[];if(!S.tracks)S.tracks=[];S.tracks.forEach(t=>delete t._blob);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -1198,7 +1092,7 @@ const hoursDone=()=>Object.keys(S.hours).length;
    ========================================================= */
 const TABS=[["home","🏯 Động phủ"],["plan","🗺️ Lộ trình tu luyện"],["read","📖 Reading"],["listen","🎧 Listening"],["speak","🗣️ Speaking"],["write","✍️ Writing"],["vocab","📚 Vocabulary"],["grammar","🧩 Grammar"],["comm","💬 Giao tiếp"],["mock","📝 Mock Test"],["wrong","👹 Tâm ma"]];
 function go(id){stopSpeak();document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
-  if(id==="wrong")renderWrongHead(); if(id==="read"&&rdView==="lib")renderBookList(); if(id==="home")renderHome();if(id==="plan")renderPlan();
+  if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="read"&&rdView==="lib")renderBookList(); if(id==="home")renderHome();if(id==="plan")renderPlan();
   try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
 TABS.forEach(([id,l])=>{const b=h("button",null,l);b.dataset.id=id;b.onclick=()=>go(id);$("#tabs").append(b);});
 
@@ -1225,7 +1119,7 @@ function onResult(q,ok,opt){touch();
   if(opt.review){const w=S.wrong[q.id];if(w){if(ok){w.rights=(w.rights||0)+1;if(w.rights>=2){delete S.wrong[q.id];toast("⚔️ Trảm tâm ma thành công!");hearts(8);addXP(10);}else toast("Đúng 1/2 – lần sau đúng nữa là xóa sổ!");}else{w.rights=0;w.miss++;}save();updateStats();}}
   else if(!ok)addWrong(q);
   if(ok)addXP(5);}
-function renderQuiz(el,qs,opt){opt=opt||{};el.innerHTML="";const st=qs.map(()=>({done:false,val:null}));let nD=0,nO=0;const track=ok=>{nD++;if(ok)nO++;if(nD===qs.length&&opt.set){S.best[opt.set]=Math.max(S.best[opt.set]||0,nO);save();toast(`📊 Kết quả: ${nO}/${qs.length}`,3500);}};
+function renderQuiz(el,qs,opt){opt=opt||{};el.innerHTML="";const st=qs.map(()=>({done:false,val:null}));let nD=0,nO=0;const track=ok=>{nD++;if(ok)nO++;if(nD===qs.length&&opt.set){S.best[opt.set]=Math.max(S.best[opt.set]||0,nO);save();toast(`📊 Kết quả: ${nO}/${qs.length}`,3500);}if(nD===qs.length&&opt.onDone)opt.onDone(nO,qs.length);};
   qs.forEach((q,i)=>{const box=h("div","q");box.innerHTML=`<div class="qt"><b>${i+1}.</b> ${q.q} ${opt.review?`<span class="pill">${SKN[q.skill]||""}${q.ctx?" · "+esc(q.ctx):""}</span>`:""}</div>`;
     if(q.audio&&!opt.mock){const b=h("button","btn soft sm","🔊 Nghe đoạn liên quan");b.onclick=()=>say(q.audio);box.append(b);}
     const fb=h("div","fb");
@@ -1430,7 +1324,7 @@ function gateState(p){const items=GATES[p].map((g,i)=>{if(g.self){const ok=!!S.g
 function curPhase(){for(let p=0;p<PHASES.length;p++)if(!S.gate[p])return p;return -1;}
 function gateBand(){let k=0;while(k<PHASES.length&&S.gate[k])k++;return BANDS[k];}
 function nextHour(){const p=curPhase();if(p<0)return null;let best=null;Object.keys(PHASES[p].skills).forEach(k=>{const n=PHASES[p].skills[k][0];let d=0,first=-1;for(let i=0;i<n;i++){if(S.hours[p+"-"+k+"-"+i])d++;else if(first<0)first=i;}if(first<0)return;const r=d/n;if(!best||r<best.r)best={p,k,i:first,r};});return best||{p,gate:true};}
-function gateGo(x){if(/^g\d$/.test(x)){go("grammar");$("#gLv").value=+x[1]-1;renderGrammarLv();gTest();}else if(/^v\d$/.test(x)){go("vocab");$("#vtLv").value=+x[1]-1;vTest();}else go(x);}
+function gateGo(x){if(/^g\d$/.test(x)){go("grammar");guExam(+x[1]-1);}else if(x==="gm"){go("grammar");$("#guMap").scrollIntoView();}else if(/^v\d$/.test(x)){go("vocab");$("#vtLv").value=+x[1]-1;vTest();}else go(x);}
 function gateHTML(p){const st=gateState(p);const passed=!!S.gate[p];
   let h_=`<div class="gate"><h3 style="margin:0 0 4px">🌩️ Lôi kiếp → ${REALMS[p+1]?REALMS[p+1].n+" Kỳ":"☁️ Phi Thăng"} (band ${PHASES[p].to}) <span class="pill ${st.all?"ok":"gold"}">${st.ok}/${st.items.length}</span></h3><p class="small muted" style="margin:0 0 6px">Vượt hết mới đột phá được cảnh giới sau. Điều kiện có ✅ do app tự chấm, điều kiện “Tự đánh giá” bạn tự tick (thật lòng nhé 😉).</p>`;
   st.items.forEach(x=>{let right="";if(x.self){right=`<input type="checkbox" data-gs="${p}-${x.i}" ${x.ok?"checked":""}>`;}else{right=`<span class="small ${x.ok?"":"muted"}">${typeof x.v==="number"&&x.v%1?x.v.toFixed(1):x.v}${x.g.u||""} / ${x.g.le?"≤ ":""}${x.t}${x.g.u||""}</span>`+(x.g.go&&!x.ok?` <button class="btn soft sm" onclick="gateGo('${x.g.go}')">Làm →</button>`:"");}
@@ -1439,7 +1333,7 @@ function gateHTML(p){const st=gateState(p);const passed=!!S.gate[p];
   else h_+=`<div class="row" style="margin-top:8px"><button class="btn" ${st.all?"":"disabled"} onclick="passGate(${p})">⚡ Độ kiếp!</button><button class="btn ghost sm" onclick="passGate(${p},true)">🎓 Tôi đã thi thật ≥ ${PHASES[p].to}</button></div>`;
   return h_+"</div>";}
 function passGate(p,force){if(force&&!confirm(`Bạn đã có điểm thi IELTS thật (hoặc thi thử có chấm) ≥ ${PHASES[p].to}? Bỏ qua màn này?`))return;if(!force&&!gateState(p).all)return;
-  S.gate[p]=true;save();hearts(40);toast(`⚡⚡ Độ kiếp thành công! Tiến vào ${PHASES[p+1]?PHASES[p+1].name+" tầng 1":"☁️ Phi Thăng"} (band ≥ ${PHASES[p].to}). Task mới đã mở khóa!`,6000);addXP(200);renderPlan();renderHome();initListen();initReadTests();initDecks();initVTest();applyLocks();renderBookList();}
+  S.gate[p]=true;save();hearts(40);toast(`⚡⚡ Độ kiếp thành công! Tiến vào ${PHASES[p+1]?PHASES[p+1].name+" tầng 1":"☁️ Phi Thăng"} (band ≥ ${PHASES[p].to}). Task mới đã mở khóa!`,6000);addXP(200);renderPlan();renderHome();initListen();initReadTests();initDecks();initVTest();applyLocks();renderBookList();guRender();}
 
 /* =========================================================
    HOME
@@ -1486,14 +1380,6 @@ function runTest(el,qs,key,title,pass){el.innerHTML=`<div class="card"><h2>🏁 
 /* =========================================================
    GRAMMAR theo level
    ========================================================= */
-function initGrammar(){const s=$("#gLv");GRAMMAR_LV.forEach((g,i)=>{const o=h("option",null,g.name);o.value=i;s.append(o);});const p=curPhase();s.value=p<0?4:p;renderGrammarLv();}
-function gLvQs(lv){return GRAMMAR_LV[lv].qs.map((g,i)=>({id:"g"+(lv+1)+"-"+i,skill:"grammar",ctx:"Ngữ pháp Lv"+(lv+1),q:g.q,opts:g.o,a:g.a,ex:g.ex,audio:null}));}
-function renderGrammarLv(){const lv=+$("#gLv").value;const G=GRAMMAR_LV[lv];$("#gBest").textContent=`Test qua màn tốt nhất: ${S.test["g"+(lv+1)]||0}/10`;
-  $("#gLessons").innerHTML=`<h2>📘 Bài học ${esc(G.name)}</h2><p class="small muted" style="margin-top:0">Mỗi bài: đọc quy tắc → nhìn câu ❌ → đọc to câu ✅ 3 lần → tự viết 2 câu của riêng bạn → dán vào tab Viết bấm 🔍 Soi lỗi.</p>`+G.lessons.map((l,i)=>`<details ${i===0?"open":""}><summary>${i+1}. ${l[0]}</summary><p style="margin:6px 0">${l[1]}</p><div class="small" style="color:var(--bad)">❌ ${esc(l[2])}</div><div class="small" style="color:var(--ok)">✅ ${esc(l[3])}</div></details>`).join("");
-  $("#gQ").innerHTML="";}
-function gPractice(){const lv=+$("#gLv").value;$("#gQ").innerHTML=`<div class="card"><h2>✏️ Luyện tập Lv${lv+1}</h2><div></div></div>`;renderQuiz($("#gQ .card > div"),shuffle(gLvQs(lv)),{set:"gp"+(lv+1)});}
-function gTest(){const lv=+$("#gLv").value;runTest($("#gQ"),shuffle(gLvQs(lv)).slice(0,10),"g"+(lv+1),"Test qua màn Ngữ pháp Lv"+(lv+1),lv===4?9:8);setTimeout(()=>$("#gBest").textContent=`Test qua màn tốt nhất: ${S.test["g"+(lv+1)]||0}/10`,0);}
-
 /* =========================================================
    VOCAB test qua màn
    ========================================================= */
@@ -1958,7 +1844,7 @@ function setupPrompts(){PROMPTS.unshift(
   PROMPTS.push(["Full Writing Test · Task 1 + Task 2 (Hóa Thần)","TASK 1 (20 minutes, 150+ words): The table below shows the average number of hours per week spent watching dramas by four age groups in 2010 and 2020.\nAge group | 2010 | 2020\n15–24 | 6 | 12\n25–34 | 5 | 9\n35–49 | 4 | 5\n50+ | 7 | 6\n\nTASK 2 (40 minutes, 250+ words): Some people think that the government should spend more money on public libraries, while others believe this money should be spent on the internet. Discuss both views and give your opinion.",60,400]);
   PROMPTS.forEach(p=>{const l=p[0];WRITE_REALM.push(/Luyện Khí/.test(l)?0:/Trúc Cơ|Task 1 · Table/.test(l)?1:/Discuss both|Opinion/.test(l)?2:/Hóa Thần/.test(l)?4:3);});}
 function lockSelect(sel,realmOf){[...sel.options].forEach((o,i)=>{const rr=realmOf(i);o.disabled=rr>realm();if(rr>realm()&&!o.textContent.includes("🔒"))o.textContent+=lockTag(rr);});const f=[...sel.options].find(o=>!o.disabled);if(sel.selectedOptions[0]&&sel.selectedOptions[0].disabled&&f)sel.value=f.value;}
-function applyLocks(){lockSelect($("#wSel"),i=>WRITE_REALM[i]||0);lockSelect($("#gLv"),i=>i);lockSelect($("#mSel"),i=>[1,2,3][i]);
+function applyLocks(){lockSelect($("#wSel"),i=>WRITE_REALM[i]||0);lockSelect($("#mSel"),i=>[1,2,3][i]);
   const r=realm();[...$("#drillSet").options].forEach(o=>{const rr=o.value==="p3"?2:0;o.disabled=rr>r;});
   $("#cueLock").innerHTML=r<1?`<p class="msg small" style="font-style:normal">🔒 Part 2 mở ở <b>Trúc Cơ Kỳ</b>. Hiện tại luyện Part 1 cho vững đạo cơ đã!</p>`:"";$("#cueBox").style.display=r<1?"none":"block";
   $("#fullLock").innerHTML=r<3?`<p class="msg small" style="font-style:normal">🔒 Full Speaking Test mở ở <b>Nguyên Anh Kỳ</b>.</p>`:"";$("#fullBox").style.display=r<3?"none":"block";
@@ -1989,11 +1875,964 @@ function commShow(auto){const x=cmItem;$("#cmBar")&&($("#cmBar").innerHTML="");c
   if(listen){if(auto===false)addWrong(item);else if(auto===true){S.commOk=(S.commOk||0)+1;addXP(2);renderCommHead();}$("#cmNx").onclick=()=>commNext();}else{$("#cmOk").onclick=()=>fin(true);$("#cmNo").onclick=()=>fin(false);}}
 
 /* =========================================================
+   🧩 GRAMMAR CURRICULUM (35 bài, 5 cảnh giới, khung CEFR)
+   Bài tập: m = trắc nghiệm | g = điền dạng đúng (gõ) | e = tìm lỗi sai A/B/C/D
+            t = viết lại câu (gõ) | o = sắp xếp câu (gõ)
+   Đáp án nhiều cách viết ngăn bằng ~
+   ========================================================= */
+const GU=[
+/* ===================== 🌱 LUYỆN KHÍ (A1–A2) ===================== */
+{id:"lk1",r:0,cefr:"A1–A2",t:"Động từ TO BE & câu cơ bản",th:`# 📐 Công thức
+| Khẳng định | Phủ định | Câu hỏi |
+| I am / He is / They are + tính từ/danh từ | I am not / He isn't / They aren't | Am I…? / Is he…? / Are they…? |
+| There is + N số ít/không đếm được | There isn't… | Is there…? |
+| There are + N số nhiều | There aren't… | Are there…? |
+# 🎯 Quy tắc vàng
+- Câu tiếng Anh LUÔN có động từ. Trước **tính từ, danh từ, nơi chốn** mà không có động từ khác → phải có **to be**.
+- “Có” (tồn tại) = **There is / There are**, không dịch là “have”.
+- Đã có động từ thường (like, agree, want…) thì **không** thêm am/is/are.
+# ⚠️ Lỗi người Việt hay mắc
+✗ She very beautiful.
+✓ She **is** very beautiful.
+✗ I am agree with you.
+✓ I agree with you.
+✗ In my city have many parks.
+✓ **There are** many parks in my city.
+# ✍️ Dùng trong IELTS
+- Speaking Part 1: “My hometown **is** quite small, but **there are** lots of cafés.”`,ex:[
+"m|My hometown ___ very peaceful.|is;are;be;(không cần)|0|Chủ ngữ số ít + tính từ → is.",
+"m|___ many tourists in Hoi An every summer.|There is;There are;It has;Have|1|“Có” + danh từ số nhiều → There are.",
+"m|Câu nào đúng?|I am agree with your idea.;I agree with your idea.;I agreeing with your idea.;I am agreed your idea.|1|agree là động từ thường, không đi với am.",
+"g|My parents ___ (be) teachers.|are|My parents = they → are.",
+"g|There ___ (be) a big supermarket near my house.|is|a supermarket: số ít → There is.",
+"g|___ (be) your sister a student? (viết hoa chữ đầu)|Is|Câu hỏi: đảo to be lên trước chủ ngữ.",
+"e|[My best friend]A [very kind]B [and]C [funny.]D|B|is very kind|Thiếu to be trước tính từ: My best friend is very kind.",
+"e|[In my village]A [have]B [a beautiful]C [lake.]D|B|there is|“Có” = there is: In my village, there is a beautiful lake.",
+"t|Viết lại thành câu phủ định: The film is boring.|The film is not boring.~The film isn't boring.|is → is not / isn't.",
+"o|are / there / students / thirty / in my class|There are thirty students in my class.|There are + số lượng + N số nhiều."]},
+{id:"lk2",r:0,cefr:"A1–A2",t:"Present Simple: thói quen & sự thật",gen:"tense",th:`# 📐 Công thức
+| | I / You / We / They | He / She / It / danh từ số ít |
+| Khẳng định | work | work**s** · go**es** · stud**ies** |
+| Phủ định | don't work | **doesn't work** (V nguyên mẫu!) |
+| Câu hỏi | Do you work? | **Does** she work? |
+# 🎯 Cách dùng
+- Thói quen, việc lặp lại: I read novels every night.
+- Sự thật, điều luôn đúng: Water boils at 100°C.
+- Lịch trình cố định: The train leaves at 8.
+# 🔎 Dấu hiệu
+- always, usually, often, sometimes, rarely, never, every day/week, on Mondays, once a week.
+- Trạng từ tần suất đứng **trước động từ thường**, **sau to be**: She **usually** walks. / She **is usually** late.
+# ⚠️ Lỗi hay mắc
+✗ She like dramas.
+✓ She like**s** dramas.
+✗ He doesn't likes coffee.
+✓ He doesn't **like** coffee.
+✗ I go usually to bed late.
+✓ I **usually go** to bed late.
+# ✍️ IELTS
+- Speaking Part 1 hỏi thói quen (“Do you often…?”) → trả lời bằng present simple.`,ex:[
+"m|My sister ___ to work by bus.|go;goes;going;is go|1|Ngôi 3 số ít → goes.",
+"m|___ your brother play any sports?|Do;Does;Is;Are|1|Chủ ngữ ngôi 3 số ít → Does.",
+"m|Vị trí đúng của “usually”: She ___ late for class.|usually is;is usually;is late usually;usually late is|1|Trạng từ tần suất đứng SAU to be.",
+"g|He ___ (watch) dramas every evening.|watches|watch tận cùng -ch → thêm -es.",
+"g|My mother ___ (not / drink) coffee.|doesn't drink~does not drink|Phủ định ngôi 3: doesn't + V nguyên mẫu.",
+"g|Linh ___ (study) English three times a week.|studies|phụ âm + y → -ies.",
+"e|[My father]A [don't]B [work]C [on Sundays.]D|B|doesn't|Ngôi 3 số ít: doesn't.",
+"e|[Does]A [she]B [likes]C [romantic films?]D|C|like|Sau does dùng V nguyên mẫu.",
+"t|Đặt câu hỏi cho: She reads novels every night. (bắt đầu bằng Does)|Does she read novels every night?|Does + S + V nguyên mẫu?",
+"o|always / I / coffee / drink / in the morning|I always drink coffee in the morning.|always đứng trước động từ thường."]},
+{id:"lk3",r:0,cefr:"A2",t:"Present Continuous & động từ trạng thái",gen:"tense",th:`# 📐 Công thức
+| Khẳng định | Phủ định | Câu hỏi |
+| am/is/are + V-ing | am not / isn't / aren't + V-ing | Am/Is/Are + S + V-ing? |
+# 🎯 Cách dùng
+- Đang xảy ra lúc nói: She **is reading** now.
+- Việc tạm thời giai đoạn này: I**'m studying** for IELTS this month.
+- Xu hướng đang thay đổi: More people **are working** from home.
+# 🔎 Dấu hiệu
+- now, right now, at the moment, currently, these days, Look!, Listen!
+# ⚠️ Động từ trạng thái KHÔNG dùng V-ing
+- know, understand, believe, like, love, hate, want, need, prefer, belong, seem, own.
+✗ I am knowing the answer.
+✓ I **know** the answer.
+# ⚠️ Chính tả V-ing
+- write → writ**ing** · sit → sit**ting** · lie → l**ying** · study → study**ing**
+# ✍️ IELTS
+- Writing Task 1 (xu hướng hiện tại), Speaking: “These days I**'m trying** to read more in English.”`,ex:[
+"m|Listen! Someone ___ the piano.|plays;is playing;play;played|1|Listen! → đang xảy ra.",
+"m|I ___ what you mean.|am understanding;understand;understanding;am understand|1|understand là động từ trạng thái.",
+"m|These days, more people ___ online.|shop;are shopping;shopping;is shopping|1|Xu hướng đang diễn ra → are shopping.",
+"g|Be quiet! The baby ___ (sleep).|is sleeping|Đang xảy ra → is + V-ing.",
+"g|We ___ (not / watch) TV at the moment.|aren't watching~are not watching|Phủ định: aren't + V-ing.",
+"g|She ___ (write) an essay right now.|is writing|write → writing (bỏ e).",
+"e|[I]A [am wanting]B [a new phone]C [right now.]D|B|want|want là động từ trạng thái.",
+"e|[Look!]A [The children]B [swims]C [in the river.]D|C|are swimming|Look! → are swimming.",
+"t|Viết lại dùng “at the moment”: Linh studies in the library. (đang học)|Linh is studying in the library at the moment.~At the moment Linh is studying in the library.|Hiện tại tiếp diễn: is + V-ing.",
+"o|currently / my brother / for a new job / is / looking|My brother is currently looking for a new job.|currently đứng sau to be."]},
+{id:"lk4",r:0,cefr:"A2",t:"Past Simple (có quy tắc & bất quy tắc)",gen:"irreg",th:`# 📐 Công thức
+| Khẳng định | Phủ định | Câu hỏi |
+| V-ed / V2 (cột 2) | didn't + V nguyên mẫu | Did + S + V nguyên mẫu? |
+| To be: was (I/he/she/it) · were (you/we/they) | wasn't / weren't | Was/Were…? |
+# 🎯 Cách dùng
+- Việc đã xảy ra và KẾT THÚC ở thời điểm xác định trong quá khứ.
+# 🔎 Dấu hiệu
+- yesterday, last night/week/year, ago, in 2020, when I was a child.
+# ⚠️ Chính tả -ed
+- like → lik**ed** · stop → stop**ped** · study → stud**ied** · play → play**ed**
+- Bất quy tắc phải học thuộc: go → went · buy → bought · see → saw · take → took (xem 🎰 Luyện vô hạn: Động từ bất quy tắc).
+# ⚠️ Lỗi hay mắc
+✗ Yesterday I go to the cinema.
+✓ Yesterday I **went** to the cinema.
+✗ Did you went out last night?
+✓ Did you **go** out last night?
+# ✍️ IELTS
+- Speaking Part 2 kể chuyện quá khứ: “I **visited** Da Lat two years ago and **fell** in love with the weather.”`,ex:[
+"m|We ___ a great drama last weekend.|watch;watched;have watched;watching|1|last weekend → quá khứ đơn.",
+"m|Did you ___ my message yesterday?|got;get;getting;gets|1|Sau Did → V nguyên mẫu.",
+"m|Quá khứ của “buy” là:|buyed;bought;brought;buied|1|buy → bought (brought là của bring).",
+"g|I ___ (meet) my best friend in 2015.|met|meet → met.",
+"g|She ___ (not / go) to work yesterday.|didn't go~did not go|Phủ định: didn't + V nguyên mẫu.",
+"g|They ___ (be) very tired after the trip.|were|They → were.",
+"g|He ___ (stop) the car and got out.|stopped|stop → stopped (gấp đôi phụ âm).",
+"e|[Two years ago,]A [I]B [move]C [to Hanoi.]D|C|moved|ago → quá khứ đơn: moved.",
+"e|[She]A [didn't]B [came]C [to the party.]D|C|come|Sau didn't → V nguyên mẫu.",
+"t|Đặt câu hỏi: They visited Hue last summer. (bắt đầu bằng Did)|Did they visit Hue last summer?|Did + S + V nguyên mẫu?"]},
+{id:"lk5",r:0,cefr:"A2",t:"Danh từ & mạo từ a / an / the",gen:"aan",th:`# 📐 Danh từ
+| Đếm được | Không đếm được |
+| a book, two books, many friends | information, advice, money, news, homework, furniture, luggage, knowledge |
+| số nhiều thêm -s/-es | KHÔNG thêm -s, KHÔNG đi với a/an |
+# 📐 Mạo từ
+- **a / an**: danh từ đếm được số ít, nhắc lần đầu, chưa xác định. **an** trước ÂM nguyên âm: an hour, an MBA; nhưng a university, a one-way ticket.
+- **the**: đã xác định / người nghe biết là cái nào / duy nhất: the sun, the city centre, the book I bought.
+- **Không mạo từ**: nói chung chung với danh từ số nhiều/không đếm được: **Books** are expensive. **Money** isn't everything.
+# ⚠️ Lỗi hay mắc
+✗ She is student.
+✓ She is **a** student.
+✗ He gave me many informations.
+✓ He gave me **a lot of information**.
+✗ The money is important for everyone.
+✓ **Money** is important for everyone.
+# ✍️ IELTS
+- Writing Task 2: danh từ nói chung → không dùng the: “**Technology** has changed **education**.”`,ex:[
+"m|She works as ___ engineer.|a;an;the;(không dùng)|1|engineer bắt đầu bằng âm nguyên âm.",
+"m|I need some ___ about the course.|informations;information;an information;the informations|1|information không đếm được.",
+"m|___ is the most important thing in life, I think.|The love;Love;A love;Loves|1|Nói chung chung, không đếm được → không mạo từ.",
+"m|He is ___ honest man.|a;an;the;(không dùng)|1|h câm → an.",
+"g|I bought ___ (a/an/the) umbrella yesterday.|an|umbrella: âm nguyên âm.",
+"g|Can you close ___ (a/an/the) door, please?|the|Cửa đã xác định (người nghe biết).",
+"g|My teacher gave me some useful ___ (advice).|advice|advice không đếm được.",
+"e|[My sister]A [is]B [doctor]C [in a big hospital.]D|C|a doctor|Nghề nghiệp số ít cần a/an.",
+"e|[There are]A [a lot of]B [furnitures]C [in the room.]D|C|furniture|furniture không đếm được.",
+"t|Sửa lỗi cả câu: The children need the love and the care.|Children need love and care.|Nói chung chung → bỏ the."]},
+{id:"lk6",r:0,cefr:"A2",t:"Lượng từ: some/any, much/many, a lot of, a few/a little",gen:"count",th:`# 📐 Bảng lượng từ
+| Dùng với | Đếm được (số nhiều) | Không đếm được |
+| nhiều | many, a lot of | much, a lot of |
+| một ít (tích cực) | a few | a little |
+| rất ít (tiêu cực) | few | little |
+| câu khẳng định | some | some |
+| phủ định / câu hỏi | any | any |
+# 🎯 Ghi nhớ
+- much/many thường dùng trong phủ định & câu hỏi; khẳng định nên dùng **a lot of**.
+- **Some** trong câu hỏi mời/nhờ: Would you like **some** tea?
+# ⚠️ Lỗi hay mắc
+✗ I don't have many money.
+✓ I don't have **much** money.
+✗ There are a little people here.
+✓ There are **a few** people here.
+# ✍️ IELTS
+- Task 1: “**A large number of** students…” (đếm được) / “**A large amount of** money…” (không đếm được).`,ex:[
+"m|How ___ time do you spend on your phone?|many;much;few;a few|1|time (thời gian) không đếm được.",
+"m|There aren't ___ eggs in the fridge.|some;any;much;a little|1|Phủ định → any.",
+"m|I have ___ close friends, so I'm never lonely.|few;a few;little;a little|1|a few = một vài (tích cực), friends đếm được.",
+"m|A large ___ of money was spent on the project.|number;amount;many;few|1|money không đếm được → amount.",
+"g|Would you like ___ (some/any) coffee?|some|Lời mời → some.",
+"g|She has very ___ (little/few) free time, so she rarely reads.|little|time không đếm được, nghĩa tiêu cực → little.",
+"e|[I didn't]A [have]B [many]C [homework yesterday.]D|C|much|homework không đếm được → much.",
+"e|[There are]A [a little]B [students]C [in the library.]D|B|a few|students đếm được → a few.",
+"t|Viết lại dùng “a lot of”: She has many novels.|She has a lot of novels.|Khẳng định → a lot of tự nhiên hơn.",
+"m|Is there ___ milk left?|any;many;a few;few|0|Câu hỏi + không đếm được → any."]},
+{id:"lk7",r:0,cefr:"A2",t:"Tính từ, trạng từ & so sánh",gen:"comp",th:`# 📐 Tính từ vs trạng từ
+- Tính từ bổ nghĩa cho **danh từ** (đứng TRƯỚC danh từ) hoặc sau to be: a **quiet** girl / She is **quiet**.
+- Trạng từ bổ nghĩa cho **động từ**: She speaks **quietly**. (adj + ly; good → **well**, fast → fast, hard → hard)
+# 📐 So sánh
+| Loại | So sánh hơn | So sánh nhất |
+| Ngắn (1 âm tiết, -y) | tall**er** than · happi**er** than | the tall**est** · the happi**est** |
+| Dài | **more** expensive than | **the most** expensive |
+| Bất quy tắc | good → better · bad → worse · far → further | the best · the worst · the furthest |
+- So sánh bằng: **as** + adj + **as**: She is as tall as me.
+# ⚠️ Lỗi hay mắc
+✗ a man rich · ✓ a **rich man**
+✗ more better · ✓ **better**
+✗ She sings very good. · ✓ She sings very **well**.
+# ✍️ IELTS
+- Task 1: “Coffee was **more popular than** tea.” / “Japan had **the highest** figure.”`,ex:[
+"m|This novel is ___ than the film.|good;better;more better;best|1|good → better.",
+"m|She is ___ student in my class.|the most clever;the cleverest;cleverer;more clever|1|clever (ngắn) → the cleverest.",
+"m|He drives very ___.|careful;carefully;care;more careful|1|Bổ nghĩa động từ drives → trạng từ.",
+"g|Hanoi is ___ (crowded) than my hometown.|more crowded|crowded: tính từ dài → more crowded.",
+"g|This is the ___ (bad) film I have ever seen.|worst|bad → worst.",
+"g|My English is not as ___ (good) as my sister's.|good|as + adj nguyên mẫu + as.",
+"e|[She has]A [a dress]B [very beautiful]C [for the party.]D|C|a very beautiful dress|Tính từ đứng trước danh từ.",
+"e|[Today is]A [more hotter]B [than]C [yesterday.]D|B|hotter|Không dùng more + -er.",
+"t|Viết lại dùng so sánh: My sister is taller than me. (bắt đầu: I am not…)|I am not as tall as my sister.~I'm not as tall as my sister.~I am not so tall as my sister.|not as + adj + as.",
+"o|the / I / city / have ever visited / is / most beautiful / Da Lat|Da Lat is the most beautiful city I have ever visited.|the most + adj dài."]},
+{id:"lk8",r:0,cefr:"A2",t:"Tương lai & giới từ thời gian (in/on/at)",th:`# 📐 Tương lai
+| Hình thức | Dùng khi | Ví dụ |
+| will + V | quyết định ngay lúc nói, dự đoán, hứa | I**'ll** help you. It **will** rain tomorrow. |
+| be going to + V | kế hoạch đã định, dự đoán có dấu hiệu | I**'m going to** take IELTS in May. Look at the clouds! It**'s going to** rain. |
+| Present continuous | lịch hẹn đã sắp xếp | I**'m meeting** Lan tonight. |
+# 📐 Giới từ thời gian
+| at | on | in |
+| giờ: at 7 o'clock, at noon, at night, at the weekend (UK) | ngày/thứ: on Monday, on 2 May, on my birthday | tháng/năm/mùa/buổi: in May, in 2025, in summer, in the morning |
+# ⚠️ Lỗi hay mắc
+✗ I will to call you. · ✓ I **will call** you.
+✗ in Monday · ✓ **on** Monday
+✗ If it will rain, I stay home. · ✓ If it **rains**, I **will** stay home.
+# ✍️ IELTS
+- Part 1: “What are your plans for the weekend?” → “I**'m going to** visit my grandparents.”`,ex:[
+"m|I've decided. I ___ study abroad next year.|will;am going to;going to;am go to|1|Kế hoạch đã quyết định → be going to.",
+"m|The phone is ringing. – OK, I ___ it.|answer;'ll answer;am going to answer;answered|1|Quyết định ngay lúc nói → will.",
+"m|My birthday is ___ 15 June.|in;on;at;by|1|Ngày cụ thể → on.",
+"m|I usually feel sleepy ___ the afternoon.|on;in;at;by|1|in the morning/afternoon/evening.",
+"g|The class starts ___ (in/on/at) 8 o'clock.|at|Giờ → at.",
+"g|I think it ___ (rain) tomorrow. (dùng will)|will rain|Dự đoán → will + V.",
+"g|We ___ (meet) the teacher at 3 pm tomorrow. (lịch hẹn – hiện tại tiếp diễn)|are meeting~'re meeting|Lịch hẹn → present continuous.",
+"e|[I]A [will to visit]B [my grandmother]C [next week.]D|B|will visit|will + V nguyên mẫu (không to).",
+"e|[My sister]A [was born]B [on]C [1999.]D|C|in|Năm → in.",
+"t|Viết lại dùng “be going to”: My plan is to buy a new laptop.|I am going to buy a new laptop.~I'm going to buy a new laptop.|Kế hoạch → be going to."]},
+
+/* ===================== 🪨 TRÚC CƠ (B1) ===================== */
+{id:"tc1",r:1,cefr:"B1",t:"Present Perfect vs Past Simple",gen:"tense",th:`# 📐 Công thức
+| Khẳng định | Phủ định | Câu hỏi |
+| have/has + V3 | haven't/hasn't + V3 | Have/Has + S + V3? |
+# 🎯 Cách dùng
+- Trải nghiệm (không nói khi nào): I**'ve been** to Seoul twice.
+- Bắt đầu trong quá khứ, còn tiếp tục: She **has lived** here **since 2020 / for 5 years**.
+- Vừa xảy ra, kết quả ở hiện tại: I**'ve lost** my keys (bây giờ không có).
+# ⚖️ So với Past Simple
+| Present Perfect | Past Simple |
+| không có thời gian xác định / tới hiện tại | thời điểm xác định đã kết thúc |
+| I have seen that film. | I saw that film **last week**. |
+# 🔎 Dấu hiệu
+- since + mốc · for + khoảng · ever · never · already · yet · just · so far · recently · up to now
+# ⚠️ Lỗi hay mắc
+✗ I have seen him yesterday. · ✓ I **saw** him yesterday.
+✗ I live here since 2020. · ✓ I **have lived** here since 2020.
+# ✍️ IELTS
+- Writing: “The number of cars **has increased** dramatically **in recent years**.”`,ex:[
+"m|She ___ in this company since 2019.|works;has worked;worked;is working|1|since → hiện tại hoàn thành.",
+"m|I ___ that drama last month.|have watched;watched;watch;have been watching|1|last month (thời điểm xác định) → quá khứ đơn.",
+"m|Have you ___ been to Japan?|ever;yet;since;already ever|0|Hỏi trải nghiệm → ever.",
+"m|Social media use ___ dramatically in recent years.|increased;has increased;increases;is increased|1|in recent years → hiện tại hoàn thành.",
+"g|I ___ (know) her for ten years.|have known~'ve known|for + khoảng → have known.",
+"g|He ___ (not / finish) his homework yet.|hasn't finished~has not finished|yet + phủ định.",
+"g|We ___ (go) to Da Nang in 2022.|went|in 2022 → quá khứ đơn.",
+"e|[I have]A [met]B [my favourite actor]C [two years ago.]D|A|met (bỏ have)|ago → quá khứ đơn: I met…",
+"e|[She lives]A [in Hanoi]B [since]C [she was ten.]D|A|has lived|since → has lived.",
+"t|Viết lại dùng “for”: I started learning English three years ago.|I have learned English for three years.~I have been learning English for three years.~I've learned English for three years.~I've been learning English for three years.~I have learnt English for three years.|started … ago → have learned … for.",
+"t|Viết lại dùng “since”: I last saw her in 2020. (bắt đầu: I haven't…)|I haven't seen her since 2020.~I have not seen her since 2020.|last … in → haven't … since."]},
+{id:"tc2",r:1,cefr:"B1",t:"Thì kể chuyện: Past Continuous & Past Perfect",th:`# 📐 Công thức
+| Thì | Công thức | Dùng khi |
+| Past continuous | was/were + V-ing | hành động đang diễn ra (bối cảnh) thì việc khác xen vào |
+| Past simple | V-ed/V2 | hành động chính, nối tiếp nhau |
+| Past perfect | had + V3 | việc xảy ra TRƯỚC một việc khác trong quá khứ |
+# 🎯 Ví dụ mạch truyện
+- It **was raining** when I **left** the office. (bối cảnh + sự việc)
+- **While** I **was waiting** for the bus, he **appeared** with an umbrella.
+- When I arrived, the film **had already started**. (bắt đầu trước khi tôi đến)
+# 🔎 Dấu hiệu
+- when, while, as (continuous) · before, after, by the time, already (past perfect)
+# ⚠️ Lỗi hay mắc
+✗ When I arrived, the party ended. (ý: đã kết thúc trước) · ✓ When I arrived, the party **had ended**.
+✗ While I watched TV, the phone rang. (chấp nhận được nhưng kém tự nhiên) · ✓ While I **was watching** TV, the phone rang.
+# ✍️ IELTS
+- Speaking Part 2 (kể chuyện): dùng đủ 3 thì → điểm Grammatical Range tăng rõ.`,ex:[
+"m|I ___ dinner when my friend called.|had;was having;have;am having|1|Đang ăn (bối cảnh) thì cuộc gọi xen vào.",
+"m|By the time we got to the cinema, the film ___.|started;had started;has started;was starting|1|Bắt đầu trước khi tới → had started.",
+"m|While she ___, she heard a strange noise.|slept;was sleeping;had slept;sleeps|1|While + quá khứ tiếp diễn.",
+"g|It ___ (rain) heavily when I left the office.|was raining|Bối cảnh → was raining.",
+"g|She was sad because she ___ (lose) her phone.|had lost|Mất trước khi buồn → had lost.",
+"g|They ___ (walk) home when it started to snow.|were walking|Đang đi thì tuyết rơi.",
+"e|[When I]A [arrived]B [at the station,]C [the train already left.]D|D|had already left|Việc xảy ra trước → past perfect.",
+"e|[While]A [I cooked]B [dinner,]C [the lights went out.]D|B|was cooking|While + đang diễn ra.",
+"t|Nối 2 câu bằng “when”: I was walking in the park. I saw Ethan.|I was walking in the park when I saw Ethan.~When I was walking in the park, I saw Ethan.~When I was walking in the park I saw Ethan.|Bối cảnh (continuous) + sự việc (simple).",
+"o|had / before / never / I / him / met / the party|I had never met him before the party.|had + never + V3."]},
+{id:"tc3",r:1,cefr:"B1",t:"Động từ khuyết thiếu (Modal verbs)",th:`# 📐 Công thức
+- Modal + **V nguyên mẫu** (không to, không -s): She **can swim**. You **should go**.
+| Modal | Nghĩa | Ví dụ |
+| can / could | có thể, khả năng; xin phép | I can cook. Could you help me? |
+| should / ought to | nên | You should sleep earlier. |
+| must | phải (người nói thấy cần) | I must finish this today. |
+| have to | phải (quy định bên ngoài) | Students have to wear uniforms. |
+| mustn't | cấm | You mustn't smoke here. |
+| don't have to | không cần | You don't have to come. |
+| may / might | có thể (khả năng) | It might rain later. |
+# ⚠️ Lỗi hay mắc
+✗ She can speaks English. · ✓ She can **speak** English.
+✗ You should to rest. · ✓ You should **rest**.
+✗ You mustn't pay, it's free. · ✓ You **don't have to** pay, it's free.
+# ✍️ IELTS
+- Task 2 đưa giải pháp: “The government **should** invest…”, “Parents **could** limit…”.`,ex:[
+"m|You ___ wear a seatbelt. It's the law.|must;might;could;don't have to|0|Bắt buộc → must.",
+"m|You ___ bring food. Lunch is provided.|mustn't;don't have to;can't;shouldn't|1|Không cần → don't have to.",
+"m|Take an umbrella. It ___ rain later.|might;must;should to;has to|0|Khả năng → might.",
+"m|The government ___ invest more in public transport.|should;should to;shoulds;must to|0|should + V nguyên mẫu.",
+"g|She ___ (can / speak) three languages.|can speak|can + V nguyên mẫu.",
+"g|You ___ (should / not / use) your phone while driving.|shouldn't use~should not use|shouldn't + V.",
+"e|[My brother]A [can]B [plays]C [the guitar very well.]D|C|play|Sau can → V nguyên mẫu.",
+"e|[Children]A [should to]B [spend]C [more time outdoors.]D|B|should|should không đi với to.",
+"t|Viết lại dùng “have to”: It is necessary for students to wear uniforms.|Students have to wear uniforms.|have to = phải (quy định).",
+"t|Viết lại dùng “mustn't”: Smoking is not allowed here. (bắt đầu: You…)|You mustn't smoke here.~You must not smoke here.|Cấm → mustn't."]},
+{id:"tc4",r:1,cefr:"B1",t:"Câu bị động (Passive Voice)",th:`# 📐 Công thức: be (chia theo thì) + V3
+| Thì | Chủ động | Bị động |
+| Hiện tại đơn | They make phones here. | Phones **are made** here. |
+| Quá khứ đơn | Someone stole my bike. | My bike **was stolen**. |
+| Hiện tại hoàn thành | They have built a bridge. | A bridge **has been built**. |
+| Tương lai | They will open it. | It **will be opened**. |
+| Modal | We must protect forests. | Forests **must be protected**. |
+| Tiếp diễn | They are repairing the road. | The road **is being repaired**. |
+# 🎯 Khi nào dùng
+- Không biết / không quan trọng ai làm; muốn nhấn mạnh hành động/đối tượng.
+- “by + người làm” chỉ thêm khi cần: The novel was written **by** Jane Austen.
+# ⚠️ Lỗi hay mắc
+✗ The photo was post online. · ✓ The photo was **posted** online.
+✗ This problem must solve. · ✓ This problem must **be solved**.
+# ✍️ IELTS
+- Writing Task 1 (Process): “First, the leaves **are picked**. Then they **are dried**…”
+- Task 2: “More money **should be spent** on education.”`,ex:[
+"m|The drama ___ in Da Lat last year.|filmed;was filmed;has filmed;is filming|1|Bị động quá khứ: was + V3.",
+"m|English ___ in many countries.|speaks;is spoken;spoke;is speaking|1|Bị động hiện tại: is + V3.",
+"m|More money should ___ on education.|spend;be spent;spent;spending|1|Modal + be + V3.",
+"m|A new bridge ___ recently.|has built;has been built;was build;built|1|recently → hiện tại hoàn thành bị động.",
+"g|The leaves ___ (pick) by hand. (hiện tại)|are picked|are + V3.",
+"g|My bike ___ (steal) last night.|was stolen|was + V3.",
+"g|The road ___ (repair) at the moment.|is being repaired|Tiếp diễn bị động: is being + V3.",
+"e|[This problem]A [must]B [solve]C [immediately.]D|C|be solved|Modal bị động: must be solved.",
+"e|[The letter]A [was]B [wrote]C [by my grandmother.]D|C|written|V3 của write là written.",
+"t|Chuyển sang bị động: People grow coffee in the Central Highlands.|Coffee is grown in the Central Highlands.|Bỏ “people”, is + V3."]},
+{id:"tc5",r:1,cefr:"B1",t:"Câu điều kiện loại 0, 1, 2",th:`# 📐 Công thức
+| Loại | Mệnh đề If | Mệnh đề chính | Dùng khi |
+| 0 | If + hiện tại đơn | hiện tại đơn | sự thật luôn đúng |
+| 1 | If + hiện tại đơn | will + V | có thể xảy ra ở tương lai |
+| 2 | If + quá khứ đơn (were) | would + V | không có thật / khó xảy ra ở hiện tại |
+# 🎯 Ví dụ
+- If you heat ice, it **melts**. (0)
+- If it **rains** tomorrow, we **will** stay home. (1)
+- If I **were** rich, I **would** travel the world. (2)
+- **Unless** = if…not: Unless you practise, you won't improve.
+# ⚠️ Lỗi hay mắc
+✗ If it will rain, … · ✓ If it **rains**, …
+✗ If I was you, … (văn viết trang trọng) · ✓ If I **were** you, …
+✗ If I had money, I will buy it. · ✓ If I had money, I **would** buy it.
+# ✍️ IELTS
+- Task 2 đưa hệ quả: “If governments **taxed** sugary drinks, people **would** consume less.”`,ex:[
+"m|If you ___ water to 100°C, it boils.|heat;will heat;heated;would heat|0|Loại 0: sự thật.",
+"m|If it ___ tomorrow, we will cancel the trip.|rains;will rain;rained;would rain|0|Loại 1: If + hiện tại.",
+"m|If I ___ you, I would apologise.|am;was;were;will be|2|Loại 2: If I were you.",
+"m|___ you study harder, you won't pass the exam.|If;Unless;When;Because|1|Unless = if not.",
+"g|If I had more free time, I ___ (read) more novels.|would read~'d read|Loại 2 → would + V.",
+"g|If she ___ (miss) the bus, she will be late.|misses|Loại 1 → hiện tại đơn.",
+"g|If people ___ (use) public transport more, there would be less traffic.|used|Loại 2 → quá khứ đơn.",
+"e|[If]A [it will be]B [sunny tomorrow,]C [we will go to the beach.]D|B|is|Mệnh đề If loại 1 không dùng will.",
+"e|[If I]A [won the lottery,]B [I will buy]C [a house for my parents.]D|C|would buy|Loại 2 → would.",
+"t|Viết lại dùng “unless”: If you don't practise, you won't improve.|Unless you practise, you won't improve.~Unless you practise, you will not improve.|Unless = if … not."]},
+{id:"tc6",r:1,cefr:"B1",t:"Mệnh đề quan hệ xác định (who / which / that / where / whose)",th:`# 📐 Đại từ quan hệ
+| Từ | Thay cho | Ví dụ |
+| who | người (chủ ngữ) | The man **who** helped me was kind. |
+| which | vật | The novel **which** I bought is great. |
+| that | người/vật (mệnh đề xác định) | The film **that** we saw was boring. |
+| where | nơi chốn | This is the café **where** we first met. |
+| whose | sở hữu | She is the girl **whose** brother is a CEO. |
+| when | thời gian | I remember the day **when** I passed. |
+# 🎯 Ghi nhớ
+- Khi đại từ quan hệ là TÂN NGỮ, có thể bỏ: The book (**that**) I read was long.
+- KHÔNG lặp lại chủ ngữ/tân ngữ: ✗ The man who **he** helped me.
+# ⚠️ Lỗi hay mắc
+✗ The man which helped me… · ✓ The man **who** helped me…
+✗ This is the city which I was born. · ✓ This is the city **where** I was born.
+# ✍️ IELTS
+- Gộp 2 câu ngắn thành 1 câu phức → tăng Grammatical Range: “People **who** read regularly tend to have a wider vocabulary.”`,ex:[
+"m|The woman ___ lives next door is a nurse.|which;who;where;whose|1|Người → who.",
+"m|This is the restaurant ___ we had our first date.|which;where;who;whose|1|Nơi chốn → where.",
+"m|I have a friend ___ father is a famous actor.|who;whose;which;that|1|Sở hữu → whose.",
+"m|The phone ___ I bought last week is broken.|who;where;which;whose|2|Vật → which.",
+"g|Students ___ (who/which) study abroad often become more independent.|who|Người → who.",
+"g|Da Lat is a city ___ (which/where) many couples go on holiday.|where|Nơi chốn → where.",
+"e|[The novel]A [who]B [I am reading]C [is very romantic.]D|B|which / that|Vật → which/that.",
+"e|[The man]A [who he]B [called me]C [was my teacher.]D|B|who|Không lặp chủ ngữ “he”.",
+"t|Nối bằng mệnh đề quan hệ: I met a girl. She speaks five languages.|I met a girl who speaks five languages.~I met a girl that speaks five languages.|She → who.",
+"t|Nối bằng “whose”: That is the actor. His films are very popular.|That is the actor whose films are very popular.|His → whose."]},
+{id:"tc7",r:1,cefr:"B1",t:"V-ing hay to V (Gerund & Infinitive)",th:`# 📐 Bảng nhớ
+| + V-ing | + to V | + cả hai (khác nghĩa) |
+| enjoy, avoid, finish, mind, suggest, consider, keep, practise, give up, look forward to, be used to | want, decide, plan, hope, agree, refuse, promise, learn, manage, afford, would like | remember / forget / stop / try |
+- Sau **giới từ** luôn là V-ing: interested **in learning**, good **at cooking**, before **leaving**.
+- V-ing làm chủ ngữ: **Reading** novels helps me relax.
+# ⚖️ Cặp đổi nghĩa
+- stop **smoking** (bỏ hút) vs stop **to smoke** (dừng lại để hút)
+- remember **locking** (nhớ đã khóa) vs remember **to lock** (nhớ phải khóa)
+# ⚠️ Lỗi hay mắc
+✗ I enjoy to read. · ✓ I enjoy **reading**.
+✗ I'm looking forward to see you. · ✓ I'm looking forward to **seeing** you.
+✗ I want going out. · ✓ I want **to go** out.
+# ✍️ IELTS
+- Speaking: “I really **enjoy reading** romance novels, and I **hope to visit** England one day.”`,ex:[
+"m|I'm interested in ___ abroad.|study;to study;studying;studied|2|Sau giới từ → V-ing.",
+"m|She decided ___ her job.|quitting;to quit;quit;quitted|1|decide + to V.",
+"m|He suggested ___ to the cinema.|go;to go;going;went|2|suggest + V-ing.",
+"m|___ English every day is the key to success.|Practise;Practising;To practising;Practised|1|V-ing làm chủ ngữ.",
+"g|I'm looking forward to ___ (meet) you.|meeting|look forward to + V-ing.",
+"g|They can't afford ___ (buy) a new car.|to buy|afford + to V.",
+"g|Don't forget ___ (lock) the door when you leave.|to lock|forget to V = quên phải làm.",
+"e|[I really enjoy]A [to watch]B [romantic dramas]C [at night.]D|B|watching|enjoy + V-ing.",
+"e|[She is good]A [at]B [cook]C [Vietnamese food.]D|C|cooking|Sau giới từ at → V-ing.",
+"t|Viết lại dùng “avoid”: I try not to eat junk food.|I try to avoid eating junk food.~I avoid eating junk food.|avoid + V-ing."]},
+{id:"tc8",r:1,cefr:"B1",t:"Liên từ: because, although, despite, so, however",th:`# 📐 Bảng nối câu
+| Ý nghĩa | + mệnh đề (S + V) | + danh từ / V-ing | Nối 2 câu (đầu câu sau) |
+| nguyên nhân | because, since, as | because of, due to | |
+| nhượng bộ | although, even though, though | despite, in spite of | However, … / Nevertheless, … |
+| kết quả | so | | Therefore, … / As a result, … |
+| đối lập | but, whereas, while | | On the other hand, … |
+# ⚠️ Lỗi người Việt kinh điển
+✗ Although it rained, **but** we went out. · ✓ Although it rained, we went out.
+✗ Because it rained, **so** we stayed home. · ✓ Because it rained, we stayed home.
+✗ Despite it rained… · ✓ Despite **the rain** / Despite **raining**… / Although it rained…
+✗ However the food was cheap. · ✓ **However, the food was cheap.** (However đứng đầu câu, có dấu phẩy)
+# ✍️ IELTS
+- Coherence & Cohesion chiếm 25% điểm Writing: đa dạng từ nối đúng cấu trúc.`,ex:[
+"m|___ the heavy rain, they went to the concert.|Although;Despite;Because;However|1|+ danh từ → Despite.",
+"m|She passed the exam ___ she studied very hard.|because;because of;despite;so|0|+ mệnh đề, nguyên nhân → because.",
+"m|The hotel was expensive. ___, the service was excellent.|Although;However;Despite;Because|1|Nối 2 câu → However,",
+"m|___ he was tired, he kept studying.|Despite;Although;Because of;In spite|1|+ mệnh đề, nhượng bộ → Although.",
+"g|The flight was delayed ___ (because/because of) bad weather.|because of|+ danh từ → because of.",
+"g|It was late, ___ (so/because) we took a taxi.|so|Kết quả → so.",
+"e|[Although]A [she was tired,]B [but]C [she finished the essay.]D|C|(bỏ but)|Although không đi với but.",
+"e|[Because]A [the traffic was bad,]B [so]C [I was late.]D|C|(bỏ so)|Because không đi với so.",
+"t|Viết lại dùng “despite”: Although she was ill, she went to work.|Despite being ill, she went to work.~Despite her illness, she went to work.~In spite of being ill, she went to work.|Despite + V-ing / danh từ.",
+"t|Viết lại dùng “Although”: He is rich, but he is not happy.|Although he is rich, he is not happy.~Although he is rich he is not happy.|Bỏ but khi dùng Although."]}
+];
+
+GU.push(
+/* ===================== 🟡 KIM ĐAN (B2) ===================== */
+{id:"kd1",r:2,cefr:"B2",t:"Cấu trúc câu: câu chạy, comma splice, câu thiếu",th:`# 📐 Câu hoàn chỉnh = ít nhất 1 mệnh đề độc lập (S + V)
+| Lỗi | Ví dụ sai | Cách sửa |
+| Comma splice (nối 2 câu bằng dấu phẩy) | Social media is useful, it connects people. | dấu chấm · dấu chấm phẩy · liên từ: …useful **because** it connects people. |
+| Run-on (dính liền không dấu) | I love reading it helps me relax. | I love reading **because** it helps me relax. |
+| Fragment (câu thiếu) | Because it is cheap. | Many people use buses **because** they are cheap. |
+# 🎯 4 cách nối 2 mệnh đề đúng
+- Dấu chấm: …useful. It connects people.
+- Dấu chấm phẩy: …useful; it connects people.
+- Liên từ đẳng lập (FANBOYS: for, and, nor, but, or, yet, so) + dấu phẩy: …useful, **and** it connects people.
+- Liên từ phụ thuộc: **Because** it connects people, social media is useful.
+# ⚠️ However KHÔNG phải liên từ
+✗ It is expensive, however it is useful.
+✓ It is expensive. **However,** it is useful. / It is expensive; **however,** it is useful.
+# ✍️ IELTS
+- Lỗi số 1 khiến Writing kẹt 5.5–6.0. Chấm lại mọi câu dài: có bao nhiêu S+V? nối bằng gì?`,ex:[
+"m|Câu nào ĐÚNG ngữ pháp?|Online learning is flexible, students can study anywhere.;Online learning is flexible because students can study anywhere.;Online learning is flexible students can study anywhere.;Because students can study anywhere.|1|Dùng liên từ phụ thuộc nối 2 mệnh đề.",
+"m|Câu nào là “fragment” (câu thiếu)?|Although many people disagree.;Many people disagree.;Although many people disagree, I support it.;I support it, but many people disagree.|0|Mệnh đề phụ đứng một mình → thiếu mệnh đề chính.",
+"m|Cách nối đúng: Cars are convenient ___ they cause pollution.|, however;; however,;, however,;however|1|Dấu chấm phẩy + however + dấu phẩy.",
+"m|Câu nào ĐÚNG?|Prices rose, so demand fell.;Prices rose, demand fell.;Prices rose demand fell.;Prices rose. So that demand fell.|0|Dấu phẩy + so (FANBOYS).",
+"e|[Many students]A [work part-time,]B [it]C [helps them pay tuition fees.]D|B|part-time, which / part-time because|Comma splice: cần liên từ hoặc dấu chấm.",
+"e|[Tourism creates jobs,]A [however]B [it can damage]C [the environment.]D|A|jobs. However,|However phải đứng đầu câu mới (hoặc sau ;).",
+"t|Sửa comma splice bằng “because”: I enjoy reading, it helps me relax.|I enjoy reading because it helps me relax.|Thay dấu phẩy bằng because.",
+"t|Sửa bằng dấu chấm + However: Smartphones are useful, however they are addictive.|Smartphones are useful. However, they are addictive.|However, đứng đầu câu.",
+"t|Biến fragment thành câu hoàn chỉnh (thêm mệnh đề chính “many people use public transport”): Because it is cheap.|Many people use public transport because it is cheap.~Because it is cheap, many people use public transport.|Cần mệnh đề chính.",
+"m|Dấu câu đúng: ___ it was raining, we stayed at home.|Because;Because,;Because of;So|0|Because + mệnh đề, không có dấu phẩy ngay sau Because."]},
+{id:"kd2",r:2,cefr:"B2",t:"Hòa hợp chủ ngữ – động từ (chủ ngữ phức tạp)",gen:"sva",th:`# 📐 Tìm “danh từ chính” của chủ ngữ
+| Chủ ngữ | Động từ | Ví dụ |
+| The number of + N số nhiều | số ít | The number of students **has** increased. |
+| A number of + N số nhiều | số nhiều | A number of students **have** complained. |
+| One of + N số nhiều | số ít | One of my friends **is** a doctor. |
+| Each / Every / Everyone / Nobody | số ít | Every child **needs** love. |
+| People / police / the rich / the elderly | số nhiều | The elderly **are** often lonely. |
+| V-ing / To V làm chủ ngữ | số ít | Reading novels **is** relaxing. |
+| N + giới từ + N | theo N đầu | The quality of the roads **is** poor. |
+| Neither…nor / Either…or | theo N gần nhất | Neither the teacher nor the students **were** ready. |
+# ⚠️ Lỗi hay mắc
+✗ The number of tourists have increased. · ✓ …**has** increased.
+✗ People is worried. · ✓ People **are** worried.
+✗ The quality of schools are improving. · ✓ The quality of schools **is** improving.
+# ✍️ IELTS
+- Task 1 dùng “the number of / the proportion of / the percentage of” liên tục → luôn chia số ít.`,ex:[
+"m|The number of cars on the roads ___ risen sharply.|have;has;are;were|1|The number of → số ít.",
+"m|A number of students ___ asked for more time.|has;have;is;was|1|A number of → số nhiều.",
+"m|The quality of the hotels in this area ___ excellent.|are;is;were;be|1|Danh từ chính: quality.",
+"m|Neither my parents nor my sister ___ my decision.|support;supports;supporting;are supporting|1|Theo danh từ gần nhất: my sister.",
+"g|One of my best friends ___ (live) in Australia.|lives|One of → số ít.",
+"g|The elderly ___ (be) often lonely in big cities.|are|the + adj = nhóm người → số nhiều.",
+"g|Watching too many dramas ___ (be) bad for your sleep.|is|V-ing làm chủ ngữ → số ít.",
+"e|[The proportion of]A [women in the workforce]B [have]C [grown steadily.]D|C|has|The proportion of → số ít.",
+"e|[Every student]A [in my class]B [have]C [a laptop.]D|C|has|Every → số ít.",
+"m|Each of the participants ___ a questionnaire.|were given;was given;have given;give|1|Each of → số ít."]},
+{id:"kd3",r:2,cefr:"B2",t:"Mệnh đề quan hệ không xác định & rút gọn",th:`# 📐 Không xác định (có dấu phẩy) = thông tin bổ sung
+- Hanoi, **which** is the capital of Vietnam, is famous for street food.
+- My mother, **who** is a teacher, loves reading.
+- KHÔNG dùng **that**, KHÔNG bỏ đại từ quan hệ.
+- **which** thay cho cả mệnh đề trước: Prices rose, **which** surprised everyone.
+# 📐 Rút gọn mệnh đề quan hệ
+| Gốc | Rút gọn |
+| Students **who live** on campus… | Students **living** on campus… (chủ động → V-ing) |
+| The novel **which was written** in 1813… | The novel **written** in 1813… (bị động → V3) |
+| The first person **who arrived**… | The first person **to arrive**… (sau the first/last/only) |
+# ⚠️ Lỗi hay mắc
+✗ Da Lat, that is in the highlands, is cool. · ✓ Da Lat, **which** is in the highlands, is cool.
+✗ The man, who I met him yesterday, … · ✓ The man **(whom/who) I met yesterday** …
+# ✍️ IELTS
+- Task 1: “Coffee consumption rose to 40%, **which** was the highest figure.”`,ex:[
+"m|My hometown, ___ is in the north, is famous for silk.|that;which;where;what|1|Không xác định (có dấu phẩy) → which.",
+"m|The unemployment rate rose to 10%, ___ worried the government.|that;which;what;who|1|which thay cho cả mệnh đề.",
+"m|People ___ in cities often suffer from noise pollution.|live;living;lived;to live|1|Rút gọn chủ động → V-ing.",
+"m|The bridge ___ in 2010 is now unsafe.|building;built;was built;builds|1|Rút gọn bị động → V3.",
+"g|Jane Austen, ___ (who/that) wrote Pride and Prejudice, died in 1817.|who|Không xác định → who.",
+"g|She was the first woman ___ (win) the prize. (to V)|to win|the first + to V.",
+"e|[Ho Chi Minh City,]A [that is]B [the largest city in Vietnam,]C [is very busy.]D|B|which is|Không dùng that sau dấu phẩy.",
+"e|[The book]A [which I bought it]B [last week]C [is excellent.]D|B|which I bought|Không lặp tân ngữ “it”.",
+"t|Rút gọn: Students who study abroad become more independent.|Students studying abroad become more independent.|who study → studying.",
+"t|Nối bằng mệnh đề không xác định: Pride and Prejudice is my favourite novel. It was published in 1813.|Pride and Prejudice, which was published in 1813, is my favourite novel.|Thông tin phụ đặt giữa hai dấu phẩy."]},
+{id:"kd4",r:2,cefr:"B2",t:"Câu điều kiện loại 3, hỗn hợp & wish",th:`# 📐 Công thức
+| Loại | If | Mệnh đề chính | Nghĩa |
+| 3 | If + had + V3 | would have + V3 | trái với quá khứ |
+| Hỗn hợp (QK → HT) | If + had + V3 | would + V | quá khứ khác → hiện tại khác |
+| Hỗn hợp (HT → QK) | If + V2/were | would have + V3 | tính cách hiện tại → kết quả quá khứ |
+# 📐 Wish / If only
+| Ước cho | Công thức | Ví dụ |
+| hiện tại | wish + V2 / were | I wish I **were** taller. |
+| quá khứ | wish + had + V3 | I wish I **had studied** harder. |
+| than phiền tương lai | wish + would + V | I wish you **would** stop talking. |
+# ⚠️ Lỗi hay mắc
+✗ If I studied harder last year, I would pass. · ✓ If I **had studied** harder, I **would have passed**.
+✗ I wish I have more time. · ✓ I wish I **had** more time.
+# ✍️ IELTS
+- Speaking Part 3 “Looking back…”: “If I **had started** earlier, I **would** be fluent now.” → điểm Grammatical Range cao.`,ex:[
+"m|If she had left earlier, she ___ the train.|would catch;would have caught;will catch;caught|1|Loại 3.",
+"m|If I had studied medicine, I ___ a doctor now.|would be;would have been;will be;am|0|Hỗn hợp: quá khứ → hiện tại (now).",
+"m|I wish I ___ more free time.|have;had;will have;having|1|wish (hiện tại) + V2.",
+"m|She wishes she ___ that message.|didn't send;hadn't sent;doesn't send;won't send|1|Hối tiếc quá khứ → had + V3.",
+"g|If they had booked earlier, they ___ (get) better seats.|would have got~would have gotten|Loại 3: would have + V3.",
+"g|If I ___ (know) about the party, I would have come.|had known|If + had + V3.",
+"g|I wish I ___ (be) better at maths.|were~was|wish + were (trang trọng).",
+"e|[If he]A [had taken]B [my advice,]C [he would avoid the problem.]D|D|would have avoided|Loại 3 → would have + V3.",
+"e|[I wish]A [I can]B [speak English]C [fluently.]D|B|could|wish + could.",
+"t|Viết lại dùng câu điều kiện loại 3: I didn't study, so I failed the exam.|If I had studied, I would have passed the exam.~If I had studied, I wouldn't have failed the exam.~If I had studied I would have passed the exam.|Trái với quá khứ.",
+"t|Viết lại dùng “wish”: I regret not learning English earlier.|I wish I had learned English earlier.~I wish I had learnt English earlier.|Hối tiếc quá khứ → wish + had V3."]},
+{id:"kd5",r:2,cefr:"B2",t:"So sánh nâng cao cho Writing Task 1",gen:"comp",th:`# 📐 Bổ nghĩa cho so sánh hơn
+- **much / far / considerably / significantly** + comparative (nhiều hơn hẳn)
+- **slightly / a little / marginally** + comparative (hơi hơn)
+- Coffee was **significantly more popular than** tea.
+# 📐 So sánh bội số
+- **twice / three times as** + adj/many/much + **as**: Men spent **twice as much** time on games **as** women.
+- **half as** + adj + **as**
+# 📐 Cấu trúc khác
+- **the + comparative, the + comparative**: **The more** you read, **the better** your vocabulary becomes.
+- **the second / third highest**: Japan had **the second highest** figure.
+- **compared with / in comparison with** + N; **whereas / while** + mệnh đề để đối chiếu.
+# ⚠️ Lỗi hay mắc
+✗ twice more than · ✓ **twice as many as**
+✗ more higher · ✓ **higher / much higher**
+✗ The more you practise, you become better. · ✓ The more you practise, **the better** you become.
+# ✍️ IELTS
+- Task 1 yêu cầu “make comparisons where relevant” → thiếu so sánh = mất điểm Task Achievement.`,ex:[
+"m|Sales in 2020 were ___ higher than in 2019.|much;many;more;very|0|much + comparative.",
+"m|Women spent ___ time reading as men.|twice as much;twice more;two times more;twice as many|0|twice as much + N không đếm được + as.",
+"m|The ___ you practise, the more confident you become.|much;more;most;many|1|The more…, the more…",
+"m|Brazil had the ___ highest figure, after the USA.|two;second;twice;double|1|the second highest.",
+"g|The price of tickets was ___ (slight) higher in 2021.|slightly|slightly + comparative.",
+"g|The earlier you start, the ___ (good) your results will be.|better|the + comparative.",
+"e|[The number of cars]A [was three times]B [more than]C [the number of bikes.]D|C|as high as / higher than|Bội số: three times as high as.",
+"e|[In 2010,]A [coffee was]B [more higher]C [than tea.]D|C|higher / much higher|Không dùng more + -er.",
+"t|Viết lại dùng “twice as … as”: The UK had 20 million visitors; France had 40 million. (bắt đầu: France had…)|France had twice as many visitors as the UK.|twice as many + N đếm được + as.",
+"t|Viết lại dùng “the … the …”: If you read more, your vocabulary gets wider.|The more you read, the wider your vocabulary gets.~The more you read, the wider your vocabulary becomes.|The + comparative, the + comparative."]},
+{id:"kd6",r:2,cefr:"B2",t:"Mạo từ trong văn học thuật",th:`# 📐 Quy tắc cho Writing
+| Trường hợp | Mạo từ | Ví dụ |
+| Danh từ nói CHUNG (số nhiều/không đếm được) | không | **Technology** affects **children**. |
+| Danh từ số ít đếm được nói chung | a/an hoặc the (đại diện) | **The smartphone** has changed communication. |
+| Đã xác định bằng of/mệnh đề | the | **the** quality **of** education · **the** money **that** we spend |
+| Nhóm người: the + adj | the | **the** elderly, **the** poor, **the** young |
+| Duy nhất / cụ thể trong biểu đồ | the | **the** government, **the** environment, **the** UK, **the** figure for 2010 |
+| Quốc gia, môn học, bữa ăn | không | Vietnam, mathematics, lunch |
+# ⚠️ Lỗi hay mắc
+✗ The technology has changed the society. · ✓ **Technology** has changed **society**.
+✗ Government should invest… · ✓ **The** government should invest…
+✗ in the 2010 · ✓ **in 2010**
+# ✍️ IELTS
+- Lỗi mạo từ lặp đi lặp lại là lý do phổ biến khiến Grammatical Accuracy không lên 7.`,ex:[
+"m|___ has changed the way we communicate.|The technology;Technology;A technology;Technologies has|1|Nói chung chung, không đếm được.",
+"m|___ should invest more in public transport.|Government;The government;A government;Governments is|1|the government (cụ thể, đã biết).",
+"m|___ often feel lonely in big cities.|Elderly;The elderly;An elderly;The elderlies|1|the + adj = nhóm người.",
+"m|The figure rose sharply ___.|in the 2015;in 2015;on 2015;at 2015|1|Năm → in, không mạo từ.",
+"m|___ education is the key to reducing poverty.|The;(không dùng mạo từ);An;A|1|Nói chung chung → không mạo từ.",
+"g|___ (The/–) quality of education in rural areas is low.|The|Xác định bằng “of education”.",
+"e|[The children]A [need]B [the love]C [and support from parents.]D|C|love|Nói chung chung → bỏ the (Children need love and support).",
+"e|[The unemployment]A [is]B [a serious problem]C [in many countries.]D|A|Unemployment|Danh từ không đếm được nói chung.",
+"t|Sửa mạo từ: The pollution is the biggest problem in the Hanoi.|Pollution is the biggest problem in Hanoi.|Bỏ the trước pollution và tên thành phố.",
+"m|___ United Kingdom had the highest figure.|The;A;–;An|0|the UK / the United Kingdom / the USA."]},
+{id:"kd7",r:2,cefr:"B2",t:"Cấu trúc song song & cụm danh từ",th:`# 📐 Song song (parallelism)
+- Các thành phần nối bằng and / or / but / both…and / not only…but also / either…or phải **cùng dạng**.
+| Sai | Đúng |
+| She likes reading, to swim and cooking. | She likes **reading, swimming and cooking**. |
+| The job is interesting and pays well and has flexibility. | The job is **interesting, well-paid and flexible**. |
+| Not only is it cheap but also convenience. | Not only is it **cheap** but also **convenient**. |
+# 📐 Cụm danh từ học thuật
+- Gom nhiều ý vào 1 cụm danh từ: “**the rapid growth of online shopping**”, “**a significant increase in the number of tourists**”.
+- Cấu trúc: (mạo từ) + (adj) + N + of/in + N.
+# ⚠️ Lỗi hay mắc
+✗ an increase of the number · ✓ an increase **in** the number
+✗ the develop of technology · ✓ the **development** of technology
+# ✍️ IELTS
+- Cụm danh từ dài + song song giúp câu chặt chẽ, học thuật → nâng cả Lexical Resource lẫn Grammar.`,ex:[
+"m|Câu nào có cấu trúc song song ĐÚNG?|She enjoys reading, to swim and cooking.;She enjoys reading, swimming and cooking.;She enjoys to read, swimming and cook.;She enjoys read, swim and cooking.|1|Cùng dạng V-ing.",
+"m|There was a sharp increase ___ the number of visitors.|of;in;on;at|1|an increase in.",
+"m|Living in the city is exciting but ___.|stress;stressful;stressing;to stress|1|exciting (adj) but stressful (adj).",
+"m|The ___ of technology has changed education.|develop;development;developing;developed|1|the + N + of.",
+"g|Exercise improves both physical and ___ (mind) health.|mental|both physical and mental (adj – adj).",
+"g|There has been a significant decrease ___ (in/of) crime.|in|a decrease in.",
+"e|[The course]A [is cheap,]B [flexible and]C [it has convenience.]D|D|convenient|Song song: cheap, flexible and convenient.",
+"e|[Parents should]A [read to children,]B [limit screen time and]C [encouraging exercise.]D|D|encourage exercise|Song song: read, limit, encourage.",
+"t|Gom thành cụm danh từ: Online shopping has grown rapidly. (bắt đầu: The rapid…)|The rapid growth of online shopping|“grown rapidly” → the rapid growth of.",
+"o|not only / is / but also / convenient / public transport / cheap|Public transport is not only cheap but also convenient.|Not only + adj + but also + adj."]},
+{id:"kd8",r:2,cefr:"B2",t:"Câu tường thuật & động từ tường thuật",th:`# 📐 Lùi thì khi tường thuật (động từ dẫn ở quá khứ)
+| Trực tiếp | Gián tiếp |
+| am/is → | was |
+| present simple → | past simple |
+| present perfect / past simple → | past perfect |
+| will / can → | would / could |
+| today, tomorrow, here → | that day, the next day, there |
+# 📐 Câu hỏi gián tiếp: KHÔNG đảo ngữ
+- “Where do you live?” → She asked me **where I lived**.
+- “Are you tired?” → He asked **if/whether I was** tired.
+# 📐 Động từ tường thuật hay dùng trong Writing
+- claim, argue, suggest, believe, point out, warn, admit, deny, recommend
+- Critics **argue that** … · Some people **claim that** … · Experts **recommend** + V-ing / that…
+# ⚠️ Lỗi hay mắc
+✗ She asked me where do I live. · ✓ She asked me where **I lived**.
+✗ He said me that… · ✓ He **told me** that… / He **said** that…
+# ✍️ IELTS
+- Task 2: trình bày quan điểm người khác: “Opponents **argue that** tourism damages local culture.”`,ex:[
+"m|She said that she ___ tired.|is;was;has been;will be|1|said → lùi thì: was.",
+"m|He asked me where I ___.|do live;lived;did live;am living|1|Câu hỏi gián tiếp không đảo, lùi thì.",
+"m|Ethan ___ me that he loved me.|said;told;spoke;talked|1|tell + người + that.",
+"m|Some experts ___ that social media harms teenagers.|argue;tell;speak;say to|0|argue that…",
+"g|“I will call you.” → He promised that he ___ (call) me.|would call|will → would.",
+"g|“Do you like dramas?” → She asked me ___ I liked dramas. (if/what)|if~whether|Câu hỏi Yes/No → if/whether.",
+"e|[She asked me]A [what time]B [does the film]C [start.]D|C|the film started|Câu hỏi gián tiếp không đảo.",
+"e|[My teacher]A [said me]B [that I had]C [improved a lot.]D|B|told me / said|say không có tân ngữ người.",
+"t|Chuyển sang gián tiếp: “I am studying for IELTS,” Linh said.|Linh said that she was studying for IELTS.~Linh said she was studying for IELTS.|am studying → was studying.",
+"t|Chuyển sang gián tiếp: “Where is the station?” he asked.|He asked where the station was.|Không đảo, lùi thì."]},
+
+/* ===================== 👶 NGUYÊN ANH (B2+) ===================== */
+{id:"na1",r:3,cefr:"B2+",t:"Bị động tường thuật & cấu trúc khách quan",th:`# 📐 Hai mẫu
+| Mẫu | Công thức | Ví dụ |
+| It + be + V3 + that… | It is said / believed / thought / reported / argued that + mệnh đề | **It is widely believed that** reading improves empathy. |
+| S + be + V3 + to V | S + is said / believed + to V (hiện tại) / to have V3 (quá khứ) | Reading **is believed to improve** empathy. The author **is said to have written** it in a month. |
+# 📐 Cấu trúc khách quan khác
+- **There is evidence that…** / **It is often argued that…** / **It is clear that…** / **It is worth noting that…**
+# 🎯 Vì sao quan trọng
+- Văn học thuật tránh “I think, people say” → dùng cấu trúc khách quan → điểm Grammatical Range & Tone.
+# ⚠️ Lỗi hay mắc
+✗ It is believe that… · ✓ It is **believed** that…
+✗ He is said that he is rich. · ✓ It is said that he is rich. / He **is said to be** rich.
+# ✍️ IELTS
+- Mở bài Task 2: “**It is often argued that** celebrities should have no right to privacy.”`,ex:[
+"m|It is widely ___ that exercise reduces stress.|believe;believed;believing;belief|1|It is + V3 + that.",
+"m|The president is said ___ the country tomorrow.|visit;to visit;visiting;to have visited|1|is said + to V (hiện tại/tương lai).",
+"m|The castle is thought ___ in the 12th century.|to build;to be built;to have been built;building|2|Quá khứ + bị động → to have been built.",
+"g|People say that she is the best actress. → She is said ___ (be) the best actress.|to be|is said + to V.",
+"g|It ___ (report) that the CEO has resigned.|is reported~has been reported|It is reported that…",
+"e|[He]A [is believed]B [that he is]C [very rich.]D|C|to be|S + is believed + to V.",
+"e|[It is]A [argue]B [that tourism]C [harms local culture.]D|B|argued|It is + V3.",
+"t|Viết lại: People think that coffee was first grown in Ethiopia. (bắt đầu: Coffee is thought…)|Coffee is thought to have been first grown in Ethiopia.~Coffee is thought to have first been grown in Ethiopia.|Quá khứ bị động → to have been V3.",
+"t|Viết lại: Many people believe that the internet has changed relationships. (bắt đầu: It is…)|It is believed that the internet has changed relationships.~It is widely believed that the internet has changed relationships.|It is believed that…",
+"m|Cấu trúc nào khách quan, học thuật nhất?|I think reading is good.;People say reading is good.;It is generally accepted that reading is beneficial.;Everybody knows reading is good.|2|It is generally accepted that…"]},
+{id:"na2",r:3,cefr:"B2+",t:"Danh từ hóa (Nominalisation)",gen:"fam",th:`# 📐 Biến động từ/tính từ → danh từ
+| Câu thường | Danh từ hóa (học thuật) |
+| Prices **increased** sharply. | There was a **sharp increase** in prices. |
+| Tourists **arrive** in large numbers, which **damages** beaches. | The **arrival** of large numbers of tourists causes **damage** to beaches. |
+| Because the population **is growing**… | Due to **population growth**… |
+| People are **aware** of… | People's **awareness** of… |
+# 📐 Hậu tố danh từ thường gặp
+- -tion/-sion (pollute → pollution), -ment (develop → development), -ance/-ence (depend → dependence), -ity (popular → popularity), -ness (aware → awareness), -al (arrive → arrival), -ure (fail → failure)
+# 🎯 Vì sao
+- Câu gọn hơn, khách quan hơn, đúng văn phong học thuật → nâng cả Lexical Resource và Grammatical Range.
+# ⚠️ Lỗi hay mắc
+✗ the develop of · ✓ the **development** of
+✗ a rise of prices · ✓ a rise **in** prices`,ex:[
+"m|There has been a dramatic ___ in house prices.|increase;increasing;increased;increasingly|0|a + adj + N: increase (danh từ).",
+"m|The ___ of the internet has transformed education.|invent;invention;inventive;inventing|1|the + N + of.",
+"m|___ to clean water is a basic human right.|Access;Accessible;Accessing;Accessed|0|Danh từ làm chủ ngữ.",
+"g|Due to rapid population ___ (grow), cities are crowded.|growth|grow → growth.",
+"g|Public ___ (aware) of climate change has increased.|awareness|aware → awareness.",
+"g|Our ___ (depend) on smartphones is worrying.|dependence|depend → dependence (on).",
+"e|[The rapidly]A [growth of]B [online shopping]C [has hurt small shops.]D|A|The rapid|Trước danh từ dùng tính từ.",
+"t|Danh từ hóa: Unemployment rose sharply. (bắt đầu: There was a…)|There was a sharp rise in unemployment.~There was a sharp increase in unemployment.|rose sharply → a sharp rise in.",
+"t|Danh từ hóa: Because people use cars more, air quality is worse. (bắt đầu: The increased use…)|The increased use of cars has made air quality worse.~The increased use of cars has worsened air quality.~The increased use of cars makes air quality worse.|use (V) → the use of (N).",
+"m|Câu nào học thuật nhất?|Because people are not careful, there are accidents.;Carelessness is a major cause of accidents.;People not careful, so accidents.;Accidents happen because careless.|1|Danh từ hóa: carelessness."]},
+{id:"na3",r:3,cefr:"B2+",t:"Mệnh đề phân từ (Participle clauses)",th:`# 📐 Rút gọn mệnh đề trạng ngữ khi CÙNG chủ ngữ
+| Loại | Gốc | Rút gọn |
+| Chủ động, cùng lúc | When she opened the letter, she smiled. | **Opening** the letter, she smiled. |
+| Xảy ra trước | After he had finished the essay, he went out. | **Having finished** the essay, he went out. |
+| Bị động | Because it was written in 1813, the novel… | **Written** in 1813, the novel… |
+| Nguyên nhân | Because I felt tired, I went to bed. | **Feeling** tired, I went to bed. |
+# ⚠️ Lỗi “dangling participle” (sai chủ ngữ)
+✗ Walking into the room, the lights went out. (đèn không đi bộ!)
+✓ **Walking into the room, I** noticed the lights went out.
+# ✍️ IELTS
+- Task 1 nối câu: “Prices rose steadily, **reaching** a peak of $50 in 2020.” (cấu trúc rất ăn điểm)`,ex:[
+"m|___ the news, she burst into tears.|Hear;Heard;Hearing;To hearing|2|Chủ động, cùng lúc → V-ing.",
+"m|___ in 1908, the company is over a century old.|Founding;Founded;Having founding;Found|1|Bị động → V3.",
+"m|Sales rose steadily, ___ a peak of 5 million in 2020.|reached;reaching;to reach;reach|1|Mệnh đề phân từ chỉ kết quả.",
+"m|___ all his money, he couldn't buy a ticket.|Spending;Having spent;Spent;To spend|1|Xảy ra trước → Having + V3.",
+"g|___ (feel) nervous, Linh took a deep breath. (V-ing)|Feeling|Nguyên nhân → V-ing.",
+"g|___ (finish) her homework, she watched a drama. (Having + V3)|Having finished|Xảy ra trước.",
+"e|[Walking]A [along the beach,]B [the sunset]C [was beautiful.]D|C|we saw the sunset / I noticed the sunset|Dangling: chủ ngữ phải là người đi bộ.",
+"t|Rút gọn: Because she was tired, she went to bed early.|Feeling tired, she went to bed early.~Being tired, she went to bed early.|Because … → V-ing.",
+"t|Nối bằng mệnh đề phân từ: The number of users rose to 2 million. It reached a peak in 2021.|The number of users rose to 2 million, reaching a peak in 2021.|, + V-ing (kết quả).",
+"m|Câu nào ĐÚNG?|Having lost his job, his house was sold.;Having lost his job, he sold his house.;Lost his job, he sold his house.;Having losing his job, he sold his house.|1|Chủ ngữ phải là người mất việc."]},
+{id:"na4",r:3,cefr:"B2+",t:"Đảo ngữ nhấn mạnh (Inversion)",th:`# 📐 Trạng từ phủ định/hạn chế đầu câu → đảo trợ động từ
+| Mở đầu | Công thức | Ví dụ |
+| Never / Rarely / Seldom | + trợ động từ + S + V | **Rarely have I seen** such a beautiful place. |
+| Not only | + trợ động từ + S…, but also… | **Not only is it** cheap, but it is also healthy. |
+| Hardly / No sooner | Hardly + had + S + V3 + when / No sooner…than | **Hardly had she arrived when** it started to rain. |
+| Not until | Not until + mệnh đề + trợ động từ + S + V | **Not until** I read the book **did I understand**. |
+| Only when / Only by | Only when…+ đảo | **Only by** practising daily **can you** improve. |
+| Đảo điều kiện | Had / Were / Should + S | **Had I known**, I would have come. **Were I** you, … |
+# ⚠️ Lỗi hay mắc
+✗ Not only it is cheap… · ✓ Not only **is it** cheap…
+✗ Rarely I have seen… · ✓ Rarely **have I** seen…
+# ✍️ IELTS
+- Dùng 1–2 lần/bài Writing, đúng chỗ → band 7+. Đừng lạm dụng.`,ex:[
+"m|Not only ___ expensive, but it is also unhealthy.|fast food is;is fast food;fast food;does fast food|1|Not only + be + S.",
+"m|Rarely ___ such a moving story.|I have read;have I read;I read;did I read it|1|Rarely + have + S + V3.",
+"m|___ I known the truth, I would have forgiven him.|If;Had;Have;Did|1|Đảo điều kiện loại 3: Had + S + V3.",
+"m|Only by working hard ___ succeed.|you can;can you;you will;do you|1|Only by… + đảo.",
+"g|No sooner ___ (she / arrive) than the meeting started. (had + S + V3)|had she arrived|No sooner + had + S + V3.",
+"g|Never ___ (I / see) so many people at a concert. (present perfect)|have I seen|Never + have + S + V3.",
+"e|[Not until]A [I moved to Hanoi]B [I realised]C [how much I missed home.]D|C|did I realise|Not until… + did + S + V.",
+"e|[Hardly]A [she had]B [sat down]C [when the phone rang.]D|B|had she|Hardly + had + S.",
+"t|Viết lại bắt đầu bằng “Not only”: Reading improves vocabulary and it also reduces stress.|Not only does reading improve vocabulary, but it also reduces stress.~Not only does reading improve vocabulary but it also reduces stress.|Not only + does + S + V.",
+"t|Viết lại bắt đầu bằng “Were”: If I were you, I would apologise.|Were I you, I would apologise.|Đảo điều kiện loại 2."]},
+{id:"na5",r:3,cefr:"B2+",t:"Câu chẻ (Cleft sentences)",th:`# 📐 Mẫu câu nhấn mạnh
+| Mẫu | Ví dụ |
+| It is/was + X + that/who… | **It was** the ending **that** made me cry. / **It is** parents **who** shape children's values. |
+| What + S + V + is/was + X | **What** surprised me most **was** his confession. |
+| All (that) + S + V + is/was… | **All I want is** a quiet weekend. |
+| The reason why… is that… | **The reason why** I read novels **is that** they help me relax. |
+| The thing (that)… is… | **The thing I love about** Hanoi **is** its street food. |
+# ⚠️ Lỗi hay mắc
+✗ What I like is read. · ✓ What I like is **reading** / **to read**.
+✗ The reason is because… · ✓ The reason **is that**…
+# ✍️ IELTS
+- Speaking: câu chẻ giúp nhấn ý tự nhiên: “**What I find most interesting is** the plot twists.”`,ex:[
+"m|___ surprised me most was the ending.|That;What;Which;It|1|What + mệnh đề + was…",
+"m|It was my teacher ___ encouraged me to take IELTS.|which;who;what;where|1|It was + người + who.",
+"m|The reason why I study English ___ that I want to work abroad.|is because;is;because;is reason|1|The reason… is that…",
+"g|___ (what/all) I need is a good night's sleep.|All~What|All/What I need is…",
+"g|It is parents ___ (who/which) have the greatest influence on children.|who|Người → who.",
+"e|[The reason]A [I like Da Lat]B [is because]C [it is cool.]D|C|is that|The reason… is that…",
+"e|[What I love]A [about this novel]B [are]C [the characters.]D|C|is|What-clause làm chủ ngữ → is (thường dùng số ít).",
+"t|Nhấn mạnh “the plot” (It was … that): The plot made the drama successful.|It was the plot that made the drama successful.|It was + X + that…",
+"t|Viết lại bắt đầu bằng “What”: I enjoy the atmosphere of rainy days most.|What I enjoy most is the atmosphere of rainy days.~What I enjoy most about rainy days is the atmosphere.|What + S + V + is…",
+"o|is / what / need / more practice / I|What I need is more practice.|What + S + V + is + X."]},
+{id:"na6",r:3,cefr:"B2+",t:"Hedging & động từ khuyết thiếu suy luận",th:`# 📐 Hedging (giảm mức chắc chắn) trong Writing
+| Thay vì | Dùng |
+| Social media destroys relationships. | Social media **can / may** damage **some** relationships. |
+| Everyone uses phones. | **The majority of** people use phones. |
+| This is the cause. | This is **likely to be** / **arguably** the main cause. |
+- tend to, seem to, appear to, it is possible that, to some extent, in many cases
+# 📐 Modal suy luận
+| Mức chắc | Hiện tại | Quá khứ |
+| Chắc chắn đúng | must be | must have + V3 |
+| Có thể | may / might / could be | may / might / could have + V3 |
+| Chắc chắn không | can't be | can't / couldn't have + V3 |
+| Lẽ ra nên (nhưng không) | | should have + V3 |
+# ⚠️ Lỗi hay mắc
+✗ He must went home. · ✓ He **must have gone** home.
+✗ You should told me. · ✓ You **should have told** me.
+# ✍️ IELTS
+- Task 2 band 7 đòi “position” rõ nhưng không tuyệt đối hóa → hedging đúng mức.`,ex:[
+"m|She isn't answering. She ___ asleep.|must be;must have;can be;should be|0|Suy luận chắc chắn hiện tại.",
+"m|The lights are off. They ___ gone out.|must have;must;should;can|0|Suy luận quá khứ: must have + V3.",
+"m|You ___ told me earlier! Now it's too late.|should;should have;must have;can't have|1|Lẽ ra nên → should have + V3.",
+"m|Câu nào được “hedge” hợp lý nhất?|Video games make children violent.;Video games may contribute to aggressive behaviour in some children.;Video games always cause violence.;All children who play games are violent.|1|may + contribute + some.",
+"g|He ___ (can't / see) us. He was looking the other way. (quá khứ)|can't have seen~couldn't have seen|Chắc chắn không (quá khứ).",
+"g|Young people ___ (tend) to spend more time online than older people.|tend|tend to + V.",
+"e|[She]A [must]B [forgot]C [her keys.]D|C|have forgotten|must have + V3.",
+"e|[Technology]A [always]B [destroys]C [family relationships.]D|B|can / may (bỏ always)|Tránh tuyệt đối hóa.",
+"t|Hedge câu sau bằng “likely to”: Prices will rise next year.|Prices are likely to rise next year.|be likely to + V.",
+"t|Viết lại dùng “might have”: Perhaps she missed the bus.|She might have missed the bus.~She may have missed the bus.|Có thể (quá khứ)."]},
+
+/* ===================== 🔥 HÓA THẦN (C1) ===================== */
+{id:"ht1",r:4,cefr:"C1",t:"Liên kết nâng cao & mạch lạc (Cohesion)",th:`# 📐 Công cụ liên kết band 7+
+| Chức năng | Ví dụ |
+| Quan hệ kết quả gọn | **thereby** reducing costs · a system **whereby** users pay monthly |
+| Giải thích | **in that** it saves time · **given that** most people work |
+| Thêm ý trang trọng | **Furthermore,** · **In addition to** + V-ing · **Not to mention** + N |
+| Nhượng bộ | **Admittedly,** … **Nevertheless,** … · **Even so,** … |
+| Đại từ thay thế | **This** trend · **Such** measures · **the former / the latter** |
+# 🎯 Mạch lạc ≠ nhồi từ nối
+- Giám khảo trừ điểm nếu từ nối bị lạm dụng hoặc dùng sai. Dùng **this/these/such + danh từ tóm tắt** để nối ý tự nhiên: “Many cities have banned cars. **This policy** has…”
+# ⚠️ Lỗi hay mắc
+✗ Moreover, … Moreover, … Moreover, … (lặp)
+✗ On the other hand (khi KHÔNG có ý đối lập)
+✗ In addition, it saves time. In addition to, it is cheap. · ✓ **In addition to saving** time, it is cheap.`,ex:[
+"m|Cities introduced congestion charges, ___ reducing traffic.|thereby;whereby;whereas;therefore|0|thereby + V-ing = nhờ đó.",
+"m|The scheme is unusual ___ it rewards students for reading.|in that;so that;such that;in order that|0|in that = ở chỗ là.",
+"m|___ being cheap, public transport is environmentally friendly.|In addition;In addition to;Moreover;Furthermore,|1|In addition to + V-ing.",
+"m|Tea and coffee were popular; ___ was preferred by older people.|the former;the formerly;former;formerly|0|the former = cái được nhắc trước.",
+"g|We need a system ___ (whereby/thereby) citizens can vote online.|whereby|whereby = theo đó.",
+"g|___ (Given/Giving) that most people work long hours, flexible schedules are important.|Given|Given that = xét rằng.",
+"e|[Many people work from home.]A [On the other hand,]B [they save]C [commuting time.]D|B|As a result, / Consequently,|Không có ý đối lập → sai từ nối.",
+"e|[In addition to]A [reduce pollution,]B [cycling]C [improves health.]D|B|reducing pollution|In addition to + V-ing.",
+"t|Nối gọn bằng “thereby”: Governments taxed sugar. This reduced obesity rates.|Governments taxed sugar, thereby reducing obesity rates.|, thereby + V-ing.",
+"m|Cách liên kết tự nhiên nhất: “Many schools now ban phones. ___ has improved concentration.”|This policy;Moreover;However;Firstly|0|This + danh từ tóm tắt."]},
+{id:"ht2",r:4,cefr:"C1",t:"Giới từ đi kèm (dependent prepositions)",gen:"prep",th:`# 📐 Danh từ + giới từ
+- impact **on** · effect **on** · influence **on** · increase/decrease/rise/fall **in** · solution **to** · reason **for** · demand **for** · access **to** · attitude **towards** · approach **to**
+# 📐 Động từ + giới từ
+- contribute **to** (+ V-ing) · depend/rely **on** · result **in** (gây ra) · result **from** (do) · benefit **from** · consist **of** · focus **on** · cope **with** · object **to** · discuss Ø (không about!)
+# 📐 Tính từ + giới từ
+- responsible **for** · aware **of** · capable **of** · similar **to** · different **from** · dependent **on** · beneficial **to** · harmful **to** · keen **on**
+# ⚠️ Lỗi hay mắc
+✗ an impact to · ✓ an impact **on**
+✗ discuss about · ✓ **discuss** the issue
+✗ contribute to improve · ✓ contribute to **improving**
+# ✍️ IELTS
+- Sai giới từ là lỗi nhỏ nhưng lặp lại nhiều → giới hạn band 7 Grammar/Lexis.`,ex:[
+"m|Social media has a huge impact ___ young people.|to;on;for;with|1|impact on.",
+"m|Deforestation can result ___ floods.|from;in;on;to|1|result in = gây ra.",
+"m|There is a growing demand ___ online courses.|of;for;to;on|1|demand for.",
+"m|We discussed ___ the problem for an hour.|about;on;–;of|2|discuss + tân ngữ trực tiếp (không giới từ).",
+"g|Reading contributes ___ (to) ___ (improve) vocabulary. (gõ: to improving)|to improving|contribute to + V-ing.",
+"g|Children should have access ___ clean water.|to|access to.",
+"g|Many students are not aware ___ the risks.|of|aware of.",
+"e|[Parents are]A [responsible of]B [their children's]C [behaviour.]D|B|responsible for|responsible for.",
+"e|[City life is]A [very different]B [with]C [life in the countryside.]D|C|from|different from.",
+"t|Sửa lỗi: Fast food has bad effects to health and contributes to increase obesity.|Fast food has bad effects on health and contributes to increasing obesity.|effects on · contribute to + V-ing."]},
+{id:"ht3",r:4,cefr:"C1",t:"Thể giả định & cấu trúc trang trọng",th:`# 📐 Thể giả định (subjunctive)
+- recommend / suggest / insist / demand / propose + **that + S + V nguyên mẫu** (không -s, không chia thì):
+  The doctor recommended that she **rest**. They insisted that he **be** present.
+- It is essential / vital / crucial / important + **that + S + V nguyên mẫu**: It is vital that every child **have** access to education.
+# 📐 Cấu trúc trang trọng khác
+| Cấu trúc | Ví dụ |
+| It is high time + S + V2 | It is high time the government **took** action. |
+| would rather + S + V2 | I'd rather you **didn't** smoke here. |
+| as though / as if + V2 (không thật) | He acts as if he **were** the boss. |
+| should (= nếu) đầu câu | **Should** you need help, contact us. |
+# ⚠️ Lỗi hay mắc
+✗ I suggest that he goes. (văn Anh-Anh chấp nhận, nhưng học thuật nên) · ✓ I suggest that he **go** / he **should go**.
+✗ It's time we leave. · ✓ It's (high) time we **left**.
+# ✍️ IELTS
+- Task 2 giải pháp: “**It is crucial that** the government **invest** in rural schools.”`,ex:[
+"m|The teacher insisted that every student ___ on time.|is;be;was;being|1|insist that + V nguyên mẫu.",
+"m|It is vital that the public ___ informed.|is;be;are;was|1|It is vital that + be.",
+"m|It is high time the government ___ action on pollution.|take;took;takes;taking|1|It is high time + V2.",
+"m|He talks as if he ___ an expert.|is;were;be;has been|1|as if + were (không thật).",
+"g|I recommend that she ___ (see) a doctor.|see~should see|recommend that + V nguyên mẫu.",
+"g|___ (Should/Would) you have any questions, please contact me.|Should|Should đầu câu = If.",
+"e|[It is essential]A [that every child]B [learns]C [to swim.]D|C|learn|Giả định: V nguyên mẫu.",
+"e|[It's high time]A [we]B [start]C [saving money.]D|C|started|It's high time + V2.",
+"t|Viết lại dùng “It is crucial that”: The government must invest in rural schools.|It is crucial that the government invest in rural schools.~It is crucial that the government should invest in rural schools.|It is crucial that + S + V nguyên mẫu.",
+"t|Viết lại bắt đầu bằng “Should”: If you need more information, please call us.|Should you need more information, please call us.|Đảo điều kiện với Should."]},
+{id:"ht4",r:4,cefr:"C1",t:"Độ chính xác: lượng từ & từ hạn định khó",th:`# 📐 Cặp dễ nhầm
+| Cặp | Phân biệt |
+| few / a few · little / a little | không có “a” = gần như không (tiêu cực) |
+| each / every | each: từng cái (nhóm nhỏ, có “each of”); every: mọi (không có “every of”) |
+| the number of / the amount of | đếm được / không đếm được |
+| fewer / less | đếm được / không đếm được |
+| most / most of the / the most | Most people (nói chung) · most of the people (xác định) · the most popular (so sánh nhất) |
+| other / another / the other / others | another + N số ít; other + N số nhiều; others = other + N |
+| no / none of | none of + the/my + N |
+# ⚠️ Lỗi hay mắc
+✗ Most of people… · ✓ **Most people** / **Most of the people**…
+✗ every of us · ✓ **each of us** / **every one of us**
+✗ less people · ✓ **fewer** people
+✗ the amount of students · ✓ the **number** of students`,ex:[
+"m|___ people believe that education is important.|Most of;Most;The most;Most of the|1|Nói chung → Most + N.",
+"m|___ of the students received a certificate.|Every;Each;All of;Everyone|1|each of + the + N.",
+"m|There were ___ cars on the road than last year.|less;fewer;little;few|1|cars đếm được → fewer.",
+"m|The ___ of plastic in the ocean is shocking.|number;amount;many;few|1|plastic không đếm được → amount.",
+"g|Very ___ (few/a few) people attended, so the event was cancelled.|few|Tiêu cực → few.",
+"g|Would you like ___ (another/other) cup of tea?|another|another + N số ít.",
+"e|[Most of]A [people]B [use]C [smartphones every day.]D|A|Most|Most people (không có “of”).",
+"e|[The amount of]A [international students]B [has increased]C [dramatically.]D|A|The number of|students đếm được.",
+"t|Sửa lỗi: Every of my friends have a laptop.|Each of my friends has a laptop.~Every one of my friends has a laptop.|each of + số ít.",
+"m|___ of my classmates passed the test, which was disappointing.|No;None;Nothing;Not any|1|none of + the/my + N."]},
+{id:"ht5",r:4,cefr:"C1",t:"Phòng khám lỗi band 7 (tổng hợp)",th:`# 🎯 Mục tiêu band 7 Grammar
+- “The majority of sentences are error-free” → phần lớn câu không lỗi.
+- “Uses a variety of complex structures” → đa dạng cấu trúc phức.
+# 📋 Checklist tự soát trước khi nộp bài
+- 1. Mỗi câu có đủ S + V? Có comma splice không?
+- 2. Chủ ngữ – động từ hòa hợp (the number of / people / each)?
+- 3. Thì đúng với mốc thời gian (since/for, in 2010, recently)?
+- 4. Mạo từ: danh từ chung chung không “the”, danh từ số ít đếm được có a/an/the?
+- 5. Danh từ không đếm được không thêm -s (information, advice, research, evidence)?
+- 6. Giới từ đi kèm (impact on, increase in, responsible for)?
+- 7. V-ing / to V sau động từ đặc biệt?
+- 8. Cấu trúc song song sau and/or?
+# ✍️ Cách luyện
+- Mỗi bài viết: dán vào ✍️ Writing → 🔍 Soi lỗi → tự sửa theo checklist → làm bài tập này để luyện “mắt soi lỗi”.`,ex:[
+"e|[The number of people]A [who uses]B [public transport]C [has fallen.]D|B|who use|who thay cho “people” → số nhiều.",
+"e|[Researches]A [show that]B [reading]C [reduces stress.]D|A|Research|research không đếm được.",
+"e|[Since 2015,]A [the city]B [built]C [three new bridges.]D|C|has built|Since → hiện tại hoàn thành.",
+"e|[Tourism has]A [a big impact]B [to]C [local culture.]D|C|on|impact on.",
+"e|[Many people]A [enjoy]B [to travel]C [abroad.]D|C|travelling|enjoy + V-ing.",
+"e|[The government]A [should invest]B [in schools, hospitals]C [and improving roads.]D|D|roads (improve roads)|Song song: schools, hospitals and roads.",
+"e|[Online learning is flexible,]A [it]B [allows students]C [to study anytime.]D|A|flexible because / flexible, as|Comma splice.",
+"e|[The technology]A [has changed]B [the way]C [we communicate.]D|A|Technology|Nói chung → không “the”.",
+"m|Câu nào KHÔNG có lỗi?|Each of the participants were interviewed.;Each of the participants was interviewed.;Each participants was interviewed.;Every of the participants was interviewed.|1|Each of + số ít.",
+"t|Sửa toàn bộ lỗi: The informations about the crime was reported by the medias.|The information about the crime was reported by the media.|information & media không thêm -s.",
+"t|Sửa toàn bộ lỗi: Although the price is high, but many people buys it.|Although the price is high, many people buy it.|Bỏ but; people → buy."]}
+);
+
+/* =========================================================
+   🧩 GRAMMAR ENGINE: lý thuyết, bài tập 5 dạng, mở khóa tuần tự, đại khảo
+   ========================================================= */
+const GU_PASS=80;
+function guMd(t){const lines=t.split("\n");let out="",tbl=[];const fmt=x=>esc(x).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+  const flush=()=>{if(!tbl.length)return;out+=`<div class="tw"><table>${tbl.map((r,i)=>"<tr>"+r.map(c=>i?`<td>${fmt(c)}</td>`:`<th>${fmt(c)}</th>`).join("")+"</tr>").join("")}</table></div>`;tbl=[];};
+  lines.forEach(l=>{if(l.startsWith("| ")){tbl.push(l.split("|").slice(1,-1).map(c=>c.trim()));if(!l.trim().endsWith("|"))tbl[tbl.length-1]=l.split("|").slice(1).map(c=>c.trim());return;}flush();
+    if(l.startsWith("# "))out+=`<h3 style="margin:14px 0 6px">${fmt(l.slice(2))}</h3>`;else if(l.startsWith("✗ "))out+=`<div class="small" style="color:var(--bad)">❌ ${fmt(l.slice(2))}</div>`;else if(l.startsWith("✓ "))out+=`<div class="small" style="color:var(--ok);margin-bottom:4px">✅ ${fmt(l.slice(2))}</div>`;else if(l.startsWith("- "))out+=`<div style="padding-left:14px;text-indent:-10px">• ${fmt(l.slice(2))}</div>`;else if(l.trim())out+=`<p style="margin:4px 0">${fmt(l)}</p>`;});flush();return out;}
+function guParse(u){return u.ex.map((s,i)=>{const f=s.split("|");const base={id:"gu-"+u.id+"-"+i,skill:"grammar",ctx:"Grammar · "+u.t,audio:null};
+  if(f[0]==="m")return Object.assign(base,{q:esc(f[1]),opts:f[2].split(";"),a:+f[3],ex:esc(f[4]||"")});
+  if(f[0]==="g")return Object.assign(base,{q:"✍️ Điền dạng đúng: "+esc(f[1]),a:f[2].split("~"),ex:esc(f[3]||"")});
+  if(f[0]==="e"){const segs=[...f[1].matchAll(/\[([^\]]+)\]([A-D])/g)];return Object.assign(base,{q:"🔎 Tìm phần SAI: "+segs.map(m=>`<u>${esc(m[1])}</u><sup><b>${m[2]}</b></sup>`).join(" "),opts:segs.map(m=>`${m[2]}. ${m[1]}`),a:"ABCD".indexOf(f[2]),ex:`Sửa: <b>${esc(f[3])}</b>. ${esc(f[4]||"")}`});}
+  if(f[0]==="t")return Object.assign(base,{q:"🔁 "+esc(f[1]),a:f[2].split("~"),ex:esc(f[3]||"")});
+  if(f[0]==="o")return Object.assign(base,{q:"🧩 Sắp xếp thành câu đúng: <i>"+esc(f[1])+"</i>",a:f[2].split("~"),ex:esc(f[3]||"")});
+  return null;}).filter(Boolean);}
+function guUnits(r){return GU.filter(u=>u.r===r);}
+function guPassedU(u){return (S.gu[u.id]||0)>=GU_PASS;}
+function guPassed(r){return guUnits(r).filter(guPassedU).length;}
+function guOpen(u){if(u.r>realm())return false;if(u.r<realm())return true;const list=guUnits(u.r);const i=list.indexOf(u);return i===0||guPassedU(list[i-1]);}
+function guRender(){const r=realm();
+  $("#guOverview").innerHTML=REALMS.map((R,i)=>{const n=guUnits(i).length,d=guPassed(i);return `<div class="sk"><span>${R.ic} ${R.n}${i>r?" 🔒":""}</span><div class="bar" style="height:8px"><i style="width:${d/n*100}%"></i></div><span class="small">${d}/${n}</span></div>`;}).join("");
+  $("#guMap").innerHTML=REALMS.map((R,ri)=>{const list=guUnits(ri);const lock=ri>r;
+    return `<details class="card" ${ri===Math.min(r,4)?"open":""} style="padding:12px 16px"><summary>${R.ic} ${R.n} Kỳ · CEFR ${list[0].cefr.split("–")[0]}${lock?" 🔒":""} <span class="pill ${guPassed(ri)===list.length?"ok":"gold"}">${guPassed(ri)}/${list.length} bài</span></summary>
+     ${list.map((u,k)=>{const open=guOpen(u),best=S.gu[u.id];return `<div class="wrongitem"><div>${guPassedU(u)?"✅":open?"▶️":"🔒"} <b>Bài ${k+1}:</b> ${esc(u.t)} <span class="pill blue">${u.cefr}</span>${best!=null?` <span class="small muted">tốt nhất ${best}%</span>`:""}</div><button class="btn ${open?"":"ghost"} sm" onclick="guOpenUnit('${u.id}')" ${open?"":"disabled"}>${guPassedU(u)?"Ôn lại":"Học"}</button></div>`;}).join("")}
+     <div class="row" style="margin-top:10px"><button class="btn sm" ${lock||guPassed(ri)<list.length?"disabled":""} onclick="guExam(${ri})">🌩️ Đại khảo ${R.n} (15 câu, ≥ 12 đạt)</button><span class="small muted">${guPassed(ri)<list.length?"Hoàn thành hết các bài để mở đại khảo":`Điểm tốt nhất: ${S.test["g"+(ri+1)]||0}/15`}</span></div></details>`;}).join("");}
+function guOpenUnit(id){const u=GU.find(x=>x.id===id);if(!u||!guOpen(u)){toast("🔒 Hoàn thành bài trước (≥ 80%) để mở bài này");return;}const list=guUnits(u.r);const k=list.indexOf(u);
+  $("#guView").innerHTML=`<div class="card"><div class="row"><span class="pill">${REALMS[u.r].ic} ${REALMS[u.r].n} · Bài ${k+1}/${list.length}</span><span class="pill blue">CEFR ${u.cefr}</span>${guPassedU(u)?`<span class="pill ok">✅ Đã đạt ${S.gu[u.id]}%</span>`:""}</div>
+   <h2 style="margin:10px 0 4px">${esc(u.t)}</h2><div class="small muted">📘 Đọc kỹ lý thuyết → làm ${u.ex.length} câu bài tập (5 dạng: trắc nghiệm, điền dạng đúng, tìm lỗi sai, viết lại câu, sắp xếp câu) → đạt ≥ ${GU_PASS}% để mở bài tiếp theo.</div>
+   <div class="tpl" style="white-space:normal;margin-top:10px">${guMd(u.th)}</div>
+   <div class="row" style="margin-top:10px"><button class="btn" onclick="guPractice('${u.id}')">✏️ Làm bài tập (${u.ex.length} câu)</button>${u.gen?`<button class="btn soft sm" onclick="$('#genMode').value='${u.gen}';genStart();$('#genBox').scrollIntoView({behavior:'smooth'})">🎰 Luyện thêm vô hạn</button>`:""}</div>
+   <div id="guQuiz"></div><div id="guRes"></div></div>`;$("#guView").scrollIntoView({behavior:"smooth"});}
+function guPractice(id){const u=GU.find(x=>x.id===id);const qs=shuffle(guParse(u));$("#guRes").innerHTML="";
+  renderQuiz($("#guQuiz"),qs,{onDone:(ok,n)=>{const pct=Math.round(ok/n*100);const before=guPassedU(u);S.gu[u.id]=Math.max(S.gu[u.id]||0,pct);save();
+    const list=guUnits(u.r),k=list.indexOf(u),next=list[k+1];
+    $("#guRes").innerHTML=`<div class="msg" style="font-style:normal;margin-top:10px"><b>Kết quả: ${ok}/${n} (${pct}%)</b> · ${pct>=GU_PASS?"✅ ĐẠT!":"❌ Chưa đạt 80%. Đọc lại phần ⚠️ lỗi hay mắc rồi làm lại (câu hỏi được trộn mới)."} ${pct>=GU_PASS&&next?`<br><button class="btn sm" style="margin-top:6px" onclick="guOpenUnit('${next.id}')">➡️ Bài tiếp: ${esc(next.t)}</button>`:""}${pct>=GU_PASS&&!next?"<br>🌩️ Đã xong hết bài của cảnh giới này. Vào Đại khảo thôi!":""} <button class="btn ghost sm" onclick="guPractice('${u.id}')">🔄 Làm lại</button></div>`;
+    if(pct>=GU_PASS&&!before){hearts(15);addXP(20);toast("🧩 Lĩnh ngộ thành công: "+u.t+" (+20 💎)",3500);}guRender();}});
+  $("#guQuiz").scrollIntoView({behavior:"smooth"});}
+function guExam(r){if(r>realm()){toast("🔒 Chưa tới cảnh giới này");return;}const list=guUnits(r);if(guPassed(r)<list.length){toast(`Hoàn thành hết ${list.length} bài ${REALMS[r].n} trước đã`);guRender();return;}
+  const qs=shuffle(list.flatMap(guParse)).slice(0,15);runTest($("#gQ"),qs,"g"+(r+1),`Đại khảo Grammar · ${REALMS[r].n} Kỳ`,12);setTimeout(guRender,0);}
+function guReview(){const done=GU.filter(guPassedU);if(!done.length){toast("Chưa có bài nào đạt. Học bài 1 trước nhé!");return;}const qs=shuffle(done.flatMap(guParse)).slice(0,12);
+  $("#gQ").innerHTML=`<div class="card"><h2>🔁 Ôn tập trộn (12 câu từ các bài đã học)</h2><div></div></div>`;renderQuiz($("#gQ .card > div"),qs,{set:"gureview"});$("#gQ").scrollIntoView({behavior:"smooth"});}
+function guInit(){if(!S.gu)S.gu={};guRender();}
+/* điều kiện độ kiếp Grammar mới: hết bài + đại khảo */
+GATES.forEach((g,p)=>{const i=g.findIndex(x=>x.go==="g"+(p+1));if(i<0)return;const N=guUnits(p).length;
+  g.splice(i,1,{t:`🧩 Grammar: hoàn thành ${N} bài ${REALMS[p].n} (mỗi bài ≥ 80%)`,f:()=>[guPassed(p),N],go:"gm"},{t:`🧩 Grammar: Đại khảo ${REALMS[p].n} ≥ 12/15`,f:()=>[S.test["g"+(p+1)]||0,12],go:"g"+(p+1)});});
+
+/* =========================================================
    INIT
    ========================================================= */
 function renderAll(){initDecks();vocabStart();initVTest();renderPlan();renderHome();renderBookList();renderWrongHead();renderEssays();applyLocks();updateStats();}
 $("#rate").value=S.rate;$("#rateV").textContent=(+S.rate).toFixed(2);
-renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initReadTests();renderRead();setupPrompts();renderWriteStatic();renderBuilder();initGrammar();initVTest();renderErrRef();initMock();initGen();fillVoiceSel();realInit();initComm();applyLocks();
+renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initReadTests();renderRead();setupPrompts();renderWriteStatic();renderBuilder();guInit();initVTest();renderErrRef();initMock();initGen();fillVoiceSel();realInit();initComm();applyLocks();
 renderAll();
 let startTab="home";try{startTab=localStorage.getItem(KEY+"-tab")||"home";}catch(e){}
 go(TABS.some(t=>t[0]===startTab)?startTab:"home");
