@@ -261,6 +261,38 @@ th{background:var(--rose)}
   </div>
 </section>
 
+<!-- FUN -->
+<section class="page" id="p-fun">
+  <div class="card">
+    <h1>🍿 Cày truyện mà vẫn học</h1>
+    <p style="margin-top:0">Không cần bỏ thói quen đọc ngôn tình, nghe truyện audio, xem drama. Chỉ cần <b>đổi ngôn ngữ</b> và <b>cày đúng 4 nguyên tắc</b>. Cày đúng phương pháp đủ 60 phút thì app tính 1 giờ Đọc/Nghe (tối đa 1/3 số giờ Đọc/Nghe của mỗi màn).</p>
+    <div class="tpl"><b>4 nguyên tắc biến cày thành học:</b>
+1. 🇬🇧 Phụ đề / bản dịch <b>TIẾNG ANH</b>, không phải tiếng Việt.
+2. ⭐ Lưu ít nhất <b>5 từ</b> mỗi buổi (ưu tiên từ 📡 Radar đánh dấu là từ IELTS).
+3. 🗣️ <b>Nhại lại</b> 3 câu thoại hay, hoặc tự <b>tóm tắt</b> 2–3 câu bằng tiếng Anh.
+4. 📡 Dán 1 đoạn sub/chương vào <b>IELTS Radar</b> để app nhắc chỗ nào hay ra đề.</div>
+    <details><summary>🪜 Lên level thì đổi “món cày” thế nào?</summary><div class="tw"><table id="ladder"></table></div><p class="small muted">Mẹo: truyện audio Trung đang nghe → thay 1/3 thời gian bằng drama ngắn tiếng Anh hoặc Reddit stories. Truyện đã biết cốt rồi thì đọc bản tiếng Anh dễ gấp đôi.</p></details>
+  </div>
+  <div class="card">
+    <h2>📡 IELTS Radar: dán gì cũng soi</h2>
+    <p class="small muted" style="margin-top:0">Dán phụ đề tiếng Anh, 1 chương truyện, lời thoại audio… Radar sẽ <b>nhắc bạn</b>: từ nào hay có trong đề, cấu trúc ngữ pháp ăn điểm, và <b>chủ đề nào đang ra trong IELTS Speaking/Writing</b> kèm đề mẫu để nói thử ngay.</p>
+    <textarea id="radarIn" placeholder="Dán đoạn tiếng Anh vào đây… (sub phim, chương truyện, transcript podcast)"></textarea>
+    <div class="row"><button class="btn" onclick="radarScan()">📡 Soi IELTS</button><button class="btn ghost sm" onclick="radarSample()">Thử với đoạn mẫu</button></div>
+  </div>
+  <div id="radarOut"></div>
+  <div class="card">
+    <h2>⏱ Phiên cày & nhật ký</h2>
+    <div class="row"><input type="text" id="funTitle" placeholder="Tên phim/truyện" style="flex:1;min-width:160px"><select id="funType"><option value="L">🎧📺 Nghe / Xem</option><option value="R">📖 Đọc</option></select></div>
+    <div class="row" style="margin-top:6px"><button class="btn soft" id="funBtn" onclick="funToggle()">▶ Bắt đầu cày (nhắc mỗi 15')</button><b id="funClock" class="muted"></b></div>
+    <div class="row" style="margin-top:6px">Số phút: <input type="number" id="funMin" min="5" max="600" style="width:90px"></div>
+    <div id="funChecks" class="small" style="margin:8px 0"><label style="display:block"><input type="checkbox"> Dùng phụ đề/bản TIẾNG ANH</label><label style="display:block"><input type="checkbox"> Đã lưu ≥ 5 từ</label><label style="display:block"><input type="checkbox"> Đã nhại 3 câu hoặc tóm tắt bằng tiếng Anh</label><label style="display:block"><input type="checkbox"> Đã dán 1 đoạn vào 📡 Radar</label></div>
+    <button class="btn" onclick="funLog()">📓 Ghi nhật ký</button><span class="small muted"> (cần tick ≥ 3/4 ô thì mới tính vào giờ học)</span>
+    <div id="funLog"></div>
+  </div>
+  <div class="card"><h2>📚 Gợi ý “món cày” có tiếng Anh</h2><div class="row" id="recFilter"></div><p class="small muted">Lịch chiếu & bản sub khác nhau tùy quốc gia, nên kiểm tra trên app trước khi xem. Bộ có ghi 18+ thì cân nhắc nhé.</p></div>
+  <div id="recList" class="grid2"></div>
+</section>
+
 <!-- VOCAB -->
 <section class="page" id="p-vocab">
   <div class="card">
@@ -1126,6 +1158,7 @@ Several strategies have been proposed to slow the spread. Some platforms now add
 ];
 
 const GACHA=[
+ ["Xem 1 tập drama yêu thích với sub TIẾNG ANH, dán 3 câu thoại vào 📡 Radar","fun"],
  ["Viết 5 câu về drama hôm nay rồi bấm 🔍 Soi lỗi","write"],["Học 1 bài Ngữ pháp ở level hiện tại","grammar"],["Học 10 từ bộ 📖 Reading level hiện tại","vocab"],["Học 🔑 từ khóa + đọc 1 bài Drama Tea","read"],
  ["Học 10 flashcard trong bộ “💘 Tình yêu”","vocab"],["Giải mã 3 câu ghép ở tab Nghe","listen"],["Chép chính tả 5 câu bài “Mai spills the tea”","listen"],["Trả lời 3 câu Part 1 có dùng A.R.E","speak"],["Phản xạ giao tiếp 10 câu Việt→Anh","speak"],["Đọc 1 chương truyện mới nhất đã mở","story"],["Làm 1 bài Drama Tea","read"],["Ghép đúng 5 câu ở tab Viết","write"],["Báo thù 10 câu trong Sổ Báo Thù","wrong"],["Làm 10 câu ngữ pháp drama","grammar"],["Nghe 1 bài 2 lần ở tốc độ 0.7 rồi 0.9","listen"],["Kể 1 cue card Part 2, thu âm nghe lại","speak"]
 ];
@@ -1134,9 +1167,9 @@ const GACHA=[
    STATE
    ========================================================= */
 const KEY="ieltsNgonTinhV1";
-let S={hours:{},xp:0,streak:{last:null,n:0},wrong:{},vbox:{},myWords:[],focusTotal:0,focusBank:0,essays:[],mocks:[],read:{},rate:0.85,draft:"",hpd:2,best:{},dict:{},test:{},gate:{},gself:{},decOk:{}};
+let S={hours:{},xp:0,streak:{last:null,n:0},wrong:{},vbox:{},myWords:[],focusTotal:0,focusBank:0,essays:[],mocks:[],read:{},rate:0.85,draft:"",hpd:2,best:{},dict:{},test:{},gate:{},gself:{},decOk:{},fun:[],funBank:{},funTicks:{},recSt:{}};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
-["best","dict","test","gate","gself","decOk"].forEach(k=>{if(!S[k])S[k]={};});
+["best","dict","test","gate","gself","decOk","funBank","funTicks","recSt"].forEach(k=>{if(!S[k])S[k]={};});if(!S.fun)S.fun=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 const $=s=>document.querySelector(s);
@@ -1161,7 +1194,7 @@ function bandOf(hd){const cut=[0,200,400,650,800,950],b=[3.5,4.5,5.5,6.5,7.0,7.5
 /* =========================================================
    NAV
    ========================================================= */
-const TABS=[["home","🏠 Nhà"],["plan","🗺️ Lộ trình"],["story","💌 Truyện"],["vocab","📚 Từ vựng"],["listen","🎧 Nghe"],["speak","🗣️ Nói"],["read","📖 Đọc"],["write","✍️ Viết"],["grammar","🧩 Ngữ pháp"],["mock","📝 Luyện đề"],["wrong","😤 Sổ Báo Thù"]];
+const TABS=[["home","🏠 Nhà"],["plan","🗺️ Lộ trình"],["story","💌 Truyện"],["fun","🍿 Cày truyện"],["vocab","📚 Từ vựng"],["listen","🎧 Nghe"],["speak","🗣️ Nói"],["read","📖 Đọc"],["write","✍️ Viết"],["grammar","🧩 Ngữ pháp"],["mock","📝 Luyện đề"],["wrong","😤 Sổ Báo Thù"]];
 function go(id){stopSpeak();document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
   if(id==="wrong")renderWrongHead(); if(id==="story")renderChapters(); if(id==="home")renderHome();if(id==="plan")renderPlan();
   try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
@@ -1535,11 +1568,117 @@ function renderRead(){const r=READS[+$("#rSel").value||0];clearInterval(rInt);$(
   $("#rQ").innerHTML=`<h3>Questions</h3><p class="small muted">TRUE = bài nói giống · FALSE = bài nói ngược lại · NOT GIVEN = bài không nhắc tới. Điền từ: lấy đúng từ trong bài.</p><div></div>`;renderQuiz($("#rQ").lastChild,prep(r.qs,r.id,"read",r.title),{set:r.id});}
 
 /* =========================================================
+   🍿 CÀY TRUYỆN: gợi ý + IELTS Radar + nhật ký
+   ========================================================= */
+const RECS=[
+ {t:"Drama ngắn “tổng tài” bản tiếng Anh (ReelShort, DramaBox…)",ty:"watch",b:"3.5–5.0",where:"App ReelShort / DramaBox (xem tập free) + clip chính thức trên YouTube/TikTok",why:"Y hệt drama tổng tài bạn hay xem, nhưng diễn viên nói TIẾNG ANH bản xứ. Tập 1–2 phút, câu ngắn, cảm xúc mạnh nên dễ nhớ.",ielts:"Từ chủ đề Relationships, Work, Money · câu giao tiếp phản xạ (Speaking)",how:"Bật phụ đề tiếng Anh → chọn 1 cảnh hay nhất → nhại lại 3 câu (shadowing) → dán phụ đề vào 📡 Radar.",warn:"Nhiều tập phải trả phí; nội dung đôi khi rất “cẩu huyết”, đừng bắt chước văn phong vào Writing."},
+ {t:"Truyện kinh điển bản rút gọn (Penguin Readers / Oxford Bookworms): Pride and Prejudice, Jane Eyre…",ty:"read",b:"3.5–5.0",where:"Sách giấy/ebook graded readers, nhiều bộ có kèm audio",why:"Ngôn tình gốc của nước Anh (tổng tài Mr Darcy kiêu ngạo 😏), viết lại bằng từ vựng giới hạn theo level. Đọc mà không phải tra từ liên tục.",ielts:"Từ cơ bản Reading Lv1–2, chủ đề Family, Marriage, Society",how:"Chọn level vừa sức (không quá 3–4 từ lạ/trang). Đọc + nghe audio cùng lúc, mỗi chương lưu 5 từ.",warn:""},
+ {t:"The First Frost (难哄)",ty:"watch",b:"4.5+ (có sub)",where:"Netflix (bộ C-drama được xem nhiều nhất trên Netflix năm 2025 theo các bảng tổng hợp)",why:"Ngôn tình hiện đại, chữa lành, cùng tác giả với “Hidden Love” (Trúc Dĩ). Bạn đã quen cốt truyện thì đọc sub tiếng Anh rất dễ.",ielts:"Work & career, City life, Relationships, Mental health",how:"Lần 1: sub Anh. Lần 2 (cảnh yêu thích): tắt sub, nghe lại. Chép 3 câu thoại vào 📡 Radar.",warn:"Sub tiếng Anh là bản dịch, đọc để hiểu và học từ; phần Nghe vẫn là tiếng Trung."},
+ {t:"Hidden Love (偷偷藏不住)",ty:"watch",b:"4.5+ (có sub)",where:"Tùy khu vực: Netflix / Youku / iQIYI (bản có sub Anh)",why:"Thanh xuân vườn trường → đi làm, crush anh trai của bạn thân. Thoại đời thường, dễ đọc sub.",ielts:"Education, University life, Family, Friendship",how:"Dừng ở mỗi cảnh “thả thính”, tự nói lại câu đó bằng tiếng Anh (luyện phản xạ).",warn:"Sub là bản dịch, ưu tiên học từ vựng, không dùng để luyện nghe."},
+ {t:"Only for Love · Ski Into Love · Love in the Clouds",ty:"watch",b:"4.5+ (có sub)",where:"Only for Love: Viki · Ski Into Love & Love in the Clouds: Netflix (theo các bảng 2025)",why:"Ba vibe khác nhau: tình yêu công sở, thể thao, cổ trang huyền huyễn. Chọn bộ hợp gu.",ielts:"Work (Only for Love) · Sports & Health (Ski Into Love) · Culture & Tradition (Love in the Clouds)",how:"Mỗi tập ghi 1 câu “quote” hay bằng tiếng Anh vào nhật ký cày.",warn:"Lịch chiếu và bản sub thay đổi theo quốc gia, kiểm tra trên app."},
+ {t:"The Legend of Shen Li · The Prisoner of Beauty",ty:"watch",b:"5.0+ (có sub)",where:"Viki",why:"Cổ trang ngược luyến, liên minh rồi yêu (slow burn), đúng chất ngôn tình cổ đại.",ielts:"History, Tradition, Power & Leadership: hay ra trong Speaking Part 3 & Writing (preserving traditions)",how:"Sub cổ trang nhiều từ khó → chỉ lưu từ xuất hiện ≥ 3 lần.",warn:""},
+ {t:"Bridgerton",ty:"watch",b:"5.5+",where:"Netflix (phim TIẾNG ANH gốc) · có tiểu thuyết gốc của Julia Quinn",why:"Ngôn tình cổ trang bản Anh + có hẳn một “tòa soạn hóng drama”: Lady Whistledown viết báo bóc phốt cả xã hội thượng lưu. Giọng Anh-Anh giống giọng trong đề IELTS Listening!",ielts:"Gossip & Media, Marriage, Social class, History · luyện nghe giọng Anh",how:"Xem với sub TIẾNG ANH (không phải tiếng Việt). Mỗi tập chọn 1 lá thư Lady Whistledown → dán vào 📡 Radar → nhại lại.",warn:"Có cảnh nóng (18+)."},
+ {t:"Reddit stories (r/AmItheAsshole, relationship drama) bản kể audio",ty:"listen",b:"5.0+",where:"YouTube / TikTok, nhiều kênh đọc kèm chữ chạy trên màn hình",why:"Drama đời thật 100%: mẹ chồng, bạn trai cắm sừng, đám cưới loạn… Văn nói tiếng Anh tự nhiên, có chữ để dò.",ielts:"Family, Relationships, Ethics (đúng/sai): cực hợp Speaking Part 3 “Do you think…?”",how:"Nghe 1 lần, nghe lần 2 nhìn chữ. Tự trả lời câu “Am I the a-hole?” bằng A.R.E trong 30 giây!",warn:"Nhiều kênh dùng giọng máy và có từ ngữ thô tục, chọn kênh có giọng người."},
+ {t:"Podcast “Normal Gossip”",ty:"listen",b:"6.0+",where:"Spotify / Apple Podcasts",why:"Podcast chuyên kể chuyện drama (đã đổi tên, ẩn danh) của người bình thường: nhóm bạn tan rã, hàng xóm drama… Đúng gu hóng chuyện!",ielts:"Storytelling: mẫu hoàn hảo cho Speaking Part 2 (kể chuyện 2 phút) · Listening tốc độ thật",how:"Nghe 10 phút → kể lại câu chuyện trong 2 phút theo công thức “Phim ngắn 5 cảnh” (tab Nói).",warn:"Tốc độ nói nhanh, từ band 6.0 mới nên nghe không sub."},
+ {t:"Đam mỹ bản dịch chính thức: Heaven Official's Blessing, Grandmaster of Demonic Cultivation, Ballad of Sword and Wine…",ty:"read",b:"6.5+",where:"Seven Seas Entertainment (sách giấy/ebook). Seven Seas cũng bắt đầu ra audiobook cho một số bộ, kiểm tra Audible/Spotify",why:"Nếu bạn đọc đam mỹ: bản dịch chính thức chất lượng cao, có chú thích văn hóa. Đã thuộc cốt truyện → đọc tiếng Anh nhẹ nhàng hơn nhiều.",ielts:"Từ vựng mô tả, cảm xúc, History & Culture",how:"Đọc lại bộ bạn ĐÃ BIẾT cốt truyện. Mỗi chương lưu 5 từ, ưu tiên từ có trong 📡 Radar.",warn:"Văn phong cổ trang, nhiều từ hiếm, đừng cố học hết."},
+ {t:"Ali Hazelwood: The Love Hypothesis",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook (Audible)",why:"Nữ nghiên cứu sinh “hẹn hò giả” với giáo sư lạnh lùng, kiểu tổng tài phiên bản học đường.",ielts:"🔥 Rất hợp IELTS: bối cảnh đại học & nghiên cứu khoa học → từ học thuật (research, experiment, data, evidence…)",how:"Đọc 1 chương → chạy 📡 Radar → lưu từ học thuật AWL.",warn:"Có cảnh nóng (18+)."},
+ {t:"Emily Henry: Book Lovers / Funny Story",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook",why:"Rom-com người lớn, thoại hài hước, nhịp nhanh, nhân vật nữ cá tính.",ielts:"City vs countryside (Book Lovers), Work-life balance: đề Writing Task 2 kinh điển",how:"Nghe audiobook tốc độ 0.9x + đọc sách song song 1 chương/ngày.",warn:"Có cảnh nóng (18+)."},
+ {t:"Ana Huang: Twisted Love / King of Wrath",ty:"read",b:"6.0+",where:"Sách/ebook, audiobook",why:"“Billionaire romance”, chính là tổng tài phiên bản Mỹ: lạnh lùng, giàu có, chiếm hữu.",ielts:"Business, Wealth & Money, Relationships",how:"Chỉ dùng để luyện ĐỌC NHANH: đọc lướt, đoán nghĩa, không tra từng từ.",warn:"Nhiều cảnh nóng & bạo lực (18+). Văn phong đời thường, đừng đưa vào Writing."},
+ {t:"Bản dịch tiếng Anh của truyện tổng tài Trung trên app Webnovel",ty:"read",b:"5.0+",where:"App Webnovel (có bản dịch chính thức)",why:"Đúng thể loại ngôn tình Trung bạn đang đọc, chỉ đổi sang tiếng Anh.",ielts:"Relationships, Business, Family",how:"Đọc để quen phản xạ đọc tiếng Anh. Chạy 📡 Radar để lọc từ đáng học.",warn:"⚠️ Chất lượng dịch không đều, có bộ dịch máy sai ngữ pháp. KHÔNG học cấu trúc câu từ đây cho Writing."}
+];
+const LADDER=[["3.5–4.5","Xem lại phim Trung ĐÃ XEM với sub TIẾNG ANH · drama ngắn tiếng Anh · truyện rút gọn (graded readers)"],["4.5–5.5","C-drama mới với sub Anh · Reddit stories có chữ chạy · graded readers level cao"],["5.5–6.5","Bridgerton (sub Anh) · The Love Hypothesis · Normal Gossip (nghe 2 lần)"],["6.5–7.5","Audiobook không nhìn chữ · tiểu thuyết tiếng Anh gốc · Seven Seas bản đầy đủ"]];
+
+const IELTS_EXTRA=[["relationship","mối quan hệ"],["marriage","hôn nhân"],["divorce","ly hôn"],["generation","thế hệ"],["colleague","đồng nghiệp"],["career","sự nghiệp"],["salary","lương"],["promotion","sự thăng chức"],["interview","phỏng vấn"],["deadline","hạn chót"],["responsibility","trách nhiệm"],["decision","quyết định"],["attitude","thái độ"],["behaviour","hành vi"],["behavior","hành vi"],["confidence","sự tự tin"],["independent","độc lập"],["achieve","đạt được"],["succeed","thành công"],["failure","thất bại"],["challenge","thử thách"],["effort","nỗ lực"],["risk","rủi ro"],["stress","căng thẳng"],["anxiety","lo âu"],["lifestyle","lối sống"],["wealthy","giàu có"],["luxury","xa xỉ"],["poverty","nghèo đói"],["crime","tội phạm"],["punishment","hình phạt"],["justice","công lý"],["witness","nhân chứng"],["heritage","di sản"],["tradition","truyền thống"],["custom","phong tục"],["festival","lễ hội"],["culture","văn hóa"],["inherit","thừa kế"],["architecture","kiến trúc"],["landscape","phong cảnh"],["destination","điểm đến"],["accommodation","chỗ ở"],["communication","giao tiếp"],["memory","ký ức, trí nhớ"],["childhood","tuổi thơ"],["influence","ảnh hưởng"],["support","ủng hộ, hỗ trợ"],["argument","cuộc cãi vã; lập luận"],["forgive","tha thứ"],["trust","tin tưởng"],["honest","trung thực"],["generous","hào phóng"],["selfish","ích kỷ"],["patient","kiên nhẫn"],["competition","sự cạnh tranh"],["pressure","áp lực"],["mental health","sức khỏe tinh thần"],["social media","mạng xã hội"],["privacy","quyền riêng tư"],["advertisement","quảng cáo"],["consumer","người tiêu dùng"],["employee","nhân viên"],["employer","chủ, người tuyển dụng"],["unemployment","thất nghiệp"],["experience","kinh nghiệm, trải nghiệm"],["opportunity","cơ hội"],["environment","môi trường"],["community","cộng đồng"],["neighbour","hàng xóm"],["elderly","người cao tuổi"],["teenager","thiếu niên"]];
+const PATTERNS=[
+ [/\bnot only\b[^.?!]*\bbut\b/i,"Not only… but (also)…","Cấu trúc nhấn mạnh, ăn điểm Writing (band 7: Not only is it…, but it is also…)."],
+ [/(^|[.!?]\s+)(had|were|should)\s+(he|she|i|they|we|you|it)\b/i,"Đảo ngữ câu điều kiện (Had she known… / Were I you…)","Grammar Lv4: dùng trong Writing để thay “If”."],
+ [/\bif\b[^.?!]*\bhad\b[^.?!]*\bwould have\b|\bwould have\b[^.?!]*\bif\b[^.?!]*\bhad\b/i,"Câu điều kiện loại 3 (If… had…, would have…)","Grammar Lv3: tiếc nuối chuyện quá khứ, cảnh ngược tâm nào cũng có 😢"],
+ [/\bit is (said|believed|thought|reported|rumoured|rumored)\b|\b(is|are|was|were) (said|believed|rumoured|rumored|reported) to\b/i,"Bị động tường thuật (It is said that… / He is rumoured to…)","Grammar Lv4: văn học thuật, Writing Task 2 rất hay dùng."],
+ [/(^|[.!?]\s+)(hardly|no sooner|never|rarely|seldom|little did|not until|only when)\b/i,"Đảo ngữ nhấn mạnh (Hardly had… / Never have I…)","Grammar Lv4–5: band 7+."],
+ [/\bthe (more|less|\w+er)\b[^,.;]*,\s*the (more|less|\w+er)\b/i,"The more…, the more… (càng… càng…)","Grammar Lv5."],
+ [/(^|[.!?]\s+)what\b[^.?!]*\b(is|was)\b/i,"Câu chẻ: What… is/was…","Grammar Lv4: nhấn mạnh trong Speaking & Writing."],
+ [/\b(is|are|was|were|been|being)\s+\w+ed\s+by\b/i,"Câu bị động (be + V3 + by)","Grammar Lv2: rất hay gặp trong Reading, mô tả quy trình (Task 1)."],
+ [/\b(although|even though|though|whereas|despite|in spite of)\b/i,"Từ nối đối lập (although / whereas / despite…)","🎧 Listening: ý ĐÚNG thường nằm sau từ đối lập. Reading: đổi nghĩa cả câu!"],
+ [/\b(turned out|ended up|called off|put off|set up|came up with|come up with|get over|got over|broke up|break up|make up|made up|find out|found out|give up|gave up|look forward to)\b/i,"Cụm động từ (phrasal verb)","🎧 Listening & Speaking dùng rất nhiều; “turned out” thường báo đáp án đúng!"],
+ [/\b\d{1,2}([:.]\d{2})?\s?(am|pm|a\.m\.|p\.m\.)|\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d/i,"Ngày / giờ / thứ","🎧 Listening Section 1 kiểu gì cũng hỏi: nghe kỹ số & bẫy “đổi lịch”."]
+];
+const TOPICS=[
+ ["💘 Relationships & Marriage",/\b(love|marry|married|marriage|wedding|divorce|boyfriend|girlfriend|husband|wife|dating|date|relationship|engaged|propose|fiancée?|ex)\b/gi,"Speaking: Describe a person you are close to. · Part 3: How has dating changed in your country?","Writing: Some people think arranged marriages are more successful than love marriages. Discuss both views."],
+ ["👨‍👩‍👧 Family & Generations",/\b(mother|father|mom|mum|dad|parents?|grandmother|grandfather|sister|brother|family|daughter|son|in-law|generation)\b/gi,"Speaking: Describe a family member you admire. · Part 3: Should parents choose their children's career?","Writing: Some people say parents should be held responsible for their children's behaviour. To what extent do you agree?"],
+ ["📰 Media, Celebrity & Gossip",/\b(celebrity|famous|fans?|news|scandal|rumou?rs?|gossip|journalist|reporter|paparazzi|internet|online|social media|viral|post(ed)?|followers?)\b/gi,"Speaking: Describe a famous person you would like to meet. · Part 3: Why are people interested in celebrities?","Writing: Celebrities should have the right to privacy. Discuss both views. (bài mẫu ở tab Viết!)"],
+ ["💼 Work & Career",/\b(job|company|boss|ceo|career|office|salary|promotion|interview|employee|colleague|meeting|contract|business|work(ing)?|deadline|assistant)\b/gi,"Speaking: Describe your dream job. · Part 3: Is salary more important than job satisfaction?","Writing: Some people prefer to work for a large company, others for a small one. Discuss."],
+ ["🎓 Education & Study",/\b(school|university|college|exam|study|studied|teacher|student|professor|class|lesson|degree|research|campus)\b/gi,"Speaking: Describe a teacher who influenced you. · Part 3: Should university be free?","Writing: Some believe university education should focus on job skills. To what extent do you agree?"],
+ ["📱 Technology",/\b(phone|smartphone|app|computer|robot|ai|technology|message|texted?|video call|screen|game)\b/gi,"Speaking: Describe an app you use often. · Part 3: Has technology made people less social?","Writing: Technology has made communication easier but relationships weaker. Do you agree?"],
+ ["🧠 Health & Emotions",/\b(stress(ed)?|sick|ill|hospital|doctor|healthy|health|sleep|tired|depressed|anxious|exercise|diet|cry|cried|tears)\b/gi,"Speaking: Describe a time you felt stressed. · Part 3: Why are young people more stressed today?","Writing: Many people suffer from stress at work. What are the causes and solutions?"],
+ ["🏯 History, Culture & Tradition",/\b(emperor|empress|palace|ancient|tradition(al)?|festival|dynasty|kingdom|prince|princess|temple|ancestors?|culture|custom|queen|king|duke)\b/gi,"Speaking: Describe a historical place you visited. · Part 3: Why should we preserve traditions?","Writing: Governments should spend money on preserving historical buildings rather than new ones. Agree?"],
+ ["💰 Money & Lifestyle",/\b(money|rich|poor|wealthy|billionaire|millionaire|buy|bought|shopping|luxury|expensive|cheap|gift|debt|price)\b/gi,"Speaking: Describe an expensive thing you bought. · Part 3: Does money bring happiness?","Writing: Some people think money is the most important factor in choosing a job. Discuss."],
+ ["⚖️ Crime & Justice",/\b(police|crime|criminal|murder|prison|jail|steal|stole|revenge|court|lawyer|guilty|arrest(ed)?|punish(ment)?|lie|lied|cheat(ed)?)\b/gi,"Speaking: Describe a time someone lied to you. · Part 3: Is it ever OK to lie?","Writing: Prison is not the best way to reduce crime. To what extent do you agree?"],
+ ["✈️ Travel & Places",/\b(travel(led)?|trip|holiday|vacation|hotel|beach|city|village|countryside|airport|flight|tourists?|journey|island)\b/gi,"Speaking: Describe a place you want to visit. · Part 3: What are the effects of tourism on local people?","Writing: International tourism brings more problems than benefits. Do you agree?"]
+];
+
+let RADAR=null;
+function buildRadar(){const d={};const add=(term,m,cat)=>{term=term.toLowerCase().replace(/\(.*?\)/g,"").replace(/\b(someone|somebody|sb|sth)\b/g,"").replace(/\s+/g," ").trim();if(term.length<3||["yet","around","key","nearly","tough"].includes(term)||term.includes("...")||term.includes("…")||d[term])return;d[term]={m,cat};};
+  Object.entries(VOCAB).forEach(([deck,list])=>{let cat="Từ chủ đề drama (Reading/Speaking)";
+    if(/Lv1|Lv2/.test(deck))cat="Từ IELTS cơ bản (Reading)";else if(/Lv3/.test(deck))cat="Từ học thuật AWL (Reading & Writing)";else if(/Lv5/.test(deck))cat="Từ band 7.5+";else if(deck.includes("🔗"))cat="Từ nối: bí kíp Listening";else if(deck.includes("🗣️"))cat="Cụm ăn điểm Speaking";else if(deck.includes("🎓"))cat="Từ học thuật (Reading & Writing)";
+    list.forEach(w=>{if(/Lv4/.test(deck)){w[1].replace(/^≈\s*/,"").split("·").forEach(sy=>add(sy.trim(),`≈ ${w[0]}: Reading hay paraphrase bằng từ này`,"Từ đồng nghĩa (paraphrase)"));}else add(w[0],w[1],cat);});});
+  IELTS_EXTRA.forEach(x=>add(x[0],x[1],"Từ chủ đề IELTS"));
+  const terms=Object.keys(d).sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  RADAR={d,re:new RegExp("\\b("+terms.join("|")+")(?:s|es|ed|d|ing)?\\b","gi")};}
+function radarScan(){if(!RADAR)buildRadar();const text=$("#radarIn").value.trim();if(wordCount(text)<3){toast("Dán 1 đoạn tiếng Anh (sub phim, chương truyện…) vào trước nhé");return;}
+  const hits={};let html="",last=0;const re=new RegExp(RADAR.re.source,"gi");let m;
+  while((m=re.exec(text))){const key=m[1].toLowerCase();const e=RADAR.d[key];if(!e)continue;html+=esc(text.slice(last,m.index))+`<span class="gl" data-w="${esc(key)}" data-m="${esc(e.m)}">${esc(m[0])}</span>`;last=m.index+m[0].length;(hits[e.cat]=hits[e.cat]||{})[key]=e.m;}
+  html+=esc(text.slice(last));
+  const pats=PATTERNS.map(p=>{const sents=text.split(/(?<=[.!?])\s+/).filter(s=>p[0].test(s));return sents.length?{n:p[1],note:p[2],ex:sents[0]}:null;}).filter(Boolean);
+  const tops=TOPICS.map(t=>({t,n:(text.match(t[1])||[]).length})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).slice(0,3);
+  const nW=Object.values(hits).reduce((a,o)=>a+Object.keys(o).length,0);
+  $("#radarOut").innerHTML=`<div class="card"><h3>📡 Radar bắt được: <span style="color:var(--pink)">${nW} từ IELTS · ${pats.length} cấu trúc · ${tops.length} chủ đề đề thi</span></h3>
+   <div class="passage" style="font-size:.98rem">${html}</div><p class="small muted">Bấm vào chữ hồng để xem nghĩa / nghe / lưu.</p></div>
+   ${tops.length?`<div class="card"><h3>🚨 Chủ đề này CÓ TRONG ĐỀ IELTS!</h3>${tops.map(x=>`<div class="crit"><span>📌</span><div style="flex:1"><b>${x.t[0]}</b> <span class="small muted">(${x.n} từ khóa)</span><br><span class="small">🗣️ ${esc(x.t[2])}</span><br><span class="small">✍️ ${esc(x.t[3])}</span><br><button class="btn soft sm" data-q="${esc(x.t[2].split("·")[0].replace("Speaking:","").trim())}">🎤 Nói thử 1 phút</button></div></div>`).join("")}</div>`:""}
+   ${pats.length?`<div class="card"><h3>🧩 Cấu trúc hay gặp trong đề</h3>${pats.map(p=>`<div class="crit"><span>⭐</span><div style="flex:1"><b>${esc(p.n)}</b><br><span class="small">${esc(p.note)}</span><br><i class="small muted">“${esc(p.ex.slice(0,160))}”</i></div></div>`).join("")}</div>`:""}
+   ${nW?`<div class="card"><h3>📚 Từ IELTS theo nhóm</h3>${Object.entries(hits).map(([c,o])=>`<div style="margin:6px 0"><b class="small">${esc(c)}</b><br>${Object.entries(o).map(([w,mm])=>`<span class="chip" data-say="${esc(w)}">${esc(w)} <small>· ${esc(mm)}</small></span>`).join("")}</div>`).join("")}<button class="btn sm" id="radarSave">⭐ Lưu tất cả vào Từ của tôi</button></div>`:""}`;
+  $("#radarOut").querySelectorAll("[data-say]").forEach(c=>c.onclick=()=>say(c.dataset.say));
+  $("#radarOut").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{say(b.dataset.q);const box=h("div");b.after(box);bar(box,60,"🗣️ Nói 1 phút theo A.R.E",()=>{box.innerHTML="<b class='small'>⏰ Xong! +5 XP</b>";addXP(5);});});
+  const sv=$("#radarSave");if(sv)sv.onclick=()=>{let n=0;Object.values(hits).forEach(o=>Object.entries(o).forEach(([w,mm])=>{if(!S.myWords.some(x=>x[0].toLowerCase()===w)){S.myWords.push([w,mm,"📡 Radar"]);n++;}}));save();initDecks();toast(`⭐ Đã lưu ${n} từ mới`);};
+  touch();addXP(3);toast(`📡 Radar: ${nW} từ IELTS, ${pats.length} cấu trúc, ${tops.length} chủ đề đề thi!`,3500);}
+function radarSample(){$("#radarIn").value=plain(STORY[4].x);radarScan();}
+
+/* recs */
+let recF="all";
+function renderRecs(){const box=$("#recList");box.innerHTML="";const F=$("#recFilter");F.innerHTML="";
+  [["all","Tất cả"],["watch","📺 Xem"],["listen","🎧 Nghe"],["read","📖 Đọc"],["mine","📌 Đang cày"]].forEach(([k,l])=>{const b=h("button","btn sm "+(recF===k?"":"ghost"),l);b.onclick=()=>{recF=k;renderRecs();};F.append(b);});
+  RECS.forEach((r,i)=>{const st=S.recSt[i]||"";if(recF==="mine"?!st:(recF!=="all"&&r.ty!==recF))return;const ic={watch:"📺",listen:"🎧",read:"📖"}[r.ty];
+    const c=h("div","card",`<div class="row"><span class="pill">${ic} ${r.ty==="watch"?"Xem":r.ty==="listen"?"Nghe":"Đọc"}</span><span class="pill gold">Band ${r.b}</span>${st?`<span class="pill ok">${st==="doing"?"📌 Đang cày":"✅ Xong"}</span>`:""}</div>
+     <h3 style="margin:8px 0 4px">${esc(r.t)}</h3><div class="small muted">📍 ${esc(r.where)}</div><p style="margin:6px 0">${esc(r.why)}</p>
+     <div class="small"><b>🎯 IELTS học được:</b> ${esc(r.ielts)}</div><div class="small"><b>🧾 Cày kiểu học:</b> ${esc(r.how)}</div>${r.warn?`<div class="small" style="color:var(--gold)">⚠️ ${esc(r.warn)}</div>`:""}
+     <div class="row" style="margin-top:8px"><button class="btn soft sm" data-s="doing">📌 Đang cày</button><button class="btn ghost sm" data-s="done">✅ Cày xong</button><button class="btn ghost sm" data-s="">↺</button><button class="btn sm" data-log="1">⏱ Cày bộ này</button></div>`);
+    c.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(b.dataset.s)S.recSt[i]=b.dataset.s;else delete S.recSt[i];save();renderRecs();});
+    c.querySelector("[data-log]").onclick=()=>{$("#funTitle").value=r.t.split(":")[0].slice(0,60);$("#funType").value=r.ty==="read"?"R":"L";$("#funTitle").scrollIntoView({behavior:"smooth"});};
+    box.append(c);});}
+
+/* binge session + diary */
+let funInt=null,funStart=0;
+function funToggle(){if(funInt){clearInterval(funInt);funInt=null;const min=Math.max(1,Math.round((Date.now()-funStart)/60000));$("#funMin").value=min;$("#funBtn").textContent="▶ Bắt đầu cày (nhắc mỗi 15')";$("#funClock").textContent="";toast(`⏹ Đã cày ${min} phút. Tick các ô phương pháp rồi bấm Ghi nhật ký nhé!`,4000);return;}
+  funStart=Date.now();$("#funBtn").textContent="⏹ Dừng cày";const tips=["Dừng 30 giây: chép 1 câu hay vừa nghe/đọc vào 📡 Radar","Câu vừa rồi có từ nối nào không? (although / which / turned out…)","Nhại lại câu thoại vừa nghe 2 lần (shadowing)","Tự tóm tắt cảnh vừa xem bằng 2 câu tiếng Anh","Từ nào xuất hiện lần thứ 3 rồi? Lưu nó lại!"];
+  funInt=setInterval(()=>{const m=Math.floor((Date.now()-funStart)/60000),s=Math.floor((Date.now()-funStart)/1000)%60;$("#funClock").textContent=`⏱ ${m}:${String(s).padStart(2,"0")}`;if(m>0&&m%15===0&&s===0){toast("🔔 "+pick(tips),7000);hearts(4);try{if(window.Notification&&Notification.permission==="granted")new Notification("IELTS Ngôn Tình",{body:pick(tips)});}catch(e){}}},1000);
+  try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission();}catch(e){}toast("🍿 Cày vui nhé! Cứ 15 phút app sẽ nhắc bạn 1 việc nhỏ để biến cày thành học.",4000);}
+function funLog(){const title=$("#funTitle").value.trim()||"(không tên)",min=parseInt($("#funMin").value)||0,ty=$("#funType").value;const checks=[...document.querySelectorAll("#funChecks input")].filter(c=>c.checked).length;
+  if(min<5){toast("Nhập số phút đã cày (≥ 5)");return;}const ok=checks>=3;S.fun.unshift({d:dayStr(),title,min,ty,ok});
+  let msg=`📓 Đã ghi ${min} phút “${title}”.`;
+  if(ok){S.funBank[ty]=(S.funBank[ty]||0)+min;const p=curPhase();
+    while(p>=0&&S.funBank[ty]>=60){const n=(PHASES[p].skills[ty]||[0])[0];const cap=Math.floor(n/3);const key=p+ty;if((S.funTicks[key]||0)>=cap){msg+=` Đã đạt giới hạn ${cap} giờ cày truyện được tính cho ${SK[ty]} ở màn này (tối đa 1/3).`;break;}
+      let idx=-1;for(let i=0;i<n;i++)if(!S.hours[p+"-"+ty+"-"+i]){idx=i;break;}if(idx<0)break;S.funBank[ty]-=60;S.funTicks[key]=(S.funTicks[key]||0)+1;setHour(p+"-"+ty+"-"+idx,true);msg+=` 🎉 Đủ 60 phút cày đúng phương pháp → tick 1 giờ ${SK[ty]}!`;}
+    addXP(Math.round(min/5));}else msg+=" (Chưa đủ 3/4 ô phương pháp nên chỉ ghi nhật ký, chưa tính giờ học 😉)";
+  save();document.querySelectorAll("#funChecks input").forEach(c=>c.checked=false);toast(msg,5500);renderFunLog();}
+function renderFunLog(){const tot=S.fun.reduce((a,f)=>a+f.min,0),ok=S.fun.filter(f=>f.ok).reduce((a,f)=>a+f.min,0);
+  $("#funLog").innerHTML=`<p class="small">Tổng đã cày: <b>${tot}</b> phút · trong đó cày đúng phương pháp: <b>${ok}</b> phút · đang tích lũy: Đọc ${Math.floor(S.funBank.R||0)}/60', Nghe ${Math.floor(S.funBank.L||0)}/60'</p>`+S.fun.slice(0,8).map(f=>`<div class="wrongitem"><span>${f.ok?"✅":"🍿"} ${esc(f.title)}</span><span class="small muted">${f.d} · ${f.min}' · ${f.ty==="R"?"Đọc":"Nghe/Xem"}</span></div>`).join("");}
+function initFun(){renderRecs();renderFunLog();$("#ladder").innerHTML=LADDER.map(l=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td></tr>`).join("");}
+
+/* =========================================================
    INIT
    ========================================================= */
 function renderAll(){initDecks();vocabStart();renderPlan();renderHome();renderChapters();renderWrongHead();renderEssays();updateStats();}
 $("#rate").value=S.rate;$("#rateV").textContent=(+S.rate).toFixed(2);
-renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initRead();renderRead();renderWriteStatic();renderBuilder();initGrammar();initVTest();renderErrRef();initMock();
+renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initRead();renderRead();renderWriteStatic();renderBuilder();initGrammar();initVTest();renderErrRef();initMock();initFun();
 renderAll();
 let startTab="home";try{startTab=localStorage.getItem(KEY+"-tab")||"home";}catch(e){}
 go(TABS.some(t=>t[0]===startTab)?startTab:"home");

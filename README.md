@@ -7,4 +7,5 @@ Mở file `ielts-drama.html` bằng Chrome/Edge/Safari (máy tính hoặc điệ
 - 🎧 Nghe: giải mã câu ghép, tách cụm, chép chính tả (đọc bằng giọng máy)
 - 🗣️ Nói: công thức A.R.E, kho cụm "phao cứu sinh", phản xạ có đếm giờ, Part 2, thu âm
 - 📖 Đọc "Drama Tea", ✍️ Viết (template, ghép câu, phòng thi), 🧩 Ngữ pháp, 📝 Đề mini
+- 🍿 Cày truyện: gợi ý drama/truyện/podcast có tiếng Anh, IELTS Radar soi đoạn văn, nhật ký cày tính giờ học
 - 😤 Sổ Báo Thù: mọi câu sai được lưu lại để ôn, đúng 2 lần thì xóa
