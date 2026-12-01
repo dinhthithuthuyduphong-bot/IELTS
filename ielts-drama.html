@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Ngôn Tình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff6f9; --card:#ffffff; --ink:#2b1d24; --muted:#7c6672; --line:#f1d9e3;
+  --pink:#d93f74; --pink2:#f06c98; --rose:#fde4ee; --gold:#e09b00; --gold-bg:#fff3d6;
+  --ok:#17955c; --ok-bg:#e3f7ec; --bad:#d23c3c; --bad-bg:#fde8e8; --blue:#3a6fd8; --blue-bg:#e6eeff;
+  --shadow:0 4px 18px rgba(217,63,116,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1216; --card:#251a20; --ink:#f6e9ef; --muted:#b79fab; --line:#3a2830;
+    --pink:#ff6b9b; --pink2:#ff8db2; --rose:#3a2230; --gold:#ffc145; --gold-bg:#3a2f15;
+    --ok:#4fd197; --ok-bg:#173326; --bad:#ff7b7b; --bad-bg:#3a1c1c; --blue:#8fb0ff; --blue-bg:#1d2840;
+    --shadow:0 4px 18px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1216; --card:#251a20; --ink:#f6e9ef; --muted:#b79fab; --line:#3a2830;
+  --pink:#ff6b9b; --pink2:#ff8db2; --rose:#3a2230; --gold:#ffc145; --gold-bg:#3a2f15;
+  --ok:#4fd197; --ok-bg:#173326; --bad:#ff7b7b; --bad-bg:#3a1c1c; --blue:#8fb0ff; --blue-bg:#1d2840;
+  --shadow:0 4px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{line-height:1.25;margin:.2em 0 .5em}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:1.6rem}
+h2{font-size:1.25rem}
+h3{font-size:1.05rem}
+a{color:var(--pink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:1040px;margin:0 auto;padding:10px 16px 4px}
+.brand .logo{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--pink)}
+.brand .mini{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.brand .mini b{color:var(--ink)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;max-width:1040px;margin:0 auto;padding:6px 16px 10px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
+section.page{display:none;padding-top:18px}
+section.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--rose);color:var(--pink);font-size:.78rem;font-weight:600}
+.pill.gold{background:var(--gold-bg);color:var(--gold)}
+.pill.blue{background:var(--blue-bg);color:var(--blue)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--pink);background:var(--pink);color:#fff;padding:8px 14px;border-radius:10px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;margin:3px 4px 3px 0}
+.btn.ghost{background:transparent;color:var(--pink)}
+.btn.soft{background:var(--rose);color:var(--pink);border-color:var(--rose)}
+.btn.sm{padding:4px 10px;font-size:.82rem;border-radius:8px}
+.btn.ok{background:var(--ok);border-color:var(--ok)}
+.btn.bad{background:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.bar{height:12px;background:var(--rose);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:999px;transition:width .4s}
+.stat{font-size:1.7rem;font-weight:800;color:var(--pink);line-height:1.1}
+.hero{background:linear-gradient(135deg,var(--rose),var(--gold-bg));border:none}
+.msg{border-left:4px solid var(--pink);background:var(--rose);padding:10px 12px;border-radius:0 12px 12px 0;font-style:italic}
+input[type=text],input[type=number],textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:120px;resize:vertical}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}
+details>summary{cursor:pointer;font-weight:600}
+/* hour boxes */
+.hgrid{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.hb{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:9px;color:var(--muted);display:flex;align-items:center;justify-content:center;user-select:none}
+.hb.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.hb.on::after{content:"♥";font-size:11px}
+.hb.on span{display:none}
+.skillrow{padding:10px 0;border-top:1px dashed var(--line)}
+.skillrow:first-of-type{border-top:none}
+.skillrow .hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+/* quiz */
+.q{padding:12px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card)}
+.q .qt{margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;border-radius:10px;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--blue);background:var(--blue-bg)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.fb{margin-top:8px;font-size:.92rem}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.fb .ex{color:var(--muted);display:block;margin-top:2px}
+.ans-in{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ans-in input{flex:1;min-width:150px}
+/* reading */
+.passage{white-space:pre-line;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.75}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+.split .scroll{max-height:72vh;overflow:auto}
+@media (max-width:860px){.split{grid-template-columns:1fr}.split .scroll{max-height:none}}
+.gl{border-bottom:2px dotted var(--pink);cursor:pointer;color:var(--pink);font-weight:600}
+.story{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.85}
+.chap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:var(--card);cursor:pointer}
+.chap.lock{opacity:.6;cursor:not-allowed}
+/* listening */
+.line{padding:8px 10px;border-radius:10px;margin:6px 0;background:var(--bg);border:1px solid var(--line)}
+.line .sp{font-weight:700;color:var(--pink);margin-right:6px}
+.chunk{display:inline-block;margin:3px 4px 3px 0;padding:3px 8px;border-radius:8px;background:var(--blue-bg);color:var(--ink);cursor:pointer;border:1px solid transparent}
+.chunk:hover{border-color:var(--blue)}
+.cn{color:var(--pink);font-weight:800;text-decoration:underline}
+.dw{padding:0 2px;border-radius:4px}
+.dw.m{background:var(--ok-bg);color:var(--ok)}
+.dw.x{background:var(--bad-bg);color:var(--bad);text-decoration:underline}
+/* speaking */
+.chip{display:inline-block;margin:3px 4px 3px 0;padding:5px 10px;border-radius:999px;background:var(--gold-bg);color:var(--ink);cursor:pointer;font-size:.88rem;border:1px solid transparent}
+.chip:hover{border-color:var(--gold)}
+.chip small{color:var(--muted)}
+.timer{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+.timer>i{display:block;height:100%;background:var(--pink);width:100%;transition:width 1s linear}
+.bigq{font-size:1.25rem;font-weight:700;margin:6px 0}
+.flash{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:linear-gradient(135deg,var(--card),var(--rose))}
+.flash .w{font-size:1.9rem;font-weight:800;font-family:"Playfair Display",Georgia,serif}
+.tokens{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;padding:6px;border:1px dashed var(--line);border-radius:10px;margin:6px 0}
+.tok{padding:4px 10px;border-radius:8px;background:var(--blue-bg);cursor:pointer;border:none;font:inherit;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--rose)}
+.tw{overflow-x:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(92vw,460px)}
+#toast div{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);font-weight:600;font-size:.92rem;animation:pop .25s ease;text-align:center}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.heart{position:fixed;top:-30px;z-index:98;pointer-events:none;font-size:22px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(200deg);opacity:.2}}
+#pop{position:fixed;z-index:97;background:var(--card);border:1px solid var(--pink);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);max-width:260px;display:none;font-size:.9rem}
+.focusclock{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--pink);text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.right{margin-left:auto}
+.kbd{font-family:ui-monospace,Menlo,monospace;background:var(--rose);padding:1px 6px;border-radius:6px}
+.wrongitem{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:.9rem}
+.tpl{white-space:pre-line;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.92rem}
+.hl{background:var(--gold-bg);padding:0 3px;border-radius:4px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">💌 IELTS Ngôn Tình <span class="muted small">3.5 → 7.5</span></div>
+    <div class="mini" id="miniStats"></div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section class="page" id="p-home">
+  <div class="card hero">
+    <div class="row">
+      <div>
+        <div class="muted small">Vai diễn hiện tại</div>
+        <h1 id="levelTitle" style="margin:0">Nữ phụ pháo hôi</h1>
+      </div>
+      <div class="right" style="text-align:right">
+        <div class="muted small">Band ước tính theo giờ học</div>
+        <div class="stat" id="bandEst">3.5</div>
+      </div>
+    </div>
+    <div style="margin:12px 0 6px" class="bar"><i id="totalBar" style="width:0"></i></div>
+    <div class="row small">
+      <span><b id="hDone">0</b> / 950 giờ</span>
+      <span>🔥 Streak: <b id="streakN">0</b> ngày</span>
+      <span>✨ XP: <b id="xpN">0</b></span>
+      <span class="right" id="nextChap"></span>
+    </div>
+    <p class="msg" id="dramaMsg" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>🎯 Giờ tiếp theo nên học</h2>
+      <div id="nextHour"></div>
+    </div>
+    <div class="card">
+      <h2>⏱ Đồng hồ tập trung</h2>
+      <p class="small muted" style="margin-top:0">Dễ nản? Chỉ cần bấm <b>“5 phút thôi”</b>. Bắt đầu là phần khó nhất. Cứ đủ 60 phút tập trung, app sẽ tự tick 1 ô giờ cho bạn.</p>
+      <div class="focusclock" id="fClock">00:00</div>
+      <div class="bar" style="height:8px"><i id="fBar" style="width:0"></i></div>
+      <div class="row" style="justify-content:center;margin-top:8px">
+        <button class="btn soft" onclick="startFocus(5)">😪 5 phút thôi</button>
+        <button class="btn" onclick="startFocus(25)">🍅 25 phút</button>
+        <button class="btn ghost" onclick="startFocus(50)">💪 50 phút</button>
+        <button class="btn ghost sm" onclick="stopFocus()">⏹ Dừng</button>
+      </div>
+      <p class="small muted" style="text-align:center;margin:6px 0 0">Đã tích lũy: <b id="fBank">0</b>/60 phút cho giờ tiếp theo · Tổng: <b id="fTotal">0</b> phút</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>🎲 Lười quá? Quay nhiệm vụ 10 phút</h2>
+      <p class="small muted" style="margin-top:0">Không cần quyết định học gì. Để app chọn giúp bạn.</p>
+      <button class="btn" onclick="gacha()">🎰 Quay!</button>
+      <div id="gachaOut" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>📅 Bao giờ mình đạt 7.5?</h2>
+      <div class="row">Mỗi ngày học <input type="number" id="hpd" min="0.5" max="12" step="0.5" value="2" style="width:80px"> giờ</div>
+      <div id="eta" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📌 Quy tắc chống nản (đọc 1 lần thôi)</h2>
+    <ol style="margin:0;padding-left:20px">
+      <li><b>Đơn vị học = 1 giờ = 1 ô tim ♥.</b> Không cần nghĩ về 950 giờ. Chỉ nghĩ về ô tiếp theo.</li>
+      <li><b>Quy tắc 5 phút:</b> không muốn học thì cam kết đúng 5 phút. 80% trường hợp bạn sẽ học tiếp.</li>
+      <li><b>Không bao giờ bỏ 2 ngày liên tiếp.</b> Bỏ 1 ngày là chuyện bình thường, bỏ 2 ngày là bắt đầu thói quen mới.</li>
+      <li><b>Hóng drama = học:</b> mỗi lần muốn lướt drama tiếng Việt, đọc 1 bài <i>Drama Tea</i> hoặc 1 chương truyện tiếng Anh trước.</li>
+      <li><b>Câu sai không phải thất bại.</b> Nó tự vào <b>Sổ Báo Thù</b>. Trả lời đúng 2 lần là “báo thù” xong.</li>
+      <li><b>Truyện chỉ mở khi đủ giờ.</b> Muốn biết tổng tài có bị ngược không? Học đủ giờ đi 😏</li>
+      <li><b>Lịch 1 giờ gợi ý:</b> 10' truyện/từ vựng → 40' kỹ năng theo gợi ý → 10' Sổ Báo Thù.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>💾 Sao lưu tiến độ</h2>
+    <p class="small muted" style="margin-top:0">Tiến độ được lưu trong trình duyệt của máy này. Muốn chuyển sang máy khác thì xuất file rồi nhập lại.</p>
+    <button class="btn soft" onclick="exportData()">⬇️ Xuất dữ liệu</button>
+    <label class="btn ghost">⬆️ Nhập dữ liệu<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
+    <button class="btn ghost sm" onclick="toggleTheme()">🌓 Đổi sáng/tối</button>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="page" id="p-plan">
+  <div class="card">
+    <h1>🗺️ Lộ trình 950 giờ: 3.5 → 7.5</h1>
+    <p>Mỗi ô ♥ = <b>1 giờ học thật</b> (có thể chia 2×30'). Bấm vào ô để tick, bấm lại để bỏ tick. Mỗi giờ có <b>“công thức 1 giờ”</b>, cứ làm đúng công thức là được, không cần suy nghĩ.</p>
+    <div class="tw"><table id="planTable"></table></div>
+    <p class="small muted">Lưu ý: số giờ là ước tính trung bình (~200–250 giờ / 1 band). Nghe yếu thì giai đoạn đầu đã được dồn nhiều giờ Nghe hơn. Từ giai đoạn 3, dùng thêm sách <b>Cambridge IELTS 14–19</b> để luyện đề thật; app này lo phần “làm cho vui và nhớ lâu”.</p>
+  </div>
+  <div id="planPhases"></div>
+</section>
+
+<!-- STORY -->
+<section class="page" id="p-story">
+  <div class="card">
+    <h1>💌 “The Contract Heiress”</h1>
+    <p class="muted" style="margin-top:0">Truyện ngôn tình tiếng Anh viết riêng cho bạn. Nữ chính Linh cũng bắt đầu từ band 3.5. Mỗi chương mở khóa theo <b>số giờ bạn đã học</b>. Chữ <span class="gl">màu hồng</span> bấm vào để xem nghĩa và lưu vào bộ từ.</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Mục lục</h2><div id="chapList"></div></div>
+    <div class="card" id="chapView"><p class="muted">← Chọn một chương để đọc.</p></div>
+  </div>
+</section>
+
+<!-- VOCAB -->
+<section class="page" id="p-vocab">
+  <div class="card">
+    <h1>📚 Từ vựng drama</h1>
+    <div class="row">
+      <select id="deckSel" onchange="vocabStart()"></select>
+      <button class="btn soft sm" onclick="vocabQuiz()">🧠 Quiz 10 câu</button>
+      <span class="muted small right" id="deckInfo"></span>
+    </div>
+  </div>
+  <div class="card flash" id="flash" onclick="flipCard()"></div>
+  <div class="row" style="justify-content:center">
+    <button class="btn bad" onclick="vocabAns(false)">😵 Quên</button>
+    <button class="btn soft" onclick="speakCur()">🔊 Nghe</button>
+    <button class="btn ok" onclick="vocabAns(true)">😎 Nhớ</button>
+  </div>
+  <div id="vocabQuizBox"></div>
+  <div class="card">
+    <h3>➕ Thêm từ của tôi (gặp khi hóng drama, đọc truyện…)</h3>
+    <div class="row"><input type="text" id="myW" placeholder="từ / cụm từ"><input type="text" id="myM" placeholder="nghĩa"><button class="btn sm" onclick="addMyWord()">Lưu</button></div>
+  </div>
+</section>
+
+<!-- LISTEN -->
+<section class="page" id="p-listen">
+  <div class="card">
+    <h1>🎧 Nghe: “Giải mã câu ghép”</h1>
+    <p style="margin-top:0">Bạn không hiểu khi người ta nói câu ghép vì <b>não đang dịch từng từ</b>. Người bản xứ nói theo <b>cụm (chunk)</b>, và các cụm được nối bằng <b>từ nối</b>. Bí kíp: <span class="hl">nghe được TỪ NỐI → đoán được cụm sau nói về gì</span>.</p>
+    <div class="row"><span class="small">Tốc độ đọc:</span><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.85" oninput="setRate(this.value)"><b id="rateV">0.85</b><span class="small muted">(bắt đầu 0.7, mục tiêu 1.0)</span><button class="btn ghost sm" onclick="stopSpeak()">⏹ Dừng đọc</button></div>
+    <details><summary>📖 Bảng từ nối “cứu mạng” (học thuộc trước!)</summary><div class="tw"><table id="connTable"></table></div></details>
+  </div>
+  <div class="card">
+    <h2>🔪 Bước 1: Bộ giải mã câu dài</h2>
+    <p class="small muted" style="margin-top:0">Nghe cả câu → đoán ý chính → app tách cụm, tô màu từ nối → nghe lại từng cụm → nghe lại cả câu. Lặp lại tới khi nghe cả câu là hiểu.</p>
+    <div id="decoder"></div>
+  </div>
+  <div class="card">
+    <h2>🎙️ Bước 2: Bài nghe drama</h2>
+    <div class="row"><select id="lSel" onchange="renderListen()"></select>
+      <button class="btn sm" onclick="playScript()">▶ Nghe cả bài</button>
+    </div>
+    <div class="row" style="margin-top:6px" id="lModes"></div>
+    <div id="lBody"></div>
+  </div>
+</section>
+
+<!-- SPEAK -->
+<section class="page" id="p-speak">
+  <div class="card">
+    <h1>🗣️ Nói: “Phao cứu sinh” + Phản xạ</h1>
+    <p style="margin-top:0">Vấn đề của bạn: <b>bị hỏi xong không nhớ cụm để trả lời</b>. Giải pháp: học thuộc 1 <b>khung câu cố định</b>, dùng cho MỌI câu hỏi. Não không phải nghĩ “nói gì”, chỉ cần “điền vào chỗ trống”.</p>
+    <div class="tpl"><b>Công thức A.R.E. = Đáp – Vì – Ví dụ</b> (+ Chốt)
+<span class="hl">A</span>nswer: “Yes, definitely. / Not really, to be honest. / It depends, actually.”
+<span class="hl">R</span>eason: “The main reason is that… / That's mainly because…”
+<span class="hl">E</span>xample: “For example, last week I… / Like, for instance…”
+(Chốt): “So yeah, that's why I… ”
+→ Bí quá thì mở bằng câu câu giờ: “Hmm, that's an interesting question. Let me think…”</div>
+  </div>
+  <div class="card">
+    <h2>🛟 Kho cụm phao cứu sinh <span class="small muted">(bấm để nghe & nhại theo)</span></h2>
+    <div id="phrases"></div>
+  </div>
+  <div class="card">
+    <h2>⚡ Phản xạ Part 1 / Part 3</h2>
+    <div class="row">
+      <select id="drillSet"><option value="p1">Part 1 (5s nghĩ, 30s nói)</option><option value="p3">Part 3 (10s nghĩ, 45s nói)</option></select>
+      <button class="btn" onclick="drillNext()">🎲 Câu hỏi mới</button>
+    </div>
+    <div id="drill"></div>
+  </div>
+  <div class="card">
+    <h2>💬 Phản xạ giao tiếp hằng ngày (Việt → Anh trong 5 giây)</h2>
+    <p class="small muted" style="margin-top:0">Đọc câu tiếng Việt → <b>nói to</b> câu tiếng Anh trước khi hết 5 giây → app đọc đáp án → nhại lại 2 lần.</p>
+    <button class="btn" onclick="reflexNext()">▶ Câu tiếp</button>
+    <div id="reflex"></div>
+  </div>
+  <div class="card">
+    <h2>🎤 Part 2: Kể chuyện 2 phút</h2>
+    <div class="tpl"><b>Công thức kể chuyện “Phim ngắn 5 cảnh”:</b>
+1. Mở: “I'd like to talk about…, which…”
+2. Bối cảnh: When? Where? Who?
+3. Cao trào: What happened? (“Then, out of nowhere,…”)
+4. Cảm xúc: “I was absolutely…/ I couldn't believe…”
+5. Kết: “Looking back,… / To cut a long story short,…”</div>
+    <div class="row" style="margin-top:8px"><select id="cueSel"></select><button class="btn" onclick="cueStart()">⏱ Bắt đầu (1' chuẩn bị + 2' nói)</button></div>
+    <div id="cue"></div>
+  </div>
+</section>
+
+<!-- READ -->
+<section class="page" id="p-read">
+  <div class="card">
+    <h1>📖 Đọc: Drama Tea ☕</h1>
+    <p class="muted" style="margin-top:0">Bài đọc kiểu IELTS về drama, ngôn tình, scandal, tin đồn. Từ dễ đến khó. Làm xong sai câu nào sẽ vào Sổ Báo Thù.</p>
+    <div class="row"><select id="rSel" onchange="renderRead()"></select><button class="btn ghost sm" onclick="readTimer()">⏱ Bấm giờ 20'</button><b id="rTime" class="muted"></b></div>
+  </div>
+  <div class="split">
+    <div class="card scroll"><div id="rText"></div></div>
+    <div class="card scroll"><div id="rQ"></div></div>
+  </div>
+</section>
+
+<!-- WRITE -->
+<section class="page" id="p-write">
+  <div class="card">
+    <h1>✍️ Viết</h1>
+    <details open><summary>📐 Template Task 2 (chọn đúng dạng đề, điền vào chỗ trống)</summary><div id="tpls"></div></details>
+    <details><summary>📊 Cụm từ Task 1 (biểu đồ)</summary><div id="t1"></div></details>
+    <details><summary>⭐ Bài mẫu band 7+: Celebrity privacy</summary><div id="model"></div></details>
+  </div>
+  <div class="card">
+    <h2>🧩 Ghép câu (luyện ngữ pháp câu phức)</h2>
+    <p class="small muted" style="margin-top:0">Bấm các từ theo đúng thứ tự. Bấm từ đã chọn để trả lại.</p>
+    <div id="builder"></div>
+  </div>
+  <div class="card">
+    <h2>📝 Phòng thi viết</h2>
+    <div class="row"><select id="wSel" onchange="showPrompt()" style="max-width:100%"></select></div>
+    <div id="wPrompt" class="tpl" style="margin:8px 0"></div>
+    <div class="row"><button class="btn sm" onclick="wTimer()">⏱ Bấm giờ</button><b id="wTime" class="muted"></b><span class="right small">Số từ: <b id="wc">0</b> · Từ nối: <b id="lc">0</b></span></div>
+    <textarea id="essay" style="min-height:260px;margin-top:6px" oninput="wCount()" placeholder="Viết bài ở đây… (app tự lưu nháp)"></textarea>
+    <details><summary>✅ Tự chấm trước khi nộp</summary>
+      <div id="wCheck"></div>
+    </details>
+    <button class="btn" onclick="saveEssay()">💾 Lưu bài</button>
+    <div id="essays"></div>
+  </div>
+</section>
+
+<!-- GRAMMAR -->
+<section class="page" id="p-grammar">
+  <div class="card">
+    <h1>🧩 Ngữ pháp drama</h1>
+    <p class="muted" style="margin-top:0">24 câu ngữ pháp hay gặp nhất trong IELTS, ví dụ toàn chuyện tình cảm. Có giải thích tiếng Việt.</p>
+    <button class="btn soft sm" onclick="renderGrammar(true)">🔀 Trộn câu & làm lại</button>
+  </div>
+  <div id="gQ"></div>
+</section>
+
+<!-- MOCK -->
+<section class="page" id="p-mock">
+  <div class="card">
+    <h1>📝 Luyện đề mini (Nghe + Đọc)</h1>
+    <p style="margin-top:0">30 phút, giống thi thật: <b>bài nghe chỉ được phát 2 lần</b>, không xem script, không có đáp án tới khi nộp bài. Kết quả quy đổi band tham khảo. Từ giai đoạn 3 hãy làm thêm đề <b>Cambridge IELTS</b> thật.</p>
+    <div class="row"><select id="mSel"></select><button class="btn" onclick="mockStart()">🚀 Bắt đầu thi</button><b id="mTime" class="right" style="font-size:1.2rem;color:var(--pink)"></b></div>
+    <div id="mHist" class="small muted" style="margin-top:8px"></div>
+  </div>
+  <div id="mBody"></div>
+</section>
+
+<!-- WRONG -->
+<section class="page" id="p-wrong">
+  <div class="card">
+    <h1>😤 Sổ Báo Thù</h1>
+    <p style="margin-top:0">Mọi câu bạn làm sai đều được ghi lại ở đây. Ôn lại: trả lời đúng <b>2 lần liên tiếp</b> = “báo thù thành công”, câu đó bị gạch khỏi sổ. Sai lại thì đếm lại từ đầu.</p>
+    <div class="row" id="wFilter"></div>
+    <div class="row" style="margin-top:8px"><button class="btn" onclick="reviewStart()">⚔️ Báo thù 15 câu</button><button class="btn ghost sm" onclick="showWrongList()">📋 Xem danh sách</button></div>
+  </div>
+  <div id="wBody"></div>
+</section>
+
+</div>
+<div id="toast"></div>
+<div id="pop"></div>
+
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
+const PHASES=[
+ {name:"Tập 1: Nữ phụ tỉnh giấc",from:3.5,to:4.5,goal:"Nắm ~1000 từ cơ bản + các thì cơ bản. Nghe hiểu câu ghép ngắn ở tốc độ chậm. Trả lời Part 1 bằng công thức A.R.E (2–3 câu). Viết câu đơn, câu ghép đúng ngữ pháp.",
+  res:"Sách: English Grammar in Use (Murphy, sách xanh) · Từ vựng: tab Từ vựng + Truyện · Nghe: BBC Learning English “6 Minute English” (bật script)",
+  skills:{V:[60,"20' flashcard (tab Từ vựng) + 25' 1 bài Grammar in Use + 15' quiz tab Ngữ pháp"],
+          L:[50,"10' Bộ giải mã câu ghép + 20' nghe tách cụm 1 bài + 20' chép chính tả 5 câu + 10' nhại theo (shadowing)"],
+          R:[30,"Đọc 1 chương Truyện + 1 bài Drama Tea dễ, lưu 5 từ mới vào “Từ của tôi”"],
+          S:[40,"15' học 6 cụm phao cứu sinh + 30' Phản xạ Part 1 (10 câu) + 15' phản xạ giao tiếp Việt→Anh"],
+          W:[20,"Ghép câu 10 câu + viết 5 câu về drama hôm nay dùng từ mới học"]}},
+ {name:"Tập 2: Gặp gỡ định mệnh",from:4.5,to:5.5,goal:"~2500 từ, câu phức (mệnh đề quan hệ, điều kiện, bị động). Nghe Section 1–2. Đọc dạng True/False/Not Given. Nói Part 2 được 1.5 phút. Viết đoạn văn 150 từ.",
+  res:"Cambridge IELTS 10–13 (Section 1–2, Passage 1) · Podcast: “All Ears English” · Kênh YouTube: IELTS Liz",
+  skills:{V:[40,"Collocation theo chủ đề IELTS (20') + 1 chủ điểm ngữ pháp câu phức (25') + 15' quiz"],
+          L:[50,"1 Section 1 hoặc 2 Cambridge → dò script → câu nghe sai đem chép chính tả → 10' shadowing"],
+          R:[40,"1 passage dễ (không giới hạn giờ) → gạch chân paraphrase giữa câu hỏi và bài đọc"],
+          S:[40,"Part 1 (15') + Part 2 theo công thức 5 cảnh (30') + thu âm nghe lại (15')"],
+          W:[30,"Học 1 template Task 2 + viết 1 đoạn thân bài 150 từ HOẶC 1 overview Task 1"]}},
+ {name:"Tập 3: Ngược tâm",from:5.5,to:6.5,goal:"Làm full đề Cambridge 14–17. Nghe Section 3–4. Reading đủ 3 passage/60'. Task 2 đủ 250 từ trong 40'. Part 3 trả lời có lập luận.",
+  res:"Cambridge IELTS 14–17 · Academic Word List · TED-Ed (phụ đề tiếng Anh) · Simon IELTS (Writing)",
+  skills:{V:[30,"Từ vựng học thuật (AWL) + luyện paraphrase 10 câu"],
+          L:[60,"1 bài full 4 section có bấm giờ → chữa kỹ từng câu sai → ghi lỗi vào Sổ Báo Thù"],
+          R:[55,"1 passage 20 phút → chữa: tìm đúng câu chứa đáp án, ghi lại vì sao sai"],
+          S:[50,"Part 2 + Part 3 cùng chủ đề, nói 2 phút liền, ghi âm và tự chấm"],
+          W:[45,"1 bài Task 2 (40') hoặc Task 1 (20') → tự chấm theo checklist → sửa"],
+          M:[10,"Thi thử đủ 4 kỹ năng có bấm giờ (tab Luyện đề + đề Cambridge)"]}},
+ {name:"Tập 4: Phản công",from:6.5,to:7.0,goal:"Nghe tốc độ thật không cần script. Không mất điểm vì bẫy (distractor). Speaking tự nhiên, dùng idioms đúng chỗ. Writing mạch lạc, đa dạng cấu trúc.",
+  res:"Cambridge IELTS 17–19 · BBC Global News Podcast · nhờ giáo viên/AI chấm Writing",
+  skills:{V:[15,"Idioms & cụm tự nhiên cho Speaking + collocation nâng cao"],
+          L:[30,"Đề Cambridge 17–19 tốc độ 1.0, phân tích bẫy: đáp án bị sửa lại giữa chừng"],
+          R:[30,"Full test 60' + phân tích dạng câu hỏi yếu nhất"],
+          S:[30,"Mock speaking với bạn/AI, luyện mở rộng ý Part 3 (vì sao, so sánh, tương lai)"],
+          W:[35,"Viết → nhờ chấm → viết lại phiên bản tốt hơn"],
+          M:[10,"Thi thử full test"]}},
+ {name:"Tập 5: Happy Ending",from:7.0,to:7.5,goal:"Ổn định 7.5: Listening 8.0, Reading 7.5–8.0, Writing 6.5–7.0, Speaking 7.0. Chiến lược thời gian hoàn hảo.",
+  res:"Cambridge IELTS 18–19 · TED Talks không phụ đề · The Guardian / BBC News",
+  skills:{V:[10,"Dọn sạch Sổ Báo Thù + từ hay dùng sai"],
+          L:[25,"Section 4 khó, podcast/TED không phụ đề, chép chính tả câu dài"],
+          R:[25,"Đề khó, luyện chiến lược 17–18'/passage"],
+          S:[30,"Shadowing TED 15' + mock speaking, chú ý ngữ điệu và độ trôi chảy"],
+          W:[35,"1 bài/ngày, tập trung coherence & câu phức đa dạng"],
+          M:[25,"Thi thử full test đúng giờ thật, 2 lần/tuần"]}}
+];
+const SK={V:"📚 Từ vựng & Ngữ pháp",L:"🎧 Nghe",R:"📖 Đọc",S:"🗣️ Nói",W:"✍️ Viết",M:"📝 Thi thử"};
+const SK_TAB={V:"vocab",L:"listen",R:"read",S:"speak",W:"write",M:"mock"};
+const LEVELS=[[0,"Nữ phụ pháo hôi"],[30,"Thực tập sinh vụng về"],[100,"Trợ lý bị bắt nạt"],[200,"Thư ký được tổng tài để ý"],[400,"Nữ chính thức tỉnh"],[550,"Đối thủ đáng gờm của Vivian"],[700,"Nữ cường"],[950,"Phu nhân Tổng tài 7.5 👑"]];
+
+const DRAMA_MSGS=[
+ "Ethan: “Em định để anh đợi đến bao giờ? Một giờ thôi.”",
+ "Mai: “Bà ơi học xong 1 giờ rồi lên kể drama cho tui nghe!”",
+ "Ethan: “Người khác lướt TikTok, em học. Đó là lý do em sẽ thắng.”",
+ "Vivian: “Con bé 3.5 đó sẽ bỏ cuộc thôi.” Chứng minh cô ta sai đi!",
+ "Daniel: “Sai không sao. Sai là để ghi vào Sổ Báo Thù.”",
+ "Ethan: “5 phút thôi. Bắt đầu đi, rồi tính tiếp.”",
+ "Mai: “Nghe nói chương sau có cảnh che ô… học đủ giờ đi rồi mở!”",
+ "Ethan: “Anh không cần em giỏi ngay. Anh cần em không bỏ cuộc.”",
+ "Linh (nhật ký): “Hôm nay mình hiểu được 1 câu ghép. Đó là 1 câu nhiều hơn hôm qua.”"
+];
+const PRAISE=["+1 giờ! Tổng tài đã thấy 👀","Nữ chính không bao giờ bỏ cuộc 💪","Vivian đang tức điên 😤","Thêm 1 bước tới 7.5 ✨","Mai đang hét lên vì tự hào 📣","Daniel gửi bạn 1 ly trà sữa 🧋"];
+
+/* ---------- STORY ---------- */
+const STORY=[
+ {h:0,t:"Chapter 1 – The Girl Who Failed English",vi:"Linh trượt phỏng vấn lần thứ 3 vì tiếng Anh. Trong thang máy, một người đàn ông lạnh lùng sửa lỗi ngữ pháp của cô.",
+ x:`Linh stared at the [[rejection|sự từ chối]] email. *We regret to inform you...* It was her third failure this year, and every time the reason was the same: her English. She was a 3.5, and the dream job at Lu Group required a 7.5.
+
+In the elevator, she [[muttered|lẩm bẩm]], "I am so sad. I am very very fail."
+
+A tall man in a black suit glanced at her. "You *failed*," he said coldly. "Not 'very very fail'."
+
+The doors opened. He walked away without looking back. Linh's face turned red. "Who does he think he is?" she [[whispered|thì thầm]].
+
+She did not know it yet, but that [[arrogant|kiêu ngạo]] stranger was going to change her life.`},
+ {h:10,t:"Chapter 2 – The Elevator Stranger",vi:"Người lạ trong thang máy chính là CEO Ethan Lu. Anh ra điều kiện: đạt 7.5 thì anh tự tay tuyển cô.",
+ x:`The next morning, Linh went to Lu Group to return her visitor card. The receptionist pointed at a huge poster in the lobby. It was him — the man from the elevator. *Ethan Lu, CEO.*
+
+Linh wanted to [[disappear|biến mất]]. Before she could run, Ethan appeared behind her.
+
+"Miss Linh, isn't it? Your interview was... [[memorable|đáng nhớ]]."
+
+"I'm sorry about yesterday," she said. "My English is bad, but I am not stupid."
+
+He looked at her for a long moment. "Then [[prove|chứng minh]] it. Get band 7.5, and I will hire you myself."
+
+He handed her a card. On the back, he had written one word: *Deadline?*`},
+ {h:30,t:"Chapter 3 – The Contract",vi:"Linh kể với bạn thân Mai. Cô viết một bản hợp đồng với chính mình và gửi cho Ethan.",
+ x:`Linh's best friend Mai almost dropped her bubble tea. "Wait. The CEO? THE Ethan Lu? [[Spill the tea|Kể drama mau]]!"
+
+Linh told her everything. Mai screamed so loudly that people in the café turned around. "This is literally a novel plot!"
+
+That night, Linh wrote a [[contract|bản hợp đồng]] with herself: *I will study one hour at a time. I will not [[give up|bỏ cuộc]], even if I want to cry.*
+
+She signed it, took a photo, and — after [[hesitating|do dự]] for ten minutes — sent it to the number on Ethan's card.
+
+Three minutes later, her phone buzzed. "Noted. Don't [[disappoint|làm thất vọng]] me."`},
+ {h:60,t:"Chapter 4 – The Rival",vi:"Linh đi thực tập ở Lu Group và gặp Vivian – vị hôn thê cũ của Ethan, nói tiếng Anh như phát thanh viên.",
+ x:`On Monday, Linh started an unpaid [[internship|kỳ thực tập]] at Lu Group, mostly making copies and coffee. On Wednesday, she met Vivian.
+
+Vivian had graduated from a famous university in London, spoke English like a news reader, and was — according to office [[gossip|chuyện ngồi lê]] — Ethan's [[ex-fiancée|vị hôn thê cũ]].
+
+"Oh, you're the girl with the 3.5," Vivian smiled sweetly, although her eyes were as cold as ice. "How brave of you."
+
+Linh's hands were shaking, but she smiled back. "Thank you. I'm a 4.5 now, actually."
+
+It wasn't much, but it was true, and for the first time Linh realised that progress, however small, was something nobody could take away from her.`},
+ {h:100,t:"Chapter 5 – Rain and an Umbrella",vi:"Cảnh che ô huyền thoại. Ethan nói rất nhanh, và lần đầu tiên Linh hiểu hết – theo từng cụm.",
+ x:`It was [[pouring with rain|mưa như trút]] when Linh left the office at nine p.m. She had no umbrella, so she stood under the entrance, wondering whether she should run to the bus stop.
+
+A black umbrella appeared above her head.
+
+"You'll catch a cold, which would be [[inconvenient|bất tiện]], since the report is due tomorrow," Ethan said, speaking as fast as he always did.
+
+And then something strange happened: Linh understood every word. Not word by word, as she used to, but in [[chunks|cụm]] — *you'll catch a cold* / *which would be inconvenient* / *since the report is due tomorrow*.
+
+She laughed. "Are you worried about me, or about the report?"
+
+For a second, the cold CEO looked [[embarrassed|ngượng ngùng]].`},
+ {h:150,t:"Chapter 6 – The Scandal",vi:"Ảnh che ô bị tung lên mạng. Linh đọc báo tiếng Anh và phát hiện đây là tin giả có chủ đích.",
+ x:`The photo went [[viral|lan truyền chóng mặt]] overnight: Ethan holding an umbrella over a mysterious girl. By morning, gossip sites were full of [[headlines|tiêu đề báo]] like "CEO's Secret Girlfriend REVEALED" and "Is She a Gold-Digger?".
+
+Mai sent Linh twenty-seven messages, mostly screaming emojis.
+
+Linh read the English articles carefully, and she noticed something that most readers had missed: every article quoted the same "[[anonymous|giấu tên]] source", and the earliest post came from an account created just one day before.
+
+"This isn't news," she told Mai. "It's a [[deliberate|cố ý]] attack. Someone wanted this photo to spread."`},
+ {h:200,t:"Chapter 7 – Misunderstanding",vi:"Ngược tâm: Linh nghe lỏm được Ethan nói “dĩ nhiên tôi đang lợi dụng cô ấy”. Cô cắt đứt liên lạc.",
+ x:`Then Linh [[overheard|nghe lỏm]] a conversation that broke her heart.
+
+"Of course I'm using her," Ethan's voice said behind a half-closed door. "The scandal keeps the media away from the real deal."
+
+Linh didn't wait to hear the rest. She returned her staff card, blocked his number, and cried for an entire evening while eating three packets of instant noodles.
+
+Mai sat beside her, [[furious|giận điên]]. "Men in novels always say the wrong sentence at the wrong time!"
+
+"This isn't a novel," Linh sobbed. But even as she cried, she opened her IELTS book. *[[Heartbroken|tan nát cõi lòng]]* was in today's vocabulary list. How [[ironic|trớ trêu]].`},
+ {h:300,t:"Chapter 8 – The Second Lead",vi:"Nam phụ Daniel – thầy dạy tiếng Anh dịu dàng – tỏ tình. Linh bối rối vì tim vẫn nghĩ đến người kia.",
+ x:`Daniel was the gentle tutor at Linh's English centre — the kind of man who remembered how you liked your coffee and never made you feel stupid for asking a question twice.
+
+When he heard what had happened, he didn't say anything bad about Ethan. He simply helped her practise Speaking Part 3 until midnight, patiently correcting every mistake.
+
+On the last day of the course, he finally said it. "Linh, I've liked you for a long time. You don't have to answer now."
+
+Linh looked at the kind man in front of her and felt grateful, [[confused|bối rối]], and [[guilty|tội lỗi]] all at once. Why, she wondered, was her heart still thinking about someone who had hurt her?`},
+ {h:400,t:"Chapter 9 – Truth Revealed",vi:"Một file ghi âm tiết lộ Vivian dàn dựng scandal. Và câu nói đầy đủ của Ethan hôm đó…",
+ x:`The truth arrived in an [[unexpected|bất ngờ]] way: an audio file sent by an unknown number. In it, Vivian was laughing with a journalist. "Just say she's a gold-digger. Ethan will have to end it to protect the company's [[reputation|danh tiếng]]."
+
+Linh listened to the recording three times. Two hundred hours ago, she would have understood nothing; now she caught every word, including the part she had missed before — Ethan's full sentence from that day:
+
+"Of course I'm using her *as an excuse* — she's the only one who doesn't care about my money, and I'm not letting anyone hurt her."
+
+She put down her headphones. Her hands were shaking, but this time, it was not from fear.`},
+ {h:550,t:"Chapter 10 – The Speaking Test",vi:"Ngày thi thật. Giám khảo hỏi “Hãy kể về lần bạn bị hiểu lầm”. Linh suýt bật cười.",
+ x:`On the day of her official exam, the speaking examiner asked: "Describe a time when someone misunderstood you."
+
+Linh almost laughed. She took a breath and used the structure she had practised hundreds of times — answer, reason, example. She spoke about a scandal, a misunderstanding, and an umbrella on a rainy night. She used phrases like "to cut a long story short" and "looking back, I realise..." without even thinking about them.
+
+When she finished, the examiner smiled — a real smile, not a polite one. "That," he said, "was quite a story."
+
+Walking out of the test centre, Linh noticed a black car parked across the street.`},
+ {h:700,t:"Chapter 11 – Flashback",vi:"Ethan xin lỗi bằng một câu chuyện: năm 19 tuổi anh cũng từng trượt tiếng Anh ở London.",
+ x:`Ethan didn't apologise with flowers. He apologised with a story.
+
+"When I was nineteen," he said, "I failed my first English exam in London. Everyone in my family expected me to be perfect, so I hid the result and studied alone every night for a year. That's why I corrected you in the elevator. I wasn't laughing at you. I [[recognised|nhận ra]] you."
+
+Linh was silent for a long time. Finally she said, "You could have just said that, you know. It would have saved us about five hundred hours of drama."
+
+For the first time since she had known him, Ethan Lu laughed out loud.`},
+ {h:950,t:"Chapter 12 – Happy Ending: Band 7.5",vi:"Kết thúc có hậu. Và người tiếp theo là bạn. ✨",
+ x:`The result came on a Friday morning: *Overall Band 7.5. Listening 8.0* — the skill she had once been most afraid of.
+
+Linh didn't scream. She just sat on her bedroom floor and cried, quietly and happily, the way people cry when nine hundred and fifty hours finally mean something.
+
+Then she walked into Lu Group — not as an intern, but as a new employee whose contract had been signed by the CEO himself. On her desk was a small box and a card, written in perfect handwriting:
+
+*You never needed me to hire you. But would you let me stay?*
+
+Linh smiled. This time, she answered without [[hesitating|do dự]].
+
+THE END — and you're next. ✨`}
+];
+
+/* ---------- VOCAB ---------- */
+const VOCAB={
+ "💘 Tình yêu":[["fall for someone","phải lòng ai","She fell for her boss at first sight."],["have a crush on","cảm nắng","I've had a crush on him since high school."],["break up with","chia tay","Kevin broke up with Sara last night."],["get back together","quay lại với nhau","Do you think they'll get back together?"],["be head over heels","yêu say đắm","He's head over heels in love with her."],["love triangle","tam giác tình yêu","The drama is about a messy love triangle."],["soulmate","tri kỷ, nửa kia định mệnh","She believes he is her soulmate."],["propose","cầu hôn","He proposed on a rainy night."],["engagement","sự đính hôn","They announced their engagement online."],["betray","phản bội","She felt betrayed by her best friend."],["jealous","ghen tuông","He gets jealous when she talks to Daniel."],["cheat on","lừa dối (ngoại tình)","He cheated on her with his assistant."],["loyal","chung thủy, trung thành","The second lead is always loyal."],["arranged marriage","hôn nhân sắp đặt","Their parents planned an arranged marriage."],["commitment","sự cam kết (gắn bó)","He's afraid of commitment."],["reconcile","làm lành","They reconciled after the misunderstanding."],["heartbroken","tan nát cõi lòng","She was heartbroken after the breakup."],["ex","người yêu cũ","She ran into her ex at the café."]],
+ "📰 Drama & truyền thông":[["rumour","tin đồn","Rumours spread quickly online."],["scandal","vụ bê bối","The scandal ruined his career."],["gossip","chuyện ngồi lê, buôn chuyện","We spent hours gossiping about the actors."],["leak","rò rỉ, tung (ảnh, tin)","Someone leaked the photos."],["controversy","sự tranh cãi","The ending caused a lot of controversy."],["celebrity","người nổi tiếng","Celebrities have little privacy."],["privacy","quyền riêng tư","Everyone deserves some privacy."],["reputation","danh tiếng","Fake news damaged her reputation."],["allegation","lời cáo buộc","He denied all the allegations."],["deny","phủ nhận","The agency denied the dating rumours."],["apologise","xin lỗi","She apologised publicly."],["go viral","lan truyền chóng mặt","The video went viral overnight."],["fake news","tin giả","Fake news spreads faster than the truth."],["public image","hình ảnh trước công chúng","He works hard to protect his public image."],["backlash","làn sóng phản đối","The comment caused a huge backlash."],["spill the tea","kể chuyện drama, bóc phốt","Come on, spill the tea!"],["influencer","người có ảnh hưởng (KOL)","The influencer has two million followers."],["anonymous","giấu tên, ẩn danh","The story came from an anonymous source."]],
+ "🎭 Cảm xúc & tính cách":[["arrogant","kiêu ngạo","The CEO seemed arrogant at first."],["cold-hearted","lạnh lùng, vô tâm","He's not cold-hearted, just shy."],["determined","quyết tâm","She was determined to reach 7.5."],["devastated","suy sụp","She was devastated by the news."],["furious","giận điên","Mai was furious when she heard the story."],["overwhelmed","choáng ngợp, quá tải","I feel overwhelmed by all this vocabulary."],["resilient","kiên cường","Resilient people bounce back after failure."],["manipulative","thao túng","The villain is manipulative and clever."],["mysterious","bí ẩn","A mysterious girl appeared in the photo."],["ambitious","tham vọng","Vivian is extremely ambitious."],["embarrassed","ngượng ngùng, xấu hổ","He looked embarrassed for a second."],["grateful","biết ơn","I'm grateful for your help."]],
+ "🔗 Từ nối (cứu Listening)":[["although","mặc dù","Although she was tired, she kept studying."],["whereas","trong khi (đối lập)","He loves action films, whereas she prefers romance."],["therefore","vì vậy","She practised daily; therefore, she improved."],["however","tuy nhiên","It was a good drama. However, the ending was sad."],["which","cái mà (bổ nghĩa)","The drama, which was filmed in Da Lat, is popular."],["despite","mặc dù (+ danh từ)","Despite the rumours, they got married."],["unless","trừ khi","Unless you practise, you won't improve."],["as long as","miễn là","I'll forgive you as long as you tell the truth."],["so that","để mà","She studied hard so that she could get the job."],["meanwhile","trong khi đó","Meanwhile, Vivian was planning revenge."],["as a result","kết quả là","As a result, the photo went viral."],["not only... but also","không những... mà còn","He is not only rich but also kind."]],
+ "🎓 Học thuật IELTS":[["significant","đáng kể","There was a significant increase in viewers."],["impact","tác động","Social media has a huge impact on relationships."],["contribute to","góp phần vào","Gossip may contribute to stress."],["consequently","do đó","Consequently, sales dropped."],["approximately","xấp xỉ","Approximately 39% of couples met online."],["decline","giảm","The number of readers declined."],["fluctuate","dao động","Viewing figures fluctuated over the year."],["perspective","quan điểm, góc nhìn","From a psychological perspective..."],["crucial","cực kỳ quan trọng","Listening practice is crucial."],["beneficial","có lợi","Reading novels is beneficial for vocabulary."],["widespread","lan rộng","The idea became widespread in the 1800s."],["phenomenon","hiện tượng","Binge-watching is a modern phenomenon."]],
+ "🗣️ Cụm nói tự nhiên":[["to be honest","thành thật mà nói","To be honest, I've never thought about it."],["I'm really into","mình rất mê","I'm really into Chinese web novels."],["it's not my cup of tea","không phải gu của mình","Horror films are not my cup of tea."],["I couldn't put it down","không thể ngừng đọc","The novel was so good, I couldn't put it down."],["guilty pleasure","thú vui \"tội lỗi\"","Reality shows are my guilty pleasure."],["drive someone crazy","làm ai phát điên","It drives me crazy when people spoil endings."],["to cut a long story short","nói ngắn gọn thì","To cut a long story short, we made up."],["looking back","nhìn lại thì","Looking back, it was the best decision."],["off the top of my head","nghĩ nhanh thì","Off the top of my head, I'd say three."],["having said that","mặc dù nói vậy","It's expensive. Having said that, it's worth it."],["curl up","cuộn tròn (thư giãn)","I love curling up with a novel."],["binge-watch","cày phim","I binge-watched the whole series."]]
+};
+
+/* ---------- READING ---------- */
+const READS=[
+ {id:"r1",lvl:"Band 4.5–5.5",title:"Why Can't We Stop Watching Drama?",
+ text:`Millions of people around the world spend their evenings watching romantic dramas, and many of them say they cannot stop after just one episode. Psychologists believe there are several reasons for this.
+
+First, dramas are designed to end with a [[cliffhanger|tình tiết bỏ ngỏ gây tò mò]] – an exciting moment where the story suddenly stops. Our brains do not like unfinished stories, so we feel a strong need to find out what happens next. This is sometimes called the Zeigarnik effect, named after a Russian psychologist who studied it in the 1920s.
+
+Second, watching characters fall in love can make viewers feel happy. When we see a romantic scene, our brains [[release|giải phóng]] dopamine, a chemical connected to pleasure. Some researchers say this is similar to the feeling of eating chocolate.
+
+Third, dramas allow us to experience strong emotions safely. We can feel jealousy, sadness or anger without any real risk. After a sad ending, many viewers report that they feel relaxed, not depressed.
+
+However, experts warn that "binge-watching" – watching many episodes at once – can cause problems. People who binge-watch often sleep less and may feel lonely when the series ends. One study found that viewers who watched more than five episodes in a row were more likely to feel tired the next day.
+
+The solution, experts say, is not to stop watching but to set limits. Watching one or two episodes and then doing something else can make the experience more enjoyable.`,
+ qs:[{q:"The Zeigarnik effect was first studied in the 1920s.",tf:"T",ex:"“…a Russian psychologist who studied it in the 1920s.”"},
+     {q:"Dopamine is only released when people eat chocolate.",tf:"F",ex:"Dopamine được giải phóng khi xem cảnh lãng mạn – bài chỉ nói cảm giác “giống” ăn sô-cô-la."},
+     {q:"Most viewers prefer happy endings to sad endings.",tf:"NG",ex:"Bài không so sánh sở thích kết vui/buồn."},
+     {q:"Binge-watching may affect people's sleep.",tf:"T",ex:"“People who binge-watch often sleep less.”"},
+     {q:"A 'cliffhanger' is…",o:["the first scene of a drama","an exciting moment where the story suddenly stops","a sad ending","a romantic scene"],a:1,ex:"Định nghĩa ngay sau dấu gạch ngang ở đoạn 2."},
+     {q:"After a sad ending, many viewers say they feel ______. (ONE WORD)",a:["relaxed"],ex:"“…they feel relaxed, not depressed.”"},
+     {q:"Experts suggest people should ______ instead of stopping completely. (TWO WORDS)",a:["set limits"],ex:"“…not to stop watching but to set limits.”"}]},
+ {id:"r2",lvl:"Band 5.5–6.5",title:"From Phone Screens to Film Sets: The Rise of Web Novels",
+ text:`A. Twenty years ago, few people could have predicted that stories written on mobile phones would one day become blockbuster television series. Yet today, web novels – fiction published chapter by chapter on online platforms – form one of the fastest-growing [[segments|phân khúc]] of the global entertainment industry, particularly in China, South Korea and Vietnam.
+
+B. The model is simple. Writers upload a new chapter every day, and readers pay a small fee, often less than the price of a cup of coffee, to unlock it. Popular authors may publish more than 3,000 words daily, and the most successful earn more than many traditional novelists. Because readers can comment on each chapter, writers often adjust their plots according to audience reactions, creating a kind of collaboration that printed books have never allowed.
+
+C. Romance is by far the most profitable [[genre|thể loại]]. Stories featuring a cold, wealthy male lead and a determined heroine – sometimes described as "CEO romance" – have attracted tens of millions of readers. Critics argue that such stories rely on repetitive formulas and unrealistic relationships. Fans, however, claim that the [[predictability|tính dễ đoán]] is exactly the point: readers know what to expect, which makes the stories comforting after a stressful day.
+
+D. The industry has not been without problems. [[Plagiarism|Đạo văn]] has been a recurring issue, with several well-known authors accused of copying passages from other writers. In addition, the pressure to publish daily has led some writers to report serious health problems, including exhaustion and eye strain.
+
+E. Nevertheless, the influence of web novels continues to grow. Production companies now regularly buy the rights to popular online stories before they are even finished, and some of the most-watched dramas of the past decade began as free chapters on a mobile app.`,
+ qs:[{q:"Which paragraph mentions health problems among writers?",o:["A","B","C","D","E"],a:3,ex:"Đoạn D: “exhaustion and eye strain”."},
+     {q:"Which paragraph describes how readers pay for chapters?",o:["A","B","C","D","E"],a:1,ex:"Đoạn B: “readers pay a small fee…”."},
+     {q:"Readers often pay less than the price of a ______ to unlock a chapter. (NO MORE THAN THREE WORDS)",a:["cup of coffee","coffee"],ex:"“…less than the price of a cup of coffee”."},
+     {q:"Writers may change their ______ based on readers' comments. (ONE WORD)",a:["plots","plot"],ex:"“writers often adjust their plots according to audience reactions” – adjust = change (paraphrase!)."},
+     {q:"Successful web novelists may earn more than many traditional novelists.",tf:"T",ex:"“the most successful earn more than many traditional novelists”."},
+     {q:"Critics believe CEO romance stories are highly original.",tf:"F",ex:"Critics nói “rely on repetitive formulas” = lặp lại công thức → không original."},
+     {q:"According to fans, predictability in romance stories is…",o:["a weakness that should be fixed","comforting","caused by plagiarism","unpopular with young readers"],a:1,ex:"“…which makes the stories comforting after a stressful day.”"}]},
+ {id:"r3",lvl:"Band 6–7",title:"Celebrity Privacy in the Digital Age",
+ text:`When a famous actor is photographed leaving a restaurant with a mysterious companion, the image can be shared millions of times within hours. In the era of smartphones and social media, the line between public interest and private life has become increasingly [[blurred|mờ nhạt]], raising difficult questions about what the public truly has a right to know.
+
+Supporters of celebrity journalism argue that fame comes with responsibility. Celebrities, they point out, actively use their public image to earn money through advertising and [[endorsements|hợp đồng quảng bá]]. If a star promotes a "perfect family" image to sell products, then revealing that the image is false could be considered a [[legitimate|chính đáng]] public service. Moreover, some of the most significant scandals in entertainment history, including cases of abuse and fraud, came to light only because journalists were willing to investigate famous individuals.
+
+Critics, on the other hand, maintain that much of what passes for celebrity news has little to do with public interest. Reports on breakups, weight changes or family arguments, they argue, serve only to satisfy curiosity and generate advertising revenue. The consequences for the individuals involved can be severe: several high-profile cases of depression have been linked to [[relentless|không ngừng nghỉ]] online harassment following a scandal.
+
+The problem has been made worse by the speed of social media. Traditional newspapers typically verified information before publishing, whereas online rumours often spread before anyone has checked whether they are true. By the time a correction is issued, the damage to a person's reputation may already be permanent.
+
+Some countries have responded with stricter laws. France, for example, has long had strong privacy protections, and courts there have ordered magazines to pay damages for publishing private photographs. Yet laws alone may not be enough. As one media researcher observed, "As long as audiences keep clicking, someone will keep supplying the gossip." Ultimately, the responsibility may lie not only with journalists, but with every reader who decides what to share.`,
+ qs:[{q:"The writer's main purpose in paragraph 2 is to…",o:["criticise celebrities who advertise products","present arguments in favour of celebrity journalism","explain how journalists find stories","describe famous scandals in detail"],a:1,ex:"Đoạn 2 mở bằng “Supporters of celebrity journalism argue…”."},
+     {q:"Celebrities earn most of their income from advertising.",tf:"NG",ex:"Bài chỉ nói họ kiếm tiền từ quảng cáo, không nói “phần lớn thu nhập”."},
+     {q:"According to critics, reports about breakups mainly serve public curiosity.",tf:"T",ex:"“serve only to satisfy curiosity”."},
+     {q:"Traditional newspapers usually checked information before publishing.",tf:"T",ex:"“typically verified information” – verified = checked, typically = usually."},
+     {q:"Corrections may come too late because the damage to a person's ______ may be permanent. (ONE WORD)",a:["reputation"],ex:"Đoạn 4, câu cuối."},
+     {q:"In France, courts have made magazines pay ______ for printing private photos. (ONE WORD)",a:["damages"],ex:"“ordered magazines to pay damages”."},
+     {q:"The researcher's quotation suggests that…",o:["laws are the best solution","readers' behaviour drives gossip","journalists should be punished","social media will disappear"],a:1,ex:"“As long as audiences keep clicking…” → hành vi người đọc nuôi tin đồn."}]},
+ {id:"r4",lvl:"Band 6.5–7.5",title:"The Surprising Science of Gossip",
+ text:`Gossip has a poor reputation. It is often dismissed as idle, [[malicious|ác ý]] talk – the verbal equivalent of junk food. Yet a growing body of research suggests that talking about absent third parties is not only universal but may have played a crucial role in human evolution.
+
+The anthropologist Robin Dunbar famously proposed that language itself evolved largely to allow gossip. Primates such as chimpanzees maintain social bonds through grooming, a time-consuming activity that limits the size of their groups. Humans, Dunbar argued, developed language as a more efficient form of "vocal grooming", enabling them to maintain relationships with many individuals simultaneously. Studies of everyday conversation lend some support to this idea: roughly two-thirds of the time people spend talking is devoted to social topics, such as who is doing what with whom.
+
+Far from being purely negative, most gossip appears to be neutral. A 2019 study at the University of California, Riverside, which analysed recordings of hundreds of participants, found that only around 15 per cent of gossip was negative, while the vast majority simply conveyed information. Interestingly, the researchers found no evidence that people with lower incomes or less education gossiped more, [[contradicting|mâu thuẫn với]] a widely held stereotype.
+
+Gossip also seems to serve as a mechanism for [[enforcing|thực thi]] social norms. In experimental games, participants who learnt that others could talk about their behaviour became significantly more cooperative and generous. In this sense, the fear of becoming the subject of gossip may discourage selfish behaviour within groups.
+
+Nevertheless, researchers are careful not to romanticise the practice. When gossip becomes deliberately false or is used to exclude individuals, it can cause genuine psychological harm, particularly among adolescents. The difference, it seems, lies less in the act of gossiping than in the intentions behind it.`,
+ qs:[{q:"According to Dunbar, language developed mainly as…",o:["a replacement for physical grooming","a way to hunt more efficiently","a tool for teaching children","a form of entertainment"],a:0,ex:"“a more efficient form of ‘vocal grooming’”."},
+     {q:"Grooming limits the ______ of chimpanzee groups. (ONE WORD)",a:["size"],ex:"“limits the size of their groups”."},
+     {q:"About ______ of conversation time is spent on social topics. (ONE WORD/NUMBER)",a:["two-thirds","two thirds","2/3"],ex:"“roughly two-thirds of the time…”."},
+     {q:"The Riverside study found that most gossip was negative.",tf:"F",ex:"Chỉ khoảng 15% là tiêu cực."},
+     {q:"The study supported the stereotype that less-educated people gossip more.",tf:"F",ex:"“contradicting a widely held stereotype” – mâu thuẫn, không ủng hộ."},
+     {q:"Participants behaved better when they knew others might gossip about them.",tf:"T",ex:"“became significantly more cooperative and generous”."},
+     {q:"Gossip is more common among adolescents than among adults.",tf:"NG",ex:"Bài chỉ nói tác hại với thanh thiếu niên, không so sánh mức độ phổ biến."}]}
+];
+
+/* ---------- LISTENING ---------- */
+const CONN=[["because / since / as","vì, bởi vì","→ cụm sau là LÝ DO"],["so / therefore / as a result","nên, vì vậy","→ cụm sau là KẾT QUẢ"],["although / though / even though","mặc dù","→ 2 ý trái ngược, ý chính ở vế còn lại"],["but / however / whereas / while","nhưng, trong khi","→ ý sau thường là Ý CHÍNH / đáp án"],["despite / in spite of","mặc dù (+ danh từ/V-ing)","→ trái ngược"],["which / who / that","cái mà / người mà","→ thông tin phụ bổ nghĩa, có thể bỏ qua để bắt ý chính"],["if / unless / as long as","nếu / trừ khi / miễn là","→ điều kiện"],["when / while / as soon as / until","khi / trong khi / ngay khi / cho tới khi","→ thời gian"],["so that / in order to","để mà","→ mục đích"],["not only… but also","không những… mà còn","→ thêm ý, ý sau mạnh hơn"],["what… is/was…","điều mà… là…","→ câu nhấn mạnh, đáp án nằm SAU “is/was”"],["turned out (to be)","hóa ra là","→ kết quả bất ngờ, thường là đáp án!"]];
+const DECODER=[
+ {c:["Although she was tired after work,","she still studied for an hour","because she wanted to pass the exam."],o:["Cô ấy mệt nên đi ngủ sớm","Dù mệt, cô ấy vẫn học 1 tiếng vì muốn đỗ","Cô ấy học xong rồi mới đi làm"],a:1},
+ {c:["The man who helped me at the station yesterday","turned out to be","my new boss."],o:["Người giúp tôi hôm qua hóa ra là sếp mới","Sếp mới giúp tôi ra ga","Tôi giúp một người đàn ông ở ga"],a:0},
+ {c:["If you don't book the tickets today,","they'll probably be sold out","by the weekend."],o:["Vé đã bán hết từ cuối tuần","Không đặt hôm nay thì có lẽ cuối tuần hết vé","Cuối tuần mới mở bán vé"],a:1},
+ {c:["Not only did he forget her birthday,","but he also went out with his ex","that night."],o:["Anh ấy nhớ sinh nhật cô","Người yêu cũ quên sinh nhật anh","Anh ta vừa quên sinh nhật cô, vừa đi chơi với người yêu cũ"],a:2},
+ {c:["The drama,","which was filmed in Da Lat,","became so popular","that tourists started visiting the locations."],o:["Phim quay ở Đà Lạt nổi đến mức du khách kéo đến các địa điểm quay","Du khách quay phim ở Đà Lạt","Phim không nổi tiếng"],a:0},
+ {c:["Unless the weather improves,","the outdoor concert will be moved","to the main hall."],o:["Concert bị hủy","Nếu thời tiết không khá hơn, concert sẽ chuyển vào hội trường","Concert ngoài trời chắc chắn diễn ra"],a:1},
+ {c:["What surprised me most","wasn't the ending itself,","but how quickly everyone forgave the villain."],o:["Cái kết làm tôi bất ngờ nhất","Tôi bất ngờ nhất vì mọi người tha thứ cho phản diện quá nhanh","Phản diện không được tha thứ"],a:1},
+ {c:["She had barely sat down","when her phone started ringing","with messages from reporters."],o:["Cô vừa ngồi xuống thì điện thoại reo liên tục vì phóng viên","Cô gọi điện cho phóng viên","Cô ngồi rất lâu mà không ai gọi"],a:0},
+ {c:["Despite having millions of followers,","the influencer admitted","that she often felt lonely."],o:["Influencer có ít người theo dõi","Dù có hàng triệu follower, cô ấy thừa nhận thường thấy cô đơn","Cô ấy không bao giờ cô đơn"],a:1},
+ {c:["The reason I prefer reading the novel","is that you can imagine the characters","however you like."],o:["Tôi thích xem phim hơn đọc truyện","Tôi thích đọc truyện vì có thể tự tưởng tượng nhân vật","Nhân vật trong truyện rất xấu"],a:1}
+];
+const LISTENS=[
+ {id:"l1",lvl:"Dễ · Band 4–5",title:"Mai spills the tea",lines:[
+  ["Mai","Linh! You will not believe what I just saw on Instagram."],
+  ["Linh","What happened? Is it about that actor again?"],
+  ["Mai","Yes! Remember Kevin and Sara, the couple from the drama Summer Promise? They broke up last night."],
+  ["Linh","No way! But they posted a photo together on Sunday."],
+  ["Mai","I know, but Sara deleted all of their photos this morning, and Kevin unfollowed her."],
+  ["Linh","Maybe they just had an argument. Couples argue all the time."],
+  ["Mai","That's what I thought at first, but then Kevin's manager said they had separated two months ago."],
+  ["Linh","Two months ago? So the photo on Sunday was fake?"],
+  ["Mai","Exactly. It was an old photo. They posted it because their new film comes out next Friday."],
+  ["Linh","Wow. So it was just for promotion. That's so sad."]],
+ qs:[{q:"What did Sara delete?",o:["her account","all of their photos","Kevin's phone number"],a:1,at:"Sara deleted all of their photos this morning, and Kevin unfollowed her."},
+     {q:"According to the manager, when did they separate?",o:["last night","on Sunday","two months ago"],a:2,at:"Kevin's manager said they had separated two months ago.",ex:"Bẫy: “last night” là lúc tin chia tay được biết, không phải lúc chia tay thật."},
+     {q:"Their new film comes out next ______.",a:["friday"],at:"Their new film comes out next Friday."},
+     {q:"Why did they post a photo on Sunday?",o:["They got back together","To promote their film","It was their anniversary"],a:1,at:"They posted it because their new film comes out next Friday."}]},
+ {id:"l2",lvl:"Section 1 · Band 4.5–5.5",title:"Booking a table for a date",lines:[
+  ["Staff","Good evening, Moonlight Restaurant. How can I help you?"],
+  ["Ethan","Hi, I'd like to book a table for Saturday evening, please."],
+  ["Staff","Certainly. How many people will there be?"],
+  ["Ethan","Just two."],
+  ["Staff","And what time would you like?"],
+  ["Ethan","Around half past seven, if possible."],
+  ["Staff","Let me check. I'm afraid seven thirty is fully booked, but we have a table at eight fifteen."],
+  ["Ethan","Eight fifteen is fine."],
+  ["Staff","Can I have your name, please?"],
+  ["Ethan","It's Lu. L, U. Ethan Lu."],
+  ["Staff","And a contact number?"],
+  ["Ethan","Zero nine one two, four four seven, eight three six."],
+  ["Staff","Thank you. Do you have any special requests?"],
+  ["Ethan","Yes. Could we have a table by the window? And please don't tell my guest, but I'd like a small cake with the words Well done on it. She's just finished an important exam."],
+  ["Staff","How lovely. I'll make a note of that."]],
+ qs:[{q:"Day: ______",a:["saturday"],at:"I'd like to book a table for Saturday evening, please."},
+     {q:"Number of people: ______",a:["2","two"],at:"How many people will there be? Just two."},
+     {q:"Time: ______",a:["8:15","8.15","815","eight fifteen","quarter past eight","8:15pm","8.15pm"],at:"I'm afraid seven thirty is fully booked, but we have a table at eight fifteen.",ex:"Bẫy kinh điển: 7:30 bị từ chối vì “fully booked”, đáp án là 8:15."},
+     {q:"Surname: ______",a:["lu"],at:"It's Lu. L, U. Ethan Lu."},
+     {q:"Phone number: ______",a:["0912447836","0912 447 836"],at:"Zero nine one two, four four seven, eight three six."},
+     {q:"Table location: by the ______",a:["window"],at:"Could we have a table by the window?"},
+     {q:"Message on the cake: “______”",a:["well done"],at:"I'd like a small cake with the words Well done on it."}]},
+ {id:"l3",lvl:"Monologue · Band 5–6",title:"Ethan's voicemail",lines:[
+  ["Ethan","Hi Linh, it's Ethan. I know you're probably still angry with me, and I don't blame you, because what you heard sounded terrible."],
+  ["Ethan","But please listen to this message until the end, even if you decide never to call me back."],
+  ["Ethan","The sentence you heard was incomplete. What I actually said was that I was using the scandal as an excuse to postpone the merger, which my board had been pushing for months."],
+  ["Ethan","The person who leaked the photo wasn't a journalist, but someone inside the company, and I'm almost certain I know who it was."],
+  ["Ethan","I'm not asking you to forgive me today. I'm asking you to meet me on Friday at six, at the café where we first had coffee, so that I can explain everything properly."],
+  ["Ethan","If you don't come, I'll understand."]],
+ qs:[{q:"Why does Ethan think Linh is angry?",o:["He forgot her birthday","She heard something that sounded terrible","He cancelled a meeting"],a:1,at:"I know you're probably still angry with me, and I don't blame you, because what you heard sounded terrible."},
+     {q:"What was the scandal an excuse for?",o:["postponing the merger","firing Vivian","avoiding journalists"],a:0,at:"I was using the scandal as an excuse to postpone the merger, which my board had been pushing for months."},
+     {q:"Who leaked the photo, according to Ethan?",o:["a journalist","someone inside the company","Linh's friend"],a:1,at:"The person who leaked the photo wasn't a journalist, but someone inside the company.",ex:"Cấu trúc “wasn't A, but B” → đáp án là B."},
+     {q:"Meeting day: ______",a:["friday"],at:"meet me on Friday at six"},
+     {q:"Meeting time: ______ o'clock",a:["six","6"],at:"meet me on Friday at six"},
+     {q:"Place: the ______ where they first had coffee",a:["cafe","café","coffee shop"],at:"at the café where we first had coffee"}]},
+ {id:"l4",lvl:"Lecture · Band 6.5–7.5",title:"A brief history of romance fiction",lines:[
+  ["Lecturer","Good morning, everyone. Today I'd like to look at the history of romance fiction, a genre which, despite being one of the best-selling categories in publishing, has often been dismissed by critics as unserious."],
+  ["Lecturer","Although love stories have existed for thousands of years, most historians trace the modern romance novel back to the eighteenth century, when Samuel Richardson published Pamela in 1740."],
+  ["Lecturer","What made Pamela revolutionary was not its plot, which was fairly simple, but the fact that it was told through letters, allowing readers direct access to the heroine's private thoughts."],
+  ["Lecturer","In the nineteenth century, Jane Austen refined the genre considerably. Her novels, while centred on courtship, were also sharp commentaries on money, class and the limited choices available to women."],
+  ["Lecturer","The twentieth century saw the rise of mass-market publishers, the most famous of which was Mills and Boon, founded in London in 1908."],
+  ["Lecturer","By the 1970s, romance accounted for a substantial share of all paperback sales, and readers were consuming novels at an astonishing rate, some reading as many as twenty books a month."],
+  ["Lecturer","Finally, the digital era has transformed the genre once again. Online platforms have allowed authors to publish without traditional gatekeepers, and as a result, sub-genres that publishers once considered too niche, such as CEO romance or time-travel romance, have found enormous audiences, particularly in Asia."]],
+ qs:[{q:"Pamela was published in the year ______.",a:["1740"],at:"when Samuel Richardson published Pamela in 1740."},
+     {q:"Pamela was told through ______.",a:["letters"],at:"it was told through letters, allowing readers direct access to the heroine's private thoughts.",ex:"“not its plot… but the fact that…” → ý chính sau BUT."},
+     {q:"Austen's novels commented on money, class and the limited ______ available to women.",a:["choices"],at:"sharp commentaries on money, class and the limited choices available to women."},
+     {q:"Mills and Boon was founded in the year ______.",a:["1908"],at:"Mills and Boon, founded in London in 1908."},
+     {q:"Some readers read as many as ______ books a month.",a:["twenty","20"],at:"some reading as many as twenty books a month."},
+     {q:"Online platforms let authors publish without traditional ______.",a:["gatekeepers"],at:"Online platforms have allowed authors to publish without traditional gatekeepers."}]}
+];
+
+/* ---------- SPEAKING ---------- */
+const PHRASES={
+ "⏳ Câu giờ (khi não trống rỗng)":[["Well, that's an interesting question.","Ồ, câu hỏi thú vị đấy."],["Let me think for a second...","Để tôi nghĩ chút..."],["To be honest, I've never really thought about it, but...","Thật lòng tôi chưa nghĩ tới, nhưng..."],["Hmm, off the top of my head, I'd say...","Nghĩ nhanh thì tôi cho là..."]],
+ "✅ A – Trả lời":[["Yes, definitely.","Chắc chắn rồi."],["Not really, to be honest.","Thật ra không lắm."],["It depends, actually.","Còn tùy nữa."],["I'm a big fan of...","Tôi rất mê..."],["I'm really into...","Tôi đang rất thích..."],["It's not my cup of tea.","Không phải gu tôi."]],
+ "💡 R – Lý do":[["The main reason is that...","Lý do chính là..."],["That's mainly because...","Chủ yếu là vì..."],["It helps me (to) relax / escape from stress.","Nó giúp tôi thư giãn / thoát khỏi căng thẳng."],["I find it really + adj + to V...","Tôi thấy việc... rất..."]],
+ "🎬 E – Ví dụ":[["For example, last week I...","Ví dụ tuần trước tôi..."],["Like, for instance,...","Kiểu như là..."],["I remember once...","Tôi nhớ có lần..."],["Just the other day,...","Mới hôm trước thôi..."]],
+ "🔁 Thêm / đối lập":[["Having said that,...","Mặc dù nói vậy..."],["On the other hand,...","Mặt khác..."],["Not to mention...","Chưa kể..."],["On top of that,...","Thêm vào đó..."]],
+ "🏁 Chốt":[["So yeah, that's why I...","Nên đó là lý do tôi..."],["That's pretty much it.","Đại khái vậy đó."],["Overall, I'd say...","Nhìn chung tôi cho là..."],["Looking back,...","Nhìn lại thì..."]]
+};
+const P1=[
+ ["Do you like reading?","Yes, definitely. I'm a big fan of romance novels, to be honest. The main reason is that they help me escape from stress after a long day. For example, last week I finished a 300-chapter novel in just four days — I couldn't put it down! So yeah, reading is kind of my guilty pleasure.",["I'm a big fan of","The main reason is that","escape from stress","I couldn't put it down","guilty pleasure"]],
+ ["What kind of films or dramas do you enjoy?","I'm really into romantic dramas, especially the ones with lots of plot twists. I find them really addictive because I always want to know what happens next. Like, for instance, I once stayed up until 3 a.m. just to finish the final episode. Having said that, I try not to do that too often anymore!",["I'm really into","plot twists","I find them really addictive","Like, for instance","Having said that"]],
+ ["Do you use social media a lot?","Honestly, more than I should. I spend around two hours a day scrolling through Facebook and TikTok, mainly to keep up with the latest news and, well, celebrity gossip. It's a great way to relax, but I've noticed it can be quite distracting when I'm supposed to be studying.",["more than I should","scrolling through","keep up with","celebrity gossip","quite distracting"]],
+ ["Do you like chatting with friends?","Absolutely. Chatting with my close friends is one of my favourite things to do. We usually meet up at a coffee shop on weekends and catch up on each other's lives. To be honest, we spend most of the time talking about dramas and, you know, who's dating whom!",["one of my favourite things","meet up","catch up on","To be honest"]],
+ ["Where is your hometown?","I'm from Hanoi, which is the capital of Vietnam. It's a busy city, but what I love most about it is the street food. For example, there's a small phở stall near my house that I've been going to since I was a kid. So yeah, it always feels like home.",["which is","what I love most about it is","since I was a kid","So yeah"]],
+ ["Do you work or study?","At the moment I'm working in an office, and I'm also studying English in my free time. It's quite tiring to do both, but I really want to get a higher IELTS score because it would open up more career opportunities.",["At the moment","It's quite tiring to","open up more career opportunities"]],
+ ["What do you usually do at weekends?","It depends, actually. If I'm not too busy, I like to sleep in, then go out for brunch with friends. In the evening I usually curl up on the sofa and binge-watch a drama. It's the perfect way to recharge before a new week.",["It depends, actually","sleep in","curl up","binge-watch","recharge"]],
+ ["Do you like rainy days?","Not really, to be honest. Rainy days make the traffic terrible and I always get soaked. Having said that, I do love the atmosphere at night — listening to the rain while reading a novel is pretty romantic.",["Not really, to be honest","get soaked","Having said that","pretty romantic"]],
+ ["Do you often read the news?","Yes, I'd say I check the news every day, mostly on my phone. I'm particularly interested in entertainment news, although I try to read more serious articles as well, because I don't want to only know about celebrity scandals!",["I'd say","I'm particularly interested in","although","as well"]],
+ ["Would you like to be famous?","Hmm, not really. Being famous sounds exciting, but I think I'd hate having no privacy. For instance, celebrities can't even go to the supermarket without someone taking photos of them. So I'm quite happy being an ordinary person.",["sounds exciting","I'd hate having no privacy","For instance","quite happy being"]],
+ ["Do you like giving gifts?","Yes, I love it. I think choosing a gift is a way of showing that you really pay attention to someone. Last month, for example, I gave my best friend a signed copy of her favourite novel, and she nearly cried.",["a way of showing","pay attention to","for example"]],
+ ["How often do you use your phone?","Pretty much all the time, to be honest. I use it for everything — work, messaging, reading novels and listening to podcasts. I sometimes feel I'm a bit addicted, so I'm trying to put it away for an hour before bed.",["Pretty much all the time","a bit addicted","put it away"]],
+ ["Do you prefer to watch films at home or at the cinema?","I'd say at home, mainly because it's more comfortable and I can pause whenever I want. Like, if there's a shocking scene, I can stop and text my friends about it immediately. The cinema is nice for big action films, though.",["I'd say","mainly because","whenever I want","though"]],
+ ["Is there any celebrity you admire?","Yes, I really admire a singer called Mỹ Tâm. It's not just because she's talented, but because she handles criticism so gracefully. For example, whenever people criticise her online, she stays calm and just focuses on her music. I think that takes a lot of courage.",["It's not just because","but because","handles criticism","that takes a lot of courage"]]
+];
+const P3=[
+ ["Why are people so interested in celebrity gossip?","I think there are a couple of reasons. First of all, celebrity news offers an escape from people's own problems — it's easier to talk about someone else's breakup than your own stress at work. On top of that, gossip is a kind of social glue; when friends discuss the latest scandal, it gives them a shared topic and makes them feel closer. That said, I think it becomes harmful when people start attacking celebrities online.",["there are a couple of reasons","First of all","offers an escape from","On top of that","That said"]],
+ ["Should celebrities have the right to privacy?","In my opinion, yes, to a large extent. Celebrities are public figures, so it's reasonable for the media to report on their professional lives. However, their relationships, health or family matters should generally remain private, unless there's a genuine public interest, such as a crime. Otherwise, the constant pressure can seriously damage their mental health.",["In my opinion","to a large extent","it's reasonable for","unless","Otherwise"]],
+ ["Is reading novels better than watching films?","It depends on what you're looking for. Reading arguably develops imagination and vocabulary more, because readers have to picture the characters themselves. Films, on the other hand, are more accessible and can be enjoyed in a couple of hours. Personally, I think the best experience is reading the novel first and then watching the adaptation, so you can compare the two.",["It depends on what you're looking for","arguably","on the other hand","Personally"]],
+ ["How has social media changed romantic relationships?","I'd say it's changed them dramatically. On the positive side, couples in long-distance relationships can stay in touch easily, and people can meet partners they would never have met otherwise. On the downside, social media can create jealousy and insecurity — for instance, someone might get upset just because their partner liked an ex's photo. So it's really a double-edged sword.",["changed them dramatically","On the positive side","On the downside","for instance","a double-edged sword"]],
+ ["Do you think fake news is a serious problem?","Absolutely. Fake news spreads much faster than corrections, so by the time the truth comes out, many people have already formed an opinion. This can ruin someone's reputation or even influence elections. I believe schools should teach young people how to check sources before sharing anything online.",["by the time","the truth comes out","ruin someone's reputation","I believe"]],
+ ["Do romantic dramas give young people unrealistic expectations?","To some extent, yes. Many dramas show perfect, rich partners who always say the right thing, which is very different from real life. As a result, some young people may feel disappointed with normal relationships. Having said that, most viewers know it's just fiction, so I don't think the effect is that serious.",["To some extent","which is very different from","As a result","Having said that"]]
+];
+const CUES=[
+ {t:"Describe a story or novel you enjoyed reading",b:["What it was","When you read it","What it was about","And explain why you enjoyed it"],
+  m:"I'd like to talk about a web novel called The Contract Heiress, which I read last summer on my phone. To be honest, I only started reading it because my best friend kept recommending it, but after the first few chapters I was completely hooked. The story is about an ordinary girl who fails an important English exam and ends up working for a cold, arrogant CEO. At first they can't stand each other, but gradually they fall for each other — although, of course, there's a scandal, a jealous ex and a huge misunderstanding along the way. What I loved most was the heroine. She wasn't perfect, but she was incredibly determined, and every time she failed, she got back up again. Looking back, I think that's why the story stuck with me — it actually motivated me to take my own studies more seriously. So, to cut a long story short, it was a cheesy romance, but it had a surprisingly powerful message."},
+ {t:"Describe a time you heard some surprising news",b:["What the news was","When and how you heard it","Who you were with","And explain why it was surprising"],
+  m:"I'd like to talk about the time I found out that my favourite on-screen couple had broken up in real life. It was a Sunday evening about two years ago, and I was scrolling through Instagram in bed when my best friend sent me a link with about ten screaming emojis. At first I thought it was just a rumour, because they had posted a photo together only a few days before. But then their agency confirmed it, and it turned out they had actually separated months earlier. I was absolutely shocked — not because I knew them personally, of course, but because I had really believed in their relationship. Looking back, it taught me an important lesson: what we see on social media is often carefully designed, and we shouldn't believe everything we see online."},
+ {t:"Describe a famous person you would like to meet",b:["Who this person is","How you know about them","What you would do if you met them","And explain why you would like to meet them"],
+  m:"The famous person I'd most like to meet is a Chinese web novelist whose stories I've been reading for years. I first came across her work when a drama based on one of her novels became a huge hit. If I ever met her, I'd love to have a coffee with her and ask how she comes up with such dramatic plot twists, and how she manages to write thousands of words every single day. The main reason I'd like to meet her is that she started as an ordinary office worker who wrote at night, and now she's one of the most successful writers in Asia. Her story really inspires me, because it shows that consistent effort, even just an hour a day, can completely change your life."},
+ {t:"Describe a person who helped you achieve a goal",b:["Who the person is","What the goal was","How they helped you","And explain how you felt about their help"],
+  m:"I'd like to talk about my English tutor, Daniel — well, that's what I call him. My goal was to improve my English enough to apply for a job at an international company. To be honest, I used to give up very easily, and whenever I didn't understand a listening exercise, I felt like crying. What he did was simple but powerful: he made me study one hour at a time and write down every mistake in a notebook, which he jokingly called my 'revenge book'. Every week we went back to the mistakes until I got them right. Thanks to him, I stopped being afraid of failing. I felt incredibly grateful, because he didn't just teach me English — he taught me how to keep going."}
+];
+const REFLEX=[["Xin lỗi, bạn nói lại được không?","Sorry, could you say that again?"],["Bạn nói chậm lại chút được không?","Could you speak a bit more slowly, please?"],["Ý bạn là sao?","What do you mean?"],["Để mình nghĩ chút đã.","Let me think for a second."],["Thật á? Không thể nào!","Really? No way!"],["Kể nghe coi, có drama gì?","Come on, spill the tea!"],["Mình biết ngay mà!","I knew it!"],["Nghe hay đấy!","Sounds great!"],["Mình không chắc lắm.","I'm not so sure about that."],["Mình hoàn toàn đồng ý.","I totally agree."],["Tùy bạn thôi.","It's up to you."],["Không sao đâu.","No worries, it's no big deal."],["Dạo này bạn thế nào?","How have you been lately?"],["Lâu rồi không gặp!","Long time no see!"],["Mình đang hơi vội.","I'm in a bit of a rush."],["Mình bị muộn mất rồi.","I'm running late."],["Đi cà phê không?","Do you fancy grabbing a coffee?"],["Để mình mời nhé.","It's on me."],["Chúc mừng nha, mình mừng cho bạn quá!","Congratulations! I'm so happy for you!"],["Cố lên! Bạn làm được mà.","Hang in there! You've got this."],["Mình xin lỗi, lỗi của mình.","Sorry, my bad."],["Đừng lo về chuyện đó.","Don't worry about it."],["Mình mệt muốn xỉu.","I'm absolutely exhausted."],["Phim này hay cực luôn.","This drama is so good."],["Anh ta đúng là tồi.","He's such a jerk."],["Họ chia tay rồi à?","Did they break up?"],["Hình như mình cảm nắng anh ấy rồi.","I think I have a crush on him."],["Đừng nói với ai nhé.","Keep it between us, okay?"],["Có gì cứ nhắn mình.","Just text me if you need anything."],["Nhân tiện thì…","By the way, …"],["Mình hiểu cảm giác của bạn.","I know how you feel."],["Đáng lẽ bạn phải nói với mình sớm hơn!","You should have told me earlier!"]];
+
+/* ---------- WRITING ---------- */
+const TEMPLATES=[
+ ["1. Opinion (To what extent do you agree or disagree?)",`<b>Mở bài:</b> It is often argued that [paraphrase đề]. I completely agree / disagree with this view for several reasons.
+<b>Thân 1:</b> The main reason why I believe [ý kiến] is that [lý do 1]. For instance, [ví dụ]. As a result, [kết quả].
+<b>Thân 2:</b> Another reason is that [lý do 2]. This is because [giải thích]. A clear example of this is [ví dụ].
+<b>Kết bài:</b> In conclusion, I firmly believe that [ý kiến] because [lý do 1] and [lý do 2].`],
+ ["2. Discuss both views",`<b>Mở bài:</b> Some people believe that [quan điểm A], while others argue that [quan điểm B]. This essay will discuss both views before explaining why I support the latter.
+<b>Thân 1:</b> On the one hand, those who believe [A] argue that [lý do]. For example, ...
+<b>Thân 2:</b> On the other hand, I agree with those who think [B] because [lý do]. Furthermore, ...
+<b>Kết bài:</b> In conclusion, although there are valid arguments for [A], I believe [B] for the reasons mentioned above.`],
+ ["3. Advantages & Disadvantages",`<b>Mở bài:</b> Nowadays, [xu hướng] is becoming increasingly common. While this trend has some benefits, I believe its drawbacks are more significant.
+<b>Thân 1:</b> One major advantage of [xu hướng] is that [lợi ích]. For instance, ...
+<b>Thân 2:</b> However, the disadvantages cannot be ignored. The most serious problem is that [tác hại]. This can lead to ...
+<b>Kết bài:</b> In conclusion, although [xu hướng] offers [lợi ích], its negative effects, such as [tác hại], outweigh the benefits.`],
+ ["4. Problem & Solution (Causes & Solutions)",`<b>Mở bài:</b> [Vấn đề] has become a serious issue in many countries. This essay will examine the main causes of this problem and suggest some effective solutions.
+<b>Thân 1:</b> There are several reasons for this. The first cause is that ... In addition, ...
+<b>Thân 2:</b> Several measures could be taken to tackle this issue. Firstly, governments should ... Secondly, individuals could ...
+<b>Kết bài:</b> In conclusion, [vấn đề] is mainly caused by [nguyên nhân], but it can be reduced if [giải pháp].`]
+];
+const T1=`<b>Mở bài:</b> The chart illustrates / compares … between … and …
+<b>Overview (bắt buộc!):</b> Overall, it is clear that … The most noticeable feature is that …
+<b>Tăng:</b> rose / increased / grew + sharply / significantly / steadily / slightly
+<b>Giảm:</b> fell / declined / dropped / decreased + dramatically / gradually
+<b>Dao động / ổn định:</b> fluctuated · remained stable · levelled off
+<b>Đỉnh / đáy:</b> peaked at … · hit a low of …
+<b>So sánh:</b> twice as many … as … · whereas … · compared with …
+<b>Số liệu:</b> approximately / just under / just over / roughly`;
+const MODEL=`<b>Đề:</b> Some people believe that celebrities should be allowed to keep their private lives private, while others think the public has a right to know about them. Discuss both views and give your own opinion.
+
+In the age of social media, the private lives of famous people are discussed more widely than ever before. While some argue that the public deserves to know everything about celebrities, I believe that their private lives should largely be protected.
+
+On the one hand, those who support media coverage argue that fame comes with responsibility. Many celebrities earn huge amounts of money by promoting a particular image, such as being a devoted parent or a loyal partner. If this image is false, revealing the truth could protect consumers who buy products because of it. Furthermore, investigations by journalists have sometimes exposed serious wrongdoing, such as fraud or abuse, which would otherwise have remained hidden.
+
+On the other hand, I agree with those who believe that celebrities deserve privacy. Most celebrity news, such as reports about breakups or weight changes, serves no public interest and merely satisfies curiosity. More importantly, constant media attention can have devastating consequences. A single rumour can go viral within hours, and even when it is later proven false, the damage to a person's reputation and mental health may be permanent. Celebrities are, after all, human beings with families who did not choose to be famous.
+
+In conclusion, although there are cases in which reporting on public figures is justified, I believe that their personal lives should remain private unless there is a genuine public interest, such as a crime.`;
+const PROMPTS=[
+ ["Task 2 · Discuss both views","Some people believe that celebrities should be allowed to keep their private lives private, while others think the public has a right to know about them. Discuss both views and give your own opinion.",40,250],
+ ["Task 2 · Adv/Disadv","Nowadays, many young people prefer reading online novels to printed books. What are the advantages and disadvantages of this trend?",40,250],
+ ["Task 2 · Problem/Solution","Fake news spreads quickly on social media. What are the causes of this problem and what solutions can you suggest?",40,250],
+ ["Task 2 · Opinion","Some people think that watching romantic dramas gives young people unrealistic expectations about relationships. To what extent do you agree or disagree?",40,250],
+ ["Task 2 · Positive/Negative","Social media has made it easier for people to meet romantic partners. Is this a positive or negative development?",40,250],
+ ["Task 1 · Table","The table below shows the average number of hours per week spent watching dramas by four age groups in 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nAge group | 2010 | 2020\n15–24 | 6 | 12\n25–34 | 5 | 9\n35–49 | 4 | 5\n50+ | 7 | 6",20,150]
+];
+const BUILD=["Although she was tired, she kept studying.","The man who lives next door is a famous actor.","If I had more time, I would read more novels.","Not only is he rich, but he is also kind.","The scandal was reported by several newspapers.","She has been learning English for two years.","It is widely believed that gossip spreads quickly.","Despite the rumours, the couple got married.","The more you practise, the more confident you become.","Had she known the truth, she would have forgiven him.","Many people argue that social media harms relationships.","What surprised me most was his sudden confession."];
+const LINKERS=["however","moreover","furthermore","in addition","therefore","consequently","as a result","for example","for instance","on the other hand","on the one hand","although","whereas","while","despite","in conclusion","firstly","secondly","finally","nevertheless","because","which","such as","in contrast","overall"];
+
+/* ---------- GRAMMAR ---------- */
+const GRAMMAR=[
+ {q:"She ___ Ethan since 2020.",o:["knows","has known","is knowing","knew"],a:1,ex:"since + mốc thời gian → hiện tại hoàn thành. “know” là động từ trạng thái, không chia tiếp diễn."},
+ {q:"If I ___ you, I would forgive him.",o:["were","am","will be","have been"],a:0,ex:"Điều kiện loại 2 (giả định hiện tại): If + S + were…, S + would + V."},
+ {q:"The novel ___ I bought yesterday is amazing.",o:["who","which","where","what"],a:1,ex:"Chỉ vật → which/that."},
+ {q:"The photo ___ by a journalist last night.",o:["posted","was posted","has posted","is posting"],a:1,ex:"Bức ảnh “được đăng” → bị động, last night → quá khứ: was + V3."},
+ {q:"___ the rain, they went on their date.",o:["Although","Despite","Because","However"],a:1,ex:"Despite + danh từ (the rain). Although + mệnh đề (S+V)."},
+ {q:"He is ___ honest man.",o:["a","an","the","(không dùng)"],a:1,ex:"“honest” có h câm, phát âm bắt đầu bằng nguyên âm → an."},
+ {q:"By the time she arrived, the party ___.",o:["ended","has ended","had ended","ends"],a:2,ex:"Hành động xảy ra trước 1 hành động khác trong quá khứ → quá khứ hoàn thành."},
+ {q:"I'm looking forward to ___ you.",o:["see","seeing","saw","be seen"],a:1,ex:"look forward to + V-ing (to ở đây là giới từ)."},
+ {q:"She is the ___ student in the class.",o:["most smart","smartest","more smart","smarter"],a:1,ex:"Tính từ ngắn so sánh nhất: the + adj-est."},
+ {q:"Neither Linh nor her friends ___ the truth.",o:["knows","know","knowing","is knowing"],a:1,ex:"Neither…nor: động từ chia theo chủ ngữ gần nhất (her friends → số nhiều)."},
+ {q:"If she had studied harder, she ___ the exam.",o:["would pass","will pass","would have passed","passed"],a:2,ex:"Điều kiện loại 3 (trái quá khứ): If + had V3, would have V3."},
+ {q:"The number of drama viewers ___ significantly in 2020.",o:["rose","raised","arose","risen"],a:0,ex:"rise (nội động từ, không cần tân ngữ) – rose – risen. “raise” cần tân ngữ."},
+ {q:"I wish I ___ the courage to tell him.",o:["have","had","will have","am having"],a:1,ex:"wish cho hiện tại → lùi về quá khứ đơn."},
+ {q:"He apologised ___ being late.",o:["for","about","of","to"],a:0,ex:"apologise (to sb) for sth."},
+ {q:"Hardly ___ the room when the reporters arrived.",o:["she had entered","had she entered","she entered","did she entered"],a:1,ex:"Đảo ngữ: Hardly + had + S + V3 … when … (band 7+)."},
+ {q:"She's used to ___ up early.",o:["get","getting","got","gets"],a:1,ex:"be used to + V-ing = quen với việc."},
+ {q:"There are ___ people at the premiere than last year.",o:["less","fewer","little","few"],a:1,ex:"Danh từ đếm được (people) → fewer."},
+ {q:"The CEO, ___ was rumoured to be single, announced his engagement.",o:["that","who","which","whom"],a:1,ex:"Mệnh đề quan hệ không xác định (có dấu phẩy) không dùng “that”; chỉ người làm chủ ngữ → who."},
+ {q:"She suggested ___ to the café.",o:["go","to go","going","gone"],a:2,ex:"suggest + V-ing."},
+ {q:"The film was ___ boring that I fell asleep.",o:["so","such","too","very"],a:0,ex:"so + adj + that…"},
+ {q:"It was ___ a shocking scandal that everyone talked about it.",o:["so","such","too","very"],a:1,ex:"such + (a/an) + adj + noun + that…"},
+ {q:"He made me ___ for an hour.",o:["wait","to wait","waiting","waited"],a:0,ex:"make sb do sth (V nguyên mẫu không to)."},
+ {q:"___ in 1908, Mills & Boon became a famous publisher.",o:["Founding","Founded","Having founding","Found"],a:1,ex:"Rút gọn mệnh đề bị động: (Which was) founded → Founded."},
+ {q:"The rumour, ___ turned out to be false, spread quickly.",o:["that","which","what","who"],a:1,ex:"Chỉ vật, có dấu phẩy → which."}
+];
+
+/* ---------- MOCK ---------- */
+const MOCKS=[
+ {id:"m1",title:"Đề mini 1: Book club & Dating apps",
+  lines:[["Officer","Good afternoon, City Library. How can I help?"],["Linh","Hi, I'd like to join the romance book club I saw on your website."],["Officer","Of course. The club meets every Thursday evening, from six thirty to eight."],["Linh","Great. Is there a membership fee?"],["Officer","Yes, it's twelve dollars a month, but students get a discount and pay only eight."],["Linh","I'm not a student, unfortunately. Where do the meetings take place?"],["Officer","In Room 204, on the second floor, next to the children's section."],["Linh","And what are you reading this month?"],["Officer","This month's book is called Silent Promises. You can borrow a copy from the front desk, but you'll need to bring your library card."],["Linh","Perfect. Can I register now?"],["Officer","Sure. What's your full name?"],["Linh","Linh Tran. That's T, R, A, N."]],
+  lq:[{q:"Day of meetings: ______",a:["thursday"]},{q:"Meetings finish at: ______",a:["8","eight","8:00","8pm","8.00","8 pm"]},{q:"Monthly fee for non-students: $______",a:["12","twelve"],ex:"Bẫy: 8 là phí cho sinh viên."},{q:"Room number: ______",a:["204"]},{q:"This month's book: Silent ______",a:["promises"]},{q:"Members must bring their library ______",a:["card"]},{q:"Surname: ______",a:["tran"]}],
+  title2:"From Arranged Marriages to Dating Apps",
+  text:`For most of human history, marriage was less about romance than about economics and family alliances. In many societies, parents or matchmakers chose partners for their children, considering factors such as wealth, social status and religion. Love, if it came at all, was expected to develop after the wedding.
+
+The idea that people should marry for love became widespread in Europe only in the eighteenth and nineteenth centuries, encouraged partly by the popularity of romantic novels. Even then, families often retained considerable influence over their children's choices.
+
+The twentieth century brought dramatic change. As more young people moved to cities and women gained access to education and employment, individuals increasingly chose their own partners. By the 1990s, the most common way for couples in the United States to meet was through friends.
+
+The arrival of dating apps has transformed the landscape once again. According to a 2019 study by Stanford University, around 39 per cent of heterosexual couples in the United States met online, making the internet the most common meeting place. Supporters argue that apps give people access to a far wider range of potential partners, which is particularly valuable for those in small communities.
+
+Critics, however, worry that apps encourage people to treat relationships like shopping, judging others on photos within seconds. Some psychologists also point to "choice overload": when people have too many options, they may find it harder to commit to one person.
+
+Interestingly, in some countries, a hybrid model has emerged, in which parents use apps or websites to find suitable partners for their children – combining ancient tradition with modern technology.`,
+  rq:[{q:"In the past, love was expected to come before marriage.",tf:"F",ex:"“expected to develop after the wedding”."},{q:"Romantic novels helped spread the idea of marrying for love.",tf:"T",ex:"“encouraged partly by the popularity of romantic novels”."},{q:"By the 1990s, most American couples met through ______. (ONE WORD)",a:["friends"]},{q:"About ______ per cent of heterosexual US couples met online. (NUMBER)",a:["39","thirty-nine"]},{q:"Supporters say apps are especially useful for people who…",o:["live in small communities","are very busy","are students","dislike technology"],a:0},{q:"‘Choice ______’ may make it harder for people to commit. (ONE WORD)",a:["overload"]},{q:"The hybrid model is now more popular than dating apps.",tf:"NG",ex:"Không có so sánh mức độ phổ biến."}]},
+ {id:"m2",title:"Đề mini 2: Screen tourism & Fake news",
+  lines:[["Host","Welcome back to Travel Talk. Today we're discussing a trend called screen tourism, where fans visit the places they've seen in films and dramas."],["Host","After a romantic drama was filmed on a small island in 2002, visitor numbers rose from about three hundred thousand a year to over two million."],["Host","The most popular spot is a small wooden bridge, where the main couple shared their first kiss."],["Host","However, not everyone is happy. Residents complain about noise, rubbish and rising house prices, and some villages have even introduced a tourist tax of five dollars per person."],["Host","Experts recommend that fans travel outside the peak season, which runs from July to August, and that they respect local residents by not taking photos of private homes."],["Host","If you're planning a trip, the best way to get there is by ferry, which takes around forty minutes."]],
+  lq:[{q:"Screen tourism means…",o:["filming dramas on islands","visiting places seen in films and dramas","watching films while travelling"],a:1},{q:"Visitor numbers rose to over ______ million a year.",a:["2","two"]},{q:"The most popular spot is a small wooden ______.",a:["bridge"]},{q:"Residents complain about noise, rubbish and…",o:["rising house prices","traffic jams","expensive food"],a:0},{q:"Tourist tax: $______ per person",a:["5","five"]},{q:"The peak season ends in ______.",a:["august"]},{q:"The ferry takes about ______ minutes.",a:["40","forty"]}],
+  title2:"How Fake News Spreads",
+  text:`In 2018, researchers at the Massachusetts Institute of Technology published one of the largest studies ever conducted on the spread of false information. Analysing around 126,000 stories shared on Twitter over more than a decade, they found that false news reached people about six times faster than true news, and was 70 per cent more likely to be retweeted.
+
+Surprisingly, the researchers concluded that automated accounts, or "bots", were not the main cause. Bots spread true and false stories at roughly the same rate. Instead, it was human users who were responsible for the difference.
+
+Why are people so eager to share falsehoods? The MIT team suggested that novelty plays a key role. False stories tend to be more surprising than true ones, and surprising information attracts attention and makes the person sharing it appear well-informed. False stories also triggered stronger emotional reactions, particularly surprise and disgust.
+
+This has important implications for celebrity rumours. A fabricated story about a secret relationship or a shocking betrayal combines novelty and strong emotion – exactly the qualities that make information spread.
+
+Several strategies have been proposed to slow the spread. Some platforms now add warning labels to disputed content, while others reduce the visibility of posts flagged by fact-checkers. Research also suggests that simply asking users to consider whether a headline is accurate before sharing it can significantly reduce the sharing of false news. Ultimately, experts argue, the most powerful tool is media literacy: teaching people, from a young age, to question what they read.`,
+  rq:[{q:"The study analysed about ______ stories. (NUMBER)",a:["126000","126,000"]},{q:"False news reached people about six times faster than true news.",tf:"T"},{q:"Bots were the main reason false news spread faster.",tf:"F",ex:"“bots were not the main cause”."},{q:"According to the MIT team, people share false news mainly because it is…",o:["cheaper","novel and surprising","longer","shared by celebrities"],a:1},{q:"False stories triggered surprise and ______. (ONE WORD)",a:["disgust"]},{q:"Warning labels have completely stopped fake news.",tf:"NG"},{q:"Experts say the most powerful tool is media ______. (ONE WORD)",a:["literacy"]}]}
+];
+
+const GACHA=[
+ ["Học 10 flashcard trong bộ “💘 Tình yêu”","vocab"],["Giải mã 3 câu ghép ở tab Nghe","listen"],["Chép chính tả 5 câu bài “Mai spills the tea”","listen"],["Trả lời 3 câu Part 1 có dùng A.R.E","speak"],["Phản xạ giao tiếp 10 câu Việt→Anh","speak"],["Đọc 1 chương truyện mới nhất đã mở","story"],["Làm 1 bài Drama Tea","read"],["Ghép đúng 5 câu ở tab Viết","write"],["Báo thù 10 câu trong Sổ Báo Thù","wrong"],["Làm 10 câu ngữ pháp drama","grammar"],["Nghe 1 bài 2 lần ở tốc độ 0.7 rồi 0.9","listen"],["Kể 1 cue card Part 2, thu âm nghe lại","speak"]
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const KEY="ieltsNgonTinhV1";
+let S={hours:{},xp:0,streak:{last:null,n:0},wrong:{},vbox:{},myWords:[],focusTotal:0,focusBank:0,essays:[],mocks:[],read:{},rate:0.85,draft:"",hpd:2};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+const $=s=>document.querySelector(s);
+function h(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function dayStr(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");}
+function gl(t){return esc(t).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class="gl" data-w="$1" data-m="$2">$1</span>').replace(/\*([^*]+)\*/g,"<i>$1</i>");}
+function plain(t){return t.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g,"$1").replace(/\*/g,"");}
+
+function toast(m,ms){const t=h("div",null,m);$("#toast").append(t);setTimeout(()=>t.remove(),ms||2600);}
+function hearts(n){for(let i=0;i<(n||14);i++){const e=h("div","heart",pick(["💗","💖","✨","🌸","💕"]));e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.6+"s";document.body.append(e);setTimeout(()=>e.remove(),3200);}}
+function touch(){const t=dayStr();if(S.streak.last===t)return;const y=new Date();y.setDate(y.getDate()-1);S.streak.n=(S.streak.last===dayStr(y))?S.streak.n+1:1;S.streak.last=t;save();}
+function addXP(n){S.xp+=n;touch();save();updateStats();}
+
+const hoursDone=()=>Object.keys(S.hours).length;
+function levelTitle(hd){let t=LEVELS[0][1];LEVELS.forEach(l=>{if(hd>=l[0])t=l[1];});return t;}
+function bandOf(hd){const cut=[0,200,400,650,800,950],b=[3.5,4.5,5.5,6.5,7.0,7.5];for(let i=0;i<5;i++){if(hd<=cut[i+1]){const v=b[i]+(b[i+1]-b[i])*(hd-cut[i])/(cut[i+1]-cut[i]);return Math.floor(v*2)/2;}}return 7.5;}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+const TABS=[["home","🏠 Nhà"],["plan","🗺️ Lộ trình"],["story","💌 Truyện"],["vocab","📚 Từ vựng"],["listen","🎧 Nghe"],["speak","🗣️ Nói"],["read","📖 Đọc"],["write","✍️ Viết"],["grammar","🧩 Ngữ pháp"],["mock","📝 Luyện đề"],["wrong","😤 Sổ Báo Thù"]];
+function go(id){stopSpeak();document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  if(id==="wrong")renderWrongHead(); if(id==="story")renderChapters(); if(id==="home")renderHome();
+  try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
+TABS.forEach(([id,l])=>{const b=h("button",null,l);b.dataset.id=id;b.onclick=()=>go(id);$("#tabs").append(b);});
+
+function updateStats(){const hd=hoursDone();
+  $("#miniStats").innerHTML=`<span>♥ <b>${hd}</b>/950h</span><span>🔥 <b>${S.streak.n}</b></span><span>✨ <b>${S.xp}</b></span><span>😤 <b>${Object.keys(S.wrong).length}</b></span>`;
+  $("#hDone").textContent=hd;$("#streakN").textContent=S.streak.n;$("#xpN").textContent=S.xp;$("#totalBar").style.width=(hd/950*100)+"%";
+  $("#bandEst").textContent=bandOf(hd).toFixed(1);$("#levelTitle").textContent=levelTitle(hd);
+  const nx=STORY.find(c=>c.h>hd);$("#nextChap").innerHTML=nx?`📖 Chương mới sau <b>${nx.h-hd}</b> giờ`:"📖 Đã mở hết truyện!";
+  $("#fBank").textContent=Math.floor(S.focusBank);$("#fTotal").textContent=Math.floor(S.focusTotal);}
+
+/* =========================================================
+   TTS / SPEECH
+   ========================================================= */
+let VOICES=[];
+function loadVoices(){try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const pref=all.filter(v=>/en-(US|GB)/i.test(v.lang));VOICES=pref.length?pref:all;}catch(e){}}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+let chainTok=0;
+function stopSpeak(){chainTok++;try{speechSynthesis.cancel();}catch(e){}}
+function speak(text,o){o=o||{};if(!("speechSynthesis" in window)){toast("Trình duyệt này không hỗ trợ đọc. Hãy dùng Chrome/Edge/Safari.");return;}
+  const u=new SpeechSynthesisUtterance(text);u.lang="en-US";const vi=o.voice||0;
+  if(VOICES.length){u.voice=VOICES[vi%VOICES.length];} if(vi%2===1&&VOICES.length<2)u.pitch=0.75;
+  u.rate=o.rate||S.rate;if(o.onend)u.onend=o.onend;speechSynthesis.speak(u);}
+function say(text){stopSpeak();setTimeout(()=>speak(text),60);}
+function chain(items,gap){stopSpeak();const tok=chainTok;let i=0;const next=()=>{if(tok!==chainTok||i>=items.length)return;const it=items[i++];speak(it.t,{voice:it.v,rate:it.r,onend:()=>setTimeout(next,gap||350)});};setTimeout(next,80);}
+function setRate(v){S.rate=+v;$("#rateV").textContent=(+v).toFixed(2);save();}
+
+/* =========================================================
+   QUIZ ENGINE + SỔ BÁO THÙ
+   ========================================================= */
+const SKN={vocab:"Từ vựng",grammar:"Ngữ pháp",listen:"Nghe",read:"Đọc",speak:"Nói",write:"Viết",mock:"Thi thử"};
+function prep(list,prefix,skill,ctx){return list.map((x,i)=>({id:prefix+"-"+i,skill,ctx,q:x.q,opts:x.tf?["TRUE","FALSE","NOT GIVEN"]:x.o||null,a:x.tf?{T:0,F:1,NG:2}[x.tf]:x.a,ex:x.ex||"",audio:x.at||x.audio||null,type:x.type||null,ans:x.ans||null}));}
+function answerText(q){return q.opts?q.opts[q.a]:[].concat(q.a)[0];}
+function isRight(q,val){if(q.opts)return val===q.a;return [].concat(q.a).some(a=>norm(a)===norm(val));}
+function addWrong(q){const w=S.wrong[q.id]||{id:q.id,skill:q.skill,ctx:q.ctx,q:q.q,opts:q.opts,a:q.a,ex:q.ex,audio:q.audio,type:q.type,ans:q.ans,miss:0};w.miss++;w.rights=0;w.t=Date.now();S.wrong[q.id]=w;save();updateStats();}
+function onResult(q,ok,opt){touch();
+  if(opt.review){const w=S.wrong[q.id];if(w){if(ok){w.rights=(w.rights||0)+1;if(w.rights>=2){delete S.wrong[q.id];toast("⚔️ Báo thù thành công! Câu này đã bị gạch khỏi sổ.");hearts(8);addXP(10);}else toast("Đúng 1/2 – lần sau đúng nữa là xóa sổ!");}else{w.rights=0;w.miss++;}save();updateStats();}}
+  else if(!ok)addWrong(q);
+  if(ok)addXP(5);}
+function renderQuiz(el,qs,opt){opt=opt||{};el.innerHTML="";const st=qs.map(()=>({done:false,val:null}));
+  qs.forEach((q,i)=>{const box=h("div","q");box.innerHTML=`<div class="qt"><b>${i+1}.</b> ${q.q} ${opt.review?`<span class="pill">${SKN[q.skill]||""}${q.ctx?" · "+esc(q.ctx):""}</span>`:""}</div>`;
+    if(q.audio&&!opt.mock){const b=h("button","btn soft sm","🔊 Nghe đoạn liên quan");b.onclick=()=>say(q.audio);box.append(b);}
+    const fb=h("div","fb");
+    const show=(ok)=>{fb.className="fb "+(ok?"ok":"no");fb.innerHTML=(ok?"✅ Chuẩn!":"❌ Đáp án: <b>"+esc(answerText(q))+"</b>")+(q.ex?`<span class="ex">💡 ${q.ex}</span>`:"")+(!ok&&q.audio&&opt.mock?`<span class="ex">🔊 “${esc(q.audio)}”</span>`:"");};
+    if(q.type==="self"){const rv=h("button","btn ghost sm","👀 Xem đáp án");const ans=h("div","fb");ans.style.display="none";ans.innerHTML=q.ans||"";const yes=h("button","btn ok sm","😎 Nhớ rồi"),no=h("button","btn bad sm","😵 Chưa");yes.style.display=no.style.display="none";
+      rv.onclick=()=>{ans.style.display="block";yes.style.display=no.style.display="inline-flex";rv.style.display="none";if(q.audio)say(q.audio);};
+      const fin=ok=>{yes.disabled=no.disabled=true;st[i].done=true;onResult(q,ok,opt);};yes.onclick=()=>fin(true);no.onclick=()=>fin(false);box.append(rv,ans,yes,no);}
+    else if(q.opts){const wrap=h("div","opts");q.opts.forEach((o,k)=>{const b=h("button","opt",esc(o));b.onclick=()=>{if(st[i].done)return;
+        if(opt.mock){st[i].val=k;wrap.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");return;}
+        st[i].done=true;st[i].val=k;const ok=k===q.a;b.classList.add(ok?"right":"wrong");wrap.children[q.a].classList.add("right");show(ok);onResult(q,ok,opt);};wrap.append(b);});box.append(wrap);box._wrap=wrap;}
+    else{const row=h("div","ans-in");const inp=h("input");inp.type="text";inp.placeholder="Gõ đáp án…";row.append(inp);
+      if(opt.mock){inp.oninput=()=>{st[i].val=inp.value;};}
+      else{const b=h("button","btn sm","Kiểm tra");const go_=()=>{if(st[i].done||!inp.value.trim())return;st[i].done=true;inp.disabled=true;const ok=isRight(q,inp.value);show(ok);onResult(q,ok,opt);};b.onclick=go_;inp.onkeydown=e=>{if(e.key==="Enter")go_();};row.append(b);}
+      box.append(row);}
+    box.append(fb);box._show=show;el.append(box);});
+  if(opt.mock){return {grade:()=>{let sc=0;qs.forEach((q,i)=>{const box=el.children[i];const v=st[i].val;const ok=v!=null&&v!==""&&isRight(q,v);if(ok)sc++;else addWrong(q);
+      if(box._wrap){if(v!=null)box._wrap.children[v].classList.add(ok?"right":"wrong");box._wrap.children[q.a].classList.add("right");}
+      box.querySelectorAll("input").forEach(x=>x.disabled=true);box._show(ok);});if(sc)addXP(sc*5);return sc;}};}
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+function curPhase(){for(let p=0;p<PHASES.length;p++){const tot=Object.values(PHASES[p].skills).reduce((a,s)=>a+s[0],0);let d=0;Object.keys(PHASES[p].skills).forEach(k=>{for(let i=0;i<PHASES[p].skills[k][0];i++)if(S.hours[p+"-"+k+"-"+i])d++;});if(d<tot)return p;}return -1;}
+function nextHour(){const p=curPhase();if(p<0)return null;let best=null;Object.keys(PHASES[p].skills).forEach(k=>{const n=PHASES[p].skills[k][0];let d=0,first=-1;for(let i=0;i<n;i++){if(S.hours[p+"-"+k+"-"+i])d++;else if(first<0)first=i;}if(first<0)return;const r=d/n;if(!best||r<best.r)best={p,k,i:first,r};});return best;}
+function renderHome(){updateStats();$("#dramaMsg").textContent=pick(DRAMA_MSGS);const nh=nextHour();
+  $("#nextHour").innerHTML=nh?`<div class="pill gold">${PHASES[nh.p].name}</div><h3 style="margin:8px 0 4px">${SK[nh.k]} – giờ thứ ${nh.i+1}/${PHASES[nh.p].skills[nh.k][0]}</h3><p class="tpl" style="margin:6px 0">🧾 Công thức 1 giờ: ${PHASES[nh.p].skills[nh.k][1]}</p><button class="btn" onclick="go('${SK_TAB[nh.k]}')">🚀 Đi học luôn</button><button class="btn ghost" onclick="tickNext()">♥ Tôi đã học xong giờ này</button>`:"<h3>🎉 Bạn đã hoàn thành 950 giờ! Đi thi thôi!</h3>";
+  $("#hpd").value=S.hpd;eta();}
+function tickNext(){const nh=nextHour();if(!nh)return;setHour(nh.p+"-"+nh.k+"-"+nh.i,true);renderHome();renderPlan();}
+function eta(){const v=parseFloat($("#hpd").value)||1;S.hpd=v;save();const rem=950-hoursDone();const days=Math.ceil(rem/v);const d=new Date();d.setDate(d.getDate()+days);
+  $("#eta").innerHTML=`Còn <b>${rem}</b> giờ ≈ <b>${days}</b> ngày (~${(days/30).toFixed(1)} tháng).<br>Dự kiến đạt 7.5: <b>${d.toLocaleDateString("vi-VN")}</b> 🎯<br><span class="small muted">Gợi ý: 2 giờ/ngày ngày thường + 3 giờ cuối tuần ≈ 15 tháng. Học đều quan trọng hơn học nhiều.</span>`;}
+$("#hpd").oninput=eta;
+function gacha(){const g=pick(GACHA);$("#gachaOut").innerHTML=`<div class="msg" style="font-style:normal">🎁 Nhiệm vụ: <b>${g[0]}</b></div><button class="btn sm" style="margin-top:8px" onclick="go('${g[1]}')">Làm ngay →</button>`;hearts(5);}
+
+/* focus timer */
+let fInt=null,fLeft=0,fTot=0;
+function startFocus(m){stopFocus(true);fLeft=fTot=m*60;touch();tickFocus();fInt=setInterval(()=>{fLeft--;tickFocus();if(fLeft<=0)endFocus(m);},1000);toast(m===5?"Chỉ 5 phút thôi. Bắt đầu nào! 💪":"Bắt đầu tập trung! Điện thoại úp xuống nhé 📵");}
+function tickFocus(){const m=Math.floor(fLeft/60),s=fLeft%60;$("#fClock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("#fBar").style.width=fTot?((fTot-fLeft)/fTot*100)+"%":"0";document.title=fInt?$("#fClock").textContent+" · IELTS Ngôn Tình":"IELTS Ngôn Tình";}
+function stopFocus(silent){if(fInt){clearInterval(fInt);fInt=null;const used=(fTot-fLeft)/60;if(!silent&&used>=1){bank(used);}}fLeft=0;tickFocus();}
+function bank(min){S.focusTotal+=min;S.focusBank+=min;addXP(Math.round(min/5));while(S.focusBank>=60){S.focusBank-=60;const nh=nextHour();if(nh){setHour(nh.p+"-"+nh.k+"-"+nh.i,true);toast("⏱ Đủ 60 phút tập trung → tự tick 1 ô giờ: "+SK[nh.k]);}}save();updateStats();}
+function endFocus(m){clearInterval(fInt);fInt=null;bank(m);fLeft=0;tickFocus();hearts();
+  toast(m===5?"Xong 5 phút! Thấy chưa, bắt đầu là khó nhất. Làm thêm 25' nữa không? 😉":"🍅 Hoàn thành! Nghỉ 5 phút, uống nước, rồi quay lại nhé.",5000);
+  renderHome();}
+
+function exportData(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=h("a");a.href=URL.createObjectURL(b);a.download="ielts-ngon-tinh-"+dayStr()+".json";a.click();}
+function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(S,JSON.parse(r.result));save();toast("Đã nhập dữ liệu ✅");renderAll();}catch(e){toast("File không hợp lệ");}};r.readAsText(f);}
+function toggleTheme(){const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const nt=dark?"light":"dark";document.documentElement.setAttribute("data-theme",nt);try{localStorage.setItem(KEY+"-theme",nt);}catch(e){}}
+try{const th=localStorage.getItem(KEY+"-theme");if(th)document.documentElement.setAttribute("data-theme",th);}catch(e){}
+
+/* =========================================================
+   PLAN
+   ========================================================= */
+function setHour(id,on){const before=hoursDone();const lv=levelTitle(before);if(on){S.hours[id]=1;S.xp+=20;touch();}else{delete S.hours[id];S.xp=Math.max(0,S.xp-20);}save();
+  const after=hoursDone();if(on){toast(pick(PRAISE));hearts(6);const ch=STORY.find(c=>c.h>before&&c.h<=after);if(ch){setTimeout(()=>{toast("📖 Mở khóa: "+ch.t+"!",4000);hearts(20);},700);}
+    if(levelTitle(after)!==lv)setTimeout(()=>toast("👑 Lên cấp: "+levelTitle(after),4000),1400);}
+  updateStats();updatePlanCounts();}
+function renderPlan(){let tb=`<tr><th>Giai đoạn</th><th>Band</th><th>Giờ</th><th>Phân bổ</th></tr>`;let cum=0;
+  PHASES.forEach(p=>{const tot=Object.values(p.skills).reduce((a,s)=>a+s[0],0);cum+=tot;tb+=`<tr><td><b>${p.name}</b></td><td>${p.from} → ${p.to}</td><td>${tot}h (tích lũy ${cum}h)</td><td class="small">${Object.entries(p.skills).map(([k,s])=>SK[k].split(" ")[0]+" "+s[0]).join(" · ")}</td></tr>`;});
+  $("#planTable").innerHTML=tb;const box=$("#planPhases");box.innerHTML="";const cp=curPhase();
+  PHASES.forEach((p,pi)=>{const tot=Object.values(p.skills).reduce((a,s)=>a+s[0],0);const c=h("div","card");
+    let html=`<details ${pi===cp?"open":""} style="border:none;padding:0;margin:0"><summary><span style="font-size:1.1rem">${p.name}</span> <span class="pill">${p.from} → ${p.to}</span> <span class="pill gold" data-pc="${pi}">0/${tot}h</span></summary>
+    <div class="bar" style="margin:10px 0"><i data-pb="${pi}"></i></div><p><b>🎯 Mục tiêu:</b> ${p.goal}</p><p class="small muted"><b>📚 Tài liệu ngoài app:</b> ${p.res}</p>`;
+    Object.entries(p.skills).forEach(([k,s])=>{html+=`<div class="skillrow"><div class="hd"><b>${SK[k]}</b><span class="small muted"><span data-sc="${pi}-${k}">0</span>/${s[0]} giờ <button class="btn soft sm" onclick="go('${SK_TAB[k]}')">Học →</button></span></div><div class="small">🧾 ${s[1]}</div><div class="hgrid">`;
+      for(let i=0;i<s[0];i++){const id=pi+"-"+k+"-"+i;html+=`<div class="hb ${S.hours[id]?"on":""}" data-h="${id}" title="Giờ ${i+1}"><span>${i+1}</span></div>`;}html+=`</div></div>`;});
+    html+=`</details>`;c.innerHTML=html;box.append(c);});
+  updatePlanCounts();}
+$("#planPhases").addEventListener("click",e=>{const b=e.target.closest(".hb");if(!b)return;const id=b.dataset.h;const on=!S.hours[id];b.classList.toggle("on",on);setHour(id,on);});
+function updatePlanCounts(){PHASES.forEach((p,pi)=>{let pd=0,pt=0;Object.entries(p.skills).forEach(([k,s])=>{let d=0;for(let i=0;i<s[0];i++)if(S.hours[pi+"-"+k+"-"+i])d++;pd+=d;pt+=s[0];const el=document.querySelector(`[data-sc="${pi}-${k}"]`);if(el)el.textContent=d;});
+  const pc=document.querySelector(`[data-pc="${pi}"]`);if(pc)pc.textContent=pd+"/"+pt+"h";const pb=document.querySelector(`[data-pb="${pi}"]`);if(pb)pb.style.width=(pd/pt*100)+"%";});}
+
+/* =========================================================
+   STORY
+   ========================================================= */
+function renderChapters(){const hd=hoursDone();const L=$("#chapList");L.innerHTML="";STORY.forEach((c,i)=>{const lock=hd<c.h;const d=h("div","chap"+(lock?" lock":""),`<span>${lock?"🔒":(S.read[i]?"💖":"💌")} ${c.t}</span><span class="small muted">${lock?"còn "+(c.h-hd)+"h":c.h+"h"}</span>`);
+  d.onclick=()=>{if(lock){toast(`🔒 Học thêm ${c.h-hd} giờ để mở chương này. Tổng tài đang đợi đó 😏`);return;}openChap(i);};L.append(d);});}
+function openChap(i){const c=STORY[i];const v=$("#chapView");v.innerHTML=`<h2>${c.t}</h2><div class="row"><button class="btn sm" id="chRead">🔊 Nghe đọc</button><button class="btn ghost sm" onclick="stopSpeak()">⏹</button><button class="btn soft sm" id="chVi">🇻🇳 Tóm tắt</button></div><p class="msg small" id="chViT" style="display:none">${c.vi}</p><div class="story">${gl(c.x).split("\n\n").map(p=>"<p>"+p+"</p>").join("")}</div><button class="btn" id="chDone">✅ Đọc xong (+10 XP)</button>`;
+  $("#chRead").onclick=()=>chain(plain(c.x).split(/\n\n/).map(t=>({t,v:0})),300);$("#chVi").onclick=()=>{const t=$("#chViT");t.style.display=t.style.display==="none"?"block":"none";};
+  $("#chDone").onclick=()=>{if(!S.read[i]){S.read[i]=1;addXP(10);hearts();}toast("💖 Đã đọc! Từ hồng nào chưa thuộc thì bấm vào để lưu nhé.");renderChapters();};
+  if(window.innerWidth<760)v.scrollIntoView({behavior:"smooth"});}
+/* glossary popup */
+document.addEventListener("click",e=>{const g=e.target.closest(".gl");const pop=$("#pop");if(!g){if(!e.target.closest("#pop"))pop.style.display="none";return;}
+  const w=g.dataset.w,m=g.dataset.m;pop.innerHTML=`<b>${esc(w)}</b>: ${esc(m)}<div class="row" style="margin-top:6px"><button class="btn sm" id="pSay">🔊</button><button class="btn soft sm" id="pAdd">➕ Lưu vào Từ của tôi</button></div>`;
+  const r=g.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.max(8,Math.min(window.innerWidth-270,r.left))+"px";pop.style.top=(r.bottom+6)+"px";
+  $("#pSay").onclick=()=>say(w);$("#pAdd").onclick=()=>{addMy(w,m,"");pop.style.display="none";};});
+window.addEventListener("scroll",()=>{$("#pop").style.display="none";},{passive:true});
+
+/* =========================================================
+   VOCAB
+   ========================================================= */
+let deck=[],cur=null,flipped=false;
+function decks(){const d=Object.assign({},VOCAB);d["⭐ Từ của tôi"]=S.myWords.map(x=>[x[0],x[1],x[2]||""]);return d;}
+function initDecks(){const sel=$("#deckSel");sel.innerHTML="";Object.keys(decks()).forEach(k=>{const o=h("option",null,k+" ("+decks()[k].length+")");o.value=k;sel.append(o);});}
+function vocabStart(){deck=decks()[$("#deckSel").value]||[];$("#vocabQuizBox").innerHTML="";nextCard();}
+function nextCard(){if(!deck.length){$("#flash").innerHTML="<p class='muted'>Bộ này chưa có từ. Bấm vào chữ hồng trong Truyện/Đọc để lưu từ nhé!</p>";cur=null;return;}
+  const minB=Math.min(...deck.map(w=>S.vbox[w[0]]||0));const pool=deck.filter(w=>(S.vbox[w[0]]||0)===minB);cur=pick(pool);flipped=false;drawCard();
+  const learned=deck.filter(w=>(S.vbox[w[0]]||0)>=3).length;$("#deckInfo").textContent=`Đã thuộc ${learned}/${deck.length} (nhớ ≥3 lần)`;}
+function drawCard(){if(!cur)return;const b=S.vbox[cur[0]]||0;$("#flash").innerHTML=flipped?`<div class="w" style="font-size:1.4rem">${esc(cur[0])}</div><div style="font-size:1.2rem;margin:6px 0"><b>${esc(cur[1])}</b></div><div class="muted"><i>${esc(cur[2])}</i></div>`:`<div class="w">${esc(cur[0])}</div><div class="muted small" style="margin-top:8px">Bấm để lật · Hộp nhớ: ${"♥".repeat(b)}${"♡".repeat(5-b)}</div>`;}
+function flipCard(){if(!cur)return;flipped=!flipped;drawCard();if(flipped&&cur[2])say(cur[2]);}
+function speakCur(){if(cur)say(cur[0]);}
+function vocabAns(ok){if(!cur)return;const w=cur[0];if(ok){S.vbox[w]=Math.min(5,(S.vbox[w]||0)+1);addXP(2);}else{S.vbox[w]=0;addWrong({id:"v-"+w,skill:"vocab",ctx:"Flashcard",q:`Nghĩa của <b>“${esc(w)}”</b> là gì?`,type:"self",ans:`<b>${esc(cur[1])}</b><br><i>${esc(cur[2])}</i>`,audio:w,ex:""});touch();}save();nextCard();}
+function vocabQuiz(){const all=Object.values(decks()).flat();const d=deck.length>=4?deck:all;const qs=shuffle(d).slice(0,10).map(w=>{const wrong=shuffle(all.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]);const opts=shuffle([w[1],...wrong]);return {q:`<b>${esc(w[0])}</b> nghĩa là?`,o:opts,a:opts.indexOf(w[1]),ex:esc(w[2]),at:w[0]};});
+  const box=$("#vocabQuizBox");box.innerHTML="<div class='card'><h3>🧠 Quiz từ vựng</h3><div></div></div>";renderQuiz(box.querySelector(".card > div"),prep(qs,"vq-"+Date.now(),"vocab","Quiz từ vựng"));}
+function addMy(w,m,ex){if(!w)return;if(S.myWords.some(x=>x[0].toLowerCase()===w.toLowerCase())){toast("Từ này đã có trong bộ của bạn");return;}S.myWords.push([w,m,ex||""]);save();initDecks();toast("⭐ Đã lưu “"+w+"”");}
+function addMyWord(){addMy($("#myW").value.trim(),$("#myM").value.trim(),"");$("#myW").value=$("#myM").value="";}
+
+/* =========================================================
+   LISTENING
+   ========================================================= */
+const CONN_RE=/\b(although|though|because|since|but|however|whereas|which|who|that|if|unless|so|when|while|despite|not only|also|what|until|after|before|turned out|barely|the reason)\b/gi;
+function markConn(t){return esc(t).replace(CONN_RE,'<span class="cn">$1</span>');}
+function chunkify(s){return s.split(/(?<=[,;—])\s+|\s+(?=(?:and|but|because|although|though|which|who|that|when|while|so|if|unless|whereas|since|until|even if|as soon as)\b)/i).filter(x=>x&&x.trim());}
+function renderConn(){$("#connTable").innerHTML="<tr><th>Từ nối</th><th>Nghĩa</th><th>Mẹo nghe</th></tr>"+CONN.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("");}
+function renderDecoder(){const box=$("#decoder");box.innerHTML="";DECODER.forEach((d,i)=>{const full=d.c.join(" ");const c=h("div","q");
+  c.innerHTML=`<div class="row"><b>Câu ${i+1}</b><button class="btn sm" data-a="full">▶ Nghe cả câu</button><button class="btn soft sm" data-a="slow">🐢 Nghe chậm</button></div><div class="small muted" style="margin:6px 0">Ý chính câu này là gì?</div>`;
+  const opts=h("div","opts");const reveal=h("div");reveal.style.display="none";
+  reveal.innerHTML=`<div style="margin-top:8px"><b>Tách cụm</b> <span class="small muted">(bấm từng cụm để nghe)</span>:<br>${d.c.map((x,k)=>`<span class="chunk" data-k="${k}">${markConn(x)}</span>`).join(" / ")}</div><div class="row" style="margin-top:6px"><button class="btn soft sm" data-a="chunks">▶ Nghe lần lượt từng cụm</button><button class="btn sm" data-a="full">▶ Nghe lại cả câu</button></div><div class="small muted" style="margin-top:4px">📝 Câu đầy đủ: ${esc(full)}</div>`;
+  d.o.forEach((o,k)=>{const b=h("button","opt",o);b.onclick=()=>{if(opts.dataset.done)return;opts.dataset.done=1;const ok=k===d.a;b.classList.add(ok?"right":"wrong");opts.children[d.a].classList.add("right");reveal.style.display="block";
+    const q={id:"dec-"+i,skill:"listen",ctx:"Giải mã câu ghép",q:"Nghe câu và chọn ý chính",opts:d.o,a:d.a,ex:"Cụm: "+d.c.join(" / "),audio:full};onResult(q,ok,{});};opts.append(b);});
+  c.append(opts,reveal);c.addEventListener("click",e=>{const a=e.target.closest("[data-a]");const ch=e.target.closest(".chunk");
+    if(ch){say(d.c[+ch.dataset.k]);return;}if(!a)return;const t=a.dataset.a;if(t==="full")say(full);else if(t==="slow"){stopSpeak();setTimeout(()=>speak(full,{rate:0.6}),60);}else if(t==="chunks")chain(d.c.map(x=>({t:x,v:0,r:Math.max(.6,S.rate-.1)})),700);});
+  box.append(c);});}
+let lMode="q";
+function initListen(){const s=$("#lSel");LISTENS.forEach((l,i)=>{const o=h("option",null,`${l.title} — ${l.lvl}`);o.value=i;s.append(o);});
+  const m=$("#lModes");[["q","❓ Nghe & trả lời"],["chunk","🔪 Tách cụm"],["dict","✍️ Chép chính tả"],["script","📜 Xem script"]].forEach(([k,l])=>{const b=h("button","btn ghost sm",l);b.dataset.m=k;b.onclick=()=>{lMode=k;renderListen();};m.append(b);});}
+function curL(){return LISTENS[+$("#lSel").value||0];}
+function speakerIdx(l){const sp=[];l.lines.forEach(x=>{if(!sp.includes(x[0]))sp.push(x[0]);});return n=>sp.indexOf(n);}
+function playScript(){const l=curL();const si=speakerIdx(l);chain(l.lines.map(x=>({t:x[1],v:si(x[0])})),450);}
+function renderListen(){const l=curL();const si=speakerIdx(l);document.querySelectorAll("#lModes button").forEach(b=>{b.className="btn sm "+(b.dataset.m===lMode?"":"ghost");});const B=$("#lBody");B.innerHTML="";
+  if(lMode==="q"){B.innerHTML=`<p class="small muted">👉 Đọc câu hỏi trước (dự đoán loại từ cần điền: số? tên? ngày?) → bấm “Nghe cả bài”. Nghe lần 1 không xem gì, lần 2 mới trả lời.</p><div></div>`;renderQuiz(B.lastChild,prep(l.qs,l.id,"listen",l.title));}
+  else if(lMode==="chunk"){B.innerHTML=`<p class="small muted">Mỗi câu được tách theo dấu phẩy & từ nối (tô hồng). Bấm từng cụm để nghe → bấm ▶ để nghe cả câu. Mẹo: chỉ cần hiểu cụm CHÍNH, cụm sau “which/who/that” là thông tin phụ.</p>`;
+    l.lines.forEach((x,k)=>{const d=h("div","line");const ch=chunkify(x[1]);d.innerHTML=`<span class="sp">${esc(x[0])}</span><button class="btn sm" data-k="${k}">▶</button><br>${ch.map((c,j)=>`<span class="chunk" data-c="${esc(c)}">${markConn(c)}</span>`).join(" / ")}`;
+      d.onclick=e=>{const c=e.target.closest(".chunk");if(c){say(c.dataset.c);return;}if(e.target.closest("[data-k]")){stopSpeak();setTimeout(()=>speak(x[1],{voice:si(x[0])}),60);}};B.append(d);});}
+  else if(lMode==="dict"){B.innerHTML=`<p class="small muted">Nghe từng câu (bấm ▶ bao nhiêu lần cũng được) → gõ lại → Kiểm tra. Từ <span class="dw x">đỏ</span> là từ bạn nghe sót/sai. Câu chưa đúng 100% sẽ vào Sổ Báo Thù.</p>`;
+    l.lines.forEach((x,k)=>{const d=h("div","line");d.innerHTML=`<div class="row"><button class="btn sm">▶ Câu ${k+1}</button><button class="btn soft sm">🐢</button></div><div class="ans-in" style="margin-top:6px"><input type="text" placeholder="Gõ những gì bạn nghe được…"><button class="btn sm">Kiểm tra</button></div><div class="fb"></div>`;
+      const [p1,p2]=d.querySelectorAll(".row button");p1.onclick=()=>{stopSpeak();setTimeout(()=>speak(x[1],{voice:si(x[0])}),60);};p2.onclick=()=>{stopSpeak();setTimeout(()=>speak(x[1],{voice:si(x[0]),rate:0.6}),60);};
+      const inp=d.querySelector("input"),chk=d.querySelector(".ans-in button"),fb=d.querySelector(".fb");const run=()=>{if(!inp.value.trim())return;const r=diffWords(x[1],inp.value);fb.innerHTML=`<div>${r.html}</div><span class="ex">Đúng ${r.ok}/${r.n} từ (${Math.round(r.ok/r.n*100)}%)</span>`;
+        const q={id:l.id+"-d"+k,skill:"listen",ctx:l.title+" (chính tả)",q:"🎧 Nghe và chép lại câu:",a:x[1],ex:x[1],audio:x[1]};onResult(q,r.ok===r.n,{});};chk.onclick=run;inp.onkeydown=e=>{if(e.key==="Enter")run();};B.append(d);});}
+  else{l.lines.forEach(x=>{const d=h("div","line",`<span class="sp">${esc(x[0])}:</span>${markConn(x[1])}`);d.style.cursor="pointer";d.onclick=()=>{stopSpeak();setTimeout(()=>speak(x[1],{voice:si(x[0])}),60);};B.append(d);});}}
+function diffWords(target,typed){const T=target.split(/\s+/),tn=T.map(norm),U=typed.split(/\s+/).map(norm).filter(Boolean);const n=tn.length,m=U.length;const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=tn[i]&&tn[i]===U[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const match=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(tn[i]&&tn[i]===U[j]){match[i]=true;i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
+  let ok=0,cnt=0;const html=T.map((w,k)=>{if(!tn[k])return esc(w);cnt++;if(match[k])ok++;return `<span class="dw ${match[k]?"m":"x"}">${esc(w)}</span>`;}).join(" ");return {html,ok,n:cnt};}
+
+/* =========================================================
+   SPEAKING
+   ========================================================= */
+function renderPhrases(){const b=$("#phrases");b.innerHTML="";Object.entries(PHRASES).forEach(([k,list])=>{const d=h("div",null,`<h3 style="margin:10px 0 4px">${k}</h3>`);list.forEach(p=>{const c=h("span","chip",`${esc(p[0])} <small>· ${esc(p[1])}</small>`);c.onclick=()=>say(p[0]);d.append(c);});b.append(d);});}
+let tInt=null;
+function bar(el,sec,label,done){clearInterval(tInt);let left=sec;el.innerHTML=`<div class="row small"><b>${label}</b><span class="right" data-t>${left}s</span></div><div class="timer"><i></i></div>`;const i=el.querySelector("i"),t=el.querySelector("[data-t]");
+  requestAnimationFrame(()=>{i.style.width="100%";});tInt=setInterval(()=>{left--;t.textContent=left+"s";i.style.width=(left/sec*100)+"%";if(left<=0){clearInterval(tInt);done&&done();}},1000);}
+let SR=null,rec=null,recChunks=[];
+function srStart(out,onText){const C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C){toast("Trình duyệt chưa hỗ trợ nhận diện giọng nói (dùng Chrome nhé). Bạn vẫn có thể nói to rồi tự so với bài mẫu.");return;}
+  if(SR){SR.stop();SR=null;return;}SR=new C();SR.lang="en-US";SR.interimResults=true;SR.continuous=true;let fin="";
+  SR.onresult=e=>{let tmp="";for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+" ";else tmp+=e.results[i][0].transcript;}out.innerHTML=`🗒️ <i>${esc(fin+tmp)}</i>`;onText&&onText(fin+tmp);};
+  SR.onend=()=>{SR=null;};SR.onerror=()=>{SR=null;};SR.start();toast("🎙️ Đang nghe bạn nói… bấm lại để dừng");}
+async function recToggle(btn,out){if(rec&&rec.state==="recording"){rec.stop();btn.textContent="⏺ Thu âm";return;}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);recChunks=[];rec.ondataavailable=e=>recChunks.push(e.data);
+    rec.onstop=()=>{const url=URL.createObjectURL(new Blob(recChunks,{type:rec.mimeType||"audio/webm"}));out.innerHTML=`<audio controls src="${url}" style="width:100%"></audio><div class="small muted">Nghe lại giọng mình và so với bài mẫu: chỗ nào ngập ngừng? thiếu cụm nào?</div>`;st.getTracks().forEach(t=>t.stop());};
+    rec.start();btn.textContent="⏹ Dừng thu";}catch(e){toast("Không truy cập được micro.");}}
+let drillQ=null;
+function drillNext(){const set=$("#drillSet").value;const pool=set==="p1"?P1:P3;const idx=pool.indexOf(drillQ);let q;do{q=pick(pool);}while(pool.length>1&&q===drillQ);drillQ=q;const think=set==="p1"?5:10,talk=set==="p1"?30:45;
+  const D=$("#drill");D.innerHTML=`<div class="bigq">❓ ${esc(q[0])}</div><div class="row"><button class="btn soft sm" id="dRep">🔁 Nghe lại câu hỏi</button><button class="btn ghost sm" id="dHint">💡 Gợi ý khung</button><button class="btn ghost sm" id="dSR">🎙️ Nhận diện giọng</button><button class="btn ghost sm" id="dRec">⏺ Thu âm</button></div>
+  <div id="dHintB" class="tpl" style="display:none;margin-top:8px"></div><div id="dBar"></div><div id="dOut" class="small" style="margin:6px 0"></div><div id="dRecO"></div><button class="btn" id="dShow">✅ Xem bài mẫu</button><div id="dModel"></div>`;
+  say(q[0]);$("#dRep").onclick=()=>say(q[0]);
+  $("#dHint").onclick=()=>{const b=$("#dHintB");b.style.display="block";b.innerHTML=`<b>A:</b> Yes, definitely. / Not really. / It depends.\n<b>R:</b> The main reason is that…\n<b>E:</b> For example, last week I…\n<b>Cụm nên dùng:</b> ${q[2].map(c=>`<span class="chip">${esc(c)}</span>`).join(" ")}`;};
+  let said="";$("#dSR").onclick=()=>srStart($("#dOut"),t=>{said=t;});$("#dRec").onclick=e=>recToggle(e.target,$("#dRecO"));
+  setTimeout(()=>bar($("#dBar"),think,"🤔 Nghĩ (đừng dịch, chọn A-R-E)",()=>bar($("#dBar"),talk,"🗣️ NÓI TO LÊN! Đừng dừng lại",()=>{$("#dBar").innerHTML="<b class='small'>⏰ Hết giờ! Xem bài mẫu và shadowing nhé.</b>";})),1800);
+  $("#dShow").onclick=()=>{clearInterval(tInt);if(SR){SR.stop();}const used=q[2].filter(c=>norm(said).includes(norm(c))).length;let m=esc(q[1]);q[2].forEach(c=>{m=m.split(esc(c)).join(`<span class="hl">${esc(c)}</span>`);});
+    $("#dModel").innerHTML=`<div class="tpl" style="margin-top:8px">${m}</div>${said?`<p class="small">🎯 Bạn đã dùng <b>${used}/${q[2].length}</b> cụm gợi ý.</p>`:""}<div class="row"><button class="btn soft sm" id="dPlay">▶ Nghe mẫu (shadowing)</button><button class="btn ok sm" id="dOk">😎 Trôi chảy</button><button class="btn bad sm" id="dNo">😵 Bí / ngập ngừng</button></div>`;
+    $("#dPlay").onclick=()=>say(q[1]);const item={id:"sp-"+norm(q[0]).slice(0,30),skill:"speak",ctx:$("#drillSet").value==="p1"?"Part 1":"Part 3",q:`🗣️ Trả lời: <b>${esc(q[0])}</b><br><span class="small muted">Nói to theo A-R-E rồi mới xem đáp án</span>`,type:"self",ans:m,audio:q[1]};
+    $("#dOk").onclick=()=>{onResult(item,true,{});toast("Ngon! +5 XP");drillNext();};$("#dNo").onclick=()=>{onResult(item,false,{});toast("Đã ghi vào Sổ Báo Thù, ôn lại sau nhé 😤");drillNext();};};}
+let rfQ=null,rfT=null;
+function reflexNext(){clearTimeout(rfT);rfQ=pick(REFLEX);const R=$("#reflex");R.innerHTML=`<div class="bigq">🇻🇳 ${esc(rfQ[0])}</div><div id="rfBar"></div><div id="rfAns"></div>`;bar($("#rfBar"),5,"⚡ Nói tiếng Anh!",showReflex);}
+function showReflex(){const q=rfQ;$("#rfBar").innerHTML="";$("#rfAns").innerHTML=`<div class="msg" style="font-style:normal">🇬🇧 <b>${esc(q[1])}</b></div><div class="row" style="margin-top:6px"><button class="btn soft sm" id="rfP">🔊 Nghe lại</button><button class="btn ok sm" id="rfOk">😎 Nói được</button><button class="btn bad sm" id="rfNo">😵 Bí</button></div>`;say(q[1]);
+  $("#rfP").onclick=()=>say(q[1]);const item={id:"rf-"+norm(q[1]).slice(0,30),skill:"speak",ctx:"Phản xạ giao tiếp",q:`💬 Nói bằng tiếng Anh: <b>${esc(q[0])}</b>`,type:"self",ans:`<b>${esc(q[1])}</b>`,audio:q[1]};
+  $("#rfOk").onclick=()=>{onResult(item,true,{});reflexNext();};$("#rfNo").onclick=()=>{onResult(item,false,{});reflexNext();};}
+function initCue(){const s=$("#cueSel");CUES.forEach((c,i)=>{const o=h("option",null,c.t);o.value=i;s.append(o);});}
+function cueStart(){const c=CUES[+$("#cueSel").value];const C=$("#cue");C.innerHTML=`<div class="tpl" style="margin-top:8px"><b>${esc(c.t)}</b>\nYou should say:\n${c.b.map(x=>"• "+esc(x)).join("\n")}</div><div id="cBar"></div><textarea id="cNote" placeholder="Ghi chú từ khóa (không viết cả câu!)" style="min-height:80px"></textarea><div class="row"><button class="btn ghost sm" id="cRec">⏺ Thu âm</button><button class="btn sm" id="cShow">⭐ Xem bài mẫu</button></div><div id="cRecO"></div><div id="cModel"></div>`;
+  say(c.t);bar($("#cBar"),60,"📝 1 phút chuẩn bị",()=>{toast("Bắt đầu nói! 2 phút 🎤");bar($("#cBar"),120,"🎤 Nói liên tục 2 phút",()=>{$("#cBar").innerHTML="<b class='small'>⏰ Hết giờ! Giỏi lắm.</b>";addXP(10);});});
+  $("#cRec").onclick=e=>recToggle(e.target,$("#cRecO"));$("#cShow").onclick=()=>{$("#cModel").innerHTML=`<div class="tpl" style="margin-top:8px">${esc(c.m)}</div><button class="btn soft sm" id="cPlay">▶ Nghe mẫu</button>`;$("#cPlay").onclick=()=>say(c.m);};}
+
+/* =========================================================
+   READING
+   ========================================================= */
+let rInt=null;
+function initRead(){const s=$("#rSel");READS.forEach((r,i)=>{const o=h("option",null,`${r.title} — ${r.lvl}`);o.value=i;s.append(o);});}
+function renderRead(){const r=READS[+$("#rSel").value||0];clearInterval(rInt);$("#rTime").textContent="";$("#rText").innerHTML=`<span class="pill">${r.lvl}</span><h2 style="margin-top:8px">${esc(r.title)}</h2><div class="passage">${gl(r.text)}</div>`;
+  $("#rQ").innerHTML=`<h3>Questions</h3><p class="small muted">TRUE = bài nói giống · FALSE = bài nói ngược lại · NOT GIVEN = bài không nhắc tới. Điền từ: lấy đúng từ trong bài.</p><div></div>`;renderQuiz($("#rQ").lastChild,prep(r.qs,r.id,"read",r.title));}
+function readTimer(){clearInterval(rInt);let left=20*60;const tick=()=>{$("#rTime").textContent="⏱ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left--<=0){clearInterval(rInt);toast("⏰ Hết 20 phút!");}};tick();rInt=setInterval(tick,1000);}
+
+/* =========================================================
+   WRITING
+   ========================================================= */
+function renderWriteStatic(){$("#tpls").innerHTML=TEMPLATES.map(t=>`<h3>${t[0]}</h3><div class="tpl">${t[1]}</div>`).join("");$("#t1").innerHTML=`<div class="tpl">${T1}</div>`;$("#model").innerHTML=`<div class="tpl">${esc(MODEL).replace(/^&lt;b&gt;Đề:&lt;\/b&gt;/,"<b>Đề:</b>")}</div>`;
+  const s=$("#wSel");PROMPTS.forEach((p,i)=>{const o=h("option",null,p[0]+": "+p[1].slice(0,60)+"…");o.value=i;s.append(o);});
+  $("#wCheck").innerHTML=["Mở bài có paraphrase đề + nêu rõ quan điểm","Mỗi đoạn thân có 1 câu chủ đề rõ ràng","Mỗi đoạn có ví dụ cụ thể","Dùng ít nhất 5 từ nối khác nhau","Có ít nhất 3 câu phức (which/although/if…)","Không lặp lại 1 từ quá 3 lần","Đủ số từ tối thiểu","Kết bài nhắc lại quan điểm, không thêm ý mới"].map(x=>`<label style="display:block"><input type="checkbox"> ${x}</label>`).join("");
+  $("#essay").value=S.draft||"";showPrompt();wCount();renderEssays();}
+function showPrompt(){const p=PROMPTS[+$("#wSel").value||0];$("#wPrompt").innerHTML=`<b>${p[0]}</b> · ${p[2]} phút · tối thiểu ${p[3]} từ\n\n${esc(p[1])}`;}
+let wInt=null;
+function wTimer(){clearInterval(wInt);const p=PROMPTS[+$("#wSel").value||0];let left=p[2]*60;const tick=()=>{$("#wTime").textContent="⏱ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left--<=0){clearInterval(wInt);toast("⏰ Hết giờ! Dừng bút!");}};tick();wInt=setInterval(tick,1000);}
+function wCount(){const t=$("#essay").value;const n=(t.match(/[A-Za-z0-9'’-]+/g)||[]).length;$("#wc").textContent=n;const lt=t.toLowerCase();const used=LINKERS.filter(l=>new RegExp("\\b"+l+"\\b").test(lt));$("#lc").textContent=used.length;$("#lc").title=used.join(", ");S.draft=t;save();}
+function saveEssay(){const t=$("#essay").value.trim();if(t.split(/\s+/).length<20){toast("Viết thêm chút nữa đã nhé ✍️");return;}const p=PROMPTS[+$("#wSel").value||0];S.essays.unshift({d:dayStr(),p:p[0],t});S.draft="";$("#essay").value="";save();addXP(30);hearts();toast("💾 Đã lưu bài! +30 XP");wCount();renderEssays();}
+function renderEssays(){$("#essays").innerHTML=S.essays.length?"<h3>📂 Bài đã viết</h3>"+S.essays.map((e,i)=>`<details><summary>${e.d} · ${esc(e.p)} · ${e.t.split(/\s+/).length} từ</summary><div class="tpl">${esc(e.t)}</div><button class="btn ghost sm" onclick="delEssay(${i})">🗑 Xóa</button></details>`).join(""):"";}
+function delEssay(i){if(!confirm("Xóa bài này?"))return;S.essays.splice(i,1);save();renderEssays();}
+let bIdx=0;
+function renderBuilder(){const s=BUILD[bIdx%BUILD.length];const words=s.replace(/[.,]/g,m=>" "+m).split(/\s+/).filter(Boolean);let pool=shuffle(words.map((w,i)=>({w,i})));if(pool.map(x=>x.w).join(" ")===words.join(" "))pool=pool.reverse();const ans=[];
+  const B=$("#builder");B.innerHTML=`<div class="small muted">Câu ${bIdx%BUILD.length+1}/${BUILD.length}</div><div class="tokens" id="bAns"></div><div class="tokens" id="bPool"></div><div class="row"><button class="btn sm" id="bChk">Kiểm tra</button><button class="btn ghost sm" id="bNext">Câu khác →</button></div><div class="fb" id="bFb"></div>`;
+  const draw=()=>{$("#bAns").innerHTML="";$("#bPool").innerHTML="";ans.forEach((t,k)=>{const b=h("button","tok",esc(t.w));b.onclick=()=>{pool.push(ans.splice(k,1)[0]);draw();};$("#bAns").append(b);});pool.forEach((t,k)=>{const b=h("button","tok",esc(t.w));b.onclick=()=>{ans.push(pool.splice(k,1)[0]);draw();};$("#bPool").append(b);});};draw();
+  $("#bChk").onclick=()=>{if(pool.length){toast("Dùng hết các từ đã nhé");return;}const ok=ans.map(t=>t.w).join(" ")===words.join(" ");const fb=$("#bFb");fb.className="fb "+(ok?"ok":"no");fb.innerHTML=ok?"✅ Chuẩn! "+esc(s):"❌ Đáp án: <b>"+esc(s)+"</b>";
+    onResult({id:"b-"+bIdx%BUILD.length,skill:"write",ctx:"Ghép câu",q:"Sắp xếp thành câu đúng (gõ lại cả câu):<br><i>"+esc(shuffle(words).join(" / "))+"</i>",a:s,ex:s},ok,{});};
+  $("#bNext").onclick=()=>{bIdx++;renderBuilder();};}
+
+/* =========================================================
+   GRAMMAR
+   ========================================================= */
+function renderGrammar(sh){const list=sh?shuffle(GRAMMAR):GRAMMAR;const ids=GRAMMAR.map((g,i)=>i);renderQuiz($("#gQ"),list.map(g=>{const i=GRAMMAR.indexOf(g);return {id:"g-"+i,skill:"grammar",ctx:"Ngữ pháp",q:g.q,opts:g.o,a:g.a,ex:g.ex,audio:null};}));}
+
+/* =========================================================
+   MOCK
+   ========================================================= */
+let mInt=null,mPlays=0;
+function initMock(){const s=$("#mSel");MOCKS.forEach((m,i)=>{const o=h("option",null,m.title);o.value=i;s.append(o);});renderMockHist();}
+function renderMockHist(){$("#mHist").innerHTML=S.mocks.length?"📈 Lịch sử: "+S.mocks.slice(0,6).map(m=>`${m.d}: ${m.l}/7 nghe, ${m.r}/7 đọc → <b>~${m.b}</b>`).join(" · "):"Chưa có lần thi nào. Thử 1 đề đi, sai cũng được 😉";}
+function pctBand(p){return p>=.93?8.5:p>=.86?8:p>=.79?7.5:p>=.7?7:p>=.6?6.5:p>=.5?6:p>=.4?5.5:p>=.3?5:p>=.2?4.5:4;}
+function mockStart(){const M=MOCKS[+$("#mSel").value];clearInterval(mInt);mPlays=0;stopSpeak();const B=$("#mBody");
+  B.innerHTML=`<div class="card"><h2>🎧 Part 1: Listening</h2><p class="small muted">Đọc câu hỏi trước 30 giây. Bạn chỉ được nghe <b>2 lần</b>.</p><button class="btn" id="mPlay">▶ Phát bài nghe (còn 2 lượt)</button><div id="mLQ"></div></div>
+  <div class="card"><h2>📖 Part 2: Reading — ${esc(M.title2)}</h2><div class="split"><div class="passage scroll">${esc(M.text)}</div><div id="mRQ"></div></div></div><div class="card" style="text-align:center"><button class="btn" id="mSubmit">📮 Nộp bài</button><div id="mRes"></div></div>`;
+  const si=n=>[...new Set(M.lines.map(x=>x[0]))].indexOf(n);
+  $("#mPlay").onclick=()=>{if(mPlays>=2)return;mPlays++;$("#mPlay").textContent=mPlays>=2?"🔇 Hết lượt nghe":"▶ Phát lại (còn 1 lượt)";if(mPlays>=2)$("#mPlay").disabled=true;chain(M.lines.map(x=>({t:x[1],v:si(x[0])})),450);};
+  const lq=renderQuiz($("#mLQ"),prep(M.lq,M.id+"L","mock",M.title+" · Nghe"),{mock:true});const rq=renderQuiz($("#mRQ"),prep(M.rq,M.id+"R","mock",M.title+" · Đọc"),{mock:true});
+  let left=30*60;const tick=()=>{$("#mTime").textContent="⏱ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left--<=0){clearInterval(mInt);toast("⏰ Hết giờ! Tự động nộp bài.");submit();}};tick();mInt=setInterval(tick,1000);
+  let done=false;const submit=()=>{if(done)return;done=true;clearInterval(mInt);stopSpeak();const l=lq.grade(),r=rq.grade();const b=pctBand((l+r)/14);S.mocks.unshift({d:dayStr(),l,r,b});save();renderMockHist();
+    $("#mRes").innerHTML=`<h2>Kết quả: 🎧 ${l}/7 · 📖 ${r}/7</h2><div class="stat">Band tham khảo ~${b}</div><p class="small muted">Câu sai đã vào Sổ Báo Thù (có kèm đoạn audio/giải thích). Kéo lên để xem đáp án từng câu.</p>`;
+    $("#mSubmit").disabled=true;hearts(b>=6?25:10);toast(b>=6.5?"Tổng tài: “Không tệ.” (= khen rất nhiều đấy) 😳":"Mỗi câu sai là 1 bài học. Vào Sổ Báo Thù trả thù thôi! 😤",4500);};
+  $("#mSubmit").onclick=()=>{if(confirm("Nộp bài?"))submit();};B.scrollIntoView({behavior:"smooth"});}
+
+/* =========================================================
+   SỔ BÁO THÙ
+   ========================================================= */
+let wF="all";
+function renderWrongHead(){const all=Object.values(S.wrong);const cnt={};all.forEach(w=>cnt[w.skill]=(cnt[w.skill]||0)+1);const F=$("#wFilter");F.innerHTML="";
+  [["all","Tất cả",all.length],...Object.keys(SKN).map(k=>[k,SKN[k],cnt[k]||0])].forEach(([k,l,n])=>{if(k!=="all"&&!n)return;const b=h("button","btn sm "+(wF===k?"":"ghost"),`${l} (${n})`);b.onclick=()=>{wF=k;renderWrongHead();showWrongList();};F.append(b);});
+  if(!all.length)$("#wBody").innerHTML=`<div class="card" style="text-align:center"><h2>🕊️ Sổ trống trơn!</h2><p class="muted">Không có kẻ thù nào. Đi làm bài tập để… tạo kẻ thù mới nhé 😏</p></div>`;}
+function wrongList(){return Object.values(S.wrong).filter(w=>wF==="all"||w.skill===wF);}
+function reviewStart(){const list=shuffle(wrongList()).slice(0,15);if(!list.length){toast("Không có câu nào để ôn 🎉");return;}const B=$("#wBody");B.innerHTML=`<div class="card"><h2>⚔️ Báo thù!</h2><p class="small muted">Đúng 2 lần liên tiếp (qua các lượt ôn) là câu đó bị gạch khỏi sổ.</p><div></div><button class="btn" onclick="reviewStart()">🔄 Lượt mới</button></div>`;
+  renderQuiz(B.querySelector(".card div"),list,{review:true});}
+function showWrongList(){const list=wrongList().sort((a,b)=>b.miss-a.miss);const B=$("#wBody");if(!list.length){renderWrongHead();return;}
+  B.innerHTML=`<div class="card"><h2>📋 ${list.length} câu trong sổ</h2>${list.map(w=>`<div class="wrongitem"><div><span class="pill">${SKN[w.skill]||""}</span> <span class="small muted">${esc(w.ctx||"")}</span><br>${w.q}<br><span class="small">✔ ${w.type==="self"?(w.ans||""):esc(answerText(w))} · sai ${w.miss} lần · đúng ${w.rights||0}/2</span></div><button class="btn ghost sm" data-del="${esc(w.id)}">✕</button></div>`).join("")}</div>`;
+  B.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{delete S.wrong[b.dataset.del];save();updateStats();renderWrongHead();showWrongList();});}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function renderAll(){initDecks();vocabStart();renderPlan();renderHome();renderChapters();renderWrongHead();renderEssays();updateStats();}
+$("#rate").value=S.rate;$("#rateV").textContent=(+S.rate).toFixed(2);
+renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initRead();renderRead();renderWriteStatic();renderBuilder();renderGrammar(false);initMock();
+renderAll();
+let startTab="home";try{startTab=localStorage.getItem(KEY+"-tab")||"home";}catch(e){}
+go(TABS.some(t=>t[0]===startTab)?startTab:"home");
+</script>
+</body>
+</html>
