@@ -308,7 +308,7 @@ th{background:var(--rose)}
   <div class="card flash" id="flash" onclick="flipCard()"></div>
   <div class="row" style="justify-content:center">
     <button class="btn bad" onclick="vocabAns(false)">😵 Quên</button>
-    <button class="btn soft" onclick="speakCur()">🔊 Nghe</button>
+    <button class="btn ok" onclick="if(cur)openYG(cur[0])">🎬 Người thật nói</button><button class="btn soft" onclick="speakCur()">🤖 Giọng máy</button>
     <button class="btn ok" onclick="vocabAns(true)">😎 Nhớ</button>
   </div>
   <div id="vocabQuizBox"></div>
@@ -341,13 +341,27 @@ th{background:var(--rose)}
 <p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, chép transcript vào tab 🍿 Cày truyện → 📡 Radar để lọc từ & cấu trúc. Sách Cambridge IELTS có bản quyền nên app không chép vào được, bạn mua sách/bản điện tử chính hãng nhé.</p></details>
     <details><summary>📖 Bảng từ nối “cứu mạng” (học thuộc trước!)</summary><div class="tw"><table id="connTable"></table></div></details>
   </div>
+  <div class="card" style="border:2px solid var(--ok)">
+    <h2>🎙️ Ưu tiên 1: Nghe NGƯỜI THẬT</h2>
+    <p class="small" style="margin-top:0"><b>Thứ tự ưu tiên:</b> 🎙️ audio người thật (ở đây) → 🎬 clip người thật cho từng từ (YouGlish) → 🤖 giọng máy (chỉ dùng khi không có người thật, ví dụ các bài tự soạn bên dưới).</p>
+    <details><summary>📻 Lấy audio người thật miễn phí ở đâu?</summary><div id="realSrc"></div></details>
+    <h3 style="margin-top:12px">📂 Phòng nghe: thêm 1 bài người thật</h3>
+    <p class="small muted" style="margin-top:0">Cần 2 thứ: <b>file MP3</b> (hoặc link MP3) + <b>transcript</b> (văn bản). App sẽ cắt thành từng câu để nghe lại, lặp, chậm lại, tách cụm và chép chính tả bằng chính giọng người thật. File lưu trong trình duyệt máy bạn, không gửi đi đâu. Có thể dùng cả audio sách Cambridge bạn đã mua.</p>
+    <input type="text" id="rtTitle" placeholder="Tên bài (vd: VOA – Why We Love Romance)" style="width:100%;margin-bottom:6px">
+    <div class="row"><label class="btn soft sm">📁 Chọn file MP3<input type="file" id="rtFile" accept="audio/*" style="display:none" onchange="if(this.files[0]){$('#rtUrl').value='';toast('Đã chọn: '+this.files[0].name)}"></label><span class="small muted">hoặc</span><input type="text" id="rtUrl" placeholder="dán link MP3 (https://…mp3)" style="flex:1;min-width:160px"></div>
+    <textarea id="rtText" placeholder="Dán transcript (toàn bộ văn bản bài nghe) vào đây…" style="margin-top:6px"></textarea>
+    <button class="btn ok" onclick="addTrack()">➕ Thêm vào Phòng nghe</button>
+    <h3>🎧 Thư viện của tôi</h3><div id="realLib"></div>
+    <audio id="realAudio" controls preload="metadata" style="width:100%;margin-top:8px"></audio>
+    <div id="realTrack"></div>
+  </div>
   <div class="card">
-    <h2>🔪 Bước 1: Bộ giải mã câu dài</h2>
+    <h2>🔪 Bước 1: Bộ giải mã câu dài <span class="pill">🤖 giọng máy</span></h2>
     <p class="small muted" style="margin-top:0">Nghe cả câu → đoán ý chính → app tách cụm, tô màu từ nối → nghe lại từng cụm → nghe lại cả câu. Lặp lại tới khi nghe cả câu là hiểu.</p>
     <div id="decoder"></div>
   </div>
   <div class="card">
-    <h2>🎙️ Bước 2: Bài nghe drama</h2>
+    <h2>🎙️ Bước 2: Bài nghe drama tự soạn <span class="pill">🤖 giọng máy (dự phòng)</span></h2><p class="small muted" style="margin-top:0">Các bài này chưa có bản thu người thật nên dùng giọng máy. Hãy luyện bài người thật ở trên trước; phần này để luyện thêm dạng câu hỏi & bẫy IELTS.</p>
     <div class="row"><select id="lSel" onchange="renderListen()"></select>
       <button class="btn sm" onclick="playScript()">▶ Nghe cả bài</button>
     </div>
@@ -369,7 +383,7 @@ th{background:var(--rose)}
 → Bí quá thì mở bằng câu câu giờ: “Hmm, that's an interesting question. Let me think…”</div>
   </div>
   <div class="card">
-    <h2>🛟 Kho cụm phao cứu sinh <span class="small muted">(bấm để nghe & nhại theo)</span></h2>
+    <h2>🛟 Kho cụm phao cứu sinh <span class="small muted">(bấm 🎬 để xem người thật nói cụm đó trong video; bấm chữ để nghe giọng máy)</span></h2>
     <div id="phrases"></div>
   </div>
   <div class="card">
@@ -499,7 +513,7 @@ const PHASES=[
   res:"Sách: English Grammar in Use (Murphy, sách xanh) unit 1–40 · Nghe: BBC Learning English “6 Minute English” (bật script)",
   skills:{V:[35,"15' flashcard 📖 Reading Lv1 + 10' flashcard bộ drama + 10' quiz 10 câu. Mục tiêu: +10 từ mới/giờ"],
           G:[35,"15' đọc 1 bài học Ngữ pháp Lv1 (tab Ngữ pháp) + 20' 1 unit Grammar in Use + 15' luyện tập Lv1 + 10' tự viết 5 câu dùng điểm ngữ pháp vừa học → 🔍 Soi lỗi"],
-          L:[45,"10' Bộ giải mã câu ghép + 20' nghe tách cụm 1 bài + 20' chép chính tả 5 câu + 10' nhại theo (shadowing)"],
+          L:[45,"20' 🎙️ nghe 1 bài VOA Learning English (người thật) từng câu trong Phòng nghe + 15' chép chính tả 5 câu + 10' Bộ giải mã câu ghép + 15' nhại theo giọng thật"],
           R:[30,"10' học 🔑 từ khóa của bài → 30' đọc chậm 1 bài Drama Tea hoặc 1 chương truyện → 20' lưu & ôn từ mới"],
           S:[35,"15' học 6 cụm phao cứu sinh + 25' Phản xạ Part 1 (10 câu) + 20' phản xạ giao tiếp Việt→Anh"],
           W:[20,"10' ghép câu + 30' viết 5–8 câu về drama hôm nay → 🔍 Soi lỗi → 20' sửa hết lỗi & chép lại bản đúng"]}},
@@ -507,7 +521,7 @@ const PHASES=[
   res:"Grammar in Use unit 40–100 · Cambridge IELTS 10–13 (Section 1–2, Passage 1) · Podcast “All Ears English” · YouTube: IELTS Liz",
   skills:{V:[30,"📖 Reading Lv2 (từ chủ đề IELTS: môi trường, giáo dục, công nghệ…) + quiz. Mục tiêu: +10 từ/giờ"],
           G:[30,"Bài học Ngữ pháp Lv2 + 1 unit Grammar in Use + luyện tập + viết 5 câu phức → 🔍 Soi lỗi"],
-          L:[40,"1 Section 1 hoặc 2 Cambridge → dò script → câu nghe sai đem chép chính tả → 10' shadowing"],
+          L:[40,"1 Section 1/2 Cambridge hoặc British Council (người thật) → dò transcript → nạp audio + transcript vào 🎙️ Phòng nghe → chép chính tả câu sai → 10' shadowing"],
           R:[35,"Học từ khóa → 1 passage dễ (không giới hạn giờ) → gạch chân paraphrase câu hỏi ↔ bài đọc → lưu 10 từ mới"],
           S:[35,"Part 1 (15') + Part 2 theo công thức 5 cảnh (30') + thu âm nghe lại (15')"],
           W:[30,"1 đoạn thân bài 150 từ theo template → 🔍 Soi lỗi → viết lại bản sạch lỗi"]}},
@@ -1072,7 +1086,7 @@ const GATES=[
   {t:"✍️ Có 1 bài viết đã lưu ≥ 100 từ và 🔍 Soi lỗi còn ≤ 3 lỗi",f:()=>[essayOK(100,3),1],go:"write"},
   {t:"Bài đọc “Why Can't We Stop Watching Drama?” ≥ 5/7",f:()=>[S.best.r1||0,5],go:"read"},
   {t:"Bộ giải mã câu ghép: đúng ý chính ≥ 8/10 câu",f:()=>[Object.keys(S.decOk).length,8],go:"listen"},
-  {t:"Chép chính tả “Mai spills the tea”: trung bình ≥ 70%",f:()=>[dictAvg("l1"),70],go:"listen",u:"%"},
+  {t:"Chép chính tả 1 bài 🎙️ NGƯỜI THẬT trong Phòng nghe (hoặc bài “Mai spills the tea”): trung bình ≥ 70%",f:()=>[Math.max(dictAvg("l1"),realBestAvg()),70],go:"listen",u:"%"},
   {t:"(Tự đánh giá) Trả lời 10 câu Part 1 theo A.R.E, mỗi câu ≥ 3 câu, không im lặng quá 5 giây",self:1}],
  [{t:"Học ≥ 180/200 giờ của Tập 2",f:()=>[phaseDone(1),180]},
   {t:"Thuộc ≥ 110 từ trong app",f:()=>[learned(),110],go:"vocab"},
@@ -1186,6 +1200,7 @@ Several strategies have been proposed to slow the spread. Some platforms now add
 ];
 
 const GACHA=[
+ ["Nghe 1 bài VOA/6 Minute English trong 🎙️ Phòng nghe, chép chính tả 5 câu","listen"],
  ["Xem 1 tập drama yêu thích với sub TIẾNG ANH, dán 3 câu thoại vào 📡 Radar","fun"],
  ["Viết 5 câu về drama hôm nay rồi bấm 🔍 Soi lỗi","write"],["Học 1 bài Ngữ pháp ở level hiện tại","grammar"],["Học 10 từ bộ 📖 Reading level hiện tại","vocab"],["Học 🔑 từ khóa + đọc 1 bài Drama Tea","read"],
  ["Học 10 flashcard trong bộ “💘 Tình yêu”","vocab"],["Giải mã 3 câu ghép ở tab Nghe","listen"],["Chép chính tả 5 câu bài “Mai spills the tea”","listen"],["Trả lời 3 câu Part 1 có dùng A.R.E","speak"],["Phản xạ giao tiếp 10 câu Việt→Anh","speak"],["Đọc 1 chương truyện mới nhất đã mở","story"],["Làm 1 bài Drama Tea","read"],["Ghép đúng 5 câu ở tab Viết","write"],["Báo thù 10 câu trong Sổ Báo Thù","wrong"],["Làm 10 câu ngữ pháp drama","grammar"],["Nghe 1 bài 2 lần ở tốc độ 0.7 rồi 0.9","listen"],["Kể 1 cue card Part 2, thu âm nghe lại","speak"]
@@ -1195,9 +1210,9 @@ const GACHA=[
    STATE
    ========================================================= */
 const KEY="ieltsNgonTinhV1";
-let S={hours:{},xp:0,streak:{last:null,n:0},wrong:{},vbox:{},myWords:[],focusTotal:0,focusBank:0,essays:[],mocks:[],read:{},rate:0.85,draft:"",hpd:2,best:{},dict:{},test:{},gate:{},gself:{},decOk:{},fun:[],funBank:{},funTicks:{},recSt:{}};
+let S={hours:{},xp:0,streak:{last:null,n:0},wrong:{},vbox:{},myWords:[],focusTotal:0,focusBank:0,essays:[],mocks:[],read:{},rate:0.85,draft:"",hpd:2,best:{},dict:{},test:{},gate:{},gself:{},decOk:{},fun:[],funBank:{},funTicks:{},recSt:{},tracks:[],realDict:{},realRate:1};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
-["best","dict","test","gate","gself","decOk","funBank","funTicks","recSt"].forEach(k=>{if(!S[k])S[k]={};});if(!S.fun)S.fun=[];
+["best","dict","test","gate","gself","decOk","funBank","funTicks","recSt","realDict"].forEach(k=>{if(!S[k])S[k]={};});if(!S.fun)S.fun=[];if(!S.tracks)S.tracks=[];S.tracks.forEach(t=>delete t._blob);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 const $=s=>document.querySelector(s);
@@ -1312,7 +1327,7 @@ function openChap(i){const c=STORY[i];const v=$("#chapView");v.innerHTML=`<h2>${
   if(window.innerWidth<760)v.scrollIntoView({behavior:"smooth"});}
 /* glossary popup */
 document.addEventListener("click",e=>{const g=e.target.closest(".gl");const pop=$("#pop");if(!g){if(!e.target.closest("#pop"))pop.style.display="none";return;}
-  const w=g.dataset.w,m=g.dataset.m;pop.innerHTML=`<b>${esc(w)}</b>: ${esc(m)}<div class="row" style="margin-top:6px"><button class="btn sm" id="pSay">🔊</button><button class="btn soft sm" id="pAdd">➕ Lưu vào Từ của tôi</button></div>`;
+  const w=g.dataset.w,m=g.dataset.m;pop.innerHTML=`<b>${esc(w)}</b>: ${esc(m)}<div class="row" style="margin-top:6px"><a class="btn ok sm" href="${yg(w)}" target="_blank" rel="noopener">🎬 Người thật</a><button class="btn ghost sm" id="pSay">🤖</button><button class="btn soft sm" id="pAdd">➕ Lưu vào Từ của tôi</button></div>`;
   const r=g.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.max(8,Math.min(window.innerWidth-270,r.left))+"px";pop.style.top=(r.bottom+6)+"px";
   $("#pSay").onclick=()=>say(w);$("#pAdd").onclick=()=>{addMy(w,m,"");pop.style.display="none";};});
 window.addEventListener("scroll",()=>{$("#pop").style.display="none";},{passive:true});
@@ -1377,7 +1392,7 @@ function diffWords(target,typed){const T=target.split(/\s+/),tn=T.map(norm),U=ty
 /* =========================================================
    SPEAKING
    ========================================================= */
-function renderPhrases(){const b=$("#phrases");b.innerHTML="";Object.entries(PHRASES).forEach(([k,list])=>{const d=h("div",null,`<h3 style="margin:10px 0 4px">${k}</h3>`);list.forEach(p=>{const c=h("span","chip",`${esc(p[0])} <small>· ${esc(p[1])}</small>`);c.onclick=()=>say(p[0]);d.append(c);});b.append(d);});}
+function renderPhrases(){const b=$("#phrases");b.innerHTML="";Object.entries(PHRASES).forEach(([k,list])=>{const d=h("div",null,`<h3 style="margin:10px 0 4px">${k}</h3>`);list.forEach(p=>{const c=h("span","chip",`${esc(p[0])} <small>· ${esc(p[1])}</small> <a href="${yg(p[0].replace(/\(.*?\)/g,""))}" target="_blank" rel="noopener" title="Nghe người thật nói" onclick="event.stopPropagation()">🎬</a>`);c.onclick=()=>say(p[0]);d.append(c);});b.append(d);});}
 let tInt=null;
 function bar(el,sec,label,done){clearInterval(tInt);let left=sec;el.innerHTML=`<div class="row small"><b>${label}</b><span class="right" data-t>${left}s</span></div><div class="timer"><i></i></div>`;const i=el.querySelector("i"),t=el.querySelector("[data-t]");
   requestAnimationFrame(()=>{i.style.width="100%";});tInt=setInterval(()=>{left--;t.textContent=left+"s";i.style.width=(left/sec*100)+"%";if(left<=0){clearInterval(tInt);done&&done();}},1000);}
@@ -1404,7 +1419,7 @@ function drillNext(){const set=$("#drillSet").value;const pool=set==="p1"?P1:P3;
     $("#dOk").onclick=()=>{onResult(item,true,{});toast("Ngon! +5 XP");drillNext();};$("#dNo").onclick=()=>{onResult(item,false,{});toast("Đã ghi vào Sổ Báo Thù, ôn lại sau nhé 😤");drillNext();};};}
 let rfQ=null,rfT=null;
 function reflexNext(){clearTimeout(rfT);rfQ=pick(REFLEX);const R=$("#reflex");R.innerHTML=`<div class="bigq">🇻🇳 ${esc(rfQ[0])}</div><div id="rfBar"></div><div id="rfAns"></div>`;bar($("#rfBar"),5,"⚡ Nói tiếng Anh!",showReflex);}
-function showReflex(){const q=rfQ;$("#rfBar").innerHTML="";$("#rfAns").innerHTML=`<div class="msg" style="font-style:normal">🇬🇧 <b>${esc(q[1])}</b></div><div class="row" style="margin-top:6px"><button class="btn soft sm" id="rfP">🔊 Nghe lại</button><button class="btn ok sm" id="rfOk">😎 Nói được</button><button class="btn bad sm" id="rfNo">😵 Bí</button></div>`;say(q[1]);
+function showReflex(){const q=rfQ;$("#rfBar").innerHTML="";$("#rfAns").innerHTML=`<div class="msg" style="font-style:normal">🇬🇧 <b>${esc(q[1])}</b></div><div class="row" style="margin-top:6px"><a class="btn ok sm" href="${yg(q[1].split(/[,.!?]/)[0])}" target="_blank" rel="noopener">🎬 Người thật</a><button class="btn soft sm" id="rfP">🤖 Nghe lại</button><button class="btn ok sm" id="rfOk">😎 Nói được</button><button class="btn bad sm" id="rfNo">😵 Bí</button></div>`;say(q[1]);
   $("#rfP").onclick=()=>say(q[1]);const item={id:"rf-"+norm(q[1]).slice(0,30),skill:"speak",ctx:"Phản xạ giao tiếp",q:`💬 Nói bằng tiếng Anh: <b>${esc(q[0])}</b>`,type:"self",ans:`<b>${esc(q[1])}</b>`,audio:q[1]};
   $("#rfOk").onclick=()=>{onResult(item,true,{});reflexNext();};$("#rfNo").onclick=()=>{onResult(item,false,{});reflexNext();};}
 function initCue(){const s=$("#cueSel");CUES.forEach((c,i)=>{const o=h("option",null,c.t);o.value=i;s.append(o);});}
@@ -1448,7 +1463,7 @@ function initMock(){const s=$("#mSel");MOCKS.forEach((m,i)=>{const o=h("option",
 function renderMockHist(){$("#mHist").innerHTML=S.mocks.length?"📈 Lịch sử: "+S.mocks.slice(0,6).map(m=>`${m.d}: ${m.l}/${m.lt||7} nghe, ${m.r}/${m.rt||7} đọc → <b>~${m.b}</b>`).join(" · "):"Chưa có lần thi nào. Thử 1 đề đi, sai cũng được 😉";}
 function pctBand(p){return p>=.93?8.5:p>=.86?8:p>=.79?7.5:p>=.7?7:p>=.6?6.5:p>=.5?6:p>=.4?5.5:p>=.3?5:p>=.2?4.5:4;}
 function mockStart(){const mv=$("#mSel").value;const M=mv==="rand"?randomMock():MOCKS[+mv];clearInterval(mInt);mPlays=0;stopSpeak();const B=$("#mBody");
-  B.innerHTML=`<div class="card"><h2>🎧 Part 1: Listening</h2><p class="small muted">Đọc câu hỏi trước 30 giây. Bạn chỉ được nghe <b>2 lần</b>.</p><button class="btn" id="mPlay">▶ Phát bài nghe (còn 2 lượt)</button><div id="mLQ"></div></div>
+  B.innerHTML=`<div class="card"><h2>🎧 Part 1: Listening <span class="pill">🤖 giọng máy</span></h2><p class="small muted">Muốn nghe người thật: làm đề British Council/IDP (link ở trên) trước, rồi dùng đề mini này để luyện thêm. Đọc câu hỏi trước 30 giây. Bạn chỉ được nghe <b>2 lần</b>.</p><button class="btn" id="mPlay">▶ Phát bài nghe (còn 2 lượt)</button><div id="mLQ"></div></div>
   <div class="card"><h2>📖 Part 2: Reading — ${esc(M.title2)}</h2><div class="split"><div class="passage scroll">${esc(M.text)}</div><div id="mRQ"></div></div></div><div class="card" style="text-align:center"><button class="btn" id="mSubmit">📮 Nộp bài</button><div id="mRes"></div></div>`;
   const si=n=>[...new Set(M.lines.map(x=>x[0]))].indexOf(n);
   $("#mPlay").onclick=()=>{if(mPlays>=2)return;mPlays++;$("#mPlay").textContent=mPlays>=2?"🔇 Hết lượt nghe":"▶ Phát lại (còn 1 lượt)";if(mPlays>=2)$("#mPlay").disabled=true;chain(M.lines.map(x=>({t:x[1],v:si(x[0])})),450);};
@@ -1877,11 +1892,78 @@ function testVoice(){chain([{t:"Hi Linh, it's Ethan. Are you still studying?",v:
 function randomMock(){const L=pick(LISTENS),R=pick(READS);return {id:"rand",title:"🎲 Đề ngẫu nhiên",lines:L.lines,lq:L.qs.map(q=>Object.assign({},q,{at:null})),title2:R.title,text:plain(R.text),rq:R.qs,_l:L.id,_r:R.id};}
 
 /* =========================================================
+   🎙️ NGHE NGƯỜI THẬT (ưu tiên) – phòng nghe audio thật
+   ========================================================= */
+const REAL_SOURCES=[
+ {n:"VOA Learning English",lv:"3.5–5.5",u:"https://learningenglish.voanews.com/",d:"Người Mỹ đọc CHẬM, mỗi bài có audio + toàn bộ văn bản. Nội dung VOA là tài sản công (public domain) nên dùng thoải mái.",how:"Mở 1 bài → tải/copy link audio → copy toàn bộ văn bản → dán vào Phòng nghe bên dưới."},
+ {n:"BBC Learning English: 6 Minute English",lv:"4.5–6.5",u:"https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",d:"2 người dẫn nói chuyện 6 phút về 1 chủ đề (rất giống IELTS Speaking Part 3), giọng Anh-Anh, có transcript.",how:"Mở 1 tập → “Download audio” → copy phần Transcript → dán vào Phòng nghe."},
+ {n:"LibriVox: sách nói ngôn tình kinh điển do người thật đọc",lv:"5.5–7.5",u:"https://librivox.org/search?primary_key=0&search_category=title&search_page=1&search_form=get_results&title=pride%20and%20prejudice",d:"Pride and Prejudice, Jane Eyre, Persuasion… đọc bởi tình nguyện viên, miễn phí & hợp pháp (public domain). Văn bản gốc lấy ở Project Gutenberg.",how:"Chọn 1 chương → copy link MP3 → mở cùng chương trên gutenberg.org → copy văn bản → dán vào Phòng nghe."},
+ {n:"British Council: đề Listening IELTS miễn phí",lv:"Mọi level",u:"https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-listening-practice-tests",d:"Đề thật, giọng thật, có transcript PDF.",how:"Làm đề trên web trước → sau đó tải audio + transcript vào Phòng nghe để chép chính tả câu sai."},
+ {n:"IDP: đề Listening miễn phí",lv:"Mọi level",u:"https://ielts.idp.com/srilanka/prepare/listening/free-practice-tests",d:"Nhiều đề có audio & đáp án (nội dung tùy trang quốc gia).",how:"Giống trên."},
+ {n:"YouGlish: nghe người thật nói BẤT KỲ từ/cụm nào",lv:"Mọi level",u:"https://youglish.com/pronounce/fall%20for/english",d:"Gõ 1 từ → hiện hàng loạt clip YouTube người bản xứ nói đúng từ đó trong câu thật. Trong app, mọi nút 🎬 đều mở YouGlish.",how:"Bấm 🎬 cạnh từ/cụm trong app."}
+];
+function yg(term){return "https://youglish.com/pronounce/"+encodeURIComponent(String(term).replace(/\(.*?\)|…|\.\.\./g,"").trim())+"/english";}
+function openYG(term){window.open(yg(term),"_blank","noopener");}
+
+/* IndexedDB cho file audio */
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open("ieltsNgonTinhAudio",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}});}
+async function idbPut(k,v){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction("files","readwrite");t.objectStore("files").put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
+async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction("files").objectStore("files").get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error);});}
+async function idbDel(k){try{const db=await idb();db.transaction("files","readwrite").objectStore("files").delete(k);}catch(e){}}
+
+function splitSents(t){return t.replace(/\r/g,"").split(/\n+|(?<=[.!?…]["”’)]?)\s+(?=[A-Z“"‘(])/).map(x=>x.trim()).filter(x=>x&&/[A-Za-z]/.test(x));}
+let RA=null,curTrack=null,segEnd=null,loopSeg=false,syncMode=false,syncIdx=0;
+function realInit(){RA=$("#realAudio");RA.addEventListener("timeupdate",()=>{if(segEnd!=null&&RA.currentTime>=segEnd){if(loopSeg&&curTrack){const k=+RA.dataset.k;RA.currentTime=curTrack.times[k];}else{RA.pause();segEnd=null;}}});
+  RA.addEventListener("loadedmetadata",()=>{if(curTrack&&(!curTrack.times||curTrack.times.length!==curTrack.sents.length+1)){autoTimes(curTrack);save();renderTrack();}});
+  const s=$("#realSrc");REAL_SOURCES.forEach(x=>{s.insertAdjacentHTML("beforeend",`<div class="crit"><span>🎙️</span><div style="flex:1"><a href="${x.u}" target="_blank" rel="noopener"><b>${esc(x.n)}</b></a> <span class="pill gold">${x.lv}</span><br><span class="small">${esc(x.d)}</span><br><span class="small muted">👉 ${esc(x.how)}</span></div></div>`);});
+  renderLib();}
+function autoTimes(t){const dur=RA.duration||0;if(!dur||!isFinite(dur))return;const L=t.sents.map(s=>s.length+8);const tot=L.reduce((a,b)=>a+b,0);let acc=0;t.times=[0];L.forEach(l=>{acc+=l;t.times.push(+(acc/tot*dur).toFixed(2));});t.auto=true;}
+async function addTrack(){const title=$("#rtTitle").value.trim()||"Bài nghe "+(S.tracks.length+1),text=$("#rtText").value.trim(),url=$("#rtUrl").value.trim(),f=$("#rtFile").files[0];
+  if(!f&&!url){toast("Chọn file MP3 hoặc dán link audio");return;}if(wordCount(text)<5){toast("Dán transcript (văn bản của bài nghe) vào nhé, để app cắt câu");return;}
+  const id="t"+Date.now();const t={id,title,url:f?"":url,file:!!f,sents:splitSents(text),times:null};
+  if(f){try{await idbPut(id,f);}catch(e){toast("Không lưu được file trên trình duyệt này, nhưng vẫn nghe được trong phiên này");t._blob=URL.createObjectURL(f);}}
+  S.tracks.unshift(t);save();["#rtTitle","#rtText","#rtUrl"].forEach(x=>$(x).value="");$("#rtFile").value="";toast("🎙️ Đã thêm “"+title+"” ("+t.sents.length+" câu)");renderLib();openTrack(id);}
+function renderLib(){const L=$("#realLib");if(!S.tracks.length){L.innerHTML=`<p class="small muted">Chưa có bài nào. Thêm bài đầu tiên ở trên (gợi ý: 1 bài VOA Learning English cho band 3.5–5).</p>`;return;}
+  L.innerHTML=S.tracks.map(t=>{const avg=realAvg(t);return `<div class="wrongitem"><a href="#" data-open="${t.id}">🎧 ${esc(t.title)}</a><span class="small muted">${t.sents.length} câu · chép đúng TB ${avg}% <button class="btn ghost sm" data-del="${t.id}">✕</button></span></div>`;}).join("");
+  L.querySelectorAll("[data-open]").forEach(a=>a.onclick=e=>{e.preventDefault();openTrack(a.dataset.open);});
+  L.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!confirm("Xóa bài nghe này?"))return;S.tracks=S.tracks.filter(x=>x.id!==b.dataset.del);idbDel(b.dataset.del);save();renderLib();if(curTrack&&curTrack.id===b.dataset.del){curTrack=null;$("#realTrack").innerHTML="";}});}
+function realAvg(t){if(!t.sents.length)return 0;let s=0;t.sents.forEach((_,k)=>s+=S.realDict[t.id+"-"+k]||0);return Math.round(s/t.sents.length*100);}
+function realBestAvg(){return S.tracks.length?Math.max(...S.tracks.map(realAvg)):0;}
+async function openTrack(id){const t=S.tracks.find(x=>x.id===id);if(!t)return;curTrack=t;let src=t.url||t._blob;
+  if(t.file&&!src){try{const b=await idbGet(id);if(b){t._blob=URL.createObjectURL(b);src=t._blob;}}catch(e){}}
+  if(!src){toast("Không tìm thấy file audio (có thể đã bị xóa khỏi trình duyệt). Hãy thêm lại.");return;}
+  RA.src=src;RA.playbackRate=S.realRate||1;try{RA.preservesPitch=true;}catch(e){}RA.load();renderTrack();$("#realTrack").scrollIntoView({behavior:"smooth"});}
+let rtMode="sent";
+function playSeg(k,loop){const t=curTrack;if(!t||!t.times){toast("Đang tải audio… thử lại sau 1 giây");return;}stopSpeak();loopSeg=!!loop;RA.dataset.k=k;RA.currentTime=Math.max(0,t.times[k]-0.15);segEnd=t.times[k+1]+0.1;RA.play();}
+function renderTrack(){const t=curTrack;if(!t)return;const B=$("#realTrack");
+  B.innerHTML=`<div class="card"><h3>🎧 ${esc(t.title)} <span class="pill ok">🎙️ Giọng người thật</span></h3>
+   <div class="row"><span class="small">Tốc độ:</span>${[0.75,0.85,1,1.1].map(r=>`<button class="btn ${Math.abs((S.realRate||1)-r)<.01?"":"ghost"} sm" data-rate="${r}">${r}×</button>`).join("")}<button class="btn ghost sm" id="rtStop">⏹</button></div>
+   <div class="row" style="margin-top:6px">${[["sent","📜 Từng câu"],["chunk","🔪 Tách cụm"],["dict","✍️ Chép chính tả"],["sync","⏱ Căn thời gian"]].map(([k,l])=>`<button class="btn ${rtMode===k?"":"ghost"} sm" data-mode="${k}">${l}</button>`).join("")}</div>
+   ${t.auto?`<p class="small muted">⚠️ Thời điểm mỗi câu đang được <b>ước lượng</b> theo độ dài câu. Nếu câu bị cắt lệch, vào <b>⏱ Căn thời gian</b> để bấm theo nhịp (1 lần là xong).</p>`:""}
+   <div id="rtBody"></div></div>`;
+  B.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{S.realRate=+b.dataset.rate;RA.playbackRate=S.realRate;save();renderTrack();});
+  B.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{rtMode=b.dataset.mode;renderTrack();});$("#rtStop").onclick=()=>{RA.pause();segEnd=null;};
+  const R=$("#rtBody");
+  if(rtMode==="sync"){syncIdx=0;R.innerHTML=`<p class="small">Bấm <b>▶ Bắt đầu</b>, rồi mỗi khi người đọc <b>NÓI XONG 1 câu</b> thì bấm nút to <b>⏭ Hết câu</b>. Câu đang chờ được tô vàng.</p><div class="row"><button class="btn" id="syS">▶ Bắt đầu</button><button class="btn soft" id="syN" style="font-size:1.1rem;padding:14px 22px">⏭ Hết câu</button></div><div id="syL" class="small" style="margin-top:8px"></div>`;
+    const draw=()=>{$("#syL").innerHTML=t.sents.map((s,k)=>`<div class="${k===syncIdx?"hl":""}" style="padding:2px 4px">${k<syncIdx?"✅":"⬜"} ${esc(s)}</div>`).join("");};draw();const nt=[0];
+    $("#syS").onclick=()=>{nt.length=1;syncIdx=0;segEnd=null;RA.currentTime=0;RA.play();draw();};
+    $("#syN").onclick=()=>{if(RA.paused)return;nt.push(+RA.currentTime.toFixed(2));syncIdx++;draw();if(syncIdx>=t.sents.length){RA.pause();t.times=nt.slice();t.auto=false;save();toast("✅ Đã căn xong thời gian cho cả bài!");rtMode="sent";renderTrack();}};return;}
+  t.sents.forEach((s,k)=>{const d=h("div","line");
+    if(rtMode==="sent"){d.innerHTML=`<button class="btn sm">▶</button><button class="btn ghost sm">🔁</button> ${markConn(s)}`;const [p,l]=d.querySelectorAll("button");p.onclick=()=>playSeg(k);l.onclick=()=>playSeg(k,true);}
+    else if(rtMode==="chunk"){d.innerHTML=`<button class="btn sm">▶ Câu ${k+1}</button><br>${chunkify(s).map(c=>`<span class="chunk" style="cursor:default">${markConn(c)}</span>`).join(" / ")}`;d.querySelector("button").onclick=()=>playSeg(k);}
+    else{d.innerHTML=`<div class="row"><button class="btn sm">▶ Câu ${k+1}</button><button class="btn ghost sm">🔁 Lặp</button>${S.realDict[t.id+"-"+k]?`<span class="small muted">tốt nhất ${Math.round(S.realDict[t.id+"-"+k]*100)}%</span>`:""}</div><div class="ans-in" style="margin-top:6px"><input type="text" placeholder="Gõ những gì bạn nghe được…"><button class="btn sm">Kiểm tra</button></div><div class="fb"></div>`;
+      const [p,l]=d.querySelectorAll(".row button");p.onclick=()=>playSeg(k);l.onclick=()=>playSeg(k,true);const inp=d.querySelector("input"),fb=d.querySelector(".fb");
+      const run=()=>{if(!inp.value.trim())return;RA.pause();loopSeg=false;const r=diffWords(s,inp.value);fb.innerHTML=`<div>${r.html}</div><span class="ex">Đúng ${r.ok}/${r.n} từ (${Math.round(r.ok/r.n*100)}%)</span>`;S.realDict[t.id+"-"+k]=Math.max(S.realDict[t.id+"-"+k]||0,r.ok/r.n);save();
+        onResult({id:"real-"+t.id+"-"+k,skill:"listen",ctx:t.title+" (🎙️ người thật)",q:"🎧 Nghe lại câu trong bài “"+esc(t.title)+"” (mở Phòng nghe người thật) và chép lại:",a:s,ex:s,audio:null},r.ok===r.n,{});renderLib();};
+      d.querySelector(".ans-in button").onclick=run;inp.onkeydown=e=>{if(e.key==="Enter")run();};}
+    R.append(d);});}
+
+/* =========================================================
    INIT
    ========================================================= */
 function renderAll(){initDecks();vocabStart();renderPlan();renderHome();renderChapters();renderWrongHead();renderEssays();updateStats();}
 $("#rate").value=S.rate;$("#rateV").textContent=(+S.rate).toFixed(2);
-renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initRead();renderRead();renderWriteStatic();renderBuilder();initGrammar();initVTest();renderErrRef();initMock();initFun();initGen();fillVoiceSel();
+renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initRead();renderRead();renderWriteStatic();renderBuilder();initGrammar();initVTest();renderErrRef();initMock();initFun();initGen();fillVoiceSel();realInit();
 renderAll();
 let startTab="home";try{startTab=localStorage.getItem(KEY+"-tab")||"home";}catch(e){}
 go(TABS.some(t=>t[0]===startTab)?startTab:"home");
