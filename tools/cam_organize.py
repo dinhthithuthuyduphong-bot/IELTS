@@ -19,6 +19,9 @@ AUD_EXT = (".mp3", ".m4a", ".wav", ".ogg", ".wma")
 # manual fixes where the scan cannot see the boundary (1-based pages, in the chosen PDF)
 OVERRIDE = {
     "Cam 2": {"1": {"L": [3, 5], "R": [6, 12]}, "4": {"L": [36, 39], "R": [40, 45]}},
+    "Cam 6": {"2": {"R": [8, 19]}},
+    "Cam 10": {"4": {"R": [82, 94]}},
+    "Cam 12": {"7": {"L": [53, 58]}},
 }
 # books where a cleaner L/R-only PDF exists: (pdf, ranges)
 ALT_PDF = {
@@ -139,6 +142,23 @@ def make_part(src, first, last, dst, pool):
     return sum(1 for r in res if r)
 
 
+def split_big(src, outdir, book, limit=95e6, k=4):
+    """GitHub refuses files > 100 MB: copy the book, or split it into k parts when too big."""
+    if os.path.getsize(src) <= limit:
+        shutil.copy(src, os.path.join(outdir, f"{book} - Full book.pdf"))
+        return f"Cambridge/{book}/pdf/{book} - Full book.pdf"
+    d = fitz.open(src)
+    n, step, out = d.page_count, -(-d.page_count // k), []
+    for i in range(k):
+        a, b = i * step, min(n, (i + 1) * step)
+        o = fitz.open()
+        o.insert_pdf(d, from_page=a, to_page=b - 1)
+        name = f"{book} - Full book (phần {i + 1} trên {k}, trang {a + 1}-{b}).pdf"
+        o.save(os.path.join(outdir, name), garbage=3, deflate=True)
+        out.append(f"Cambridge/{book}/pdf/{name}")
+    return out
+
+
 # ---------------------------------------------------------------- main
 def main():
     index = {"v": 1, "books": []}
@@ -174,8 +194,7 @@ def main():
             full = os.path.join(WORK, seg["pdf"])
             if not seg.get("pdfs"):
                 os.makedirs(os.path.join(tmp, "pdf"), exist_ok=True)
-                shutil.copy(full, os.path.join(tmp, "pdf", f"{book} - Full book.pdf"))
-                entry["full"] = f"Cambridge/{book}/pdf/{book} - Full book.pdf"
+                entry["full"] = split_big(full, os.path.join(tmp, "pdf"), book)
             for extra in glob.glob(os.path.join(WORK, book, "**", "*.[pP][dD][fF]"), recursive=True):
                 if re.search(r"answer", os.path.basename(extra), re.I):
                     os.makedirs(os.path.join(tmp, "pdf"), exist_ok=True)

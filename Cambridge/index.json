@@ -1,0 +1,2580 @@
+{
+ "v": 1,
+ "books": [
+  {
+   "n": 1,
+   "dir": "Cambridge/Cam 1",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 1/pdf/Listening/Test 1.pdf",
+      "pages": [
+       18,
+       25
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 1/audio/Test 1/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 1/pdf/Reading/Test 1.pdf",
+      "pages": [
+       26,
+       36
+      ],
+      "ocr": 0
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 1/pdf/Listening/Test 2.pdf",
+      "pages": [
+       40,
+       45
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 1/audio/Test 2/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 1/pdf/Reading/Test 2.pdf",
+      "pages": [
+       46,
+       56
+      ],
+      "ocr": 0
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 1/pdf/Listening/Test 3.pdf",
+      "pages": [
+       60,
+       65
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 1/audio/Test 3/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 1/pdf/Reading/Test 3.pdf",
+      "pages": [
+       66,
+       77
+      ],
+      "ocr": 0
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 1/pdf/Listening/Test 4.pdf",
+      "pages": [
+       81,
+       85
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 1/audio/Test 4/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 1/pdf/Reading/Test 4.pdf",
+      "pages": [
+       86,
+       96
+      ],
+      "ocr": 0
+     }
+    }
+   },
+   "full": "Cambridge/Cam 1/pdf/Cam 1 - Full book.pdf"
+  },
+  {
+   "n": 2,
+   "dir": "Cambridge/Cam 2",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 2/pdf/Listening/Test 1.pdf",
+      "pages": [
+       3,
+       5
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 2/audio/Test 1/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 2/pdf/Reading/Test 1.pdf",
+      "pages": [
+       6,
+       12
+      ],
+      "ocr": 0
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 2/pdf/Listening/Test 2.pdf",
+      "pages": [
+       14,
+       16
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 2/audio/Test 2/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 2/pdf/Reading/Test 2.pdf",
+      "pages": [
+       17,
+       23
+      ],
+      "ocr": 0
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 2/pdf/Listening/Test 3.pdf",
+      "pages": [
+       25,
+       28
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 2/audio/Test 3/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 2/pdf/Reading/Test 3.pdf",
+      "pages": [
+       29,
+       34
+      ],
+      "ocr": 0
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 2/pdf/Listening/Test 4.pdf",
+      "pages": [
+       36,
+       39
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 2/audio/Test 4/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 2/pdf/Reading/Test 4.pdf",
+      "pages": [
+       40,
+       45
+      ],
+      "ocr": 0
+     }
+    }
+   },
+   "full": "Cambridge/Cam 2/pdf/Cam 2 - Full book.pdf"
+  },
+  {
+   "n": 3,
+   "dir": "Cambridge/Cam 3",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 3/pdf/Listening/Test 1.pdf",
+      "pages": [
+       13,
+       18
+      ],
+      "ocr": 2,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 3/audio/Test 1/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 3/pdf/Reading/Test 1.pdf",
+      "pages": [
+       19,
+       31
+      ],
+      "ocr": 0
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 3/pdf/Listening/Test 2.pdf",
+      "pages": [
+       35,
+       42
+      ],
+      "ocr": 1,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 3/audio/Test 2/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 3/pdf/Reading/Test 2.pdf",
+      "pages": [
+       43,
+       55
+      ],
+      "ocr": 0
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 3/pdf/Listening/Test 3.pdf",
+      "pages": [
+       59,
+       64
+      ],
+      "ocr": 2,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 3/audio/Test 3/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 3/pdf/Reading/Test 3.pdf",
+      "pages": [
+       65,
+       77
+      ],
+      "ocr": 0
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 3/pdf/Listening/Test 4.pdf",
+      "pages": [
+       81,
+       88
+      ],
+      "ocr": 2,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 3/audio/Test 4/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 3/pdf/Reading/Test 4.pdf",
+      "pages": [
+       89,
+       101
+      ],
+      "ocr": 1
+     }
+    }
+   },
+   "full": "Cambridge/Cam 3/pdf/Cam 3 - Full book.pdf"
+  },
+  {
+   "n": 4,
+   "dir": "Cambridge/Cam 4",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 4/pdf/Listening/Test 1.pdf",
+      "pages": [
+       5,
+       12
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 4/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 4/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 4/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 4/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 4/pdf/Reading/Test 1.pdf",
+      "pages": [
+       13,
+       25
+      ],
+      "ocr": 0
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 4/pdf/Listening/Test 2.pdf",
+      "pages": [
+       29,
+       38
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 4/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 4/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 4/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 4/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 4/pdf/Reading/Test 2.pdf",
+      "pages": [
+       39,
+       50
+      ],
+      "ocr": 12
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 4/pdf/Listening/Test 3.pdf",
+      "pages": [
+       54,
+       61
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 4/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 4/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 4/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 4/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 4/pdf/Reading/Test 3.pdf",
+      "pages": [
+       62,
+       74
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 4/pdf/Listening/Test 4.pdf",
+      "pages": [
+       78,
+       84
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 4/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 4/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 4/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 4/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 4/pdf/Reading/Test 4.pdf",
+      "pages": [
+       85,
+       96
+      ],
+      "ocr": 12
+     }
+    }
+   },
+   "full": "Cambridge/Cam 4/pdf/Cam 4 - Full book.pdf"
+  },
+  {
+   "n": 5,
+   "dir": "Cambridge/Cam 5",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 5/pdf/Listening/Test 1.pdf",
+      "pages": [
+       11,
+       16
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 5/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 5/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 5/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 5/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 5/pdf/Reading/Test 1.pdf",
+      "pages": [
+       17,
+       29
+      ],
+      "ocr": 13
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 5/pdf/Listening/Test 2.pdf",
+      "pages": [
+       33,
+       38
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 5/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 5/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 5/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 5/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 5/pdf/Reading/Test 2.pdf",
+      "pages": [
+       39,
+       52
+      ],
+      "ocr": 14
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 5/pdf/Listening/Test 3.pdf",
+      "pages": [
+       56,
+       62
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 5/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 5/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 5/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 5/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 5/pdf/Reading/Test 3.pdf",
+      "pages": [
+       63,
+       75
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 5/pdf/Listening/Test 4.pdf",
+      "pages": [
+       79,
+       85
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 5/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 5/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 5/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 5/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 5/pdf/Reading/Test 4.pdf",
+      "pages": [
+       86,
+       98
+      ],
+      "ocr": 13
+     }
+    }
+   },
+   "full": "Cambridge/Cam 5/pdf/Cam 5 - Full book.pdf"
+  },
+  {
+   "n": 6,
+   "dir": "Cambridge/Cam 6",
+   "tests": {
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 6/pdf/Listening/Test 2.pdf",
+      "pages": [
+       1,
+       7
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 6/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 6/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 6/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 6/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 6/pdf/Reading/Test 2.pdf",
+      "pages": [
+       8,
+       19
+      ],
+      "ocr": 12
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 6/pdf/Listening/Test 3.pdf",
+      "pages": [
+       1,
+       8
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 6/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 6/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 6/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 6/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 6/pdf/Reading/Test 3.pdf",
+      "pages": [
+       9,
+       20
+      ],
+      "ocr": 12
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 6/pdf/Listening/Test 4.pdf",
+      "pages": [
+       1,
+       7
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 6/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 6/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 6/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 6/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 6/pdf/Reading/Test 4.pdf",
+      "pages": [
+       8,
+       20
+      ],
+      "ocr": 13
+     }
+    }
+   }
+  },
+  {
+   "n": 7,
+   "dir": "Cambridge/Cam 7",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 7/pdf/Listening/Test 1.pdf",
+      "pages": [
+       11,
+       18
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 7/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 7/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 7/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 7/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 7/pdf/Reading/Test 1.pdf",
+      "pages": [
+       19,
+       30
+      ],
+      "ocr": 12
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 7/pdf/Listening/Test 2.pdf",
+      "pages": [
+       34,
+       40
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 7/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 7/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 7/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 7/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 7/pdf/Reading/Test 2.pdf",
+      "pages": [
+       41,
+       53
+      ],
+      "ocr": 13
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 7/pdf/Listening/Test 3.pdf",
+      "pages": [
+       57,
+       65
+      ],
+      "ocr": 9,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 7/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 7/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 7/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 7/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 7/pdf/Reading/Test 3.pdf",
+      "pages": [
+       66,
+       78
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 7/pdf/Listening/Test 4.pdf",
+      "pages": [
+       82,
+       89
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 7/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 7/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 7/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 7/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 7/pdf/Reading/Test 4.pdf",
+      "pages": [
+       90,
+       101
+      ],
+      "ocr": 12
+     }
+    }
+   },
+   "full": "Cambridge/Cam 7/pdf/Cam 7 - Full book.pdf"
+  },
+  {
+   "n": 8,
+   "dir": "Cambridge/Cam 8",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 8/pdf/Listening/Test 1.pdf",
+      "pages": [
+       9,
+       16
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 8/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 8/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 8/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 8/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 8/pdf/Reading/Test 1.pdf",
+      "pages": [
+       17,
+       28
+      ],
+      "ocr": 12
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 8/pdf/Listening/Test 2.pdf",
+      "pages": [
+       32,
+       39
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 8/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 8/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 8/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 8/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 8/pdf/Reading/Test 2.pdf",
+      "pages": [
+       40,
+       51
+      ],
+      "ocr": 12
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 8/pdf/Listening/Test 3.pdf",
+      "pages": [
+       55,
+       63
+      ],
+      "ocr": 9,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 8/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 8/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 8/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 8/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 8/pdf/Reading/Test 3.pdf",
+      "pages": [
+       64,
+       76
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 8/pdf/Listening/Test 4.pdf",
+      "pages": [
+       80,
+       86
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 8/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 8/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 8/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 8/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 8/pdf/Reading/Test 4.pdf",
+      "pages": [
+       87,
+       99
+      ],
+      "ocr": 13
+     }
+    }
+   },
+   "full": "Cambridge/Cam 8/pdf/Cam 8 - Full book.pdf"
+  },
+  {
+   "n": 9,
+   "dir": "Cambridge/Cam 9",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 9/pdf/Listening/Test 1.pdf",
+      "pages": [
+       2,
+       8
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 9/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 9/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 9/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 9/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 9/pdf/Reading/Test 1.pdf",
+      "pages": [
+       9,
+       21
+      ],
+      "ocr": 13
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 9/pdf/Listening/Test 2.pdf",
+      "pages": [
+       25,
+       32
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 9/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 9/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 9/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 9/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 9/pdf/Reading/Test 2.pdf",
+      "pages": [
+       33,
+       44
+      ],
+      "ocr": 12
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 9/pdf/Listening/Test 3.pdf",
+      "pages": [
+       48,
+       54
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 9/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 9/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 9/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 9/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 9/pdf/Reading/Test 3.pdf",
+      "pages": [
+       55,
+       67
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 9/pdf/Listening/Test 4.pdf",
+      "pages": [
+       71,
+       78
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 9/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 9/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 9/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 9/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 9/pdf/Reading/Test 4.pdf",
+      "pages": [
+       79,
+       92
+      ],
+      "ocr": 14
+     }
+    }
+   },
+   "full": "Cambridge/Cam 9/pdf/Cam 9 - Full book.pdf"
+  },
+  {
+   "n": 10,
+   "dir": "Cambridge/Cam 10",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 10/pdf/Listening/Test 1.pdf",
+      "pages": [
+       4,
+       10
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 10/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 10/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 10/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 10/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 10/pdf/Reading/Test 1.pdf",
+      "pages": [
+       11,
+       23
+      ],
+      "ocr": 13
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 10/pdf/Listening/Test 2.pdf",
+      "pages": [
+       27,
+       34
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 10/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 10/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 10/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 10/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 10/pdf/Reading/Test 2.pdf",
+      "pages": [
+       35,
+       47
+      ],
+      "ocr": 13
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 10/pdf/Listening/Test 3.pdf",
+      "pages": [
+       51,
+       57
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 10/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 10/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 10/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 10/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 10/pdf/Reading/Test 3.pdf",
+      "pages": [
+       58,
+       70
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 10/pdf/Listening/Test 4.pdf",
+      "pages": [
+       74,
+       81
+      ],
+      "ocr": 8,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 10/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 10/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 10/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 10/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 10/pdf/Reading/Test 4.pdf",
+      "pages": [
+       82,
+       94
+      ],
+      "ocr": 13
+     }
+    }
+   },
+   "full": "Cambridge/Cam 10/pdf/Cam 10 - Full book.pdf"
+  },
+  {
+   "n": 12,
+   "dir": "Cambridge/Cam 12",
+   "tests": {
+    "5": {
+     "L": {
+      "pdf": "Cambridge/Cam 12/pdf/Listening/Test 5.pdf",
+      "pages": [
+       10,
+       15
+      ],
+      "ocr": 6
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 12/pdf/Reading/Test 5.pdf",
+      "pages": [
+       16,
+       26
+      ],
+      "ocr": 11
+     }
+    },
+    "6": {
+     "L": {
+      "pdf": "Cambridge/Cam 12/pdf/Listening/Test 6.pdf",
+      "pages": [
+       30,
+       35
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 12/audio/Test 6/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 12/pdf/Reading/Test 6.pdf",
+      "pages": [
+       36,
+       49
+      ],
+      "ocr": 14
+     }
+    },
+    "7": {
+     "L": {
+      "pdf": "Cambridge/Cam 12/pdf/Listening/Test 7.pdf",
+      "pages": [
+       53,
+       58
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 12/audio/Test 7/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 12/audio/Test 7/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 12/audio/Test 7/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 12/audio/Test 7/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 12/pdf/Reading/Test 7.pdf",
+      "pages": [
+       59,
+       70
+      ],
+      "ocr": 12
+     }
+    },
+    "8": {
+     "L": {
+      "pdf": "Cambridge/Cam 12/pdf/Listening/Test 8.pdf",
+      "pages": [
+       74,
+       79
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 12/audio/Test 8/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 12/audio/Test 8/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 12/audio/Test 8/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 12/audio/Test 8/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 12/pdf/Reading/Test 8.pdf",
+      "pages": [
+       80,
+       91
+      ],
+      "ocr": 12
+     }
+    }
+   },
+   "full": "Cambridge/Cam 12/pdf/Cam 12 - Full book.pdf"
+  },
+  {
+   "n": 13,
+   "dir": "Cambridge/Cam 13",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 13/pdf/Listening/Test 1.pdf",
+      "pages": [
+       9,
+       14
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 13/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 13/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 13/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 13/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 13/pdf/Reading/Test 1.pdf",
+      "pages": [
+       15,
+       27
+      ],
+      "ocr": 13
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 13/pdf/Listening/Test 2.pdf",
+      "pages": [
+       31,
+       36
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 13/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 13/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 13/audio/Test 2/Part 3.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 13/pdf/Reading/Test 2.pdf",
+      "pages": [
+       37,
+       49
+      ],
+      "ocr": 13
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 13/pdf/Listening/Test 3.pdf",
+      "pages": [
+       53,
+       58
+      ],
+      "ocr": 6
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 13/pdf/Reading/Test 3.pdf",
+      "pages": [
+       59,
+       71
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 13/pdf/Listening/Test 4.pdf",
+      "pages": [
+       75,
+       80
+      ],
+      "ocr": 6
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 13/pdf/Reading/Test 4.pdf",
+      "pages": [
+       81,
+       92
+      ],
+      "ocr": 12
+     }
+    }
+   },
+   "full": "Cambridge/Cam 13/pdf/Cam 13 - Full book.pdf"
+  },
+  {
+   "n": 14,
+   "dir": "Cambridge/Cam 14",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 14/pdf/Listening/Test 1.pdf",
+      "pages": [
+       1,
+       6
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 14/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 14/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 14/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 14/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 14/pdf/Reading/Test 1.pdf",
+      "pages": [
+       7,
+       19
+      ],
+      "ocr": 13
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 14/pdf/Listening/Test 2.pdf",
+      "pages": [
+       23,
+       28
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 14/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 14/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 14/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 14/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 14/pdf/Reading/Test 2.pdf",
+      "pages": [
+       29,
+       40
+      ],
+      "ocr": 12
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 14/pdf/Listening/Test 3.pdf",
+      "pages": [
+       44,
+       49
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 14/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 14/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 14/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 14/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 14/pdf/Reading/Test 3.pdf",
+      "pages": [
+       50,
+       62
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 14/pdf/Listening/Test 4.pdf",
+      "pages": [
+       66,
+       72
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 14/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 14/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 14/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 14/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 14/pdf/Reading/Test 4.pdf",
+      "pages": [
+       73,
+       84
+      ],
+      "ocr": 12
+     }
+    }
+   },
+   "full": "Cambridge/Cam 14/pdf/Cam 14 - Full book.pdf"
+  },
+  {
+   "n": 15,
+   "dir": "Cambridge/Cam 15",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 15/pdf/Listening/Test 1.pdf",
+      "pages": [
+       12,
+       17
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 15/audio/Test 1/Part 1.m4a"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 15/audio/Test 1/Part 2.m4a"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 15/audio/Test 1/Part 3.m4a"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 15/audio/Test 1/Part 4.m4a"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 15/pdf/Reading/Test 1.pdf",
+      "pages": [
+       18,
+       29
+      ],
+      "ocr": 11
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 15/pdf/Listening/Test 2.pdf",
+      "pages": [
+       33,
+       38
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 15/audio/Test 2/Part 1.m4a"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 15/audio/Test 2/Part 2.m4a"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 15/audio/Test 2/Part 3.m4a"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 15/audio/Test 2/Part 4.m4a"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 15/pdf/Reading/Test 2.pdf",
+      "pages": [
+       39,
+       50
+      ],
+      "ocr": 12
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 15/pdf/Listening/Test 3.pdf",
+      "pages": [
+       54,
+       59
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 15/audio/Test 3/Part 1.m4a"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 15/audio/Test 3/Part 2.m4a"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 15/audio/Test 3/Part 3.m4a"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 15/audio/Test 3/Part 4.m4a"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 15/pdf/Reading/Test 3.pdf",
+      "pages": [
+       60,
+       72
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 15/pdf/Listening/Test 4.pdf",
+      "pages": [
+       76,
+       81
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 15/audio/Test 4/Part 1.m4a"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 15/audio/Test 4/Part 2.m4a"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 15/audio/Test 4/Part 3.m4a"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 15/audio/Test 4/Part 4.m4a"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 15/pdf/Reading/Test 4.pdf",
+      "pages": [
+       82,
+       94
+      ],
+      "ocr": 13
+     }
+    }
+   },
+   "full": "Cambridge/Cam 15/pdf/Cam 15 - Full book.pdf"
+  },
+  {
+   "n": 16,
+   "dir": "Cambridge/Cam 16",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 16/pdf/Listening/Test 1.pdf",
+      "pages": [
+       11,
+       16
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 16/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 16/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 16/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 16/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 16/pdf/Reading/Test 1.pdf",
+      "pages": [
+       17,
+       29
+      ],
+      "ocr": 13
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 16/pdf/Listening/Test 2.pdf",
+      "pages": [
+       33,
+       38
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 16/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 16/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 16/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 16/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 16/pdf/Reading/Test 2.pdf",
+      "pages": [
+       39,
+       52
+      ],
+      "ocr": 14
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 16/pdf/Listening/Test 3.pdf",
+      "pages": [
+       56,
+       61
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 16/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 16/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 16/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 16/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 16/pdf/Reading/Test 3.pdf",
+      "pages": [
+       62,
+       73
+      ],
+      "ocr": 12
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 16/pdf/Listening/Test 4.pdf",
+      "pages": [
+       77,
+       82
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 16/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 16/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 16/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 16/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 16/pdf/Reading/Test 4.pdf",
+      "pages": [
+       83,
+       95
+      ],
+      "ocr": 13
+     }
+    }
+   },
+   "full": "Cambridge/Cam 16/pdf/Cam 16 - Full book.pdf"
+  },
+  {
+   "n": 18,
+   "dir": "Cambridge/Cam 18",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 18/pdf/Listening/Test 1.pdf",
+      "pages": [
+       12,
+       17
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 18/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 18/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 18/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 18/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 18/pdf/Reading/Test 1.pdf",
+      "pages": [
+       18,
+       30
+      ],
+      "ocr": 13
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 18/pdf/Listening/Test 2.pdf",
+      "pages": [
+       34,
+       40
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 18/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 18/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 18/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 18/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 18/pdf/Reading/Test 2.pdf",
+      "pages": [
+       41,
+       53
+      ],
+      "ocr": 13
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 18/pdf/Listening/Test 3.pdf",
+      "pages": [
+       57,
+       62
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 18/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 18/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 18/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 18/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 18/pdf/Reading/Test 3.pdf",
+      "pages": [
+       63,
+       76
+      ],
+      "ocr": 14
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 18/pdf/Listening/Test 4.pdf",
+      "pages": [
+       80,
+       85
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 18/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 18/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 18/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 18/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 18/pdf/Reading/Test 4.pdf",
+      "pages": [
+       86,
+       97
+      ],
+      "ocr": 12
+     }
+    }
+   },
+   "full": "Cambridge/Cam 18/pdf/Cam 18 - Full book.pdf"
+  },
+  {
+   "n": 19,
+   "dir": "Cambridge/Cam 19",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 19/pdf/Listening/Test 1.pdf",
+      "pages": [
+       9,
+       14
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 19/audio/Test 1/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 19/audio/Test 1/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 19/audio/Test 1/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 19/audio/Test 1/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 19/pdf/Reading/Test 1.pdf",
+      "pages": [
+       15,
+       28
+      ],
+      "ocr": 14
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 19/pdf/Listening/Test 2.pdf",
+      "pages": [
+       32,
+       38
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 19/audio/Test 2/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 19/audio/Test 2/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 19/audio/Test 2/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 19/audio/Test 2/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 19/pdf/Reading/Test 2.pdf",
+      "pages": [
+       39,
+       50
+      ],
+      "ocr": 12
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 19/pdf/Listening/Test 3.pdf",
+      "pages": [
+       54,
+       60
+      ],
+      "ocr": 7,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 19/audio/Test 3/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 19/audio/Test 3/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 19/audio/Test 3/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 19/audio/Test 3/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 19/pdf/Reading/Test 3.pdf",
+      "pages": [
+       61,
+       73
+      ],
+      "ocr": 13
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 19/pdf/Listening/Test 4.pdf",
+      "pages": [
+       77,
+       82
+      ],
+      "ocr": 6,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 19/audio/Test 4/Part 1.mp3"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 19/audio/Test 4/Part 2.mp3"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 19/audio/Test 4/Part 3.mp3"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 19/audio/Test 4/Part 4.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 19/pdf/Reading/Test 4.pdf",
+      "pages": [
+       83,
+       94
+      ],
+      "ocr": 12
+     }
+    }
+   },
+   "full": "Cambridge/Cam 19/pdf/Cam 19 - Full book.pdf"
+  },
+  {
+   "n": 20,
+   "dir": "Cambridge/Cam 20",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 20/pdf/Listening/Test 1.pdf",
+      "pages": [
+       1,
+       6
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 20/audio/Test 1/Part 1.m4a"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 20/audio/Test 1/Part 2.m4a"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 20/audio/Test 1/Part 3.m4a"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 20/audio/Test 1/Part 4.m4a"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 20/pdf/Reading/Test 1.pdf",
+      "pages": [
+       7,
+       22
+      ],
+      "ocr": 0
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 20/pdf/Listening/Test 2.pdf",
+      "pages": [
+       23,
+       28
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 20/audio/Test 2/Part 1.m4a"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 20/audio/Test 2/Part 2.m4a"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 20/audio/Test 2/Part 3.m4a"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 20/audio/Test 2/Part 4.m4a"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 20/pdf/Reading/Test 2.pdf",
+      "pages": [
+       29,
+       43
+      ],
+      "ocr": 0
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 20/pdf/Listening/Test 3.pdf",
+      "pages": [
+       44,
+       49
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 20/audio/Test 3/Part 1.m4a"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 20/audio/Test 3/Part 2.m4a"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 20/audio/Test 3/Part 3.m4a"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 20/audio/Test 3/Part 4.m4a"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 20/pdf/Reading/Test 3.pdf",
+      "pages": [
+       50,
+       62
+      ],
+      "ocr": 0
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 20/pdf/Listening/Test 4.pdf",
+      "pages": [
+       63,
+       67
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 1,
+        "file": "Cambridge/Cam 20/audio/Test 4/Part 1.m4a"
+       },
+       {
+        "part": 2,
+        "file": "Cambridge/Cam 20/audio/Test 4/Part 2.m4a"
+       },
+       {
+        "part": 3,
+        "file": "Cambridge/Cam 20/audio/Test 4/Part 3.m4a"
+       },
+       {
+        "part": 4,
+        "file": "Cambridge/Cam 20/audio/Test 4/Part 4.m4a"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 20/pdf/Reading/Test 4.pdf",
+      "pages": [
+       68,
+       80
+      ],
+      "ocr": 0
+     }
+    }
+   },
+   "full": [
+    "Cambridge/Cam 20/pdf/Cam 20 - Full book (phần 1 trên 4, trang 1-46).pdf",
+    "Cambridge/Cam 20/pdf/Cam 20 - Full book (phần 2 trên 4, trang 47-92).pdf",
+    "Cambridge/Cam 20/pdf/Cam 20 - Full book (phần 3 trên 4, trang 93-138).pdf",
+    "Cambridge/Cam 20/pdf/Cam 20 - Full book (phần 4 trên 4, trang 139-184).pdf"
+   ]
+  },
+  {
+   "n": 21,
+   "dir": "Cambridge/Cam 21",
+   "tests": {
+    "1": {
+     "L": {
+      "pdf": "Cambridge/Cam 21/pdf/Listening/Test 1.pdf",
+      "pages": [
+       11,
+       16
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 21/audio/Test 1/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 21/pdf/Reading/Test 1.pdf",
+      "pages": [
+       17,
+       29
+      ],
+      "ocr": 0
+     }
+    },
+    "2": {
+     "L": {
+      "pdf": "Cambridge/Cam 21/pdf/Listening/Test 2.pdf",
+      "pages": [
+       33,
+       38
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 21/audio/Test 2/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 21/pdf/Reading/Test 2.pdf",
+      "pages": [
+       39,
+       51
+      ],
+      "ocr": 0
+     }
+    },
+    "3": {
+     "L": {
+      "pdf": "Cambridge/Cam 21/pdf/Listening/Test 3.pdf",
+      "pages": [
+       55,
+       60
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 21/audio/Test 3/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 21/pdf/Reading/Test 3.pdf",
+      "pages": [
+       61,
+       72
+      ],
+      "ocr": 0
+     }
+    },
+    "4": {
+     "L": {
+      "pdf": "Cambridge/Cam 21/pdf/Listening/Test 4.pdf",
+      "pages": [
+       76,
+       81
+      ],
+      "ocr": 0,
+      "audio": [
+       {
+        "part": 0,
+        "file": "Cambridge/Cam 21/audio/Test 4/Full test.mp3"
+       }
+      ]
+     },
+     "R": {
+      "pdf": "Cambridge/Cam 21/pdf/Reading/Test 4.pdf",
+      "pages": [
+       82,
+       94
+      ],
+      "ocr": 0
+     }
+    }
+   },
+   "full": "Cambridge/Cam 21/pdf/Cam 21 - Full book.pdf"
+  }
+ ]
+}
