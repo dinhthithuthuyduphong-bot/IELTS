@@ -96,6 +96,11 @@ details.wlock>summary{opacity:.6}
 @media (max-width:1099px){#errSide{position:fixed;right:0;top:0;bottom:0;width:min(94vw,420px);z-index:160;overflow:auto;transform:translateX(105%);transition:transform .25s;background:var(--bg);padding:10px;box-shadow:-8px 0 30px rgba(0,0,0,.25)}body.errOpen #errSide{transform:none}#errFab{position:fixed;right:12px;bottom:70px;z-index:161;border:0;border-radius:999px;padding:10px 14px;background:var(--pink);color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none}#p-write.on #errFab{display:block}}
 .errItem{padding:8px 4px;border-bottom:1px dashed var(--line)}
 #trBubble .dictBox{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);max-height:30vh;overflow:auto}
+#taskDock{position:fixed;left:12px;bottom:12px;z-index:150;width:min(380px,calc(100vw - 24px));background:var(--card);border:2px solid var(--pink);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.25);color:var(--ink)}
+#taskDock .tdHead{display:flex;align-items:center;gap:6px;padding:8px 12px;cursor:pointer;font-size:.9rem}
+#taskDock .tdBody{padding:0 12px 10px;max-height:55vh;overflow:auto}
+.tlist{display:flex;flex-direction:column;gap:4px}.tstep{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.88rem;cursor:pointer}
+.tstep input{margin-top:3px;width:18px;height:18px;flex:none}.tstep span{flex:1}.tstep.done span{text-decoration:line-through;opacity:.6}.tstep .btn{flex:none}
 #menuBtn{border:1px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;border-radius:10px;padding:4px 10px;cursor:pointer;margin-right:6px}
 #menu{position:fixed;inset:0;z-index:150;background:rgba(20,10,16,.6);display:none;align-items:flex-start;justify-content:center;padding:70px 12px}
 #menu .box{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%}
@@ -633,7 +638,7 @@ const PHASES=[
   res:"Sách: English Grammar in Use (Murphy, sách xanh) unit 1–40 · Nghe: BBC Learning English “6 Minute English” (bật script)",
   skills:{V:[35,"25' flashcard 📚 Vocabulary Luyện Khí (Daily Routine, Family, Food…: đọc IPA, họ từ, cụm hay gặp) + 10' Quiz + 10' trảm tâm ma từ vựng. Mục tiêu: +10 từ/giờ"],
           G:[35,"20' học lý thuyết 1 bài Grammar Luyện Khí (công thức, lỗi hay mắc) + 25' bài tập tới khi ≥ 80% + 15' 🎰 luyện vô hạn hoặc tự viết 5 câu → 🔍 Soi lỗi"],
-          L:[45,"20' 🎙️ nghe 1 bài VOA Learning English (người thật) từng câu trong Phòng nghe + 15' chép chính tả 5 câu + 10' Bộ giải mã câu ghép + 15' nhại theo giọng thật"],
+          L:[45,"20' 📗 Thí luyện Cambridge Listening Part 1 (audio thật) + 15' mở 🎧 Audioscript, chép chính tả 5 câu nghe sai + 10' Bộ giải mã câu ghép + 15' nghe lại & nhại theo audio"],
           R:[30,"40' đọc 1 chương “One Black Coffee, No Sugar” ở Tàng Thư Các (bôi đen xem nghĩa, ⭐ lưu 5 từ) + 20' Reading Test (T/F/NG)"],
           S:[35,"15' học 6 cụm phao cứu sinh + 25' Speaking Part 1 (10 câu, A.R.E) + 20' 💬 Giao tiếp phản xạ Việt→Anh"],
           W:[20,"10' ghép câu + 30' Writing task “Sentences” (6–8 câu) → 🔍 Soi lỗi → 20' sửa hết lỗi & chép lại bản đúng"]}},
@@ -641,7 +646,7 @@ const PHASES=[
   res:"Grammar in Use unit 40–100 · Cambridge IELTS 10–13 (Section 1–2, Passage 1) · Podcast “All Ears English” · YouTube: IELTS Liz",
   skills:{V:[30,"📚 Vocabulary Trúc Cơ (Work, Travel, Health, Technology, Media, People, Environment, Education) + quiz. Mục tiêu: +10 từ/giờ"],
           G:[30,"20' lý thuyết 1 bài Grammar Trúc Cơ + 25' bài tập ≥ 80% + 15' viết 5 câu phức dùng cấu trúc vừa học → 🔍 Soi lỗi"],
-          L:[40,"1 Section 1/2 Cambridge hoặc British Council (người thật) → dò transcript → nạp audio + transcript vào 🎙️ Phòng nghe → chép chính tả câu sai → 10' shadowing"],
+          L:[40,"25' 📗 Thí luyện Cambridge Listening Part 1–2 (audio thật) → 10' mở 🎧 Audioscript dò từng câu sai → 15' chép chính tả câu sai → 10' shadowing theo audio"],
           R:[35,"30' đọc The Contract Heiress / The Gift of the Magi (có audio người thật) + 30' 1 Reading Test, gạch chân paraphrase"],
           S:[35,"Part 1 (15') + Part 2 theo công thức 5 cảnh (30') + 💬 Giao tiếp (15')"],
           W:[30,"Writing “Paragraph” 100–120 từ hoặc Task 1 → 🔍 Soi lỗi → viết lại bản sạch lỗi"]}},
@@ -1097,7 +1102,7 @@ const GATES=[
   {t:"✍️ Có 1 bài viết đã lưu ≥ 100 từ và 🔍 Soi lỗi còn ≤ 3 lỗi",f:()=>[essayOK(100,3),1],go:"write"},
   {t:"Reading Test “Why Can't We Stop Watching Drama?” ≥ 5/7",f:()=>[S.best.r1||0,5],go:"read"},
   {t:"Bộ giải mã câu ghép: đúng ý chính ≥ 8/10 câu",f:()=>[Object.keys(S.decOk).length,8],go:"listen"},
-  {t:"Chép chính tả 1 bài 🎙️ NGƯỜI THẬT trong Phòng nghe (hoặc bài “Mai spills the tea”): trung bình ≥ 70%",f:()=>[Math.max(dictAvg("l1"),realBestAvg()),70],go:"listen",u:"%"},
+  {t:"Chép chính tả bài “Mai spills the tea” (🎧 Listening → ✍️ Dictation): trung bình ≥ 70%",f:()=>[Math.max(dictAvg("l1"),realBestAvg()),70],go:"listen",u:"%"},
   {t:"(Tự đánh giá) Trả lời 10 câu Part 1 theo A.R.E, mỗi câu ≥ 3 câu, không im lặng quá 5 giây",self:1}],
  [{t:"Học ≥ 180/200 giờ tu luyện ở cảnh giới này",f:()=>[phaseDone(1),180]},
   {t:"Thuộc ≥ 110 từ trong app",f:()=>[learned(),110],go:"vocab"},
@@ -1211,7 +1216,7 @@ Several strategies have been proposed to slow the spread. Some platforms now add
 ];
 
 const GACHA=[
- ["Nghe 1 bài VOA/6 Minute English trong 🎙️ Phòng nghe, chép chính tả 5 câu","listen"],
+ ["Làm 1 Part Listening Cambridge ở Thí luyện, mở Audioscript chép chính tả 5 câu nghe sai","mock"],
  ["Phản xạ Giao tiếp 15 câu chủ đề bất kỳ","comm"],
  ["Viết 5 câu về drama hôm nay rồi bấm 🔍 Soi lỗi","write"],["Học 1 bài Grammar ở cảnh giới hiện tại","grammar"],["Học 10 từ Vocabulary ở cảnh giới hiện tại","vocab"],["Làm 1 Reading Test","read"],
  ["Quiz Vocabulary 10 câu","vocab"],["Giải mã 3 câu ghép ở tab Listening","listen"],["Chép chính tả 5 câu bài “Mai spills the tea”","listen"],["Trả lời 3 câu Part 1 có dùng A.R.E","speak"],["Phản xạ giao tiếp 10 câu Việt→Anh","comm"],["Đọc 1 chương truyện ở Tàng Thư Các","read"],["Bôi đen & lưu 5 từ mới trong truyện","read"],["Ghép đúng 5 câu ở tab Viết","write"],["Trảm 10 tâm ma","wrong"],["🎰 Luyện vô hạn Grammar 10 câu","grammar"],["Nghe 1 bài 2 lần ở tốc độ 0.7 rồi 0.9","listen"],["Kể 1 cue card Part 2, thu âm nghe lại","speak"]
@@ -1513,7 +1518,7 @@ function renderHome(){updateStats();$("#dramaMsg").textContent=cheer();const nh=
   let html="";
   if(!nh)html="<h3>🎉 Bạn đã qua cả 5 màn! Đăng ký thi thật thôi!</h3>";
   else if(nh.gate)html=`<div class="pill gold">${PHASES[p].name}</div><h3 style="margin:8px 0 4px">✅ Hậu kỳ đại viên mãn! Chỉ còn độ lôi kiếp nữa thôi.</h3><button class="btn" onclick="go('plan')">🌩️ Xem điều kiện độ kiếp</button>`;
-  else html=`<div class="pill gold">${PHASES[nh.p].name} (${PHASES[nh.p].from} → ${PHASES[nh.p].to})</div><h3 style="margin:8px 0 4px">${SK[nh.k]} – giờ thứ ${nh.i+1}/${PHASES[nh.p].skills[nh.k][0]}</h3><p class="tpl" style="margin:6px 0">🧾 Công thức 1 giờ: ${PHASES[nh.p].skills[nh.k][1]}</p><button class="btn" onclick="go('${SK_TAB[nh.k]}')">🚀 Đi học luôn</button><button class="btn ghost" onclick="tickNext()">♥ Tôi đã học xong giờ này</button>`;
+  else html=`<div class="pill gold">${PHASES[nh.p].name} (${PHASES[nh.p].from} → ${PHASES[nh.p].to})</div><h3 style="margin:8px 0 4px">${SK[nh.k]} – giờ thứ ${nh.i+1}/${PHASES[nh.p].skills[nh.k][0]}</h3><p class="tpl" style="margin:6px 0">🧾 Công thức 1 giờ: ${PHASES[nh.p].skills[nh.k][1]}</p>${taskHTML(nh)}`;
   if(p>=0){const st=gateState(p);html+=`<div style="margin-top:12px"><div class="row small"><b>🌩️ Lôi kiếp → ${REALMS[p+1]?REALMS[p+1].n+" Kỳ":"Phi Thăng"}:</b><span>${st.ok}/${st.items.length} điều kiện</span><button class="btn soft sm right" onclick="go('plan')">Xem →</button></div><div class="bar" style="height:8px;margin-top:4px"><i style="width:${st.ok/st.items.length*100}%"></i></div><div class="small muted" style="margin-top:4px">Còn thiếu: ${st.items.filter(x=>!x.ok).slice(0,3).map(x=>x.g.t.replace(/^\(Tự đánh giá\) /,"")).join(" · ")||"không còn gì, bấm Độ kiếp!"}</div></div>`;}
   $("#nextHour").innerHTML=html;$("#hpd").value=S.hpd;eta();}
 function tickNext(){const nh=nextHour();if(!nh||nh.gate)return;setHour(nh.p+"-"+nh.k+"-"+nh.i,true);renderHome();renderPlan();}
@@ -4092,6 +4097,24 @@ function spInit(){const s=$("#spQ");if(!s)return;const opts=[...P1.map(q=>["Part
 function spMic(){const b=$("#spMic");if(SR){SR.stop();SR=null;b.textContent="🎙️ Bắt đầu nói";S._spDur=(Date.now()-S._spT0)/6e4;$("#spDur").textContent=`Đã nói ${Math.round(S._spDur*60)} giây`;return;}
   S._spT0=Date.now();const ta=$("#spT"),base=ta.value?ta.value+" ":"";const dummy=h("div");srStart(dummy,t=>{ta.value=base+t;});if(SR){b.textContent="⏹ Dừng";}}
 function spFrom(q){const s=$("#spQ");if(![...s.options].some(o=>o.value===q))s.insertAdjacentHTML("afterbegin",`<option value="${esc(q)}">${esc(q)}</option>`);s.value=q;$("#spT").value=S._dSaid||"";S._spDur=S._dT0?(Date.now()-S._dT0)/6e4:0;$("#spT").scrollIntoView({behavior:"smooth",block:"center"});toast("Đã đưa câu trả lời sang Giám khảo Speaking.");}
+
+/* =========================================================
+   📋 CHECKLIST GIỜ TU LUYỆN: tách “công thức 1 giờ” thành từng bước, đi theo qua mọi tab
+   ========================================================= */
+function stepTab(t,k){const r=[[/tâm ma/i,"wrong"],[/Cambridge|Thí luyện|full 4 section|Đề /i,"mock"],[/Giao tiếp/i,"comm"],[/Tàng Thư|chương|truyện/i,"lib"],[/flashcard|Quiz|Vocabulary|từ vựng|từ mới|Test Vocabulary/i,"vocab"],[/Grammar|lý thuyết|bài tập tới|luyện vô hạn|Đại khảo/i,"grammar"],[/Speaking|cụm phao|cue card|Part [123] \(|nói|shadowing/i,"speak"],[/chép chính tả|giải mã|nghe|nhại|Dictation|Audioscript/i,"listen"],[/Reading|T\/F\/NG|đọc|scan|skim/i,"read"],[/ghép câu|Writing|Soi lỗi|viết|Task [12]|sửa hết lỗi/i,"write"]];for(const [re,tab] of r)if(re.test(t))return tab;return SK_TAB[k]||"home";}
+function taskBuild(nh){const f=PHASES[nh.p].skills[nh.k][1];const steps=f.split(/\s\+\s|\s→\s/).map(x=>x.trim()).filter(Boolean).map(t=>({t,d:0,tab:stepTab(t,nh.k)}));return {key:nh.p+"-"+nh.k+"-"+nh.i,k:nh.k,title:`${SK[nh.k]} · giờ ${nh.i+1}/${PHASES[nh.p].skills[nh.k][0]}`,steps,at:Date.now()};}
+function taskHTML(nh){const T=S.task&&S.task.key===nh.p+"-"+nh.k+"-"+nh.i?S.task:null;
+  if(!T)return `<p class="tpl" style="margin:6px 0">🧾 Công thức 1 giờ: ${PHASES[nh.p].skills[nh.k][1]}</p><button class="btn" onclick="taskStart()">🚀 Đi học luôn (mở checklist)</button><button class="btn ghost" onclick="tickNext()">♥ Tôi đã học xong giờ này</button>`;
+  return `<div class="small muted" style="margin:4px 0">📋 Checklist đang theo ngươi ở góc dưới màn hình (mọi tab):</div>${taskList(T)}`;}
+function taskList(T){const n=T.steps.filter(x=>x.d).length;return `<div class="tlist">${T.steps.map((st,i)=>`<label class="tstep ${st.d?"done":""}"><input type="checkbox" ${st.d?"checked":""} onchange="taskTick(${i},this.checked)"><span>${esc(st.t)}</span><button class="btn soft sm" onclick="event.preventDefault();go('${st.tab}')">Đi →</button></label>`).join("")}</div><div class="row" style="margin-top:6px"><div class="bar" style="flex:1;height:8px"><i style="width:${n/T.steps.length*100}%"></i></div><b class="small">${n}/${T.steps.length}</b></div><div class="row" style="margin-top:6px">${n===T.steps.length?`<button class="btn ok sm" onclick="taskFinish()">✅ Xong giờ này (+1 ô giờ)</button>`:`<span class="small muted">Tick đủ các bước để ghi công 1 giờ.</span>`}<button class="btn ghost sm right" onclick="taskCancel()">✕ Bỏ</button></div>`;}
+function taskStart(){const nh=nextHour();if(!nh||nh.gate)return;if(!S.task||S.task.key!==nh.p+"-"+nh.k+"-"+nh.i){S.task=taskBuild(nh);}S.taskOpen=1;save();taskDock();renderHome();go(S.task.steps.find(x=>!x.d).tab);toast("📋 Checklist giờ học đã mở ở góc dưới. Làm xong bước nào thì tick bước đó.",4500);}
+function taskTick(i,on){if(!S.task)return;S.task.steps[i].d=on?1:0;save();taskDock();if($("#nextHour"))renderHome();const n=S.task.steps.filter(x=>x.d).length;if(on&&n===S.task.steps.length)toast("🎉 Đủ các bước rồi! Bấm “✅ Xong giờ này” để ghi công.",4000);else if(on){const nx=S.task.steps.find(x=>!x.d);if(nx)toast("Bước tiếp: "+nx.t.slice(0,60)+"…",3500);}}
+function taskFinish(){const T=S.task;if(!T)return;const nh=nextHour();const id=T.key;if(!S.hours[id])setHour(id,true);S.task=null;save();taskDock();renderHome();if($("#planPhases"))renderPlan();
+  popup(`<div style="font-size:3rem">✅</div><h2>Xong 1 giờ tu luyện!</h2><p>${esc(T.title)}</p><p class="small muted">${pick(["Thấy chưa, có checklist là bớt lạc đường hẳn.","Một ô giờ nữa được tô. Lộ trình bớt trống được một chút.","Hiếm khi thấy ngươi làm trọn vẹn thế này. Tiếp đi."])}</p><button class="btn" onclick="closePopup();taskStart()">▶ Làm giờ tiếp theo</button>`);}
+function taskCancel(){if(!confirm("Bỏ checklist giờ này? (các bước đã tick sẽ mất)"))return;S.task=null;save();taskDock();renderHome();}
+function taskDock(){let d=$("#taskDock");if(!S.task){if(d)d.remove();return;}if(!d){d=h("div");d.id="taskDock";document.body.append(d);}const T=S.task,n=T.steps.filter(x=>x.d).length;
+  d.className=S.taskOpen?"open":"";d.innerHTML=`<div class="tdHead" onclick="S.taskOpen=S.taskOpen?0:1;save();taskDock()">📋 <b>${esc(T.title)}</b> <span class="pill">${n}/${T.steps.length}</span><span class="right">${S.taskOpen?"▾":"▴"}</span></div>${S.taskOpen?`<div class="tdBody">${taskList(T)}</div>`:""}`;}
+setTimeout(taskDock,400);
 /* =========================================================
    INIT
    ========================================================= */
