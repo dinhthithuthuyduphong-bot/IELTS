@@ -482,9 +482,9 @@ th{background:var(--rose)}
 <section class="page" id="p-wrong">
   <div class="card">
     <h1>👹 Tâm ma</h1>
-    <p style="margin-top:0">Mỗi câu làm sai ở <b>mọi tab</b> (kể cả <b>lỗi ngữ pháp trong bài viết</b> khi bấm 🔍 Soi lỗi) sinh ra 1 <b>tâm ma</b>. Tâm ma có <b>máu ❤️</b>: sai càng nhiều lần, máu càng dày (2–4). Mỗi lần trả lời đúng = 1 đòn chém; trả lời sai thì nó hồi 1 máu. Hết máu = trảm xong. Mỗi lần gặp lại, tâm ma đổi sang dạng trò chơi khác để bạn nhớ thật chứ không nhớ đáp án.</p>
+    <p style="margin-top:0">Mỗi câu làm sai ở <b>mọi tab</b> (kể cả <b>lỗi ngữ pháp trong bài viết</b> khi bấm 🔍 Soi lỗi) sinh ra 1 <b>tâm ma</b>. Tâm ma có <b>máu ❤️</b>: sai càng nhiều lần, máu càng dày (2–4). Mỗi lần trả lời đúng = 1 đòn chém; trả lời sai thì nó hồi 1 máu. Hết máu = trảm xong. Mỗi lần gặp lại, tâm ma đổi sang dạng trò chơi khác để bạn nhớ thật chứ không nhớ đáp án. Tâm ma Vocabulary còn có thể bắt bạn <b>✍️ đặt câu</b> theo đúng yêu cầu cảnh giới.</p>
     <div class="row" id="wFilter"></div>
-    <div class="row" style="margin-top:8px"><button class="btn" onclick="reviewStart()">⚔️ Trảm liên hoàn (10)</button><button class="btn soft" onclick="matchStart()">🧩 Ghép cặp</button><button class="btn soft" onclick="bossStart()">⏱️ Boss 60 giây</button><button class="btn ghost sm" onclick="showWrongList()">📋 Danh sách</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" onclick="reviewStart()">⚔️ Trảm liên hoàn (10)</button><button class="btn soft" onclick="matchStart()">🧩 Ghép cặp</button><button class="btn soft" onclick="bossStart()">⏱️ Boss 60 giây</button><button class="btn soft" onclick="sentStart()">✍️ Đặt câu</button><button class="btn ghost sm" onclick="showWrongList()">📋 Danh sách</button></div>
   </div>
   <div id="wBody"></div>
 </section>
@@ -1174,7 +1174,7 @@ function renderQuiz(el,qs,opt){opt=opt||{};el.innerHTML="";const st=qs.map(()=>(
         st[i].done=true;st[i].val=k;const ok=k===q.a;b.classList.add(ok?"right":"wrong");wrap.children[q.a].classList.add("right");show(ok);onResult(q,ok,opt);track(ok);};wrap.append(b);});box.append(wrap);box._wrap=wrap;}
     else{const row=h("div","ans-in");const inp=h("input");inp.type="text";inp.placeholder="Gõ đáp án…";row.append(inp);
       if(opt.mock){inp.oninput=()=>{st[i].val=inp.value;};}
-      else{const b=h("button","btn sm","Kiểm tra");const go_=()=>{if(st[i].done||!inp.value.trim())return;st[i].done=true;inp.disabled=true;const ok=isRight(q,inp.value);show(ok);onResult(q,ok,opt);track(ok);};b.onclick=go_;inp.onkeydown=e=>{if(e.key==="Enter")go_();};row.append(b);}
+      else{const b=h("button","btn sm","Kiểm tra");const go_=()=>{if(st[i].done||!inp.value.trim())return;st[i].done=true;inp.disabled=true;const res=q.check?q.check(inp.value,fb):null;const ok=res?res.ok:isRight(q,inp.value);if(res){fb.className="fb "+(ok?"ok":"no");fb.innerHTML=res.msg;}else show(ok);onResult(q,ok,opt);track(ok);};b.onclick=go_;inp.onkeydown=e=>{if(e.key==="Enter")go_();};row.append(b);}
       box.append(row);}
     box.append(fb);box._show=show;el.append(box);});
   if(opt.mock){return {grade:()=>{let sc=0;qs.forEach((q,i)=>{const box=el.children[i];const v=st[i].val;const ok=v!=null&&v!==""&&isRight(q,v);if(ok)sc++;else addWrong(q);
@@ -2998,7 +2998,7 @@ function pairOf(w){if(w.en&&w.vi)return {en:w.en,vi:w.vi,ex:w.exs||""};
   if(w.id.startsWith("cm-")){const m=(w.q||"").match(/<b>(.*?)<\/b>/);return {en:w.audio||stripTags(w.ans),vi:m?stripTags(m[1]):"",ex:""};}return null;}
 function hintOf(en){return en.split(" ").map(x=>x[0]+"_".repeat(Math.max(1,x.replace(/[^A-Za-z]/g,"").length-1))).join(" ");}
 function textAns(w){return [].concat(w.a||[])[0];}
-function tmForms(w){const p=pairOf(w);if(p&&p.vi){const f=["en2vi","vi2en","type"];if(p.ex&&clozeRe(p.en).test(p.ex))f.push("cloze");if(p.en.split(" ").length>=4)f.push("order");return f;}
+function tmForms(w){const p=pairOf(w);if(p&&p.vi){const f=["en2vi","vi2en","type"];if(w.skill==="vocab"&&p.en.split(" ").length<=4)f.push("sent");if(p.ex&&clozeRe(p.en).test(p.ex))f.push("cloze");if(p.en.split(" ").length>=4)f.push("order");return f;}
   if(w.opts&&w.opts.length)return ["orig","tf","orig"];if(w.type==="self")return ["self"];const a=textAns(w);return a&&String(a).split(" ").length>=4?["type","order"]:["type"];}
 function clozeRe(en){const b=en.split(" ")[0].replace(/[^A-Za-z'-]/g,"");return new RegExp("\\b"+b.slice(0,Math.max(3,b.length-2)).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[a-z]*","i");}
 function tmPool(kind){const vis=Object.values(S.wrong).map(pairOf).filter(Boolean).map(p=>p[kind]).filter(Boolean);const extra=VDATA.flatMap(d=>d.w).map(x=>kind==="en"?x.w:x.vi);return [...new Set([...vis,...shuffle(extra).slice(0,40)])];}
@@ -3010,6 +3010,7 @@ function tmBuild(w,form){const base={id:w.id,skill:w.skill,ctx:w.ctx,ex:w.ex||""
   if(form==="order"){const s=p?p.en:String(textAns(w));const words=s.replace(/[.,!?]/g," ").split(/\s+/).filter(Boolean);let sh=shuffle(words);if(sh.join(" ")===words.join(" "))sh=sh.reverse();
     return Object.assign(base,{q:`🧩 Sắp xếp lại thành câu đúng${p?` (“${esc(p.vi)}”)`:""}: ${sh.map(x=>`<span class="chip">${esc(x)}</span>`).join(" ")}`,a:[s],opts:null});}
   if(form==="tf"){const k=Math.random()<.5?w.a:pick(w.opts.map((_,i)=>i).filter(i=>i!==w.a));return Object.assign(base,{q:`⚖️ ${w.q}<br>👉 Đáp án “<b>${esc(stripTags(w.opts[k]))}</b>” có ĐÚNG không?`,opts:["✅ Đúng","❌ Sai"],a:k===w.a?0:1,ex:`Đáp án đúng: <b>${esc(stripTags(w.opts[w.a]))}</b>. ${w.ex||""}`});}
+  if(form==="sent")return sentTask(w,p,base);
   if(form==="orig"){const idx=shuffle(w.opts.map((_,i)=>i));return Object.assign(base,{q:w.q,opts:idx.map(i=>w.opts[i]),a:idx.indexOf(w.a)});}
   if(form==="type")return Object.assign(base,{q:w.q+`<div class="small muted">⌨️ Gõ lại đáp án</div>`,a:w.a,opts:null});
   return Object.assign({},w);}
@@ -3037,6 +3038,32 @@ function bossStart(){const pool=wrongList();if(!pool.length){toast("Không có t
     renderQuiz($("#bQ"),[q],{review:true,onDone:ok=>{if(ok){hits++;combo++;best=Math.max(best,combo);}else combo=0;$("#bHits").textContent=hits;$("#bCombo").textContent=combo;setTimeout(next,ok?450:1400);}});};
   bossT=setInterval(()=>{if(!$("#bTime")){clearInterval(bossT);left=0;return;}left--;$("#bTime").textContent=left+"s";$("#bBar").style.width=(left/60*100)+"%";if(left<=0){clearInterval(bossT);const bonus=hits*2+best*3;addXP(bonus);save();
     $("#bQ").innerHTML="";$("#bRes").innerHTML=`<div class="msg" style="font-style:normal">⏰ Hết giờ! ⚔️ ${hits}/${n} đòn trúng · 🔥 combo cao nhất ${best} · thưởng <b>${bonus} 💎</b>. <button class="btn sm" onclick="bossStart()">🔄 Đánh lại</button></div>`;hearts(best*2);renderWrongHead(true);}},1000);next();}
+/* ✍️ Đặt câu với từ vựng (yêu cầu theo cảnh giới) */
+const SENT_REQ=[
+ {min:6,d:"câu đơn đúng ngữ pháp, ≥ 6 từ",need:null},
+ {min:8,d:"≥ 8 từ, có từ nối / mệnh đề (because, but, when, if, which, who…)",need:[/\b(because|but|although|though|when|while|if|unless|which|who|whose|so that)\b|,\s*(so|and|but)\b|\b(before|after|since|until)\s+(I|you|he|she|we|they|it|my|his|her|our|their|the|people|students|everyone)\s+\w+/i,"thiếu từ nối hoặc mệnh đề (because, when, if, which…)"]},
+ {min:10,d:"≥ 10 từ, câu phức (although, whereas, which, who, if, unless, despite…)",need:[/\b(although|though|whereas|while|which|who|whom|whose|if|unless|despite|in spite of|because|since)\b/i,"chưa có câu phức (although / whereas / which / if / despite…)"]},
+ {min:12,d:"≥ 12 từ, cấu trúc nâng cao (bị động, mệnh đề quan hệ, mệnh đề phân từ, câu điều kiện…)",need:[/\b(is|are|was|were|been|be)\s+\w+(ed|en|wn|ght|ung|ade|elt|ept|old|ost|eft|aid|ent)\b|\b(which|who|whose|whom)\b|(^|,\s*)[A-Za-z]+ing\b|\b(if|unless)\b.*\b(would|will|could|might)\b|\bit is \w+ed that\b|\b(had|were|should)\s+(I|he|she|they|we|you|it)\b/i,"chưa có cấu trúc nâng cao (bị động, which/who, V-ing…, If…would…)"]},
+ {min:14,d:"≥ 14 từ, cấu trúc nâng cao + diễn đạt học thuật (may/might, tend to, arguably, thereby, whereas…)",need:[/\b(is|are|was|were|been|be)\s+\w+(ed|en|wn|ght|ung|ade|elt|ept|old|ost|eft|aid|ent)\b|\b(which|who|whose|whom)\b|(^|,\s*)[A-Za-z]+ing\b|\b(if|unless)\b.*\b(would|could|might)\b|\bit is \w+ed that\b/i,"chưa có cấu trúc nâng cao"],need2:[/\b(may|might|could|tend to|tends to|likely|arguably|to some extent|thereby|whereby|whereas|nevertheless|furthermore|consequently|notwithstanding|in the long run)\b/i,"chưa có diễn đạt học thuật/hedging (may, tend to, arguably, thereby…)"]}];
+function wordRe(en){const ws=en.toLowerCase().replace(/\(.*?\)/g,"").split(/\s+/).filter(Boolean);const esc2=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const first=ws[0].replace(/[^a-z'-]/g,"");const stem=first.length>4?first.slice(0,first.length-(/e$/.test(first)?1:/y$/.test(first)?1:0)):first;
+  return new RegExp("\\b"+esc2(stem)+"[a-z]*"+ws.slice(1).map(x=>"\\s+(\\w+\\s+)?"+esc2(x)+"[a-z]*").join("")+"\\b","i");}
+function sentTask(w,p,base){const r=Math.min(realm(),4),R=SENT_REQ[r];const v=VDATA.flatMap(d=>d.w).find(x=>x.w.toLowerCase()===p.en.toLowerCase());const col=v&&v.col&&v.col.length?v.col:[];
+  return Object.assign(base,{q:`✍️ Đặt 1 câu tiếng Anh với “<b>${esc(p.en)}</b>” (${esc(p.vi)})<div class="small">📏 Yêu cầu ${REALMS[r].ic} ${REALMS[r].n}: ${R.d}</div>${col.length?`<div class="small muted">💡 Cụm hay gặp: ${col.map(esc).join(" · ")}</div>`:""}`,a:[p.en],opts:null,
+   check:(val,fb)=>{const t=val.trim();const words=(t.match(/[A-Za-z'’-]+/g)||[]).length;const errs=[];
+     if(!wordRe(p.en).test(t))errs.push(`chưa dùng từ “${p.en}”`);if(words<R.min)errs.push(`câu mới ${words} từ (cần ≥ ${R.min})`);
+     if(!/^[A-Z"“]/.test(t))errs.push("chữ cái đầu câu chưa viết hoa");if(!/[.!?]["”]?$/.test(t))errs.push("thiếu dấu chấm/chấm than/chấm hỏi cuối câu");
+     if(R.need&&!R.need[0].test(t))errs.push(R.need[1]);if(R.need2&&!R.need2[0].test(t))errs.push(R.need2[1]);
+     const g=checkGrammar(t).filter(x=>!x.warn);g.forEach(x=>errs.push("lỗi ngữ pháp: "+x.msg+` (“${x.hit}”)`));
+     const usedCol=col.find(c=>t.toLowerCase().includes(c.toLowerCase().replace(/\.\.\.|…/g,"").replace(/\b(someone|sb|sth)\b/g,"").trim()));
+     const ok=!errs.length;if(ok){if(usedCol)addXP(10);if(!S.mySent)S.mySent=[];S.mySent.unshift({w:p.en,t,d:dayStr(),r});save();}
+     translateVi(t).then(vi=>{if(fb&&fb.isConnected)fb.insertAdjacentHTML("beforeend",`<div class="small muted" style="margin-top:4px">🇻🇳 Câu của bạn nghĩa là: <i>${esc(vi)}</i>. Đúng ý bạn muốn nói chưa?</div>`);});
+     return {ok,msg:ok?`✅ Câu đạt chuẩn ${REALMS[r].n}!${usedCol?` 🌟 Có dùng cụm “${esc(usedCol)}” (+10 💎)`:""}${v&&v.ex?`<span class="ex">📝 Câu mẫu: ${esc(v.ex)}</span>`:""}`:`❌ Chưa đạt: ${errs.map(esc).join("; ")}.${v&&v.ex?`<span class="ex">📝 Câu mẫu: ${esc(v.ex)}</span>`:""}`};}});}
+function sentStart(){const list=shuffle(wrongList().filter(w=>w.skill==="vocab"&&pairOf(w)&&pairOf(w).en.split(" ").length<=4)).slice(0,5);const B=$("#wBody");clearInterval(bossT);
+  if(!list.length){B.innerHTML=`<div class="card"><p>✍️ Chưa có tâm ma Vocabulary nào để đặt câu. Bấm 😵 Quên ở flashcard hoặc sai câu hỏi từ vựng sẽ sinh tâm ma.</p></div>`;return;}
+  const r=Math.min(realm(),4);B.innerHTML=`<div class="card"><h2>✍️ Đặt câu trảm tâm ma</h2><p class="small muted">Yêu cầu theo cảnh giới hiện tại (${REALMS[r].ic} ${REALMS[r].n}): <b>${SENT_REQ[r].d}</b>, đúng chính tả đầu câu & dấu câu, không lỗi ngữ pháp mà app soi được. Câu đạt = 1 đòn chém. App dịch câu của bạn sang tiếng Việt để tự kiểm tra ý.</p><div id="stQ"></div><div id="stRes"></div></div>`;
+  renderQuiz($("#stQ"),list.map(w=>{w.lastMode="sent";return tmBuild(w,"sent");}),{review:true,onDone:(ok,n)=>{save();$("#stRes").innerHTML=`<div class="msg" style="font-style:normal">✍️ ${ok}/${n} câu đạt chuẩn. <button class="btn sm" onclick="sentStart()">🔄 Lượt mới</button></div>`;renderWrongHead(true);}});
+  B.querySelectorAll("#stQ input").forEach(i=>{i.placeholder="Viết câu của bạn…";i.style.minWidth="100%";});}
 /* lỗi ngữ pháp trong bài viết → tâm ma */
 function grammarToDemons(text){let n=0;RULES.forEach((r,i)=>{if(r[4])return;const re=new RegExp(r[0].source,r[0].flags);const m=re.exec(text);if(!m)return;const s=Math.max(0,m.index-30),e=Math.min(text.length,m.index+m[0].length+30);
     const others=RULES.filter((x,j)=>j!==i&&!x[4]).map(x=>x[2]);const opts=shuffle([r[3],r[2],pick(others)]);const id="gr-"+i;const isNew=!S.wrong[id];
