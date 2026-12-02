@@ -86,8 +86,6 @@ nav.tabs.sub button.on{background:var(--pink);color:#fff;border-color:var(--pink
 .mWeek{border-color:#a78bfa;background:color-mix(in srgb,#a78bfa 11%,transparent)}.mWeek h3{color:#7c3aed}.mWeek .bar i{background:#8b5cf6}
 details.guide{border:1.5px dashed var(--gold);border-radius:12px;padding:6px 10px;margin:8px 0;background:var(--gold-bg)}
 details.guide>summary{cursor:pointer;font-weight:600;color:var(--ink)}details.guide[open]>summary{margin-bottom:6px}
-#sessChip{position:fixed;left:12px;bottom:12px;z-index:150;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:6px 8px 6px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:.9rem;max-width:calc(100vw - 24px)}
-#sessChip .small{opacity:.75;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}
 #bellBtn{position:relative;background:none;border:1.5px solid var(--line);border-radius:12px;font-size:1.15rem;padding:4px 8px;cursor:pointer;margin-left:6px}
 #bellN{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;border-radius:999px;font-size:.7rem;padding:1px 6px;display:none;animation:pulse 1.6s infinite}
 @media (min-width:1100px){#p-speak.on{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}#p-speak>*:not(#phrSide):not(#phrFab){grid-column:1}#phrSide{grid-column:2;grid-row:1/span 20;position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto}#phrFab{display:none}}
@@ -279,8 +277,7 @@ th{background:var(--rose)}
         <button class="btn soft" onclick="startFocus(5)">😪 5 phút thôi</button>
         <button class="btn" onclick="startFocus(25)">🍅 25 phút</button>
         <button class="btn ghost" onclick="startFocus(50)">💪 50 phút</button>
-        <button class="btn ghost" onclick="sessStart('Tu luyện tự do')">⏱ Bấm giờ tự do</button>
-        <button class="btn ghost sm" onclick="sessEnd()">⏹ Kết thúc</button>
+        <button class="btn ghost sm" onclick="stopFocus()">⏹ Dừng</button>
       </div>
       <p class="small muted" style="text-align:center;margin:6px 0 0">Đã tích lũy: <b id="fBank">0</b>/60 phút cho giờ tiếp theo · Tổng: <b id="fTotal">0</b> phút</p>
     </div>
@@ -1303,12 +1300,11 @@ function gacha(){const g=pick(GACHA);$("#gachaOut").innerHTML=`<div class="msg" 
 
 /* focus timer */
 let fInt=null,fLeft=0,fTot=0;
-function startFocus(m){stopFocus(true);sessStart(m===5?"Bế quan 5 phút":"Bế quan "+m+" phút");fLeft=fTot=m*60;touch();tickFocus();fInt=setInterval(()=>{fLeft--;tickFocus();if(fLeft<=0)endFocus(m);},1000);toast(m===5?"Chỉ 5 phút thôi. Bắt đầu nào! 💪":"Bắt đầu tập trung! Điện thoại úp xuống nhé 📵");}
+function startFocus(m){stopFocus(true);fLeft=fTot=m*60;touch();tickFocus();fInt=setInterval(()=>{fLeft--;tickFocus();if(fLeft<=0)endFocus(m);},1000);toast(m===5?"Chỉ 5 phút thôi. Bắt đầu nào! 💪":"Bắt đầu tập trung! Điện thoại úp xuống nhé 📵");}
 function tickFocus(){const m=Math.floor(fLeft/60),s=fLeft%60;$("#fClock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("#fBar").style.width=fTot?((fTot-fLeft)/fTot*100)+"%":"0";document.title=fInt?$("#fClock").textContent+" · IELTS Tu Tiên":"IELTS Tu Tiên";}
-function stopFocus(silent){if(fInt){clearInterval(fInt);fInt=null;}fLeft=0;tickFocus();if(!silent)sessEnd();}
-function endFocus(m){clearInterval(fInt);fInt=null;fLeft=0;tickFocus();hearts();
-  toast((m===5?"Xong 5 phút! Thấy chưa, bắt đầu là khó nhất. Đồng hồ vẫn chạy, làm tiếp đi 😉":"🍅 Đủ "+m+" phút! Đồng hồ vẫn chạy.")+" Bấm ⏹ Kết thúc khi xong để ghi công.",6000);
-  renderHome();}
+function stopFocus(silent){if(fInt){clearInterval(fInt);fInt=null;const used=Math.floor((fTot-fLeft)/60);if(!silent){if(used>=1){bank(used);focusDone(used);}else toast("Chưa được 1 phút đã dừng. Ghế nóng quá à?");}}fLeft=0;tickFocus();}
+function endFocus(m){clearInterval(fInt);fInt=null;bank(m);fLeft=0;tickFocus();hearts();focusDone(m);renderHome();}
+function focusDone(mi){S.dayM=S.dayM||{};S.dayM[dayStr()]=(S.dayM[dayStr()]||0)+mi;save();popup(`<div style="font-size:3rem">${mi>=50?"🔥":mi>=25?"🍅":"🌱"}</div><h2>Bạn đã tập trung ${mi} phút</h2><p>${mi<25?"Được chút xíu. Tâm ma còn chưa kịp sợ.":mi<50?"Tạm chấp nhận. Nghỉ 5 phút rồi quay lại.":"Ra dáng tu sĩ rồi đấy. Đừng để mai lại lười."}</p><p class="small">Đã tích lũy ${Math.floor(S.focusBank)}/60 phút cho ô giờ tiếp theo trong 🗺️ Lộ trình.</p>`);}
 
 function exportData(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=h("a");a.href=URL.createObjectURL(b);a.download="ielts-ngon-tinh-"+dayStr()+".json";a.click();}
 function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(S,JSON.parse(r.result));save();toast("Đã nhập dữ liệu ✅");renderAll();}catch(e){toast("File không hợp lệ");}};r.readAsText(f);}
@@ -1444,7 +1440,7 @@ function initMock(){const s=$("#mSel");MOCKS.forEach((m,i)=>{const o=h("option",
   [["cam-live-L","📗 Cambridge phòng thi thật — Listening (lấy đề từ folder Cambridge)"],["cam-live-R","📗 Cambridge phòng thi thật — Reading (lấy đề từ folder Cambridge)"]].forEach(([v,t])=>{const o=h("option",null,t);o.value=v;s.append(o);});
   renderMockHist();}
 function mockCamRoom(k){go("mock");$("#camSkill").value=k;camParts();$("#camPart").value=String(k==="L"?4:3);camStartExamRoom({lockAudioOnce:true});}
-function mockStart(){sessStart("Mock test");const mv=$("#mSel").value;if(/^cam-live-/.test(mv)){clearInterval(mInt);mPlays=0;stopSpeak();mockCamRoom(mv.endsWith("R")?"R":"L");return;}
+function mockStart(){const mv=$("#mSel").value;if(/^cam-live-/.test(mv)){clearInterval(mInt);mPlays=0;stopSpeak();mockCamRoom(mv.endsWith("R")?"R":"L");return;}
   const M=mv==="rand"?randomMock():MOCKS[+mv];clearInterval(mInt);mPlays=0;stopSpeak();const B=$("#mBody");
   B.innerHTML=`<div class="card"><h2>🎧 Part 1: Listening <span class="pill">🤖 giọng máy</span></h2><p class="small muted">Muốn nghe người thật: làm đề British Council/IDP (link ở trên) trước, rồi dùng đề mini này để luyện thêm. Đọc câu hỏi trước 30 giây. Bạn chỉ được nghe <b>2 lần</b>.</p><button class="btn" id="mPlay">▶ Phát bài nghe (còn 2 lượt)</button><div id="mLQ"></div></div>
   <div class="card"><h2>📖 Part 2: Reading — ${esc(M.title2)}</h2><div class="split"><div class="passage scroll">${esc(M.text)}</div><div id="mRQ"></div></div></div><div class="card" style="text-align:center"><button class="btn" id="mSubmit">📮 Nộp bài</button><div id="mRes"></div></div>`;
@@ -1955,7 +1951,7 @@ function renderBookList(){const r=realm();const L=$("#bookList");if(!L)return;
       <button class="btn sm" onclick="openBook('${b.id}',${pos||0})">${lock?(S.inv.key?"🗝️ Dùng chìa mở phong ấn":"🔒 Phong ấn tới "+realmName(b.realm)):pos?"📖 Đọc tiếp chương "+(pos+1):"📖 Bắt đầu đọc"}</button></div>`;}).join("");}
 let curBook=null,curCh=0;
 function openBook(id,ch){const b=getBook(id);if(!b){toast("Không tải được truyện (hãy dùng bản app đầy đủ ielts-tu-tien.html)");return;}const lock=b.meta.realm>realm();if(lock&&!S.keyCh[id+":"+ch]){if(S.inv.key&&confirm(`Dùng 🗝️ Chìa khóa Tàng Kinh để mở phong ấn chương ${ch+1}? (còn ${S.inv.key} chìa)`)){S.inv.key--;S.keyCh[id+":"+ch]=1;save();toast(`🗝️ Đã mở phong ấn chương ${ch+1}!`);}else{toast(`🔒 Truyện này bị phong ấn tới ${REALMS[b.meta.realm].n} Kỳ. Làm 📜 nhiệm vụ tông môn để nhận 🗝️ Chìa khóa Tàng Kinh!`,4000);return;}}
-  curBook=b;curCh=Math.max(0,Math.min(ch,b.chapters.length-1));if(!lock){S.bookPos[id]=curCh;save();}sessStart("Đọc truyện");renderReader();}
+  curBook=b;curCh=Math.max(0,Math.min(ch,b.chapters.length-1));if(!lock){S.bookPos[id]=curCh;save();}renderReader();}
 function renderReader(){const b=curBook,c=b.chapters[curCh],lock=b.meta.realm>realm();const fs=S.readFs||1.08;const R=$("#reader");
   R.innerHTML=`<div class="card" id="readerCard"><div class="row"><button class="btn ghost sm" onclick="$('#reader').innerHTML='';renderBookList();$('#bookList').scrollIntoView()">← Kệ sách</button><h2 style="margin:0">${esc(b.title)}</h2></div>
    <div class="row" style="margin-top:8px"><select id="chSel" style="max-width:100%">${b.chapters.map((x,i)=>`<option value="${i}" ${i===curCh?"selected":""} ${lock&&i>0&&!S.keyCh[b.id+":"+i]&&!S.inv.key?"disabled":""}>${i+1}. ${esc(x.t)}${lock&&i>0&&!S.keyCh[b.id+":"+i]?" 🔒":""}</option>`).join("")}</select>
@@ -3806,7 +3802,7 @@ function cxGroups(k){return k==="L"?[["Part 1",1,10],["Part 2",11,20],["Part 3",
 async function cxOpen(){const e=cxEntry();if(!e){toast("Chưa có phần đề này");return;}const b=$("#cxBook").value,t=$("#cxTest").value,k=$("#cxSkill").value,R=cxRange();
   if(R.r>realm()&&!breachMem["cx-"+k+R.a+R.b]){breach("cx-"+k+R.a+R.b,`Cambridge ${k==="L"?"Listening":"Reading"} ${R.label}`,R.r,()=>cxOpen(),()=>{});return;}
   const url=await cxUrl(e.pdf);if(!url){await cxNeedFiles();return;}
-  cxCur={b,t,k,id:b+"-"+t+"-"+k+(R.full?"":"-"+R.a),start:Date.now(),a:R.a,z:R.b,part:R.label,realm:realm()};sessStart(`Thí luyện Cam ${b} T${t} ${k}`);$("#cx").classList.add("on");document.body.style.overflow="hidden";$("#cxTitle").textContent=`📗 Cam ${b} · Test ${t} · ${k==="L"?"🎧 Listening":"📖 Reading"} · ${R.label}`;
+  cxCur={b,t,k,id:b+"-"+t+"-"+k+(R.full?"":"-"+R.a),start:Date.now(),a:R.a,z:R.b,part:R.label,realm:realm()};$("#cx").classList.add("on");document.body.style.overflow="hidden";$("#cxTitle").textContent=`📗 Cam ${b} · Test ${t} · ${k==="L"?"🎧 Listening":"📖 Reading"} · ${R.label}`;
   $("#cxPdf").innerHTML=`<p class="muted" style="padding:20px">⏳ Đang mở đề…</p>`;cxAnsRender();cxAudio(e);cxTimer(camExamMinutes(k,+$("#cxPart").value||0));
   try{const lib=await pdfjs();cxPdfDoc=await lib.getDocument(url).promise;await cxRender();}catch(err){$("#cxPdf").innerHTML=`<div style="padding:16px"><p>⚠️ ${esc(err.message||err)}</p><iframe src="${url}" style="width:100%;height:75vh;border:0;background:#fff"></iframe></div>`;}}
 async function cxAudio(e){const A=$("#cxAudio");A.innerHTML="";if(cxCur.k!=="L")return;if(!e.audio||!e.audio.length){A.innerHTML=`<span class="small" style="color:var(--bad)">Thiếu file audio test này</span>`;return;}
@@ -3958,19 +3954,9 @@ function museumBuy(k){if(S.xp<5000){toast("Không đủ 5.000 💎");return;}S.x
 setInterval(()=>{try{renderBag();}catch(e){}},30000);
 
 /* ⏱ ĐỒNG HỒ BẾ QUAN TOÀN APP: bấm bắt đầu ở bất cứ đâu → chạy qua mọi tab → Kết thúc mới ghi công */
-let sessT=null;
-function sessStart(label){if(S.sess&&S.sess.t0){if(label&&!S.sess.labels.includes(label)){S.sess.labels.push(label);save();}sessDraw();return;}S.sess={t0:Date.now(),labels:[label||"Tu luyện"]};save();touch();sessDraw();toast("⏱ Bắt đầu tính giờ tu luyện. Đồng hồ chạy ở mọi tab, xong nhớ bấm ⏹ Kết thúc.",3500);}
-function sessMin(){return S.sess&&S.sess.t0?(Date.now()-S.sess.t0)/6e4:0;}
-function sessDraw(){let c=$("#sessChip");try{if(!fInt&&$("#fClock")){const t=S.sess&&S.sess.t0?Math.floor(sessMin()*60):0;$("#fClock").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");}const fb=$("#fBank");if(fb)fb.textContent=Math.floor(S.focusBank+(S.sess&&S.sess.t0?sessMin():0));}catch(e){}if(!S.sess||!S.sess.t0){if(c)c.remove();clearInterval(sessT);sessT=null;return;}
-  if(!c){c=h("div");c.id="sessChip";document.body.append(c);}const sec=Math.floor(sessMin()*60),hh=Math.floor(sec/3600),mm=Math.floor(sec/60)%60,ss=sec%60;
-  c.innerHTML=`<span title="${esc(S.sess.labels.join(" · "))}">⏱ <b>${hh?hh+":":""}${String(mm).padStart(2,"0")}:${String(ss).padStart(2,"0")}</b> <span class="small">${esc(S.sess.labels.at(-1))}</span></span><button class="btn sm" onclick="sessEnd()">⏹ Kết thúc</button>`;
-  if(!sessT)sessT=setInterval(sessDraw,1000);}
-function sessEnd(){if(!S.sess||!S.sess.t0){toast("Chưa bấm bắt đầu thì kết thúc cái gì?");return;}let m=sessMin();
-  if(m>240&&!confirm(`Đồng hồ chạy ${Math.round(m)} phút (hơn 4 tiếng). Có thật là ngươi tập trung chừng đó không? Bấm OK để ghi đủ, Cancel để chỉ ghi 4 tiếng.`))m=240;
-  const lab=S.sess.labels.join(" · ");S.sess=null;save();sessDraw();clearInterval(fInt);fInt=null;fLeft=0;try{tickFocus();}catch(e){}
-  const mi=Math.round(m);if(mi>=1)bank(mi);S.sessLog=S.sessLog||[];S.sessLog.unshift({at:new Date().toISOString(),m:mi,lab});S.sessLog=S.sessLog.slice(0,200);save();
-  popup(`<div style="font-size:3rem">${mi>=50?"🔥":mi>=25?"🍅":mi>=5?"🌱":"😒"}</div><h2>Bạn đã tập trung ${mi} phút</h2><p class="small muted">${esc(lab)}</p><p>${mi<5?"Chưa đủ 5 phút đã đứng dậy. Ghế nóng quá à?":mi<25?"Được chút xíu. Tâm ma còn chưa kịp sợ.":mi<60?"Tạm chấp nhận. Mai làm tròn 1 giờ đi.":"Ra dáng tu sĩ rồi đấy. Đừng để mai lại lười."}</p><p class="small">Đã cộng vào giờ tu luyện: tích lũy ${Math.floor(S.focusBank)}/60 phút cho ô giờ tiếp theo.</p>`);}
-setTimeout(sessDraw,300);
+
+
+if(S.sess){delete S.sess;save();}
 
 /* 📖 TỪ ĐIỂN TÂM MA: học loại từ / họ từ / cụm từ trước khi được đánh */
 function tmDict(){clearInterval(bossT);const L=wrongList().filter(w=>w.skill==="vocab"&&pairOf(w));const B=$("#wBody");
@@ -3980,7 +3966,7 @@ function tmDict(){clearInterval(bossT);const L=wrongList().filter(w=>w.skill==="
     return `<div class="wrongitem" style="align-items:flex-start"><div style="flex:1"><b style="font-size:1.1rem">${esc(p.en)}</b> <span class="small muted">${esc(w.ipa||v.ipa||"")}</span> <button class="btn ghost sm" onclick="say('${esc(p.en).replace(/'/g,"\\'")}')">🔊</button><br>🇻🇳 ${esc(p.vi)}<br><span class="small">🏷️ <b>Loại từ:</b> ${esc(pos)}${I.fam.length?` · 🌳 <b>Họ từ:</b> ${I.fam.map(f=>esc(f.pos+" "+f.w)).join(", ")}`:""}${I.col.length?`<br>🔗 <b>Cụm hay gặp:</b> ${I.col.map(esc).join(" · ")}`:""}${(v.ex||p.ex)?`<br>📝 <i>${esc(v.ex||p.ex)}</i>`:""}</span></div><div>${w.studied?`<span class="pill">✅ Đã thuộc</span>`:`<button class="btn ok sm" data-st="${esc(w.id)}">✅ Đã thuộc</button>`}</div></div>`;}).join("")}</div>`;
   B.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const w=S.wrong[b.dataset.st];if(w){w.studied=1;save();}tmDict();toast("Ghi nhận. Lát ra trận mà quên là tâm ma cười vào mặt đấy.",2500);});}
 /* 🔔 CHUÔNG THÔNG BÁO: ép tiến độ khi lười, phát quà khi chăm */
-function todayMin(){const d=new Date().toDateString();return (S.sessLog||[]).filter(x=>new Date(x.at).toDateString()===d).reduce((a,x)=>a+x.m,0)+(S.sess&&S.sess.t0?Math.round(sessMin()):0);}
+function todayMin(){return (S.dayM||{})[dayStr()]||0;}
 const LAZY_R=[{nm:"Luyện Khí",hint:"Part 1 và từ vựng nền",dg:"đáy xã hội tu chân"},{nm:"Trúc Cơ",hint:"đoạn văn, Task 1 và Speaking Part 2",dg:"đệ tử ngoại môn mới có đạo cơ"},{nm:"Kim Đan",hint:"Task 2, Reading Passage 2 và Listening Part 3",dg:"chân nhân Kim Đan"},{nm:"Nguyên Anh",hint:"full Reading, Listening Part 4 và Speaking Part 3",dg:"trưởng lão Nguyên Anh"},{nm:"Hóa Thần",hint:"full đề Cambridge có bấm giờ",dg:"lão tổ Hóa Thần"},{nm:"Phi Thăng",hint:"đi thi thật",dg:"tiên nhân"}];
 function bellItems(){const out=[],now=new Date(),d=dayStr(),hToday=(S.dayH||{})[d]||0,mToday=todayMin(),nW=Object.keys(S.wrong).length,st=nagState(),R=LAZY_R[Math.min(realm(),5)],L=layerInfo();
   const idle=S.streak.last?dayDiff(S.streak.last,d):99;
@@ -4023,8 +4009,6 @@ setTimeout(()=>{try{if(!(S.nDay&&S.nDay.d===dayStr()))notifGen(true);else notifG
 /* 🔒 Khóa cứng (không vượt cấp) cho tài liệu Writing cao cấp */
 function writeLocks(){const r=realm();document.querySelectorAll("#p-write details[data-r]").forEach(d=>{const need=+d.dataset.r,sm=d.querySelector("summary");if(!sm.dataset.t)sm.dataset.t=sm.innerHTML;const lock=need>r;d.classList.toggle("wlock",lock);sm.innerHTML=sm.dataset.t+(lock?` <span class="pill">🔒 ${REALMS[need].n} · không vượt cấp được</span>`:"");if(lock)d.open=false;
   if(!d.dataset.w){d.dataset.w=1;d.addEventListener("toggle",()=>{if(d.open&&+d.dataset.r>realm()){d.open=false;toast(`🔒 Tài liệu này dành cho ${REALMS[+d.dataset.r].n} Kỳ. Grammar & Writing cao cấp không bán vé vượt cấp: học đủ nền rồi hãy đọc.`,4500);}});}});}
-/* ⏱ Bắt đầu bất kỳ bài nào là đồng hồ tự chạy */
-[["cueStart","Speaking Part 2"],["drillNext","Speaking Part 1/3"],["fullStart","Full Speaking Test"],["wTimer","Writing"],["reviewStart","Trảm tâm ma"],["matchStart","Trảm tâm ma"],["bossStart","Boss tâm ma"],["sentStart","Đặt câu"],["tmModeStart","Trảm tâm ma"],["vocabQuiz","Quiz Vocabulary"],["vTest","Test Vocabulary"],["guOpenUnit","Grammar"],["guExam","Đại khảo Grammar"],["playScript","Listening"],["camStart","Cambridge"]].forEach(([f,l])=>{const o=window[f];if(typeof o!=="function")return;window[f]=function(){try{sessStart(l);}catch(e){}return o.apply(this,arguments);};});
 
 /* =========================================================
    🧑‍⚖️ GIÁM KHẢO: chấm sơ bộ trong app + đề chấm cho AI miễn phí
@@ -4091,7 +4075,7 @@ function aiHist(k){const L=(S.aiScores||[]).filter(x=>x.k===k).slice(0,8);if(!L.
 /* Speaking: câu hỏi + micro */
 function spInit(){const s=$("#spQ");if(!s)return;const opts=[...P1.map(q=>["Part 1",q[0]]),...P3.map(q=>["Part 3",q[0]]),...CUES.map(c=>["Part 2",c.t])];s.innerHTML=opts.map(([p,q])=>`<option value="${esc(q)}">${p} · ${esc(q.slice(0,80))}</option>`).join("");}
 function spMic(){const b=$("#spMic");if(SR){SR.stop();SR=null;b.textContent="🎙️ Bắt đầu nói";S._spDur=(Date.now()-S._spT0)/6e4;$("#spDur").textContent=`Đã nói ${Math.round(S._spDur*60)} giây`;return;}
-  S._spT0=Date.now();const ta=$("#spT"),base=ta.value?ta.value+" ":"";const dummy=h("div");srStart(dummy,t=>{ta.value=base+t;});if(SR){b.textContent="⏹ Dừng";sessStart("Speaking");}}
+  S._spT0=Date.now();const ta=$("#spT"),base=ta.value?ta.value+" ":"";const dummy=h("div");srStart(dummy,t=>{ta.value=base+t;});if(SR){b.textContent="⏹ Dừng";}}
 function spFrom(q){const s=$("#spQ");if(![...s.options].some(o=>o.value===q))s.insertAdjacentHTML("afterbegin",`<option value="${esc(q)}">${esc(q)}</option>`);s.value=q;$("#spT").value=S._dSaid||"";S._spDur=S._dT0?(Date.now()-S._dT0)/6e4:0;$("#spT").scrollIntoView({behavior:"smooth",block:"center"});toast("Đã đưa câu trả lời sang Giám khảo Speaking.");}
 /* =========================================================
    INIT
