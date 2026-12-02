@@ -85,6 +85,9 @@ details>summary{cursor:pointer;font-weight:600}
 .layers i.on{background:linear-gradient(90deg,var(--pink),var(--gold));box-shadow:0 0 6px var(--gold)}
 .sk{display:grid;grid-template-columns:118px 1fr 40px;gap:8px;align-items:center;font-size:.85rem;margin:3px 0}
 #trBubble{position:fixed;z-index:96;display:none;pointer-events:none;background:var(--card);color:var(--ink);font-size:.98rem;line-height:1.5;padding:8px 12px;border-radius:12px;border:1.5px solid var(--pink);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#trBubble .trSave{pointer-events:auto}
+#selChip{position:fixed;z-index:97;display:none;border:1px solid var(--pink);background:var(--pink);color:#fff;font:inherit;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;box-shadow:var(--shadow);cursor:pointer}
+#savedFloat{position:fixed;z-index:98;display:none;left:12px;right:12px;bottom:14px;margin:0 auto;max-width:520px;border:1.5px solid var(--pink);max-height:50vh;overflow:auto}
 #trBubble.sheet{left:12px!important;right:12px;bottom:14px;top:auto!important;max-width:none!important;max-height:38vh;overflow:auto}
 #onb{position:fixed;inset:0;z-index:200;background:rgba(20,10,16,.72);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
 .onb-box{background:var(--bg);border-radius:18px;padding:18px;max-width:720px;width:100%;box-shadow:var(--shadow)}
@@ -490,6 +493,8 @@ th{background:var(--rose)}
 <div id="onb"><div class="onb-box"></div></div>
 <div id="toast"></div>
 <div id="trBubble"></div>
+<button id="selChip" onpointerdown="event.preventDefault()" onclick="saveSel()"></button>
+<div id="savedFloat" class="card"></div>
 <div id="pop"></div>
 
 <script>
@@ -1823,8 +1828,8 @@ function renderReader(){const b=curBook,c=b.chapters[curCh],lock=b.meta.realm>re
    <div class="row" style="margin-top:8px"><select id="chSel" style="max-width:100%">${b.chapters.map((x,i)=>`<option value="${i}" ${i===curCh?"selected":""} ${lock&&i>0&&!S.keyCh[b.id+":"+i]&&!S.inv.key?"disabled":""}>${i+1}. ${esc(x.t)}${lock&&i>0&&!S.keyCh[b.id+":"+i]?" 🔒":""}</option>`).join("")}</select>
    <button class="btn ghost sm" onclick="S.readFs=Math.max(.9,(S.readFs||1.08)-.08);save();renderReader()">A−</button><button class="btn ghost sm" onclick="S.readFs=Math.min(1.6,(S.readFs||1.08)+.08);save();renderReader()">A+</button></div>
    ${c.a?`<div class="tpl small" style="margin-top:8px">🎙️ <b>Người thật đọc</b>: ${esc(b.meta.reader||"LibriVox")} (LibriVox, public domain) ${c.an?esc(c.an):""}<audio controls preload="none" src="${c.a}" style="width:100%;margin-top:4px" id="chAudio"></audio><div class="row"><span class="small">Tốc độ:</span>${[0.8,0.9,1,1.1].map(r=>`<button class="btn ghost sm" onclick="$('#chAudio').playbackRate=${r};toast('Tốc độ ${r}×')">${r}×</button>`).join("")}</div></div>`:""}
-   <p class="small muted">💡 <b>Bôi đen</b> chữ/câu bất kỳ → hiện nghĩa tiếng Việt mờ mờ; <b>thả tay</b> là ẩn (điện thoại: chạm chỗ khác để ẩn). Bôi đen xong bấm ⭐ để lưu từ.</p>
-   <div id="savedCard" class="card" style="display:none;margin:8px 0;border:1px solid var(--pink)"></div><div class="row"><button class="btn soft sm" onclick="saveSel()">⭐ Lưu từ đang bôi đen</button><button class="btn ghost sm" onclick="radarChapter()">📡 Soi IELTS chương này</button></div>
+   <p class="small muted">💡 <b>Bôi đen</b> chữ/câu bất kỳ → hiện nghĩa tiếng Việt; <b>thả tay</b> là ẩn (điện thoại: chạm chỗ khác để ẩn). Bôi đen từ/cụm ngắn → bấm ⭐ để lưu kèm phiên âm, loại từ, cách dùng. (Dùng được ở mọi tab có tiếng Anh, trừ Vocabulary.)</p>
+   <div class="row"><button class="btn soft sm" onclick="saveSel()">⭐ Lưu từ đang bôi đen</button><button class="btn ghost sm" onclick="radarChapter()">📡 Soi IELTS chương này</button></div>
    <div class="story" id="readText" style="font-size:${fs}rem">${c.p.map(p=>`<p>${c.g||b.chapters[0].g?gl(p):esc(p)}</p>`).join("")}</div>
    <div class="row"><button class="btn ghost sm" ${curCh===0?"disabled":""} onclick="openBook('${b.id}',${curCh-1})">← Chương trước</button><button class="btn" onclick="chapterDone()">✅ Đọc xong chương (+10 💎)</button><button class="btn ghost sm" ${curCh>=b.chapters.length-1||(lock&&!S.inv.key&&!S.keyCh[b.id+":"+(curCh+1)])?"disabled":""} onclick="openBook('${b.id}',${curCh+1})">Chương sau →</button></div>
    <div id="radarOut"></div><textarea id="radarIn" style="display:none"></textarea></div>`;
@@ -1838,14 +1843,23 @@ async function translateVi(t){t=t.slice(0,600);if(TR_CACHE[t])return TR_CACHE[t]
   try{const r=await fetch("https://api.mymemory.translated.net/get?langpair=en|vi&q="+encodeURIComponent(t.slice(0,480)));const j=await r.json();const out=j.responseData&&j.responseData.translatedText;if(out){TR_CACHE[t]=out;return out;}}catch(e){}
   const w=t.toLowerCase().trim();const hit=VDATA.flatMap(d=>d.w).find(x=>x.w.toLowerCase()===w)||S.myWords.find(x=>x[0].toLowerCase()===w);return hit?(hit.vi||hit[1]):"(Cần mạng để dịch)";}
 function trHide(){const b=$("#trBubble");if(b)b.style.display="none";}
-function inReader(node){const r=$("#readText");return r&&node&&r.contains(node.nodeType===3?node.parentNode:node);}
+const VI_RE=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+const PAGE_LBL={"p-lib":"Tàng Thư Các","p-read":"Reading","p-listen":"Listening","p-speak":"Speaking","p-write":"Writing","p-grammar":"Grammar","p-comm":"Giao tiếp","p-mock":"Mock Test","p-wrong":"Tâm ma","p-home":"Động phủ","p-plan":"Lộ trình"};
+let lastCtx="",lastPage="";
+function selScope(node){if(!node)return null;const el=node.nodeType===3?node.parentNode:node;if(!el||!el.closest||el.closest("input,textarea,select,#trBubble,#selChip,#savedFloat,header,#onb"))return null;const pg=el.closest("section.page");return pg&&pg.id!=="p-vocab"?pg:null;}
+function inReader(node){return !!selScope(node);}
+function ctxOf(node,t){let el=node&&(node.nodeType===3?node.parentNode:node);while(el&&el.parentNode&&!/^(P|DIV|LI|TD|SPAN)$/.test(el.nodeName))el=el.parentNode;while(el&&el.textContent.length<t.length+3&&el.parentNode)el=el.parentNode;if(!el)return "";const txt=el.textContent.replace(/\s+/g," ");const i=txt.toLowerCase().indexOf(t.toLowerCase());if(i<0)return "";
+  const s=Math.max(txt.lastIndexOf(". ",i),txt.lastIndexOf("? ",i),txt.lastIndexOf("! ",i))+1;let e=txt.slice(i+t.length).search(/[.!?](\s|$)/);e=e<0?txt.length:i+t.length+e+1;return txt.slice(s,e).trim().replace(/^[A-Z][A-Za-z]+:\s*/,"").slice(0,240);}
+function chipHide(){const c=$("#selChip");if(c)c.style.display="none";}
+function selValid(t){return t&&/[A-Za-z]{2}/.test(t)&&!VI_RE.test(t)&&t.length<=600;}
 document.addEventListener("pointerdown",e=>{ptrType=e.pointerType||"mouse";if(inReader(e.target))ptrDown=true;});
-document.addEventListener("pointerup",()=>{if(ptrDown&&ptrType==="mouse"){trHide();}ptrDown=false;});
+document.addEventListener("pointerup",()=>{if(ptrDown&&ptrType==="mouse"){trHide();setTimeout(()=>{const sel=getSelection();const t=sel.toString().replace(/\s+/g," ").trim();if(sel.rangeCount&&selScope(sel.anchorNode)&&selValid(t)&&t.split(" ").length<=6){const r=sel.getRangeAt(0).getBoundingClientRect();const c=$("#selChip");c.innerHTML=`⭐ Lưu “${esc(t.length>24?t.slice(0,22)+"…":t)}”`;c.style.display="block";c.style.left=Math.max(8,Math.min(window.innerWidth-200,r.right-60))+"px";c.style.top=Math.min(window.innerHeight-44,r.bottom+8)+"px";}},30);}ptrDown=false;});
+window.addEventListener("scroll",chipHide,{passive:true});
 document.addEventListener("selectionchange",()=>{clearTimeout(trTimer);trTimer=setTimeout(async()=>{const sel=getSelection();const t=sel.toString().replace(/\s+/g," ").trim();
-  if(!t||!sel.rangeCount||!inReader(sel.anchorNode)){trHide();return;}if(ptrType==="mouse"&&!ptrDown)return;lastSel=t;
+  if(!t||!sel.rangeCount||!selScope(sel.anchorNode)||!selValid(t)){trHide();chipHide();return;}if(ptrType==="mouse"&&!ptrDown)return;lastSel=t;lastCtx=ctxOf(sel.anchorNode,t);lastPage=selScope(sel.anchorNode).id;
   const rect=sel.getRangeAt(0).getBoundingClientRect();const b=$("#trBubble");b.textContent="…";b.style.display="block";
   const sheet=ptrType!=="mouse"||matchMedia("(pointer: coarse)").matches;b.classList.toggle("sheet",sheet);const place=()=>{if(sheet)return;const bw=Math.min(360,window.innerWidth-24);b.style.maxWidth=bw+"px";const x=Math.max(12,Math.min(window.innerWidth-bw-12,rect.left));const y=rect.top-b.offsetHeight-8;b.style.left=x+"px";b.style.top=(y<8?rect.bottom+8:y)+"px";};place();
-  const vi=await translateVi(t);if(lastSel===t&&b.style.display==="block"){const w1=t.toLowerCase().replace(/[^a-z']/g,"");const ip=!t.includes(" ")&&IPA_OFF[w1];b.innerHTML=`🇻🇳 <b>${esc(vi)}</b>${ip?`<div class="small muted">/${esc(ip)}/</div>`:""}`;place();}},220);});
+  const vi=await translateVi(t);if(lastSel===t&&b.style.display==="block"){const w1=t.toLowerCase().replace(/[^a-z']/g,"");const ip=!t.includes(" ")&&IPA_OFF[w1];b.innerHTML=`🇻🇳 <b>${esc(vi)}</b>${ip?`<div class="small muted">/${esc(ip)}/</div>`:""}${sheet&&t.split(" ").length<=6?`<button class="btn soft sm trSave" style="margin-top:6px" onpointerdown="event.preventDefault()" onclick="saveSel()">⭐ Lưu vào Từ của tôi</button>`:""}`;place();}},220);});
 function initReadTests(){const s=$("#rSel");s.innerHTML="";READS.forEach((r,i)=>{const rr=READ_REALM[r.id]||0;const o=h("option",null,`${r.title} — ${r.lvl}${lockTag(rr)}`);o.value=i;o.disabled=rr>realm();s.append(o);});const f=[...s.options].find(o=>!o.disabled);if(f)s.value=f.value;}
 
 /* =========================================================
@@ -2896,7 +2910,7 @@ function dc(){const t=dayStr();if(!S.dc||S.dc.d!==t)S.dc={d:t};const w=weekId();
 function dailyInc(k,n){dc();S.dc[k]=(S.dc[k]||0)+(n||1);S.wc[k]=(S.wc[k]||0)+(n||1);S.wc.days[dayStr()]=1;save();if($("#missions"))renderMissions();}
 const ITEMS={tld:{n:"💊 Tụ Linh Đan",d:"Nhân đôi linh thạch trong 60 phút.",p:150},htp:{n:"📜 Hộ Thân Phù",d:"Tự động giữ chuỗi ngày tu luyện nếu lỡ nghỉ 1 ngày.",p:200},ttd:{n:"🧪 Thanh Tâm Đan",d:"30 phút: mỗi lần trả lời đúng tâm ma được tính 2 lần.",p:150},key:{n:"🗝️ Chìa khóa Tàng Kinh",d:"Mở 1 chương của truyện đang bị phong ấn ở Tàng Thư Các.",p:300},lb:{n:"🪪 Lệnh bài chuyển môn",d:"Dùng để đổi môn phái mà không tốn linh thạch. Nhận từ nhiệm vụ tuần “Thử luyện chuyển môn”.",p:0}};
 const SECT_FEE=500;
-const MISSIONS_D=[["ch",1,"📖 Đọc 1 chương truyện ở Tàng Thư Các",{xp:30}],["words",5,"⭐ Bôi đen & lưu 5 từ mới từ truyện",{xp:20,tld:1}],["gu",1,"🧩 Lĩnh ngộ 1 bài Grammar (≥ 80%)",{xp:40}],["comm",15,"💬 Phản xạ đúng 15 câu Giao tiếp",{xp:30,ttd:1}],["dict",5,"🎧 Chép chính tả 5 câu (Listening)",{xp:30}],["tm",5,"👹 Trảm 5 tâm ma",{xp:30}]];
+const MISSIONS_D=[["ch",1,"📖 Đọc 1 chương truyện ở Tàng Thư Các",{xp:30}],["words",5,"⭐ Bôi đen & lưu 5 từ mới (ở bất kỳ tab nào)",{xp:20,tld:1}],["gu",1,"🧩 Lĩnh ngộ 1 bài Grammar (≥ 80%)",{xp:40}],["comm",15,"💬 Phản xạ đúng 15 câu Giao tiếp",{xp:30,ttd:1}],["dict",5,"🎧 Chép chính tả 5 câu (Listening)",{xp:30}],["tm",5,"👹 Trảm 5 tâm ma",{xp:30}]];
 const MISSIONS_W=[["dm",6,"🪪 Thử luyện chuyển môn: hoàn thành 6 nhiệm vụ ngày trong tuần",{lb:1}],["ch",5,"📚 Đọc xong 5 chương trong tuần",{xp:100,key:2}],["cam",1,"📗 Hoàn thành 1 phần đề Cambridge",{xp:100,key:1}],["days",5,"🔥 Tu luyện đủ 5 ngày trong tuần",{xp:150,htp:1}]];
 function rewardTxt(r){return Object.entries(r).map(([k,v])=>k==="xp"?`${v} 💎`:`${ITEMS[k].n}${v>1?" ×"+v:""}`).join(" + ");}
 function giveReward(r){Object.entries(r).forEach(([k,v])=>{if(k==="xp")addXP(v);else S.inv[k]=(S.inv[k]||0)+v;});save();}
@@ -2919,13 +2933,13 @@ async function wordInfo(t,ctx){const w=t.toLowerCase().replace(/[^a-z' -]/g,"").
   return info;}
 function sentenceAround(t){const sel=getSelection();let p=sel.anchorNode;while(p&&p.nodeName!=="P")p=p.parentNode;if(!p)return "";const txt=p.textContent;const i=txt.toLowerCase().indexOf(t.toLowerCase());if(i<0)return "";
   const s=txt.lastIndexOf(".",i)+1,e=txt.indexOf(".",i+t.length);return txt.slice(s,e<0?txt.length:e+1).trim().slice(0,240);}
-function addMy(w,m,ex,extra){if(!w)return false;if(S.myWords.some(x=>x[0].toLowerCase()===w.toLowerCase())){toast("Từ này đã có trong bộ của bạn");return false;}S.myWords.push([w,m,ex||"",extra||{}]);save();initDecks();if(extra&&extra.src==="book")dailyInc("words");toast("⭐ Đã lưu “"+w+"”");return true;}
-async function saveSel(){const t=(getSelection().toString()||lastSel).replace(/\s+/g," ").trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,"");if(!t){toast("Bôi đen 1 từ/cụm trước đã");return;}if(t.split(" ").length>6){toast("Chọn từ hoặc cụm ngắn (≤ 6 chữ) để lưu nhé");return;}
-  const ctx=sentenceAround(t);toast("⏳ Đang tra từ…",1500);const [vi,info]=await Promise.all([translateVi(t),wordInfo(t,ctx)]);
-  const usage=info.ex||ctx;if(addMy(t,vi,usage,{ipa:info.ipa,pos:info.pos,def:info.def,syn:info.syn,col:info.col,fam:info.fam,ctx,src:"book",book:curBook?curBook.title:""})){
-    const B=$("#savedCard");B.innerHTML=`<div class="row"><b style="font-size:1.2rem">${esc(t)}</b><span class="muted">${info.ipa?"/"+esc(info.ipa)+"/":""}</span><i class="muted">${esc(info.pos||"")}</i><button class="btn ghost sm right" onclick="this.parentNode.parentNode.style.display='none'">✕</button></div>
+function addMy(w,m,ex,extra){if(!w)return false;if(S.myWords.some(x=>x[0].toLowerCase()===w.toLowerCase())){toast("Từ này đã có trong bộ của bạn");return false;}S.myWords.push([w,m,ex||"",extra||{}]);save();initDecks();if(extra&&extra.src)dailyInc("words");toast("⭐ Đã lưu “"+w+"”");return true;}
+async function saveSel(){chipHide();const t=(lastSel||getSelection().toString()).replace(/\s+/g," ").trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,"");if(!t){toast("Bôi đen 1 từ/cụm trước đã");return;}if(t.split(" ").length>6){toast("Chọn từ hoặc cụm ngắn (≤ 6 chữ) để lưu nhé");return;}
+  const ctx=lastCtx||sentenceAround(t);const pg=lastPage||"p-lib";const fromBook=pg==="p-lib"&&curBook;toast("⏳ Đang tra từ…",1500);const [vi,info]=await Promise.all([translateVi(t),wordInfo(t,ctx)]);
+  const usage=info.ex||ctx;if(addMy(t,vi,usage,{ipa:info.ipa,pos:info.pos,def:info.def,syn:info.syn,col:info.col,fam:info.fam,ctx,src:fromBook?"book":"tab",book:fromBook?curBook.title:(PAGE_LBL[pg]||"")})){
+    const B=$("#savedFloat");trHide();B.innerHTML=`<div class="row"><b style="font-size:1.2rem">${esc(t)}</b><span class="muted">${info.ipa?"/"+esc(info.ipa)+"/":""}</span><i class="muted">${esc(info.pos||"")}</i><button class="btn ghost sm right" onclick="this.parentNode.parentNode.style.display='none'">✕</button></div>
      <div><b>${esc(vi)}</b></div>${info.def?`<div class="small">📖 ${esc(info.def)}</div>`:""}${info.fam?`<div class="small">🌳 ${esc(info.fam)}</div>`:""}${info.col&&info.col.length?`<div class="small">🔗 ${esc(info.col.join(" · "))}</div>`:""}${info.syn&&info.syn.length?`<div class="small">≈ ${esc(info.syn.join(", "))}</div>`:""}
-     ${usage?`<div class="small" style="margin-top:4px">📝 Cách dùng: <i>${esc(usage)}</i></div>`:""}${ctx&&ctx!==usage?`<div class="small muted">📖 Trong truyện: <i>${esc(ctx)}</i></div>`:""}<div class="small muted" style="margin-top:4px">Đã lưu vào 📚 Vocabulary → ⭐ Từ của tôi</div>`;B.style.display="block";}}
+     ${usage?`<div class="small" style="margin-top:4px">📝 Cách dùng: <i>${esc(usage)}</i></div>`:""}${ctx&&ctx!==usage?`<div class="small muted">📖 Câu gốc: <i>${esc(ctx)}</i></div>`:""}<div class="small muted" style="margin-top:4px">Đã lưu vào 📚 Vocabulary → ⭐ Từ của tôi · nguồn: ${esc(fromBook?curBook.title:(PAGE_LBL[pg]||""))}</div>`;B.style.display="block";clearTimeout(B._t);B._t=setTimeout(()=>B.style.display="none",12000);}}
 
 /* ---------- 📗 Sổ luyện đề Cambridge (sách thật của bạn) ---------- */
 const CAM_PARTS={L:[["Part 1 (câu 1–10)",1,10,0],["Part 2 (câu 11–20)",11,20,1],["Part 3 (câu 21–30)",21,30,2],["Part 4 (câu 31–40)",31,40,3],["Full test (40 câu)",1,40,3]],
