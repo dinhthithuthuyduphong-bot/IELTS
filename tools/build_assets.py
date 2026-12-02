@@ -239,6 +239,26 @@ def build_story():
     print("story chapters", len(ch))
 
 
+def build_ipa_words():
+    import collections
+    words = collections.Counter()
+    for b in json.load(open(os.path.join(A, "books.json"), encoding="utf-8")):
+        for c in b["chapters"]:
+            for p in c["p"]:
+                words.update(re.findall(r"[a-z]+(?:'[a-z]+)?", p.lower()))
+    st = json.load(open(os.path.join(A, "story_coffee.json"), encoding="utf-8"))
+    for c in st["chapters"]:
+        for p in c["p"]:
+            words.update(re.findall(r"[a-z]+(?:'[a-z]+)?", p.lower()))
+    for t in json.load(open(os.path.join(A, "comm.json"), encoding="utf-8")):
+        for en, _, _ in t["s"]:
+            words.update(re.findall(r"[a-z]+(?:'[a-z]+)?", en.lower()))
+    ipa = build_ipa([w for w in words if len(w) > 2])
+    ipa = {k: v.strip("/") for k, v in ipa.items()}
+    json.dump(ipa, open(os.path.join(A, "ipa_words.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    print("offline ipa words", len(ipa), "of", len(words))
+
+
 if __name__ == "__main__":
     what = sys.argv[2] if len(sys.argv) > 2 else "all"
     if what in ("all", "books"):
@@ -248,3 +268,5 @@ if __name__ == "__main__":
     if what in ("all", "vocab"):
         build_vocab()
         build_story()
+    if what in ("all", "ipa"):
+        build_ipa_words()

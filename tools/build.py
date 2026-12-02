@@ -19,6 +19,7 @@ def main():
     data += tag("data-comm", json.load(open(os.path.join(A, "comm.json"), encoding="utf-8")))
     data += tag("data-story-coffee", json.load(open(os.path.join(A, "story_coffee.json"), encoding="utf-8")))
     data += tag("data-books-meta", meta)
+    data += tag("data-ipa", json.load(open(os.path.join(A, "ipa_words.json"), encoding="utf-8")))
     for b in books:
         data += tag("data-book-" + b["id"], {"id": b["id"], "title": b["title"], "chapters": b["chapters"]})
     marker = "<script>\n/* ========================================================="
