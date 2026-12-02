@@ -42,9 +42,11 @@ header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1
 .brand .mini{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .brand .mini b{color:var(--ink)}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;max-width:1040px;margin:0 auto;padding:6px 16px 10px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
-nav.tabs.sub{padding-top:0;gap:6px;-webkit-mask-image:none;mask-image:none}
-nav.tabs.sub button{background:var(--rose);border-color:transparent;font-size:.84rem;padding:5px 11px}
-nav.tabs.sub button.on{background:var(--pink);color:#fff}
+nav.tabs.sub{max-width:1008px;margin-left:auto!important;margin-right:auto!important;gap:8px;-webkit-mask-image:none;mask-image:none;background:var(--rose);border:1.5px solid var(--pink);border-radius:16px;padding:6px 8px;margin:2px 0 6px;position:relative}
+nav.tabs.sub::before{content:"";position:absolute;top:-9px;left:var(--subx,50%);border:8px solid transparent;border-top:0;border-bottom-color:var(--pink)}
+nav.tabs.sub .sublbl{font-weight:800;color:var(--pink);white-space:nowrap;align-self:center;padding:0 4px}
+nav.tabs.sub button{background:var(--card);border:1.5px solid var(--line);font-size:.95rem;font-weight:600;padding:7px 14px}
+nav.tabs.sub button.on{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 3px 10px rgba(217,63,116,.3)}
 #popup{position:fixed;inset:0;background:rgba(20,10,20,.55);display:none;align-items:center;justify-content:center;z-index:120;padding:16px}
 #popup .box{background:var(--card);border-radius:20px;padding:22px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:88vh;overflow:auto}
 #cx{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column}
@@ -92,6 +94,9 @@ details.guide>summary{cursor:pointer;font-weight:600;color:var(--ink)}details.gu
 @media (max-width:1099px){#phrSide{position:fixed;right:0;top:0;bottom:0;width:min(92vw,380px);z-index:160;overflow:auto;transform:translateX(105%);transition:transform .25s;background:var(--bg);padding:10px;box-shadow:-8px 0 30px rgba(0,0,0,.25)}body.phrOpen #phrSide{transform:none}#phrFab{position:fixed;right:12px;bottom:70px;z-index:161;border:0;border-radius:999px;padding:10px 14px;background:var(--pink);color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none}#p-speak.on #phrFab{display:block}}
 details.wlock>summary{opacity:.6}
 .aiBox{margin-top:12px;padding:10px 12px;border:1.5px solid var(--blue);border-radius:14px;background:var(--blue-bg)}
+@media (min-width:1100px){#p-write.on{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}#p-write>*:not(#errSide):not(#errFab){grid-column:1}#errSide{grid-column:2;grid-row:1/span 20;position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto}#errFab{display:none}}
+@media (max-width:1099px){#errSide{position:fixed;right:0;top:0;bottom:0;width:min(94vw,420px);z-index:160;overflow:auto;transform:translateX(105%);transition:transform .25s;background:var(--bg);padding:10px;box-shadow:-8px 0 30px rgba(0,0,0,.25)}body.errOpen #errSide{transform:none}#errFab{position:fixed;right:12px;bottom:70px;z-index:161;border:0;border-radius:999px;padding:10px 14px;background:var(--pink);color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none}#p-write.on #errFab{display:block}}
+.errItem{padding:8px 4px;border-bottom:1px dashed var(--line)}
 #menuBtn{border:1px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;border-radius:10px;padding:4px 10px;cursor:pointer;margin-right:6px}
 #menu{position:fixed;inset:0;z-index:150;background:rgba(20,10,16,.6);display:none;align-items:flex-start;justify-content:center;padding:70px 12px}
 #menu .box{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%}
@@ -380,7 +385,7 @@ th{background:var(--rose)}
 <p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, dùng Phòng nghe ở tab Listening để chép chính tả câu sai. Sách Cambridge IELTS có bản quyền nên app không chép vào được, bạn mua sách/bản điện tử chính hãng nhé.</p></details>
     <details class="guide"><summary>📖 Bảng từ nối “cứu mạng” (học thuộc trước!)</summary><div class="tw"><table id="connTable"></table></div></details>
   </div>
-  <div class="card" style="border:2px solid var(--ok)">
+  <div class="card" style="display:none">
     <h2>🎙️ Ưu tiên 1: Nghe NGƯỜI THẬT</h2>
     <details class="guide"><summary>📘 Hướng dẫn & nguồn audio người thật (bấm để mở / đóng)</summary>
     <p class="small" style="margin-top:0"><b>Thứ tự ưu tiên:</b> 🎙️ audio người thật (ở đây) → 🎬 clip người thật cho từng từ (YouGlish) → 🤖 giọng máy (chỉ dùng khi không có người thật, ví dụ các bài tự soạn bên dưới).</p>
@@ -402,7 +407,7 @@ th{background:var(--rose)}
     <div id="decoder"></div>
   </div>
   <div class="card">
-    <h2>📝 IELTS Listening Test (Section 1 → 4) <span class="pill">🤖 giọng máy (dự phòng)</span></h2><p class="small muted" style="margin-top:0">Các bài này chưa có bản thu người thật nên dùng giọng máy. Hãy luyện bài người thật ở trên trước; phần này để luyện đúng format & bẫy IELTS. Section khó hơn mở theo cảnh giới.</p>
+    <h2>📝 IELTS Listening Test (Section 1 → 4) </h2><p class="small muted" style="margin-top:0">Các bài này chưa có bản thu người thật nên dùng giọng máy. Hãy luyện bài người thật ở trên trước; phần này để luyện đúng format & bẫy IELTS. Section khó hơn mở theo cảnh giới.</p>
     <div class="row"><select id="lSel" onchange="renderListen()"></select>
       <button class="btn sm" onclick="playScript()">▶ Nghe cả bài</button>
     </div>
@@ -513,9 +518,6 @@ th{background:var(--rose)}
 <section class="page" id="p-write">
   <div class="card">
     <h1>✍️ Writing</h1><p class="small muted" style="margin-top:0">Task mở theo cảnh giới: Luyện Khí viết câu → Trúc Cơ viết đoạn & Task 1 → Kim Đan Task 2 → Nguyên Anh mọi dạng Task 2 → Hóa Thần full test 60 phút.</p>
-    <details class="guide" data-r="2"><summary>📐 Template Task 2 (chọn đúng dạng đề, điền vào chỗ trống)</summary><div id="tpls"></div></details>
-    <details class="guide" data-r="1"><summary>📊 Cụm từ Task 1 (biểu đồ)</summary><div id="t1"></div></details>
-    <details class="guide" data-r="0"><summary>🚫 Lỗi ngữ pháp người Việt hay mắc (app soi được)</summary><div id="errRef"></div></details>
     <details class="guide" data-r="3"><summary>⭐ Bài mẫu band 7+: Celebrity privacy</summary><div id="model"></div></details>
   </div>
   <div class="card">
@@ -527,6 +529,7 @@ th{background:var(--rose)}
     <h2>📝 Phòng thi viết</h2>
     <div class="row"><select id="wSel" onchange="showPrompt()" style="max-width:100%"></select></div>
     <div id="wPrompt" class="tpl" style="margin:8px 0"></div>
+    <div id="wGuide"></div>
     <div class="row"><button class="btn sm" onclick="wTimer()">⏱ Bấm giờ</button><b id="wTime" class="muted"></b><span class="right small">Số từ: <b id="wc">0</b> · Từ nối: <b id="lc">0</b></span></div>
     <textarea id="essay" style="min-height:260px;margin-top:6px" oninput="wCount()" placeholder="Viết bài ở đây… (app tự lưu nháp)"></textarea>
     <details><summary>✅ Tự chấm trước khi nộp</summary>
@@ -536,6 +539,9 @@ th{background:var(--rose)}
     <div class="aiBox"><h3 style="margin:0 0 6px">🧑‍⚖️ Giám khảo chấm band</h3><div class="row"><button class="btn soft sm" onclick="aiLocal('W')">📊 Chấm sơ bộ (trong app)</button><button class="btn sm" onclick="aiCopy('W')">🤖 Copy đề chấm AI</button><button class="btn ghost sm" onclick="aiPasteUI('W')">📥 Dán kết quả AI</button></div><div id="aiW"></div></div>
     <div id="essays"></div>
   </div>
+  <button id="errFab" onclick="document.body.classList.toggle('errOpen')">🚫 Lỗi hay mắc</button>
+  <aside id="errSide"><div class="card" style="margin:0"><h2 style="margin-top:0">🚫 Lỗi ngữ pháp người Việt hay mắc <span class="small muted">(app soi được)</span></h2><div id="errRef"></div></div></aside>
+  <div style="display:none"><div id="tpls"></div><div id="t1"></div></div>
 </section>
 
 <!-- GRAMMAR -->
@@ -1231,7 +1237,7 @@ const hoursDone=()=>Object.keys(S.hours).length;
    NAV
    ========================================================= */
 const TABS=[["home","🏯 Động phủ"],["rank","🏆 Thiên Bảng"],["plan","🗺️ Lộ trình tu luyện"],["lib","📜 Tàng Thư Các"],["read","📖 Reading"],["listen","🎧 Listening"],["speak","🗣️ Speaking"],["write","✍️ Writing"],["vocab","📚 Vocabulary"],["grammar","🧩 Grammar"],["comm","💬 Giao tiếp"],["mock","📝 Mock Test"],["wrong","👹 Tâm ma"]];
-function go(id){stopSpeak();{const gid=navGroup(id);const c=$("#tabs"),tb=c&&c.querySelector(`button[data-id="${gid}"]`);if(tb)c.scrollLeft=tb.offsetLeft-c.clientWidth/2+tb.offsetWidth/2;}if(id==="home"&&$("#homeTabs"))setTimeout(()=>tabGrid($("#homeTabs"),true),0);if(typeof breachMem!=="undefined"&&Object.keys(breachMem).length){breachMem={};try{["#lSel","#rSel","#wSel","#mSel"].forEach(q=>{const sel=$(q);const c=sel.selectedOptions[0];if(c&&+c.dataset.r>realm()){const f=[...sel.options].find(x=>!(+x.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;});applyLocks();camParts();renderListen();renderRead();showPrompt();}catch(e){}}document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));{const gid=navGroup(id);document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===gid));const g=NAV.find(n=>n[0]===gid),st=$("#subtabs");if(g&&g[2]){S.lastSub=S.lastSub||{};S.lastSub[gid]=id;st.innerHTML=`<span class="small muted" style="align-self:center;white-space:nowrap">${g[3]}:</span>`+g[2].map(k=>`<button data-id="${k}" class="${k===id?"on":""}">${TABS.find(t=>t[0]===k)[1]}</button>`).join("");st.style.display="flex";st.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.id));}else st.style.display="none";}
+function go(id){stopSpeak();{const gid=navGroup(id);const c=$("#tabs"),tb=c&&c.querySelector(`button[data-id="${gid}"]`);if(tb)c.scrollLeft=tb.offsetLeft-c.clientWidth/2+tb.offsetWidth/2;}if(id==="home"&&$("#homeTabs"))setTimeout(()=>tabGrid($("#homeTabs"),true),0);if(typeof breachMem!=="undefined"&&Object.keys(breachMem).length){breachMem={};try{["#lSel","#rSel","#wSel","#mSel"].forEach(q=>{const sel=$(q);const c=sel.selectedOptions[0];if(c&&+c.dataset.r>realm()){const f=[...sel.options].find(x=>!(+x.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;});applyLocks();camParts();renderListen();renderRead();showPrompt();}catch(e){}}document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));{const gid=navGroup(id);document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===gid));const g=NAV.find(n=>n[0]===gid),st=$("#subtabs");if(g&&g[2]){S.lastSub=S.lastSub||{};S.lastSub[gid]=id;const pb=document.querySelector(`#tabs button[data-id="${gid}"]`);if(pb)st.style.setProperty("--subx",(pb.offsetLeft+pb.offsetWidth/2-8-($("#tabs").scrollLeft||0))+"px");st.innerHTML=`<span class="sublbl">${g[1]} ›</span>`+g[2].map(k=>`<button data-id="${k}" class="${k===id?"on":""}">${TABS.find(t=>t[0]===k)[1]}</button>`).join("");st.style.display="flex";st.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.id));}else st.style.display="none";}
   if(id==="write")try{writeLocks();}catch(e){}if(id==="rank")try{renderRank();setTimeout(rankToMe,60);}catch(e){}if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="lib"){renderBookList();renderMissions();} if(id==="home")renderHome();if(id==="plan")renderPlan();
   try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
 const NAV=[["home","🏯 Động phủ"],["rank","🏆 Thiên Bảng"],["plan","🗺️ Lộ trình"],["lib","📜 Tàng Thư Các"],["bq","🧘 Bế Quan",["vocab","grammar","comm"],"Luyện công nền tảng"],["tl","⚔️ Thí Luyện",["read","listen","speak","write","mock"],"Đột phá tu vi bằng 4 kỹ năng thi"],["wrong","👹 Tâm ma"]];
@@ -1408,7 +1414,12 @@ function renderWriteStatic(){$("#tpls").innerHTML=TEMPLATES.map(t=>`<h3>${t[0]}<
   const s=$("#wSel");PROMPTS.forEach((p,i)=>{const o=h("option",null,p[0]+": "+p[1].slice(0,60)+"…");o.value=i;s.append(o);});
   $("#wCheck").innerHTML=["Mở bài có paraphrase đề + nêu rõ quan điểm","Mỗi đoạn thân có 1 câu chủ đề rõ ràng","Mỗi đoạn có ví dụ cụ thể","Dùng ít nhất 5 từ nối khác nhau","Có ít nhất 3 câu phức (which/although/if…)","Không lặp lại 1 từ quá 3 lần","Đủ số từ tối thiểu","Kết bài nhắc lại quan điểm, không thêm ý mới"].map(x=>`<label style="display:block"><input type="checkbox"> ${x}</label>`).join("");
   $("#essay").value=S.draft||"";showPrompt();wCount();renderEssays();}
-function showPrompt(){const p=PROMPTS[+$("#wSel").value||0];$("#wPrompt").innerHTML=`<b>${p[0]}</b> · ${p[2]} phút · tối thiểu ${p[3]} từ\n\n${esc(p[1])}`;}
+function wGuideRender(){const G=$("#wGuide");if(!G)return;const p=PROMPTS[+$("#wSel").value||0]||[""];const r=realm();let h="";
+  const t1=r>=1?`<details class="guide" open><summary>📊 Cụm từ Task 1 (biểu đồ)</summary><div class="tpl">${T1}</div></details>`:`<p class="small muted">🔒 Cụm từ Task 1 mở ở Trúc Cơ Kỳ.</p>`;if(/Full/i.test(p[0])){h=t1+(r>=2?`<details class="guide"><summary>📐 Template Task 2</summary>${TEMPLATES.map(t=>`<h3>${t[0]}</h3><div class="tpl">${t[1]}</div>`).join("")}</details>`:"");}
+  else if(/Task 1/i.test(p[0]))h=r>=1?`<details class="guide" open><summary>📊 Cụm từ Task 1 (biểu đồ)</summary><div class="tpl">${T1}</div></details>`:`<p class="small muted">🔒 Cụm từ Task 1 mở ở Trúc Cơ Kỳ.</p>`;
+  else if(/Task 2/i.test(p[0])){const typ=p[0].split("·")[1]||"";h=r>=2?`<details class="guide" open><summary>📐 Template Task 2 (chọn đúng dạng đề, điền vào chỗ trống)</summary>${TEMPLATES.map(t=>`<h3>${t[0]}</h3><div class="tpl">${t[1]}</div>`).join("")}</details>`:`<p class="small muted">🔒 Template Task 2 mở ở Kim Đan Kỳ (không vượt cấp được).</p>`;}
+  G.innerHTML=h;}
+function showPrompt(){setTimeout(wGuideRender,0);const p=PROMPTS[+$("#wSel").value||0];$("#wPrompt").innerHTML=`<b>${p[0]}</b> · ${p[2]} phút · tối thiểu ${p[3]} từ\n\n${esc(p[1])}`;}
 let wInt=null;
 function wTimer(){clearInterval(wInt);const p=PROMPTS[+$("#wSel").value||0];let left=p[2]*60;const tick=()=>{$("#wTime").textContent="⏱ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left--<=0){clearInterval(wInt);toast("⏰ Hết giờ! Dừng bút!");}};tick();wInt=setInterval(tick,1000);}
 function wCount(){const t=$("#essay").value;const n=(t.match(/[A-Za-z0-9'’-]+/g)||[]).length;$("#wc").textContent=n;const lt=t.toLowerCase();const used=LINKERS.filter(l=>new RegExp("\\b"+l+"\\b").test(lt));$("#lc").textContent=used.length;$("#lc").title=used.join(", ");S.draft=t;save();}
@@ -1542,7 +1553,7 @@ function runCheck(){const t=$("#essay").value;if(wordCount(t)<3){toast("Viết v
   $("#chkOut").innerHTML=`<div class="card" style="margin-top:10px"><h3>🔍 Kết quả: <span style="color:var(--bad)">${errs.length} lỗi</span> · <span style="color:var(--gold)">${warns.length} cần xem lại</span></h3><p class="small muted" style="margin-top:0">Máy chỉ bắt được lỗi người Việt hay mắc, không thay được giáo viên. 0 lỗi ≠ bài hoàn hảo, nhưng còn lỗi ở đây chắc chắn bị trừ điểm.</p>`+
   (r.length?r.map(x=>`<div class="crit"><span>${x.warn?"⚠️":"❌"}</span><div style="flex:1"><b>${esc(x.msg)}</b><br><span class="small muted">…${esc(x.snip)}<span class="hl" style="color:var(--bad)">${esc(x.hit)}</span>${esc(x.after)}…</span>${x.good?`<br><span class="small" style="color:var(--ok)">✅ VD đúng: ${esc(x.good)}</span>`:""}</div></div>`).join(""):"<p>🎉 Không thấy lỗi quen thuộc nào. Giỏi lắm!</p>")+"</div>";
   touch();if(!errs.length)addXP(5);}
-function renderErrRef(){$("#errRef").innerHTML=`<div class="tw"><table><tr><th>Lỗi</th><th>❌ Sai</th><th>✅ Đúng</th></tr>${RULES.filter(r=>!r[4]).map(r=>`<tr><td>${esc(r[1])}</td><td style="color:var(--bad)">${esc(r[2])}</td><td style="color:var(--ok)">${esc(r[3])}</td></tr>`).join("")}</table></div>`;}
+function renderErrRef(){$("#errRef").innerHTML=RULES.filter(r=>!r[4]).map(r=>`<div class="errItem"><b>${esc(r[1])}</b><div class="small"><span style="color:var(--bad)">❌ ${esc(r[2])}</span><br><span style="color:var(--ok)">✅ ${esc(r[3])}</span></div></div>`).join("");}
 function saveEssay(){const t=$("#essay").value.trim();if(wordCount(t)<20){toast("Viết thêm chút nữa đã nhé ✍️");return;}grammarToDemons(t);const p=PROMPTS[+$("#wSel").value||0];const err=checkGrammar(t).filter(x=>!x.warn).length;S.essays.unshift({d:dayStr(),p:p[0],t,err});S.draft="";$("#essay").value="";save();addXP(30);hearts();toast(`💾 Đã lưu bài (${wordCount(t)} từ, ${err} lỗi soi được). +30 💎`);wCount();renderEssays();$("#chkOut").innerHTML="";}
 
 /* =========================================================
@@ -1942,8 +1953,8 @@ function renderBookList(){const r=realm();const L=$("#bookList");if(!L)return;
       <div class="small muted">Đã đọc ${done}/${b.nch} chương</div>
       <button class="btn sm" onclick="openBook('${b.id}',${pos||0})">${lock?(S.inv.key?"🗝️ Dùng chìa mở phong ấn":"🔒 Phong ấn tới "+realmName(b.realm)):pos?"📖 Đọc tiếp chương "+(pos+1):"📖 Bắt đầu đọc"}</button></div>`;}).join("");}
 let curBook=null,curCh=0;
-function openBook(id,ch){const b=getBook(id);if(!b){toast("Không tải được truyện (hãy dùng bản app đầy đủ ielts-tu-tien.html)");return;}const lock=b.meta.realm>realm();if(lock&&!S.keyCh[id+":"+ch]){if(S.inv.key&&confirm(`Dùng 🗝️ Chìa khóa Tàng Kinh để mở phong ấn chương ${ch+1}? (còn ${S.inv.key} chìa)`)){S.inv.key--;S.keyCh[id+":"+ch]=1;save();toast(`🗝️ Đã mở phong ấn chương ${ch+1}!`);}else{toast(`🔒 Truyện này bị phong ấn tới ${REALMS[b.meta.realm].n} Kỳ. Làm 📜 nhiệm vụ tông môn để nhận 🗝️ Chìa khóa Tàng Kinh!`,4000);ch=0;}}
-  curBook=b;curCh=Math.max(0,Math.min(ch,b.chapters.length-1));if(!lock){S.bookPos[id]=curCh;save();}renderReader();}
+function openBook(id,ch){const b=getBook(id);if(!b){toast("Không tải được truyện (hãy dùng bản app đầy đủ ielts-tu-tien.html)");return;}const lock=b.meta.realm>realm();if(lock&&!S.keyCh[id+":"+ch]){if(S.inv.key&&confirm(`Dùng 🗝️ Chìa khóa Tàng Kinh để mở phong ấn chương ${ch+1}? (còn ${S.inv.key} chìa)`)){S.inv.key--;S.keyCh[id+":"+ch]=1;save();toast(`🗝️ Đã mở phong ấn chương ${ch+1}!`);}else{toast(`🔒 Truyện này bị phong ấn tới ${REALMS[b.meta.realm].n} Kỳ. Làm 📜 nhiệm vụ tông môn để nhận 🗝️ Chìa khóa Tàng Kinh!`,4000);return;}}
+  curBook=b;curCh=Math.max(0,Math.min(ch,b.chapters.length-1));if(!lock){S.bookPos[id]=curCh;save();}sessStart("Đọc truyện");renderReader();}
 function renderReader(){const b=curBook,c=b.chapters[curCh],lock=b.meta.realm>realm();const fs=S.readFs||1.08;const R=$("#reader");
   R.innerHTML=`<div class="card" id="readerCard"><div class="row"><button class="btn ghost sm" onclick="$('#reader').innerHTML='';renderBookList();$('#bookList').scrollIntoView()">← Kệ sách</button><h2 style="margin:0">${esc(b.title)}</h2></div>
    <div class="row" style="margin-top:8px"><select id="chSel" style="max-width:100%">${b.chapters.map((x,i)=>`<option value="${i}" ${i===curCh?"selected":""} ${lock&&i>0&&!S.keyCh[b.id+":"+i]&&!S.inv.key?"disabled":""}>${i+1}. ${esc(x.t)}${lock&&i>0&&!S.keyCh[b.id+":"+i]?" 🔒":""}</option>`).join("")}</select>
@@ -3875,22 +3886,30 @@ function tmDict(){clearInterval(bossT);const L=wrongList().filter(w=>w.skill==="
   B.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const w=S.wrong[b.dataset.st];if(w){w.studied=1;save();}tmDict();toast("Ghi nhận. Lát ra trận mà quên là tâm ma cười vào mặt đấy.",2500);});}
 /* 🔔 CHUÔNG THÔNG BÁO: ép tiến độ khi lười, phát quà khi chăm */
 function todayMin(){const d=new Date().toDateString();return (S.sessLog||[]).filter(x=>new Date(x.at).toDateString()===d).reduce((a,x)=>a+x.m,0)+(S.sess&&S.sess.t0?Math.round(sessMin()):0);}
-function bellItems(){const out=[],now=new Date(),d=dayStr(),hToday=(S.dayH||{})[d]||0,mToday=todayMin(),nW=Object.keys(S.wrong).length,st=nagState();
+const LAZY_R=[{nm:"Luyện Khí",hint:"Part 1 và từ vựng nền",dg:"đáy xã hội tu chân"},{nm:"Trúc Cơ",hint:"đoạn văn, Task 1 và Speaking Part 2",dg:"đệ tử ngoại môn mới có đạo cơ"},{nm:"Kim Đan",hint:"Task 2, Reading Passage 2 và Listening Part 3",dg:"chân nhân Kim Đan"},{nm:"Nguyên Anh",hint:"full Reading, Listening Part 4 và Speaking Part 3",dg:"trưởng lão Nguyên Anh"},{nm:"Hóa Thần",hint:"full đề Cambridge có bấm giờ",dg:"lão tổ Hóa Thần"},{nm:"Phi Thăng",hint:"đi thi thật",dg:"tiên nhân"}];
+function bellItems(){const out=[],now=new Date(),d=dayStr(),hToday=(S.dayH||{})[d]||0,mToday=todayMin(),nW=Object.keys(S.wrong).length,st=nagState(),R=LAZY_R[Math.min(realm(),5)],L=layerInfo();
   const idle=S.streak.last?dayDiff(S.streak.last,d):99;
-  if(idle>=2)out.push(["😤",`Ngươi biến mất ${idle} ngày rồi. Linh thạch đang bốc hơi 3 💎/ngày, tâm ma đang mở tiệc. Về ngay!`,"plan"]);
-  else if(hToday===0&&mToday<15&&now.getHours()>=17)out.push(["⏰",`${now.getHours()} giờ rồi mà hôm nay chưa tu được phút nào. Định để “mai học” thắng thêm một ngày nữa à?`,"home"]);
-  if(nW>=10)out.push(["👹",`${nW} tâm ma đang chiếm đóng đầu ngươi. ${st.tm?`${st.tm} giờ chưa chém con nào. `:""}Chém đi, chúng không tự biến mất đâu.`,"wrong"]);
-  if(S.xp<150)out.push(["💸",`Ví còn ${S.xp} 💎. Đã gà còn nghèo, cái này không phải combo đáng tự hào.`,"plan"]);
-  if(S.lastRank&&S.lastRank>60)out.push(["📉",`Thiên Bảng: hạng #${S.lastRank}. Đám NPC tên “Lười Biếng” còn đứng trên ngươi kìa.`,"rank"]);
+  if(idle>=2)out.push(["😤",`Một ${R.dg} mà biến mất ${idle} ngày. Linh thạch bốc hơi 3 💎/ngày, tâm ma mở tiệc. Về luyện ${R.hint} ngay!`,"plan"]);
+  else if(hToday===0&&mToday<15&&now.getHours()>=17)out.push(["⏰",`${now.getHours()} giờ rồi mà hôm nay chưa tu phút nào. ${R.nm} mà lười thế này thì cảnh giới tụt lúc nào không hay. Việc của ngươi lúc này: ${R.hint}.`,"home"]);
+  if(L&&!L.done&&L.stuck)out.push(["🧱",`Bình cảnh ở ${R.nm} tầng ${L.t}: ${SK[L.stuck.k]} mới ${Math.round(L.stuck.f*100)}%, kéo cả cảnh giới đứng im. Đi luyện ${SK[L.stuck.k]} đi.`,"plan"]);
+  if(L&&!L.done&&L.full)out.push(["🌩️",`${R.nm} đại viên mãn rồi mà chưa chịu độ lôi kiếp? Sợ sét đánh à?`,"plan"]);
+  if(nW>=10)out.push(["👹",`${nW} tâm ma đang chiếm đóng đầu một ${R.dg}. ${st.tm?`${st.tm} giờ chưa chém con nào. `:""}Chém đi, chúng không tự biến mất đâu.`,"wrong"]);
+  if(S.xp<[150,1500,5000,15000,40000,1e5][Math.min(realm(),5)])out.push(["💸",`${R.nm} mà ví còn ${S.xp.toLocaleString("vi-VN")} 💎. Đã gà còn nghèo, cái này không phải combo đáng tự hào.`,"plan"]);
+  if(S.lastRank&&S.lastRank>60)out.push(["📉",`Thiên Bảng: hạng #${S.lastRank}. Đám NPC tên “Lười Biếng” còn đứng trên một ${R.dg} như ngươi kìa.`,"rank"]);
   const diligent=mToday>=45||hToday>=1;S.bellGift=S.bellGift||{};
-  if(diligent&&!S.bellGift[d]&&((S.bellRoll||{})[d]??(S.bellRoll=Object.assign(S.bellRoll||{},{[d]:Math.random()<.6}))[d]))out.push(["🎁","Thiên đạo thấy hôm nay ngươi chăm chỉ (hiếm có). Ban cho một túi quà ngẫu nhiên!","gift"]);
+  if(diligent&&!S.bellGift[d]&&((S.bellRoll||{})[d]??(S.bellRoll=Object.assign(S.bellRoll||{},{[d]:Math.random()<.6}))[d]))out.push(["🎁",`Thiên đạo thấy hôm nay ${R.dg} này chăm chỉ (hiếm có). Ban cho một túi quà!`,"gift"]);
   if(!out.length)out.push(["🕊️",diligent?"Hôm nay tu luyện tử tế. Không có gì để chửi. Tạm thời.":"Chưa có gì. Nhưng sư phụ vẫn đang nhìn ngươi đấy.",""]);
   return out;}
-const NB_ACTS=["vừa bế quan 90 phút Listening","vừa trảm 15 tâm ma liền một mạch","vừa học thêm 40 từ mới","vừa viết xong 1 bài Task 2 dài 280 chữ","vừa làm 2 đề Cambridge Reading","vừa luyện Speaking Part 2 ba lượt","vừa qua 2 bài Grammar với 95%","vừa chép chính tả nguyên một Part 3"];
+const NB_ACTS_R=[["vừa thuộc 30 từ Daily Routine","vừa qua bài Grammar thì hiện tại đơn với 100%","vừa làm Listening Part 1 Cambridge đúng 8/10","vừa bế quan 60 phút đọc truyện","vừa trảm 12 tâm ma từ vựng","vừa luyện Speaking Part 1 năm câu liền","vừa viết xong 8 câu đơn không sai lỗi nào"],
+ ["vừa viết xong 1 đoạn văn 120 chữ","vừa làm Listening Part 2 đúng 8/10","vừa luyện Speaking Part 2 hai lượt","vừa qua bài Grammar câu ghép","vừa viết 1 bài Task 1 mô tả bảng số liệu","vừa đọc xong 2 chương truyện tiếng Anh"],
+ ["vừa viết xong 1 bài Task 2 dài 270 chữ","vừa làm Listening Part 3 đúng 7/10","vừa làm Reading Passage 2 đúng 10/13","vừa luyện Speaking Part 3 bốn câu","vừa qua Đại khảo Grammar Kim Đan"],
+ ["vừa làm trọn Listening Part 4 đúng 9/10","vừa làm full Reading đúng 30/40","vừa viết 2 bài Task 2 trong một buổi","vừa thi thử full Speaking"],
+ ["vừa làm full đề Cambridge Listening 36/40","vừa viết Task 1 + Task 2 trong đúng 60 phút","vừa làm full Reading 35/40","vừa sửa sạch lỗi bài Task 2 band 7"],
+ ["vừa đăng ký thi IELTS thật","vừa giải đề Cambridge 21 full trong 1 buổi"]];
 function notifGen(force){const now=Date.now(),d=dayStr();S.notif=S.notif||[];S.nDay=S.nDay&&S.nDay.d===d?S.nDay:{d,c:0};
   if(!force&&(S.nDay.c>=5||now-(S.nLast||0)<4*36e5))return false;
   const pool=bellItems().filter(x=>x[2]);let it=null;
-  if(Math.random()<.35||!pool.length){try{const all=boardData(),me=all.find(x=>x.me);if(me&&me.rank>1){const nb=all[me.rank-2];it=["👀",`<b>${esc(nb.n)}</b> (hạng #${nb.rank}, ngay trên ngươi) ${pick(NB_ACTS)}. Còn ngươi hôm nay đã làm được gì?`,"rank"];}}catch(e){}}
+  if(Math.random()<.35||!pool.length){try{const all=boardData(),me=all.find(x=>x.me);if(me&&me.rank>1){const nb=all[me.rank-2];it=["👀",`<b>${esc(nb.n)}</b> (hạng #${nb.rank}, ngay trên ngươi) ${pick(NB_ACTS_R[Math.min(realm(),5)])}. Còn ngươi hôm nay đã làm được gì?`,"rank"];}}catch(e){}}
   if(!it){const gift=pool.find(x=>x[2]==="gift");it=gift||pick(pool.filter(x=>!S.notif.some(n=>n.txt===x[1])))||pool[0];}
   if(!it)return false;S.notif.push({id:now,ic:it[0],txt:it[1],act:it[2],t:now});S.nLast=now;S.nDay.c++;save();bellDraw();
   try{if("Notification" in window&&Notification.permission==="granted"&&document.hidden)new Notification("IELTS Tu Tiên",{body:it[1].replace(/<[^>]+>/g,"")});}catch(e){}return true;}
@@ -3910,7 +3929,7 @@ setTimeout(()=>{try{if(!(S.nDay&&S.nDay.d===dayStr()))notifGen(true);else notifG
 function writeLocks(){const r=realm();document.querySelectorAll("#p-write details[data-r]").forEach(d=>{const need=+d.dataset.r,sm=d.querySelector("summary");if(!sm.dataset.t)sm.dataset.t=sm.innerHTML;const lock=need>r;d.classList.toggle("wlock",lock);sm.innerHTML=sm.dataset.t+(lock?` <span class="pill">🔒 ${REALMS[need].n} · không vượt cấp được</span>`:"");if(lock)d.open=false;
   if(!d.dataset.w){d.dataset.w=1;d.addEventListener("toggle",()=>{if(d.open&&+d.dataset.r>realm()){d.open=false;toast(`🔒 Tài liệu này dành cho ${REALMS[+d.dataset.r].n} Kỳ. Grammar & Writing cao cấp không bán vé vượt cấp: học đủ nền rồi hãy đọc.`,4500);}});}});}
 /* ⏱ Bắt đầu bất kỳ bài nào là đồng hồ tự chạy */
-[["cueStart","Speaking Part 2"],["drillNext","Speaking Part 1/3"],["fullStart","Full Speaking Test"],["wTimer","Writing"],["reviewStart","Trảm tâm ma"],["matchStart","Trảm tâm ma"],["bossStart","Boss tâm ma"],["sentStart","Đặt câu"],["tmModeStart","Trảm tâm ma"],["vocabQuiz","Quiz Vocabulary"],["vTest","Test Vocabulary"],["guOpenUnit","Grammar"],["guExam","Đại khảo Grammar"],["playScript","Listening"],["openBook","Đọc truyện"],["camStart","Cambridge"]].forEach(([f,l])=>{const o=window[f];if(typeof o!=="function")return;window[f]=function(){try{sessStart(l);}catch(e){}return o.apply(this,arguments);};});
+[["cueStart","Speaking Part 2"],["drillNext","Speaking Part 1/3"],["fullStart","Full Speaking Test"],["wTimer","Writing"],["reviewStart","Trảm tâm ma"],["matchStart","Trảm tâm ma"],["bossStart","Boss tâm ma"],["sentStart","Đặt câu"],["tmModeStart","Trảm tâm ma"],["vocabQuiz","Quiz Vocabulary"],["vTest","Test Vocabulary"],["guOpenUnit","Grammar"],["guExam","Đại khảo Grammar"],["playScript","Listening"],["camStart","Cambridge"]].forEach(([f,l])=>{const o=window[f];if(typeof o!=="function")return;window[f]=function(){try{sessStart(l);}catch(e){}return o.apply(this,arguments);};});
 
 /* =========================================================
    🧑‍⚖️ GIÁM KHẢO: chấm sơ bộ trong app + đề chấm cho AI miễn phí
