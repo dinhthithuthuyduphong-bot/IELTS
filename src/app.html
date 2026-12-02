@@ -111,6 +111,7 @@ body.trOn #toast{bottom:auto;top:76px}
 body.trOn #taskDock{opacity:0;pointer-events:none;transform:translateY(20px)}
 #taskDock{transition:opacity .2s,transform .2s}
 body.hasDock section.page.on{padding-bottom:70px}
+option.optDone{color:var(--ok)}.isDone{opacity:.8}
 #menuBtn{border:1px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;border-radius:10px;padding:4px 10px;cursor:pointer;margin-right:6px}
 #menu{position:fixed;inset:0;z-index:150;background:rgba(20,10,16,.6);display:none;align-items:flex-start;justify-content:center;padding:70px 12px}
 #menu .box{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%}
@@ -1252,7 +1253,7 @@ const hoursDone=()=>Object.keys(S.hours).length;
    ========================================================= */
 const TABS=[["home","🏯 Động phủ"],["rank","🏆 Thiên Bảng"],["plan","🗺️ Lộ trình tu luyện"],["lib","📜 Tàng Thư Các"],["read","📖 Reading"],["listen","🎧 Listening"],["speak","🗣️ Speaking"],["write","✍️ Writing"],["vocab","📚 Vocabulary"],["grammar","🧩 Grammar"],["comm","💬 Giao tiếp"],["mock","📝 Mock Test"],["wrong","👹 Tâm ma"]];
 function go(id){stopSpeak();{const gid=navGroup(id);const c=$("#tabs"),tb=c&&c.querySelector(`button[data-id="${gid}"]`);if(tb)c.scrollLeft=tb.offsetLeft-c.clientWidth/2+tb.offsetWidth/2;}if(id==="home"&&$("#homeTabs"))setTimeout(()=>tabGrid($("#homeTabs"),true),0);if(typeof breachMem!=="undefined"&&Object.keys(breachMem).length){breachMem={};try{["#lSel","#rSel","#wSel","#mSel"].forEach(q=>{const sel=$(q);const c=sel.selectedOptions[0];if(c&&+c.dataset.r>realm()){const f=[...sel.options].find(x=>!(+x.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;});applyLocks();camParts();renderListen();renderRead();showPrompt();}catch(e){}}document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));{const gid=navGroup(id);document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===gid));const g=NAV.find(n=>n[0]===gid),st=$("#subtabs");if(g&&g[2]){S.lastSub=S.lastSub||{};S.lastSub[gid]=id;const pb=document.querySelector(`#tabs button[data-id="${gid}"]`);if(pb)st.style.setProperty("--subx",(pb.offsetLeft+pb.offsetWidth/2-8-($("#tabs").scrollLeft||0))+"px");st.innerHTML=`<span class="sublbl">${g[1]} ›</span>`+g[2].map(k=>`<button data-id="${k}" class="${k===id?"on":""}">${TABS.find(t=>t[0]===k)[1]}</button>`).join("");st.style.display="flex";st.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.id));}else st.style.display="none";}
-  setTimeout(()=>{try{colorPanels();}catch(e){}},30);if(id==="write")try{writeLocks();}catch(e){}if(id==="rank")try{renderRank();setTimeout(rankToMe,60);}catch(e){}if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="lib"){renderBookList();renderMissions();} if(id==="home")renderHome();if(id==="plan")renderPlan();
+  setTimeout(()=>{try{colorPanels();markAll();}catch(e){}},30);if(id==="write")try{writeLocks();}catch(e){}if(id==="rank")try{renderRank();setTimeout(rankToMe,60);}catch(e){}if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="lib"){renderBookList();renderMissions();} if(id==="home")renderHome();if(id==="plan")renderPlan();
   try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
 const NAV=[["home","🏯 Động phủ"],["rank","🏆 Thiên Bảng"],["plan","🗺️ Lộ trình"],["lib","📜 Tàng Thư Các"],["bq","🧘 Bế Quan",["vocab","grammar","comm"],"Luyện công nền tảng"],["tl","⚔️ Thí Luyện",["read","listen","speak","write","mock"],"Đột phá tu vi bằng 4 kỹ năng thi"],["wrong","👹 Tâm ma"]];
 function navGroup(id){const g=NAV.find(n=>n[2]&&n[2].includes(id));return g?g[0]:id;}
@@ -1411,7 +1412,7 @@ function drillNext(){const set=$("#drillSet").value;const pool=set==="p1"?P1:P3;
     $("#dOk").onclick=()=>{onResult(item,true,{});spkPlus();toast("Ngon! +5 💎");drillNext();};$("#dNo").onclick=()=>{onResult(item,false,{});toast("Đã ghi vào Tâm ma, ôn lại sau nhé 😤");drillNext();};};}
 function initCue(){const s=$("#cueSel");CUES.forEach((c,i)=>{const o=h("option",null,c.t);o.value=i;s.append(o);});}
 function cueStart(){const c=CUES[+$("#cueSel").value];const C=$("#cue");C.innerHTML=`<div class="tpl" style="margin-top:8px"><b>${esc(c.t)}</b>\nYou should say:\n${c.b.map(x=>"• "+esc(x)).join("\n")}</div><div id="cBar"></div><textarea id="cNote" placeholder="Ghi chú từ khóa (không viết cả câu!)" style="min-height:80px"></textarea><div class="row"><button class="btn ghost sm" id="cRec">⏺ Thu âm</button><button class="btn sm" id="cShow">⭐ Xem bài mẫu</button></div><div id="cRecO"></div><div id="cModel"></div>`;
-  say(c.t);bar($("#cBar"),60,"📝 1 phút chuẩn bị",()=>{toast("Bắt đầu nói! 2 phút 🎤");bar($("#cBar"),120,"🎤 Nói liên tục 2 phút",()=>{$("#cBar").innerHTML="<b class='small'>⏰ Hết giờ! Giỏi lắm. +1 lượt Speaking</b>";addXP(10);spkPlus();});});
+  say(c.t);bar($("#cBar"),60,"📝 1 phút chuẩn bị",()=>{toast("Bắt đầu nói! 2 phút 🎤");bar($("#cBar"),120,"🎤 Nói liên tục 2 phút",()=>{$("#cBar").innerHTML="<b class='small'>⏰ Hết giờ! Giỏi lắm. +1 lượt Speaking</b>";addXP(10);spkPlus();S.cueDone=S.cueDone||{};S.cueDone[c.t]=1;save();});});
   $("#cRec").onclick=e=>recToggle(e.target,$("#cRecO"));$("#cShow").onclick=()=>{$("#cModel").innerHTML=`<div class="tpl" style="margin-top:8px">${esc(c.m)}</div><button class="btn soft sm" id="cPlay">▶ Nghe mẫu</button>`;$("#cPlay").onclick=()=>say(c.m);};}
 
 /* =========================================================
@@ -1961,7 +1962,7 @@ function getBook(id){if(BOOK_CACHE[id])return BOOK_CACHE[id];let b=null;
   if(b){b.meta=allBooks().find(x=>x.id===id);BOOK_CACHE[id]=b;}return b;}
 function renderBookList(){const r=realm();const L=$("#bookList");if(!L)return;
   L.innerHTML=allBooks().map(b=>{const lock=b.realm>r;const pos=S.bookPos[b.id];const done=Object.keys(S.chDone).filter(k=>k.startsWith(b.id+":")).length;
-    return `<div class="card" style="margin:0"><div class="row"><span class="pill ${lock?"":"ok"}">${realmName(b.realm)}${lock?" 🔒":""}</span>${b.orig?`<span class="pill gold">✍️ Truyện gốc</span>`:`<span class="pill blue">📜 Kinh điển</span>`}${b.reader?`<span class="pill">🎙️ có audio người thật</span>`:""}</div>
+    return `<div class="card ${done>=b.nch?"isDone":""}" style="margin:0"><div class="row">${done>=b.nch?`<span class="pill ok">✅ Đã đọc xong</span>`:""}<span class="pill ${lock?"":"ok"}">${realmName(b.realm)}${lock?" 🔒":""}</span>${b.orig?`<span class="pill gold">✍️ Truyện gốc</span>`:`<span class="pill blue">📜 Kinh điển</span>`}${b.reader?`<span class="pill">🎙️ có audio người thật</span>`:""}</div>
       <h3 style="margin:8px 0 2px">${esc(b.title)}</h3><div class="small muted">${esc(b.author)} · ${b.nch} chương${b.words?` · ${Math.round(b.words/1000)}k từ`:""}</div><p class="small" style="margin:6px 0">${esc(b.vi)}</p>
       <div class="small muted">Đã đọc ${done}/${b.nch} chương</div>
       <button class="btn sm" onclick="openBook('${b.id}',${pos||0})">${lock?(S.inv.key?"🗝️ Dùng chìa mở phong ấn":"🔒 Phong ấn tới "+realmName(b.realm)):pos?"📖 Đọc tiếp chương "+(pos+1):"📖 Bắt đầu đọc"}</button></div>`;}).join("");}
@@ -3619,7 +3620,7 @@ const SCENES=[
 ];
 let scCur=null,scI=0,scOk=0,scN=0,scMode="cm";
 function scRender(){const L=$("#scList");if(!L)return;const r=realm();L.innerHTML=[0,1,2,3,4].map(g=>{const list=SCENES.filter(s=>s.r===g);if(!list.length)return "";
-  return `<h3 style="margin:10px 0 4px">${REALMS[g].ic} ${REALMS[g].n} Kỳ${g>r?` 🔒 (vượt cấp ${BREACH_FEE}💎)`:""}</h3>`+list.map(s=>`<div class="wrongitem"><span>${s.ic} ${esc(s.t)} <span class="small muted">· ${s.turns.filter(x=>x[0]==="y").length} lượt nói</span>${S.scDone&&S.scDone[s.id]!=null?` <span class="pill ok">${S.scDone[s.id]}%</span>`:""}</span><button class="btn ${g>r?"ghost":""} sm" onclick="scOpen('${s.id}')">${g>r?"🔒 Vào":"▶ Nhập vai"}</button></div>`).join("");}).join("");}
+  return `<h3 style="margin:10px 0 4px">${REALMS[g].ic} ${REALMS[g].n} Kỳ${g>r?` 🔒 (vượt cấp ${BREACH_FEE}💎)`:""}</h3>`+list.map(s=>`<div class="wrongitem ${S.scDone&&S.scDone[s.id]!=null?"isDone":""}"><span>${S.scDone&&S.scDone[s.id]!=null?"✅ ":""}${s.ic} ${esc(s.t)} <span class="small muted">· ${s.turns.filter(x=>x[0]==="y").length} lượt nói</span>${S.scDone&&S.scDone[s.id]!=null?` <span class="pill ok">${S.scDone[s.id]}%</span>`:""}</span><button class="btn ${g>r?"ghost":""} sm" onclick="scOpen('${s.id}')">${g>r?"🔒 Vào":"▶ Nhập vai"}</button></div>`).join("");}).join("");}
 function scOpen(id){const s=SCENES.find(x=>x.id===id);breach("sc-"+id,"Tình huống: "+s.t,s.r,()=>{scCur=s;scI=0;scOk=0;scN=0;$("#scPlay").innerHTML=`<div class="card"><div class="row"><span class="pill">${REALMS[s.r].ic} ${REALMS[s.r].n}</span><h2 style="margin:0">${s.ic} ${esc(s.t)}</h2></div><div class="msg small" style="font-style:normal;margin:8px 0">🎬 ${esc(s.ctx)}<br>🧑 Bạn nói chuyện với: <b>${esc(s.them)}</b></div><div id="scChat"></div><div id="scTurn"></div></div>`;$("#scPlay").scrollIntoView({behavior:"smooth"});scStep();});}
 function scBubble(who,en,vi){const c=$("#scChat");const d=h("div","line");d.style.cssText=who==="t"?"background:var(--blue-bg);margin-right:18%":"background:var(--rose);margin-left:18%;text-align:right";d.innerHTML=`<b>${who==="t"?esc(scCur.them):"🧑 Bạn"}:</b> ${esc(en)}${vi?`<div class="small muted">${esc(vi)}</div>`:""}`;if(who==="t"){const b=h("button","btn ghost sm","🤖 Nghe lại");b.onclick=()=>say(en);d.append(b);}c.append(d);}
 function scStep(){const s=scCur;const T=$("#scTurn");if(scI>=s.turns.length){const pct=scN?Math.round(scOk/scN*100):100;if(!S.scDone)S.scDone={};S.scDone[s.id]=Math.max(S.scDone[s.id]||0,pct);addXP(10+scOk*5);save();
@@ -3784,12 +3785,12 @@ function cxBooks(){return CX_IDX&&CX_IDX.books?CX_IDX.books:[];}
 function cxBook(n){return cxBooks().find(b=>String(b.n)===String(n));}
 function cxFill(){const B=$("#cxBook");if(!B)return;const cur=B.value;const bs=cxBooks();
   B.innerHTML=bs.length?bs.map(b=>`<option value="${b.n}">${b.n}</option>`).join(""):`<option value="">(chưa có)</option>`;if(cur&&cxBook(cur))B.value=cur;cxTests();}
-function cxTests(){const b=cxBook($("#cxBook").value),T=$("#cxTest");const cur=T.value;const ts=b?Object.keys(b.tests).sort((x,y)=>x-y):[];T.innerHTML=ts.map(t=>`<option>${t}</option>`).join("");if(ts.includes(cur))T.value=cur;cxInfo();}
+function cxTests(){const b=cxBook($("#cxBook").value),T=$("#cxTest");const cur=T.value;const ts=b?Object.keys(b.tests).sort((x,y)=>x-y):[];T.innerHTML=ts.map(t=>`<option value="${t}">${t}</option>`).join("");if(ts.includes(cur))T.value=cur;cxInfo();}
 function cxEntry(){const b=cxBook($("#cxBook").value);const t=b&&b.tests[$("#cxTest").value];return t&&t[$("#cxSkill").value];}
 function cxParts(){const P=$("#cxPart");if(!P)return;const k=$("#cxSkill").value,r=realm(),cur=P.value;P.innerHTML=CAM_PARTS[k].map((p,i)=>`<option value="${i}" data-r="${p[3]}">${p[0]}${lockTag(p[3])}</option>`).join("");
   const ok=[...P.options].filter(o=>+o.dataset.r<=r);if(cur&&P.options[cur]&&+P.options[cur].dataset.r<=r)P.value=cur;else if(ok.length)P.value=ok[ok.length-1].value;}
 function cxRange(){const k=$("#cxSkill").value,P=CAM_PARTS[k][+$("#cxPart").value||0];return {label:P[0].replace(/\s*\(.*\)/,""),a:P[1],b:P[2],r:P[3],full:P[1]===1&&P[2]===40};}
-function cxInfo(){const I=$("#cxInfo");if(!I)return;const e=cxEntry(),k=$("#cxSkill").value,b=$("#cxBook").value,t=$("#cxTest").value;if(!cxBooks().length){I.innerHTML="Chưa thấy đề nào trong thư mục Cambridge/.";return;}
+function cxInfo(){setTimeout(markAll,0);const I=$("#cxInfo");if(!I)return;const e=cxEntry(),k=$("#cxSkill").value,b=$("#cxBook").value,t=$("#cxTest").value;if(!cxBooks().length){I.innerHTML="Chưa thấy đề nào trong thư mục Cambridge/.";return;}
   const key=cxKey(b,t,k);if(e&&(k==="W"||k==="S")){I.innerHTML=`📄 ${k==="W"?"Đề Writing Task 1 + Task 2":"Câu hỏi Speaking Part 1–3"} của Cam ${b} Test ${t} · làm xong chấm bằng 🧑‍⚖️ Giám khảo ngay trong phòng thi · Sách có: ${cxBooks().map(x=>x.n).join(", ")}`;return;}if(!e&&(k==="W"||k==="S")){I.innerHTML=`⚠️ Cam ${b} Test ${t} không có trang ${k==="W"?"Writing":"Speaking"} trong file sách.`;return;}I.innerHTML=e?`📄 ${esc(e.pdf.split("/").pop())}${k==="L"?` · 🎧 ${e.audio&&e.audio.length?e.audio.map(a=>a.part?"Part "+a.part:"Cả bài").join(", "):"<b style='color:var(--bad)'>thiếu audio</b>"}`:""} · ${key?"✅ có đáp án để chấm":"⚠️ chưa có đáp án (vẫn làm được, nộp xong dán đáp án vào để chấm)"} · Sách có: ${cxBooks().map(x=>x.n).join(", ")}`:`⚠️ Cam ${b} Test ${t} chưa tách được phần ${k==="L"?"Listening":"Reading"}.`;}
 function cxKey(b,t,k){const own=(S.camKeys||{})[b+"-"+t+"-"+k];if(own)return own;const a=CX_ANS[b]&&CX_ANS[b][t]&&CX_ANS[b][t][k];return a&&a.length?a:null;}
 /* nguồn file: http (repo đang được serve) hoặc thư mục máy */
@@ -4176,6 +4177,23 @@ function cxWSave(){const c=cxCur,W=c.k==="W",t=(W?$("#cxEssay"):$("#cxSpT")).val
   if(W){const err=checkGrammar(t).filter(x=>!x.warn).length;grammarToDemons(t);S.essays.unshift({d:dayStr(),p:`Cam ${c.b} Test ${c.t} · ${c.part}`,t,err});addXP(30);try{taskAct("essay");}catch(e){}}else{spkPlus();addXP(15);}
   try{taskAct("cam");}catch(e){}S.cxHist=S.cxHist||[];S.cxHist.unshift({id:c.id,b:c.b,t:c.t,k:c.k,part:c.part,realm:c.realm,at:new Date().toISOString(),n,T:W?aiNeed("CW"):0,min:Math.round((Date.now()-c.start)/6e4),sc:null,words:1});save();c.done=1;delete S.cxDraft[c.id];
   toast(W?`💾 Đã nộp bài ${n} từ. Giờ bấm 🧑‍⚖️ Giám khảo để chấm band.`:`💾 Đã lưu lượt nói (${n} từ). +1 lượt Speaking.`,4500);}
+
+/* ✅ Đánh dấu đề đã làm ở mọi danh sách chọn đề */
+function markSel(sel,info){if(!sel)return;[...sel.options].forEach((o,i)=>{const base=o.textContent.replace(/^(✅|◐) /,"");const m=info(i,o);o.textContent=(m===true?"✅ ":m==="half"?"◐ ":"")+base;o.classList.toggle("optDone",m===true);});}
+function cxDoneMap(){const M={};(S.cxHist||[]).forEach(x=>{const k=x.b+"-"+x.t+"-"+x.k;(M[k]=M[k]||[]).push(x);});return M;}
+function markAll(){try{
+  markSel($("#rSel"),i=>READS[i]&&S.best[READS[i].id]!=null);
+  markSel($("#lSel"),i=>LISTENS[i]&&S.best[LISTENS[i].id]!=null);
+  const ess=new Set((S.essays||[]).map(e=>e.p));markSel($("#wSel"),i=>PROMPTS[i]&&ess.has(PROMPTS[i][0]));
+  markSel($("#cueSel"),i=>CUES[i]&&!!(S.cueDone||{})[CUES[i].t]);
+  const graded=new Set((S.aiScores||[]).filter(x=>x.k==="S").map(x=>x.title));markSel($("#spQ"),(i,o)=>graded.has(o.value.slice(0,60)));
+  const M=cxDoneMap(),k=$("#cxSkill")&&$("#cxSkill").value,b=$("#cxBook")&&$("#cxBook").value;
+  if(k){markSel($("#cxTest"),(i,o)=>{const L=M[b+"-"+o.value+"-"+k];return L?(L.some(x=>x.part&&/Full/.test(x.part)||x.T===40)?true:"half"):false;});
+    markSel($("#cxBook"),(i,o)=>{const B=cxBook(o.value);if(!B)return false;const ts=Object.keys(B.tests).filter(t=>B.tests[t][k]);const d=ts.filter(t=>M[o.value+"-"+t+"-"+k]).length;return d&&d===ts.length?true:d?"half":false;});
+    const parts=new Set((M[b+"-"+$("#cxTest").value+"-"+k]||[]).map(x=>x.part));markSel($("#cxPart"),(i,o)=>parts.has(o.textContent.replace(/^(✅|◐) /,"").replace(/\s*\(.*$/,"").replace(/ 🔒.*$/,"").trim()));}
+}catch(e){console.error(e);}}
+{const _save=save;let mt=null;window.save=function(){_save();clearTimeout(mt);mt=setTimeout(markAll,250);};}
+setTimeout(markAll,800);
 /* =========================================================
    INIT
    ========================================================= */
