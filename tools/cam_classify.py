@@ -43,7 +43,7 @@ def classify(pages):
             mode = "S"
         elif RD.search(t) and mode in ("L", "R", None):
             mode = "R"
-        if mode in ("L", "R"):
+        if mode in ("L", "R", "W", "S"):
             seg = tests.setdefault(str(cur), {}).setdefault(mode, [i + 1, i + 1])
             seg[1] = i + 1
     return tests

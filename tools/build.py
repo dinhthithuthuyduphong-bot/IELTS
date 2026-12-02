@@ -27,7 +27,10 @@ def main():
     html = open(os.path.join(ROOT, "src", "app.html"), encoding="utf-8").read()
     books = json.load(open(os.path.join(A, "books.json"), encoding="utf-8"))
     meta = [{k: b[k] for k in ("id", "title", "author", "realm", "vi", "reader", "words")} | {"nch": len(b["chapters"])} for b in books]
-    data = tag("data-vocab", json.load(open(os.path.join(A, "vocab.json"), encoding="utf-8")))
+    vocab = json.load(open(os.path.join(A, "vocab.json"), encoding="utf-8"))
+    if os.path.exists(os.path.join(A, "vocab_cam.json")):
+        vocab += json.load(open(os.path.join(A, "vocab_cam.json"), encoding="utf-8"))
+    data = tag("data-vocab", vocab)
     data += tag("data-comm", json.load(open(os.path.join(A, "comm.json"), encoding="utf-8")))
     data += tag("data-story-coffee", json.load(open(os.path.join(A, "story_coffee.json"), encoding="utf-8")))
     data += tag("data-books-meta", meta)

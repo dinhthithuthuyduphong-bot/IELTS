@@ -29,7 +29,20 @@
       "ocr": 0
      },
      "K": "Cambridge/Cam 1/pdf/Answer keys/Test 1.pdf",
-     "S": "Cambridge/Cam 1/pdf/Audioscripts/Test 1.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 1/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       39,
+       39
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 1/pdf/Writing/Test 1.pdf",
+      "pages": [
+       37,
+       38
+      ]
+     }
     },
     "2": {
      "L": {
@@ -55,7 +68,20 @@
       "ocr": 0
      },
      "K": "Cambridge/Cam 1/pdf/Answer keys/Test 2.pdf",
-     "S": "Cambridge/Cam 1/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 1/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       59,
+       59
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 1/pdf/Writing/Test 2.pdf",
+      "pages": [
+       57,
+       58
+      ]
+     }
     },
     "3": {
      "L": {
@@ -81,7 +107,20 @@
       "ocr": 0
      },
      "K": "Cambridge/Cam 1/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 1/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 1/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       80,
+       80
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 1/pdf/Writing/Test 3.pdf",
+      "pages": [
+       78,
+       79
+      ]
+     }
     },
     "4": {
      "L": {
@@ -106,7 +145,20 @@
       ],
       "ocr": 0
      },
-     "S": "Cambridge/Cam 1/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 1/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       99,
+       99
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 1/pdf/Writing/Test 4.pdf",
+      "pages": [
+       97,
+       98
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 1/pdf/Cam 1 - Full book.pdf"
@@ -161,6 +213,13 @@
        23
       ],
       "ocr": 0
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 2/pdf/Writing/Test 2.pdf",
+      "pages": [
+       24,
+       24
+      ]
      }
     },
     "3": {
@@ -185,6 +244,13 @@
        34
       ],
       "ocr": 0
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 2/pdf/Writing/Test 3.pdf",
+      "pages": [
+       35,
+       35
+      ]
      }
     },
     "4": {
@@ -209,6 +275,13 @@
        45
       ],
       "ocr": 0
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 2/pdf/Writing/Test 4.pdf",
+      "pages": [
+       46,
+       47
+      ]
      }
     }
    },
@@ -242,7 +315,20 @@
       "ocr": 0
      },
      "K": "Cambridge/Cam 3/pdf/Answer keys/Test 1.pdf",
-     "S": "Cambridge/Cam 3/pdf/Audioscripts/Test 1.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 3/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       34,
+       34
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 3/pdf/Writing/Test 1.pdf",
+      "pages": [
+       32,
+       33
+      ]
+     }
     },
     "2": {
      "L": {
@@ -268,7 +354,20 @@
       "ocr": 0
      },
      "K": "Cambridge/Cam 3/pdf/Answer keys/Test 2.pdf",
-     "S": "Cambridge/Cam 3/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 3/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       58,
+       58
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 3/pdf/Writing/Test 2.pdf",
+      "pages": [
+       56,
+       57
+      ]
+     }
     },
     "3": {
      "L": {
@@ -294,7 +393,20 @@
       "ocr": 0
      },
      "K": "Cambridge/Cam 3/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 3/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 3/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       80,
+       80
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 3/pdf/Writing/Test 3.pdf",
+      "pages": [
+       78,
+       79
+      ]
+     }
     },
     "4": {
      "L": {
@@ -320,7 +432,20 @@
       "ocr": 1
      },
      "K": "Cambridge/Cam 3/pdf/Answer keys/Test 4.pdf",
-     "S": "Cambridge/Cam 3/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 3/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       104,
+       104
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 3/pdf/Writing/Test 4.pdf",
+      "pages": [
+       102,
+       103
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 3/pdf/Cam 3 - Full book.pdf"
@@ -363,6 +488,20 @@
        25
       ],
       "ocr": 0
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 4/pdf/Writing/Test 1.pdf",
+      "pages": [
+       26,
+       27
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 4/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       28,
+       28
+      ]
      }
     },
     "2": {
@@ -399,6 +538,20 @@
        50
       ],
       "ocr": 12
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 4/pdf/Writing/Test 2.pdf",
+      "pages": [
+       51,
+       52
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 4/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       53,
+       53
+      ]
      }
     },
     "3": {
@@ -435,6 +588,20 @@
        74
       ],
       "ocr": 13
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 4/pdf/Writing/Test 3.pdf",
+      "pages": [
+       75,
+       76
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 4/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       77,
+       77
+      ]
      }
     },
     "4": {
@@ -471,6 +638,20 @@
        96
       ],
       "ocr": 12
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 4/pdf/Writing/Test 4.pdf",
+      "pages": [
+       97,
+       98
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 4/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       99,
+       99
+      ]
      }
     }
    },
@@ -515,7 +696,21 @@
       ],
       "ocr": 13
      },
-     "K": "Cambridge/Cam 5/pdf/Answer keys/Test 1.pdf"
+     "K": "Cambridge/Cam 5/pdf/Answer keys/Test 1.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 5/pdf/Writing/Test 1.pdf",
+      "pages": [
+       30,
+       31
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 5/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       32,
+       32
+      ]
+     }
     },
     "2": {
      "L": {
@@ -552,7 +747,21 @@
       ],
       "ocr": 14
      },
-     "K": "Cambridge/Cam 5/pdf/Answer keys/Test 2.pdf"
+     "K": "Cambridge/Cam 5/pdf/Answer keys/Test 2.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 5/pdf/Writing/Test 2.pdf",
+      "pages": [
+       53,
+       54
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 5/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       55,
+       55
+      ]
+     }
     },
     "3": {
      "L": {
@@ -590,7 +799,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 5/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 5/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 5/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       78,
+       78
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 5/pdf/Writing/Test 3.pdf",
+      "pages": [
+       76,
+       77
+      ]
+     }
     },
     "4": {
      "L": {
@@ -627,7 +849,20 @@
       ],
       "ocr": 13
      },
-     "S": "Cambridge/Cam 5/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 5/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       101,
+       101
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 5/pdf/Writing/Test 4.pdf",
+      "pages": [
+       99,
+       100
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 5/pdf/Cam 5 - Full book.pdf"
@@ -670,6 +905,20 @@
        19
       ],
       "ocr": 12
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 6/pdf/Writing/Test 2.pdf",
+      "pages": [
+       21,
+       21
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 6/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       22,
+       22
+      ]
      }
     },
     "3": {
@@ -706,6 +955,20 @@
        20
       ],
       "ocr": 12
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 6/pdf/Writing/Test 3.pdf",
+      "pages": [
+       21,
+       22
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 6/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       23,
+       23
+      ]
      }
     },
     "4": {
@@ -742,6 +1005,20 @@
        20
       ],
       "ocr": 13
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 6/pdf/Writing/Test 4.pdf",
+      "pages": [
+       21,
+       22
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 6/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       23,
+       24
+      ]
      }
     }
    }
@@ -785,7 +1062,21 @@
       ],
       "ocr": 12
      },
-     "K": "Cambridge/Cam 7/pdf/Answer keys/Test 1.pdf"
+     "K": "Cambridge/Cam 7/pdf/Answer keys/Test 1.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 7/pdf/Writing/Test 1.pdf",
+      "pages": [
+       31,
+       32
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 7/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       33,
+       33
+      ]
+     }
     },
     "2": {
      "L": {
@@ -822,7 +1113,21 @@
       ],
       "ocr": 13
      },
-     "K": "Cambridge/Cam 7/pdf/Answer keys/Test 2.pdf"
+     "K": "Cambridge/Cam 7/pdf/Answer keys/Test 2.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 7/pdf/Writing/Test 2.pdf",
+      "pages": [
+       54,
+       55
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 7/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       56,
+       56
+      ]
+     }
     },
     "3": {
      "L": {
@@ -859,7 +1164,21 @@
       ],
       "ocr": 13
      },
-     "K": "Cambridge/Cam 7/pdf/Answer keys/Test 3.pdf"
+     "K": "Cambridge/Cam 7/pdf/Answer keys/Test 3.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 7/pdf/Writing/Test 3.pdf",
+      "pages": [
+       79,
+       80
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 7/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       81,
+       81
+      ]
+     }
     },
     "4": {
      "L": {
@@ -896,7 +1215,21 @@
       ],
       "ocr": 12
      },
-     "K": "Cambridge/Cam 7/pdf/Answer keys/Test 4.pdf"
+     "K": "Cambridge/Cam 7/pdf/Answer keys/Test 4.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 7/pdf/Writing/Test 4.pdf",
+      "pages": [
+       102,
+       103
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 7/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       104,
+       104
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 7/pdf/Cam 7 - Full book.pdf"
@@ -941,7 +1274,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 8/pdf/Answer keys/Test 1.pdf",
-     "S": "Cambridge/Cam 8/pdf/Audioscripts/Test 1.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 8/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       31,
+       31
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 8/pdf/Writing/Test 1.pdf",
+      "pages": [
+       29,
+       30
+      ]
+     }
     },
     "2": {
      "L": {
@@ -979,7 +1325,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 8/pdf/Answer keys/Test 2.pdf",
-     "S": "Cambridge/Cam 8/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 8/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       54,
+       54
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 8/pdf/Writing/Test 2.pdf",
+      "pages": [
+       52,
+       53
+      ]
+     }
     },
     "3": {
      "L": {
@@ -1017,7 +1376,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 8/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 8/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 8/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       79,
+       79
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 8/pdf/Writing/Test 3.pdf",
+      "pages": [
+       77,
+       78
+      ]
+     }
     },
     "4": {
      "L": {
@@ -1055,7 +1427,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 8/pdf/Answer keys/Test 4.pdf",
-     "S": "Cambridge/Cam 8/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 8/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       102,
+       102
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 8/pdf/Writing/Test 4.pdf",
+      "pages": [
+       100,
+       101
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 8/pdf/Cam 8 - Full book.pdf"
@@ -1100,7 +1485,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 9/pdf/Answer keys/Test 1.pdf",
-     "S": "Cambridge/Cam 9/pdf/Audioscripts/Test 1.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 9/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       24,
+       24
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 9/pdf/Writing/Test 1.pdf",
+      "pages": [
+       22,
+       23
+      ]
+     }
     },
     "2": {
      "L": {
@@ -1138,7 +1536,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 9/pdf/Answer keys/Test 2.pdf",
-     "S": "Cambridge/Cam 9/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 9/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       47,
+       47
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 9/pdf/Writing/Test 2.pdf",
+      "pages": [
+       45,
+       46
+      ]
+     }
     },
     "3": {
      "L": {
@@ -1176,7 +1587,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 9/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 9/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 9/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       70,
+       70
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 9/pdf/Writing/Test 3.pdf",
+      "pages": [
+       68,
+       69
+      ]
+     }
     },
     "4": {
      "L": {
@@ -1214,7 +1638,20 @@
       "ocr": 14
      },
      "K": "Cambridge/Cam 9/pdf/Answer keys/Test 4.pdf",
-     "S": "Cambridge/Cam 9/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 9/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       95,
+       95
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 9/pdf/Writing/Test 4.pdf",
+      "pages": [
+       93,
+       94
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 9/pdf/Cam 9 - Full book.pdf"
@@ -1258,7 +1695,21 @@
       ],
       "ocr": 13
      },
-     "K": "Cambridge/Cam 10/pdf/Answer keys/Test 1.pdf"
+     "K": "Cambridge/Cam 10/pdf/Answer keys/Test 1.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 10/pdf/Writing/Test 1.pdf",
+      "pages": [
+       24,
+       25
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 10/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       26,
+       26
+      ]
+     }
     },
     "2": {
      "L": {
@@ -1295,7 +1746,21 @@
       ],
       "ocr": 13
      },
-     "K": "Cambridge/Cam 10/pdf/Answer keys/Test 2.pdf"
+     "K": "Cambridge/Cam 10/pdf/Answer keys/Test 2.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 10/pdf/Writing/Test 2.pdf",
+      "pages": [
+       48,
+       49
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 10/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       50,
+       50
+      ]
+     }
     },
     "3": {
      "L": {
@@ -1332,7 +1797,21 @@
       ],
       "ocr": 13
      },
-     "K": "Cambridge/Cam 10/pdf/Answer keys/Test 3.pdf"
+     "K": "Cambridge/Cam 10/pdf/Answer keys/Test 3.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 10/pdf/Writing/Test 3.pdf",
+      "pages": [
+       71,
+       72
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 10/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       73,
+       73
+      ]
+     }
     },
     "4": {
      "L": {
@@ -1369,7 +1848,21 @@
       ],
       "ocr": 13
      },
-     "K": "Cambridge/Cam 10/pdf/Answer keys/Test 4.pdf"
+     "K": "Cambridge/Cam 10/pdf/Answer keys/Test 4.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 10/pdf/Writing/Test 4.pdf",
+      "pages": [
+       96,
+       96
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 10/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       97,
+       97
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 10/pdf/Cam 10 - Full book.pdf"
@@ -1396,7 +1889,20 @@
       "ocr": 11
      },
      "K": "Cambridge/Cam 12/pdf/Answer keys/Test 5.pdf",
-     "S": "Cambridge/Cam 12/pdf/Audioscripts/Test 5.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 12/pdf/Speaking/Test 5.pdf",
+      "pages": [
+       29,
+       29
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 12/pdf/Writing/Test 5.pdf",
+      "pages": [
+       27,
+       28
+      ]
+     }
     },
     "6": {
      "L": {
@@ -1422,7 +1928,20 @@
       "ocr": 14
      },
      "K": "Cambridge/Cam 12/pdf/Answer keys/Test 6.pdf",
-     "S": "Cambridge/Cam 12/pdf/Audioscripts/Test 6.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 12/pdf/Speaking/Test 6.pdf",
+      "pages": [
+       52,
+       52
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 12/pdf/Writing/Test 6.pdf",
+      "pages": [
+       50,
+       51
+      ]
+     }
     },
     "7": {
      "L": {
@@ -1460,7 +1979,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 12/pdf/Answer keys/Test 7.pdf",
-     "S": "Cambridge/Cam 12/pdf/Audioscripts/Test 7.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 12/pdf/Speaking/Test 7.pdf",
+      "pages": [
+       73,
+       73
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 12/pdf/Writing/Test 7.pdf",
+      "pages": [
+       71,
+       72
+      ]
+     }
     },
     "8": {
      "L": {
@@ -1498,7 +2030,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 12/pdf/Answer keys/Test 8.pdf",
-     "S": "Cambridge/Cam 12/pdf/Audioscripts/Test 8.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 12/pdf/Speaking/Test 8.pdf",
+      "pages": [
+       94,
+       94
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 12/pdf/Writing/Test 8.pdf",
+      "pages": [
+       92,
+       93
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 12/pdf/Cam 12 - Full book.pdf"
@@ -1543,7 +2088,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 13/pdf/Answer keys/Test 1.pdf",
-     "S": "Cambridge/Cam 13/pdf/Audioscripts/Test 1.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 13/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       30,
+       30
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 13/pdf/Writing/Test 1.pdf",
+      "pages": [
+       28,
+       29
+      ]
+     }
     },
     "2": {
      "L": {
@@ -1577,7 +2135,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 13/pdf/Answer keys/Test 2.pdf",
-     "S": "Cambridge/Cam 13/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 13/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       52,
+       52
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 13/pdf/Writing/Test 2.pdf",
+      "pages": [
+       50,
+       51
+      ]
+     }
     },
     "3": {
      "L": {
@@ -1597,7 +2168,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 13/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 13/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 13/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       74,
+       74
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 13/pdf/Writing/Test 3.pdf",
+      "pages": [
+       72,
+       73
+      ]
+     }
     },
     "4": {
      "L": {
@@ -1617,7 +2201,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 13/pdf/Answer keys/Test 4.pdf",
-     "S": "Cambridge/Cam 13/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 13/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       95,
+       95
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 13/pdf/Writing/Test 4.pdf",
+      "pages": [
+       93,
+       94
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 13/pdf/Cam 13 - Full book.pdf"
@@ -1661,7 +2258,21 @@
       ],
       "ocr": 13
      },
-     "K": "Cambridge/Cam 14/pdf/Answer keys/Test 1.pdf"
+     "K": "Cambridge/Cam 14/pdf/Answer keys/Test 1.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 14/pdf/Writing/Test 1.pdf",
+      "pages": [
+       20,
+       21
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 14/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       22,
+       22
+      ]
+     }
     },
     "2": {
      "L": {
@@ -1698,7 +2309,21 @@
       ],
       "ocr": 12
      },
-     "K": "Cambridge/Cam 14/pdf/Answer keys/Test 2.pdf"
+     "K": "Cambridge/Cam 14/pdf/Answer keys/Test 2.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 14/pdf/Writing/Test 2.pdf",
+      "pages": [
+       41,
+       42
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 14/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       43,
+       43
+      ]
+     }
     },
     "3": {
      "L": {
@@ -1735,7 +2360,21 @@
       ],
       "ocr": 13
      },
-     "K": "Cambridge/Cam 14/pdf/Answer keys/Test 3.pdf"
+     "K": "Cambridge/Cam 14/pdf/Answer keys/Test 3.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 14/pdf/Writing/Test 3.pdf",
+      "pages": [
+       63,
+       64
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 14/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       65,
+       65
+      ]
+     }
     },
     "4": {
      "L": {
@@ -1772,7 +2411,21 @@
       ],
       "ocr": 12
      },
-     "K": "Cambridge/Cam 14/pdf/Answer keys/Test 4.pdf"
+     "K": "Cambridge/Cam 14/pdf/Answer keys/Test 4.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 14/pdf/Writing/Test 4.pdf",
+      "pages": [
+       85,
+       86
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 14/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       87,
+       87
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 14/pdf/Cam 14 - Full book.pdf"
@@ -1817,7 +2470,20 @@
       "ocr": 11
      },
      "K": "Cambridge/Cam 15/pdf/Answer keys/Test 1.pdf",
-     "S": "Cambridge/Cam 15/pdf/Audioscripts/Test 1.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 15/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       32,
+       32
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 15/pdf/Writing/Test 1.pdf",
+      "pages": [
+       30,
+       31
+      ]
+     }
     },
     "2": {
      "L": {
@@ -1855,7 +2521,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 15/pdf/Answer keys/Test 2.pdf",
-     "S": "Cambridge/Cam 15/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 15/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       53,
+       53
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 15/pdf/Writing/Test 2.pdf",
+      "pages": [
+       51,
+       52
+      ]
+     }
     },
     "3": {
      "L": {
@@ -1893,7 +2572,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 15/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 15/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 15/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       75,
+       75
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 15/pdf/Writing/Test 3.pdf",
+      "pages": [
+       73,
+       74
+      ]
+     }
     },
     "4": {
      "L": {
@@ -1931,7 +2623,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 15/pdf/Answer keys/Test 4.pdf",
-     "S": "Cambridge/Cam 15/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 15/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       97,
+       97
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 15/pdf/Writing/Test 4.pdf",
+      "pages": [
+       95,
+       96
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 15/pdf/Cam 15 - Full book.pdf"
@@ -1976,7 +2681,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 16/pdf/Answer keys/Test 1.pdf",
-     "S": "Cambridge/Cam 16/pdf/Audioscripts/Test 1.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 16/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       32,
+       32
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 16/pdf/Writing/Test 1.pdf",
+      "pages": [
+       30,
+       31
+      ]
+     }
     },
     "2": {
      "L": {
@@ -2014,7 +2732,20 @@
       "ocr": 14
      },
      "K": "Cambridge/Cam 16/pdf/Answer keys/Test 2.pdf",
-     "S": "Cambridge/Cam 16/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 16/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       55,
+       55
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 16/pdf/Writing/Test 2.pdf",
+      "pages": [
+       53,
+       54
+      ]
+     }
     },
     "3": {
      "L": {
@@ -2052,7 +2783,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 16/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 16/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 16/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       76,
+       76
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 16/pdf/Writing/Test 3.pdf",
+      "pages": [
+       74,
+       75
+      ]
+     }
     },
     "4": {
      "L": {
@@ -2090,7 +2834,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 16/pdf/Answer keys/Test 4.pdf",
-     "S": "Cambridge/Cam 16/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 16/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       98,
+       98
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 16/pdf/Writing/Test 4.pdf",
+      "pages": [
+       96,
+       97
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 16/pdf/Cam 16 - Full book.pdf"
@@ -2135,7 +2892,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 18/pdf/Answer keys/Test 1.pdf",
-     "S": "Cambridge/Cam 18/pdf/Audioscripts/Test 1.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 18/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       33,
+       33
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 18/pdf/Writing/Test 1.pdf",
+      "pages": [
+       31,
+       32
+      ]
+     }
     },
     "2": {
      "L": {
@@ -2173,7 +2943,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 18/pdf/Answer keys/Test 2.pdf",
-     "S": "Cambridge/Cam 18/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 18/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       56,
+       56
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 18/pdf/Writing/Test 2.pdf",
+      "pages": [
+       54,
+       55
+      ]
+     }
     },
     "3": {
      "L": {
@@ -2211,7 +2994,20 @@
       "ocr": 14
      },
      "K": "Cambridge/Cam 18/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 18/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 18/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       79,
+       79
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 18/pdf/Writing/Test 3.pdf",
+      "pages": [
+       77,
+       78
+      ]
+     }
     },
     "4": {
      "L": {
@@ -2249,7 +3045,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 18/pdf/Answer keys/Test 4.pdf",
-     "S": "Cambridge/Cam 18/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 18/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       100,
+       100
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 18/pdf/Writing/Test 4.pdf",
+      "pages": [
+       98,
+       99
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 18/pdf/Cam 18 - Full book.pdf"
@@ -2294,7 +3103,20 @@
       "ocr": 14
      },
      "K": "Cambridge/Cam 19/pdf/Answer keys/Test 1.pdf",
-     "S": "Cambridge/Cam 19/pdf/Audioscripts/Test 1.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 19/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       31,
+       31
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 19/pdf/Writing/Test 1.pdf",
+      "pages": [
+       29,
+       30
+      ]
+     }
     },
     "2": {
      "L": {
@@ -2332,7 +3154,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 19/pdf/Answer keys/Test 2.pdf",
-     "S": "Cambridge/Cam 19/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 19/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       53,
+       53
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 19/pdf/Writing/Test 2.pdf",
+      "pages": [
+       51,
+       52
+      ]
+     }
     },
     "3": {
      "L": {
@@ -2370,7 +3205,20 @@
       "ocr": 13
      },
      "K": "Cambridge/Cam 19/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 19/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 19/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       76,
+       76
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 19/pdf/Writing/Test 3.pdf",
+      "pages": [
+       74,
+       75
+      ]
+     }
     },
     "4": {
      "L": {
@@ -2408,7 +3256,20 @@
       "ocr": 12
      },
      "K": "Cambridge/Cam 19/pdf/Answer keys/Test 4.pdf",
-     "S": "Cambridge/Cam 19/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 19/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       97,
+       97
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 19/pdf/Writing/Test 4.pdf",
+      "pages": [
+       95,
+       96
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 19/pdf/Cam 19 - Full book.pdf"
@@ -2451,6 +3312,19 @@
        22
       ],
       "ocr": 0
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 20/pdf/Writing/Test 1.pdf",
+      "pages": [
+       30,
+       31
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 20/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       35
+      ]
      }
     },
     "2": {
@@ -2488,7 +3362,19 @@
       ],
       "ocr": 0
      },
-     "S": "Cambridge/Cam 20/pdf/Audioscripts/Test 2.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 20/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       73
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 20/pdf/Writing/Test 2.pdf",
+      "pages": [
+       66,
+       68
+      ]
+     }
     },
     "3": {
      "L": {
@@ -2524,6 +3410,19 @@
        62
       ],
       "ocr": 0
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 20/pdf/Writing/Test 3.pdf",
+      "pages": [
+       105,
+       106
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 20/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       110
+      ]
      }
     },
     "4": {
@@ -2560,6 +3459,19 @@
        80
       ],
       "ocr": 0
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 20/pdf/Writing/Test 4.pdf",
+      "pages": [
+       140,
+       141
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 20/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       145
+      ]
      }
     }
    },
@@ -2597,7 +3509,21 @@
       ],
       "ocr": 0
      },
-     "K": "Cambridge/Cam 21/pdf/Answer keys/Test 1.pdf"
+     "K": "Cambridge/Cam 21/pdf/Answer keys/Test 1.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 21/pdf/Writing/Test 1.pdf",
+      "pages": [
+       30,
+       31
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 21/pdf/Speaking/Test 1.pdf",
+      "pages": [
+       32,
+       32
+      ]
+     }
     },
     "2": {
      "L": {
@@ -2622,7 +3548,21 @@
       ],
       "ocr": 0
      },
-     "K": "Cambridge/Cam 21/pdf/Answer keys/Test 2.pdf"
+     "K": "Cambridge/Cam 21/pdf/Answer keys/Test 2.pdf",
+     "W": {
+      "pdf": "Cambridge/Cam 21/pdf/Writing/Test 2.pdf",
+      "pages": [
+       52,
+       53
+      ]
+     },
+     "S": {
+      "pdf": "Cambridge/Cam 21/pdf/Speaking/Test 2.pdf",
+      "pages": [
+       54,
+       54
+      ]
+     }
     },
     "3": {
      "L": {
@@ -2648,7 +3588,20 @@
       "ocr": 0
      },
      "K": "Cambridge/Cam 21/pdf/Answer keys/Test 3.pdf",
-     "S": "Cambridge/Cam 21/pdf/Audioscripts/Test 3.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 21/pdf/Speaking/Test 3.pdf",
+      "pages": [
+       75,
+       75
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 21/pdf/Writing/Test 3.pdf",
+      "pages": [
+       73,
+       74
+      ]
+     }
     },
     "4": {
      "L": {
@@ -2674,7 +3627,20 @@
       "ocr": 0
      },
      "K": "Cambridge/Cam 21/pdf/Answer keys/Test 4.pdf",
-     "S": "Cambridge/Cam 21/pdf/Audioscripts/Test 4.pdf"
+     "S": {
+      "pdf": "Cambridge/Cam 21/pdf/Speaking/Test 4.pdf",
+      "pages": [
+       97,
+       97
+      ]
+     },
+     "W": {
+      "pdf": "Cambridge/Cam 21/pdf/Writing/Test 4.pdf",
+      "pages": [
+       95,
+       96
+      ]
+     }
     }
    },
    "full": "Cambridge/Cam 21/pdf/Cam 21 - Full book.pdf"
