@@ -47,6 +47,22 @@ nav.tabs.sub button{background:var(--rose);border-color:transparent;font-size:.8
 nav.tabs.sub button.on{background:var(--pink);color:#fff}
 #popup{position:fixed;inset:0;background:rgba(20,10,20,.55);display:none;align-items:center;justify-content:center;z-index:120;padding:16px}
 #popup .box{background:var(--card);border-radius:20px;padding:22px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:88vh;overflow:auto}
+#cx{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column}
+#cx.on{display:flex}
+.cxTop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.cxTop audio{height:32px;max-width:260px}
+.cxMain{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
+#cxPdf{overflow:auto;background:#e9e4e8;padding:10px;min-height:0}
+#cxAns{overflow:auto;padding:10px 12px;border-left:1px solid var(--line);background:var(--card);min-height:0}
+.cxPg{position:relative;margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.cxPg canvas{display:block;width:100%;height:100%}
+.textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;text-align:initial;opacity:1;-webkit-text-size-adjust:none;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;z-index:2}
+.textLayer span,.textLayer br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%}
+.textLayer ::selection{background:rgba(214,51,132,.35)}
+.cxGrp{margin-bottom:10px}.cxGrp h4{margin:6px 0}
+.cxRow{display:flex;align-items:center;gap:6px;margin:3px 0}.cxRow b{width:26px;text-align:right;font-size:.85rem}.cxRow input{flex:1;padding:5px 8px;font-size:.95rem}
+.cxRow .k{font-size:.8rem;min-width:70px}.cxRow.ok input{border-color:var(--ok);background:#eafaf0}.cxRow.no input{border-color:var(--bad);background:#fdecef}
+@media (max-width:820px){.cxMain{grid-template-columns:1fr;grid-template-rows:60% 40%}.cxGrp{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}.cxGrp h4{grid-column:1/-1}.cxRow b{width:20px}.cxRow input{padding:4px 6px;min-width:0}.cxRow .k{min-width:0}.cxTop{padding:6px 8px;gap:6px}#cxAns{border-left:0;border-top:2px solid var(--pink)}.cxTop audio{max-width:170px}}
 #menuBtn{border:1px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;border-radius:10px;padding:4px 10px;cursor:pointer;margin-right:6px}
 #menu{position:fixed;inset:0;z-index:150;background:rgba(20,10,16,.6);display:none;align-items:flex-start;justify-content:center;padding:70px 12px}
 #menu .box{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%}
@@ -98,7 +114,7 @@ details>summary{cursor:pointer;font-weight:600}
 .layers i{display:block;height:14px;border-radius:4px;background:var(--line)}
 .layers i.on{background:linear-gradient(90deg,var(--pink),var(--gold));box-shadow:0 0 6px var(--gold)}
 .sk{display:grid;grid-template-columns:118px 1fr 40px;gap:8px;align-items:center;font-size:.85rem;margin:3px 0}
-#trBubble{position:fixed;z-index:96;display:none;pointer-events:none;background:var(--card);color:var(--ink);font-size:.98rem;line-height:1.5;padding:8px 12px;border-radius:12px;border:1.5px solid var(--pink);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#trBubble{position:fixed;z-index:140;display:none;pointer-events:none;background:var(--card);color:var(--ink);font-size:.98rem;line-height:1.5;padding:8px 12px;border-radius:12px;border:1.5px solid var(--pink);box-shadow:0 6px 24px rgba(0,0,0,.25)}
 #trBubble .trSave{pointer-events:auto}
 #selChip{position:fixed;z-index:97;display:none;border:1px solid var(--pink);background:var(--pink);color:#fff;font:inherit;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;box-shadow:var(--shadow);cursor:pointer}
 #savedFloat{position:fixed;z-index:98;display:none;left:12px;right:12px;bottom:14px;margin:0 auto;max-width:520px;border:1.5px solid var(--pink);max-height:50vh;overflow:auto}
@@ -499,13 +515,14 @@ th{background:var(--rose)}
 <p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, dùng Phòng nghe ở tab Listening để chép chính tả câu sai. Sách Cambridge IELTS có bản quyền nên app không chép vào được, bạn mua sách/bản điện tử chính hãng nhé.</p></details>
   </div>
   <div class="card" id="camCard" style="border:2px solid var(--gold)">
-    <h2>📗 Sổ luyện đề Cambridge IELTS (sách thật của bạn)</h2>
-    <p class="small" style="margin-top:0">Đề Cambridge có bản quyền của Cambridge University Press nên app không tải sẵn được. Cách dùng: <b>nạp file đề từ sách/ebook bạn đã mua</b> (📂 bên dưới) để đề hiện ngay trong app, hoặc <b>làm đề trong sách giấy</b> → nhập đáp án của bạn + đáp án cuối sách → app <b>chấm điểm, quy đổi band, biến câu sai thành 👹 tâm ma</b> và <b>tự tính điều kiện độ kiếp</b>. Phần khó mở theo cảnh giới.</p>
-    <div class="row"><span class="small">Cambridge IELTS</span><select id="camBook"></select><span class="small">Test</span><select id="camTest"></select><select id="camSkill" onchange="camParts()"></select><select id="camPart"></select><button class="btn" onclick="camStartExamRoom()">🏛️ Bắt đầu (phòng thi thật)</button></div>
-    <div id="camFiles" class="tpl small" style="margin-top:10px;white-space:normal"></div>
-    <div id="camBox" style="margin-top:10px"></div>
-    <div id="camHist" style="margin-top:10px"></div>
+    <h2 style="margin-top:0">📗 Phòng thi Cambridge IELTS (đề thật)</h2>
+    <p class="small" style="margin-top:0">Chọn sách, test, kỹ năng → mở đúng đề PDF, <b>bảng đáp án nằm song song</b>, Listening có audio theo từng Part. Bôi đen chữ trong đề để xem nghĩa & thả vào 👹 Tâm ma. Nộp bài là chấm & hiện đáp án (khi đã có file đáp án).</p>
+    <div class="row"><span class="small">Cambridge</span><select id="cxBook"></select><span class="small">Test</span><select id="cxTest"></select><select id="cxSkill"><option value="L">🎧 Listening</option><option value="R">📖 Reading</option></select><button class="btn" onclick="cxOpen()">🚪 Vào phòng thi</button></div>
+    <div id="cxInfo" class="small muted" style="margin-top:8px"></div>
+    <div id="cxHist" style="margin-top:10px"></div>
   </div>
+  <div id="cx"><div class="cxTop"><b id="cxTitle"></b><span id="cxTimer" class="pill"></span><span id="cxAudio"></span><span class="right row" style="gap:6px"><button class="btn ghost sm" onclick="cxZoom(-1)">−</button><button class="btn ghost sm" onclick="cxZoom(1)">＋</button><button class="btn ghost sm" onclick="cxClose()">✕ Thoát</button></span></div>
+    <div class="cxMain"><div id="cxPdf"></div><div id="cxAns"></div></div></div>
   <div id="mBody"></div>
 </section>
 
@@ -1784,7 +1801,7 @@ function layerInfo(){const p=curPhase();if(p<0)return {done:true};const fr=skill
 function levelTitle(){const L=layerInfo();if(L.done)return "☁️ Phi Thăng: IELTS 7.5";return `${REALMS[L.p].ic} ${REALMS[L.p].n} Kỳ · tầng ${L.t}`;}
 function layerText(L){return L.full?"Đại viên mãn":L.stage;}
 const TU_MSGS=["Đạo tâm kiên định, tâm ma tự tan.","Tích tiểu thành đại: 1 giờ tu luyện hôm nay là 1 bước gần Phi Thăng.","Sư phụ dặn: bế quan 5 phút cũng là bế quan.","Một ngày không tu luyện, linh lực hao một phần.","Thiên đạo thù cần (trời thưởng người chăm). Bắt đầu thôi đạo hữu!","Vạn trượng cao lâu bình địa khởi: band 7.5 cũng xây từ từng chữ cái.","Tâm ma lớn nhất là câu “mai học”. Trảm nó ngay hôm nay!"];
-function cheer(){const L=layerInfo();if(L.done)return "☁️ Đạo hữu đã Phi Thăng! Đăng ký thi IELTS thật thôi!";const nx=REALMS[L.p+1]?REALMS[L.p+1].n+" Kỳ":"Phi Thăng";
+function cheer(){const nag=nagLine();if(nag&&Math.random()<.7)return nag;const L=layerInfo();if(L.done)return "☁️ Đạo hữu đã Phi Thăng! Đăng ký thi IELTS thật thôi!";const nx=REALMS[L.p+1]?REALMS[L.p+1].n+" Kỳ":"Phi Thăng";
   if(L.stuck)return `⚠️ Gặp bình cảnh! ${SK[L.stuck.k]} mới ${Math.round(L.stuck.f*100)}%, đang kéo chân. Tu luyện thêm ${SK[L.stuck.k]} mới phá được tầng ${L.t+1}.`;
   if(L.full)return `⚡ Đại viên mãn! Lôi kiếp đang tụ trên đỉnh đầu. Hoàn thành điều kiện độ kiếp để đột phá ${nx}!`;
   if(L.t>=7)return `🔥 Cố lên đạo hữu! Đã đến hậu kỳ, sắp vượt lôi kiếp tiến vào ${nx}!`;
@@ -1792,7 +1809,7 @@ function cheer(){const L=layerInfo();if(L.done)return "☁️ Đạo hữu đã 
   return pick(["🌱 Sơ kỳ: vạn sự khởi đầu nan. Mỗi giờ tu luyện là một viên gạch đạo cơ.",...TU_MSGS]);}
 const PRAISE_TT=["+1 giờ tu luyện, linh lực tăng! ✨","Đạo tâm vững như bàn thạch 💪","Linh khí hội tụ ⚡","Tông môn tự hào về đạo hữu 🏯","Tâm ma đang run sợ 👹"];
 
-function updateStats(){const hd=hoursDone();const L=layerInfo();
+function updateStats(){if(S.xp>(S._xpLast??S.xp-1))S.lastGain=Date.now();S._xpLast=S.xp;const hd=hoursDone();const L=layerInfo();
   $("#miniStats").innerHTML=`${typeof PROF!=="undefined"&&PROF.cur?`<span class="mlink" title="Đổi đạo hữu" onclick="profMenu()" style="max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">👤 <b>${esc(PROF.cur)}</b></span>`:""}<span>${L.done?"☁️ Phi Thăng":`${REALMS[L.p].ic} <b>${REALMS[L.p].n} ${L.t}</b>`}</span><span class="mlink" title="Vào 📜 Tàng Thư Các (nhiệm vụ & bảo khố)" onclick="go('lib')">💎 <b>${S.xp}</b></span><span>🔥 <b>${S.streak.n}</b></span><span class="mlink" title="Vào 👹 Tâm ma" onclick="go('wrong')">👹 <b>${Object.keys(S.wrong).length}</b></span>`;
   if(!$("#levelTitle"))return;$("#levelTitle").textContent=levelTitle();$("#hDone").textContent=hd;$("#streakN").textContent=S.streak.n;$("#xpN").textContent=S.xp;
   if(L.done){$("#bandLine").textContent="≈ IELTS 7.5+";$("#layerBar").innerHTML="";$("#skillBars").innerHTML="";}
@@ -3068,7 +3085,7 @@ function camSpeak(label){const c=[...document.querySelectorAll(".camS")].filter(
 function renderCamHist(){const H=$("#camHist");if(!H)return;H.innerHTML=S.cam.length?`<h3>📈 Lịch sử (ước tính hiện tại: 🎧 ${camEst("L")}/40 ≈ ${bandL(camEst("L"))} · 📖 ${camEst("R")}/40 ≈ ${bandR(camEst("R"))})</h3>`+S.cam.slice(0,12).map(x=>`<div class="wrongitem"><span class="small">${esc(x.label)}</span><span class="small muted">${x.d} · ${x.k==="W"?x.sc+" từ":x.k==="S"?x.sc+"/3 tiêu chí":x.sc+"/"+x.n+(x.band?" → band "+x.band:"")}</span></div>`).join(""):`<p class="small muted">Chưa có bài nào. Bắt đầu từ ${CAM_SK.L} Part 1 nhé!</p>`;}
 /* tự chấm điều kiện “đề Cambridge” trong lôi kiếp */
 function applyCamGates(){GATES.forEach(g=>g.forEach(it=>{const m=it.t.match(/Cambridge[^:]*: Listening ≥ (\d+)\/40.*Reading ≥ (\d+)\/40/);if(!m)return;const L=+m[1],R=+m[2];it.self=0;it.f=()=>[Math.min(camEst("L")>=L?1:0,camEst("R")>=R?1:0),1];if(!it.t.includes("📗"))it.t="📗 "+it.t.replace("(Tự đánh giá) ","")+" (tính từ 📗 Sổ đề Cambridge)";}));}
-function camGo(){go("mock");setTimeout(()=>$("#camCard").scrollIntoView({behavior:"smooth"}),100);}
+function camGo(){go("mock");setTimeout(()=>$("#camCard")&&$("#camCard").scrollIntoView({behavior:"smooth"}),100);}
 
 applyCamGates();
 /* =========================================================
@@ -3451,7 +3468,7 @@ const TM_SLEEP_MSG=["💤 Tâm ma “{w}” tạm nằm im giả chết. 3 ngày
 const TM_WAKE_MSG=["😈 HA HA HA! {n} tâm ma đã thức tỉnh: {w}. Tưởng quên được bọn ta à? Nhớ được chữ nào chưa, đạo hữu “trí nhớ cá vàng”?","👹 Ngủ đông xong rồi, đói bụng quá! {n} tâm ma ({w}) quay lại gặm đạo tâm của ngươi đây. Mau ra trảm, kẻo bọn ta lớn phổng phao!","🔥 Tin nóng: {w} vừa sống lại ({n} con). Bọn ta cá là ngươi quên sạch rồi. Chứng minh bọn ta sai đi, nếu dám!","🩸 {n} tâm ma ({w}) phá phong ấn thành công! Ngươi bế quan kiểu gì mà để bọn ta trốn ra dễ thế?"];
 const TM_INSULT=["Sai rồi. Tâm ma cười đến rụng răng.","Câu này mà cũng trượt? Sư phụ nghe xong xin rút tên khỏi tông môn.","Đạo cơ của ngươi làm bằng đậu hũ à?","Tâm ma hồi 1 máu, cảm ơn ngươi đã nuôi nó.","Học thế này thì Phi Thăng kiếp sau nhé.","Ngay cả linh thú gác cổng cũng trả lời đúng câu này.","Thua tâm ma một chữ, mất mặt cả tông môn.","Sai thêm vài lần nữa là nó tốt nghiệp IELTS trước ngươi.","Nó chưa ra chiêu mà ngươi đã ngã. Đỉnh thật.","Tâm ma ghi chú: “đối thủ dễ ăn”.","Đây là đánh tâm ma hay massage cho nó vậy?","Linh thạch không mua được trí nhớ đâu đạo hữu.","Cố lên, chỉ còn cách band 7.5 có… vài kiếp nữa thôi.","Tâm ma lén chụp màn hình câu trả lời này để kể cho cả ma giới nghe."];
 const TM_FINAL=["🏆 TRẢM DỨT ĐIỂM!","Tâm ma “{w}” hồn phi phách tán sau 4 lần giao chiến. Chữ này giờ thuộc về ngươi vĩnh viễn."];
-function tmSlay(w){S.sleep=S.sleep||{};delete S.wrong[w.id];const sl=(w.sl||0)+1;
+function tmSlay(w){S.lastSlay=Date.now();S.sleep=S.sleep||{};delete S.wrong[w.id];const sl=(w.sl||0)+1;
   if(sl<=3){const d=TM_SLEEP_D[sl-1];Object.assign(w,{sl,rights:0,miss:Math.max(1,(w.miss||1)-1),wake:Date.now()+d*864e5});S.sleep[w.id]=w;
     toast("⚔️ Chém gục! "+(sl===3?TM_SLEEP_MSG[2]:pick([TM_SLEEP_MSG[sl-1],TM_SLEEP_MSG[3]])).replace("{w}",tmName(w)).replace("{d}",d),4200);}
   else{S.tmKill=(S.tmKill||0)+1;S.xp+=50;const gift=pick(["htp","ttd","tld","key"]);S.inv=S.inv||{};S.inv[gift]=(S.inv[gift]||0)+1;
@@ -3554,12 +3571,93 @@ function realmPopup(i,isUp){const R=REALM_INFO[i];popup(`<div style="font-size:3
 function realmCheck(){if(!S.sect||($("#onb")&&$("#onb").style.display==="flex"))return;if(!PROF.list.length)return;const r=realm();
   if(S.seenRealm==null){S.seenRealm=r;save();realmPopup(Math.min(r,5),false);return;}if(r>S.seenRealm){S.seenRealm=r;S.xp+=300;save();realmPopup(Math.min(r,5),true);}}
 function ecoInit(){decayCheck();profBtn();renderRank();rankCheck();setTimeout(()=>{profFirst();if(PROF.list.length)realmCheck();},1200);setInterval(()=>{realmCheck();},5000);}
+
+/* =========================================================
+   📗 PHÒNG THI CAMBRIDGE: đề + audio lấy thẳng từ thư mục Cambridge/ của repo
+   ========================================================= */
+let CX_IDX=null,CX_ANS={},cxDir=null,cxFiles=null,cxPdfDoc=null,cxScale=1,cxCur=null,cxTimerT=null;
+function cxEmbedded(){try{const t=document.getElementById("data-cam-index");CX_IDX=t?JSON.parse(t.textContent):null;const a=document.getElementById("data-cam-answers");CX_ANS=a?JSON.parse(a.textContent):{};}catch(e){CX_IDX=null;}}
+async function cxRemote(){if(!/^https?:/.test(location.protocol))return;try{const r=await fetch("Cambridge/index.json",{cache:"no-cache"});if(r.ok){CX_IDX=await r.json();cxFill();}}catch(e){}try{const r=await fetch("Cambridge/answers.json",{cache:"no-cache"});if(r.ok)CX_ANS=Object.assign({},CX_ANS,await r.json());}catch(e){}}
+function cxBooks(){return CX_IDX&&CX_IDX.books?CX_IDX.books:[];}
+function cxBook(n){return cxBooks().find(b=>String(b.n)===String(n));}
+function cxFill(){const B=$("#cxBook");if(!B)return;const cur=B.value;const bs=cxBooks();
+  B.innerHTML=bs.length?bs.map(b=>`<option value="${b.n}">${b.n}</option>`).join(""):`<option value="">(chưa có)</option>`;if(cur&&cxBook(cur))B.value=cur;cxTests();}
+function cxTests(){const b=cxBook($("#cxBook").value),T=$("#cxTest");const cur=T.value;const ts=b?Object.keys(b.tests).sort((x,y)=>x-y):[];T.innerHTML=ts.map(t=>`<option>${t}</option>`).join("");if(ts.includes(cur))T.value=cur;cxInfo();}
+function cxEntry(){const b=cxBook($("#cxBook").value);const t=b&&b.tests[$("#cxTest").value];return t&&t[$("#cxSkill").value];}
+function cxInfo(){const I=$("#cxInfo");if(!I)return;const e=cxEntry(),k=$("#cxSkill").value,b=$("#cxBook").value,t=$("#cxTest").value;if(!cxBooks().length){I.innerHTML="Chưa thấy đề nào trong thư mục Cambridge/.";return;}
+  const key=cxKey(b,t,k);I.innerHTML=e?`📄 ${esc(e.pdf.split("/").pop())}${k==="L"?` · 🎧 ${e.audio&&e.audio.length?e.audio.map(a=>a.part?"Part "+a.part:"Cả bài").join(", "):"<b style='color:var(--bad)'>thiếu audio</b>"}`:""} · ${key?"✅ có đáp án để chấm":"⚠️ chưa có đáp án (vẫn làm được, nộp xong dán đáp án vào để chấm)"} · Sách có: ${cxBooks().map(x=>x.n).join(", ")}`:`⚠️ Cam ${b} Test ${t} chưa tách được phần ${k==="L"?"Listening":"Reading"}.`;}
+function cxKey(b,t,k){const own=(S.camKeys||{})[b+"-"+t+"-"+k];if(own)return own;const a=CX_ANS[b]&&CX_ANS[b][t]&&CX_ANS[b][t][k];return a&&a.length?a:null;}
+/* nguồn file: http (repo đang được serve) hoặc thư mục máy */
+function cxIsHttp(){return /^https?:/.test(location.protocol);}
+async function cxUrl(rel){if(cxIsHttp())return rel.split("/").map(encodeURIComponent).join("/");
+  if(cxDir){try{let d=cxDir;const parts=rel.split("/");for(const p of parts.slice(0,-1))d=await d.getDirectoryHandle(p);const f=await (await d.getFileHandle(parts.at(-1))).getFile();return URL.createObjectURL(f);}catch(e){}}
+  if(cxFiles&&cxFiles[rel])return URL.createObjectURL(cxFiles[rel]);return null;}
+async function cxPickDir(){if(window.showDirectoryPicker){try{const d=await showDirectoryPicker({id:"ielts",mode:"read"});cxDir=d.name==="Cambridge"?{getDirectoryHandle:async n=>n==="Cambridge"?d:Promise.reject(),getFileHandle:async()=>Promise.reject()}:d;try{await idbPut("cxDir",d);}catch(e){}closePopup();cxOpen();return;}catch(e){}}
+  const i=h("input");i.type="file";i.webkitdirectory=true;i.multiple=true;i.onchange=()=>{cxFiles={};[...i.files].forEach(f=>{const r=f.webkitRelativePath;const k=r.indexOf("Cambridge/");if(k>=0)cxFiles[r.slice(k)]=f;});closePopup();toast(`📁 Đã nạp ${Object.keys(cxFiles).length} file Cambridge`);cxOpen();};i.click();}
+async function cxRestoreDir(){if(cxDir||!window.showDirectoryPicker)return;try{const d=await idbGet("cxDir");if(d&&(await d.queryPermission({mode:"read"}))==="granted")cxDir=d;else if(d){cxDirPending=d;}}catch(e){}}
+let cxDirPending=null;
+async function cxNeedFiles(){if(cxDirPending){try{if((await cxDirPending.requestPermission({mode:"read"}))==="granted"){cxDir=cxDirPending;cxDirPending=null;return true;}}catch(e){}}
+  popup(`<div style="font-size:2.6rem">📁</div><h2>Cho phép mở thư mục đề</h2><p style="text-align:left">Bạn đang mở app trực tiếp từ file nên trình duyệt chặn đọc PDF/audio. Chọn 1 trong 2 cách:</p><ol style="text-align:left" class="small"><li>Bấm nút dưới, chọn <b>thư mục repo IELTS</b> (thư mục chứa <code>Cambridge</code>). Chrome trên máy tính sẽ nhớ cho lần sau.</li><li>Hoặc chạy <code>python3 tools/serve.py</code> trong thư mục repo rồi mở <code>http://localhost:8000/ielts-tu-tien.html</code>: app tự đọc đề, khỏi chọn.</li></ol><button class="btn" onclick="cxPickDir()">📂 Chọn thư mục repo IELTS</button>`);return false;}
+/* PDF.js */
+let pdfjsP=null;
+function pdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfjsP)return pdfjsP;const CDN=["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/","https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/"];
+  const load=i=>new Promise((ok,no)=>{const sc=h("script");sc.src=CDN[i]+"pdf.min.js";sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=CDN[i]+"pdf.worker.min.js";ok(pdfjsLib);};sc.onerror=()=>i+1<CDN.length?load(i+1).then(ok,no):no(new Error("Không tải được PDF.js (cần mạng)"));document.head.append(sc);});
+  pdfjsP=load(0).catch(e=>{pdfjsP=null;throw e;});return pdfjsP;}
+async function cxRender(){const P=$("#cxPdf");P.innerHTML="";if(!cxPdfDoc)return;const W=Math.min(P.clientWidth-20,1100)*cxScale;
+  const io=new IntersectionObserver(es=>es.forEach(async en=>{if(!en.isIntersecting)return;const d=en.target;io.unobserve(d);const pg=await cxPdfDoc.getPage(+d.dataset.p);const v0=pg.getViewport({scale:1});const sc=W/v0.width,vp=pg.getViewport({scale:sc});
+    const cv=h("canvas");const dpr=Math.min(2.5,window.devicePixelRatio||1);cv.width=Math.floor(vp.width*dpr);cv.height=Math.floor(vp.height*dpr);d.append(cv);await pg.render({canvasContext:cv.getContext("2d"),viewport:pg.getViewport({scale:sc*dpr})}).promise;
+    const tl=h("div","textLayer");tl.style.setProperty("--scale-factor",sc);d.append(tl);try{const tc=await pg.getTextContent();await pdfjsLib.renderTextLayer({textContentSource:tc,container:tl,viewport:vp,textDivs:[]}).promise;}catch(e){}}),{root:P,rootMargin:"600px"});
+  const v=(await cxPdfDoc.getPage(1)).getViewport({scale:1});for(let i=1;i<=cxPdfDoc.numPages;i++){const d=h("div","cxPg");d.dataset.p=i;d.style.width=W+"px";d.style.height=(W*v.height/v.width)+"px";P.append(d);io.observe(d);}}
+function cxZoom(d){cxScale=Math.max(.6,Math.min(2.2,cxScale+(d>0?.15:-.15)));cxRender();}
+function cxGroups(k){return k==="L"?[["Part 1",1,10],["Part 2",11,20],["Part 3",21,30],["Part 4",31,40]]:[["Passage 1",1,13],["Passage 2",14,26],["Passage 3",27,40]];}
+async function cxOpen(){const e=cxEntry();if(!e){toast("Chưa có phần đề này");return;}const b=$("#cxBook").value,t=$("#cxTest").value,k=$("#cxSkill").value;
+  const url=await cxUrl(e.pdf);if(!url){await cxNeedFiles();return;}
+  cxCur={b,t,k,id:b+"-"+t+"-"+k,start:Date.now()};$("#cx").classList.add("on");document.body.style.overflow="hidden";$("#cxTitle").textContent=`📗 Cam ${b} · Test ${t} · ${k==="L"?"🎧 Listening":"📖 Reading"}`;
+  $("#cxPdf").innerHTML=`<p class="muted" style="padding:20px">⏳ Đang mở đề…</p>`;cxAnsRender();cxAudio(e);cxTimer(k==="L"?40:60);
+  try{const lib=await pdfjs();cxPdfDoc=await lib.getDocument(url).promise;await cxRender();}catch(err){$("#cxPdf").innerHTML=`<div style="padding:16px"><p>⚠️ ${esc(err.message||err)}</p><iframe src="${url}" style="width:100%;height:75vh;border:0;background:#fff"></iframe></div>`;}}
+async function cxAudio(e){const A=$("#cxAudio");A.innerHTML="";if(cxCur.k!=="L")return;if(!e.audio||!e.audio.length){A.innerHTML=`<span class="small" style="color:var(--bad)">Thiếu file audio test này</span>`;return;}
+  const sel=h("select");sel.innerHTML=e.audio.map((a,i)=>`<option value="${i}">${a.part?"🎧 Part "+a.part:"🎧 Cả bài"}</option>`).join("");const au=h("audio");au.controls=true;au.preload="metadata";A.append(sel,au);
+  const load=async i=>{au.src=await cxUrl(e.audio[i].file)||"";const p=e.audio[i].part;if(p){const g=$(`#cxAns [data-g="${p-1}"]`);if(g)g.scrollIntoView({behavior:"smooth",block:"start"});}};sel.onchange=()=>load(+sel.value).then(()=>au.play());
+  au.onended=()=>{if(+sel.value<e.audio.length-1){sel.value=+sel.value+1;load(+sel.value).then(()=>au.play());}};load(0);}
+function cxTimer(min){clearInterval(cxTimerT);const end=Date.now()+min*6e4;const T=$("#cxTimer");const tick=()=>{const r=Math.round((end-Date.now())/1e3);T.textContent=r>0?`⏱ ${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`:"⏰ Hết giờ! Nộp bài thôi";T.style.color=r<300?"var(--bad)":"";};tick();cxTimerT=setInterval(tick,1000);}
+function cxClose(){if(cxCur&&!cxCur.done&&cxFilled()&&!confirm("Thoát khi chưa nộp bài? (đáp án đã gõ vẫn được lưu nháp)"))return;$("#cx").classList.remove("on");document.body.style.overflow="";clearInterval(cxTimerT);const a=$("#cxAudio audio");if(a)a.pause();cxPdfDoc=null;$("#cxPdf").innerHTML="";cxCur=null;cxHist();}
+function cxFilled(){return [...document.querySelectorAll("#cxAns input[data-q]")].filter(i=>i.value.trim()).length;}
+function cxAnsRender(){const c=cxCur;S.cxDraft=S.cxDraft||{};const dr=S.cxDraft[c.id]||{};const key=cxKey(c.b,c.t,c.k);
+  $("#cxAns").innerHTML=`<div class="small muted">Gõ đáp án (A/B/C, TRUE/FALSE/NOT GIVEN viết tắt T/F/NG cũng được, chữ/số). Tự lưu nháp.</div>`+cxGroups(c.k).map(([l,a,b],gi)=>`<div class="cxGrp" data-g="${gi}"><h4>${l} <span class="small muted">(câu ${a}–${b})</span></h4>${Array.from({length:b-a+1},(_,j)=>a+j).map(q=>`<div class="cxRow" id="cxr${q}"><b>${q}</b><input data-q="${q}" value="${esc(dr[q]||"")}" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="k"></span></div>`).join("")}</div>`).join("")+
+   `<div class="row" style="position:sticky;bottom:0;background:var(--card);padding:8px 0"><button class="btn" onclick="cxSubmit()">📤 Nộp bài</button><span class="small muted" id="cxCnt"></span></div><div id="cxRes"></div>`;
+  const cnt=()=>{$("#cxCnt").textContent=`${cxFilled()}/40 câu đã làm${key?"":" · chưa có đáp án"}`;};cnt();
+  $("#cxAns").querySelectorAll("input[data-q]").forEach(i=>{i.oninput=()=>{(S.cxDraft[c.id]=S.cxDraft[c.id]||{})[i.dataset.q]=i.value;save();cnt();};i.onkeydown=ev=>{if(ev.key==="Enter"){const n=$(`#cxAns input[data-q="${+i.dataset.q+1}"]`);if(n)n.focus();}};});}
+function cxSubmit(force){const c=cxCur;if(!c)return;const n=cxFilled();if(!force&&n<40&&!confirm(`Mới làm ${n}/40 câu. Vẫn nộp?`))return;const key=cxKey(c.b,c.t,c.k);const ans={};document.querySelectorAll("#cxAns input[data-q]").forEach(i=>ans[i.dataset.q]=i.value.trim());
+  const rec={id:c.id,b:c.b,t:c.t,k:c.k,at:new Date().toISOString(),n,min:Math.round((Date.now()-c.start)/6e4),sc:null};
+  if(key){let sc=0,tot=0;for(let q=1;q<=40;q++){const kk=String(key[q-1]||"").trim();const row=$("#cxr"+q);if(!kk){row.querySelector(".k").textContent="—";continue;}tot++;const ok=ans[q]&&camAccept(kk).includes(norm(ans[q]));if(ok)sc++;row.classList.add(ok?"ok":"no");row.querySelector(".k").innerHTML=ok?"✅":`❌ <b>${esc(kk)}</b>`;
+      if(!ok)addWrong({id:`cx-${c.id}-${q}`,skill:c.k==="L"?"listen":"read",ctx:`Cam ${c.b} Test ${c.t} câu ${q}`,q:`📗 Cam ${c.b} · Test ${c.t} · ${c.k==="L"?"Listening":"Reading"} câu <b>${q}</b>: bạn ghi “${esc(ans[q]||"(bỏ trống)")}”. Đáp án đúng là gì? (mở lại đề để xem vì sao)`,type:"self",ans:`<b>${esc(kk)}</b>`});}
+    rec.sc=sc;rec.tot=tot;const band=c.k==="L"?bandL(sc):bandR(sc);rec.band=band;if(tot>=20)S.cam.unshift({d:dayStr(),k:c.k,n:tot,sc,label:`Cambridge ${c.b} · Test ${c.t} · ${c.k==="L"?"Listening":"Reading"}`,band});addXP(sc*3);dailyInc("cam");
+    $("#cxRes").innerHTML=`<div class="msg" style="font-style:normal"><b>${sc}/${tot}${tot===40?" ≈ band "+band:""}</b>. ${sc>=35?"Thiên Bảng phải ghi tên ngươi vào sử sách.":sc>=27?"Khá đấy, nhưng đừng vội vênh mặt.":sc>=18?"Trung bình. Tâm ma vừa có thêm "+(tot-sc)+" đứa em.":"Thảm. "+(tot-sc)+" tâm ma mới vừa chui ra từ đề này, đi mà trảm."}</div>`;c.done=1;delete S.cxDraft[c.id];}
+  else{$("#cxRes").innerHTML=`<div class="msg" style="font-style:normal">Đã lưu bài (${n}/40 câu). Chưa có đáp án cho đề này: dán đáp án vào đây (mỗi dòng “số đáp án”, VD <code>1 A</code>, <code>2 TRUE</code>) rồi bấm Chấm.<textarea id="cxKeyIn" rows="6" style="width:100%;margin-top:6px"></textarea><button class="btn sm" onclick="cxSaveKey()">💾 Lưu đáp án & chấm</button></div>`;}
+  S.cxHist=S.cxHist||[];S.cxHist.unshift(rec);S.cxHist=S.cxHist.slice(0,300);save();updateStats();}
+function cxSaveKey(){const c=cxCur;const arr=Array(40).fill("");($("#cxKeyIn").value||"").split(/\n/).forEach(l=>{const m=l.match(/^\s*(\d{1,2})\s*[.):\-]?\s*(.+?)\s*$/);if(m&&+m[1]>=1&&+m[1]<=40)arr[+m[1]-1]=m[2];});if(arr.filter(Boolean).length<5){toast("Dán ít nhất vài dòng dạng “1 A”");return;}
+  S.camKeys=S.camKeys||{};S.camKeys[c.id]=arr;S.cxHist&&S.cxHist[0]&&S.cxHist[0].id===c.id&&S.cxHist.shift();save();cxSubmit(1);}
+function cxHist(){const H=$("#cxHist");if(!H)return;const L=S.cxHist||[];cxInfo();
+  H.innerHTML=L.length?`<h3 style="margin:6px 0">🗂️ Lịch sử phòng thi</h3><div class="small">${L.slice(0,30).map(x=>{const d=new Date(x.at);return `<div class="wrongitem"><span>📗 Cam ${x.b} · Test ${x.t} · ${x.k==="L"?"🎧 Listening":"📖 Reading"}</span><span class="muted">${d.toLocaleDateString("vi-VN")} ${d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})} · làm ${x.n}/40 câu · ${x.min} phút${x.sc!=null?` · <b>${x.sc}/${x.tot||40}${(x.tot||40)===40?" ≈ "+x.band:""}</b>`:" · chưa chấm"}</span></div>`;}).join("")}</div>`:`<p class="small muted">Chưa vào phòng thi lần nào. Sợ à?</p>`;}
+function cxInit(){cxEmbedded();if(!$("#cxBook"))return;["cxBook","cxTest","cxSkill"].forEach(id=>$("#"+id).onchange=id==="cxBook"?cxTests:cxInfo);cxFill();cxHist();cxRemote();cxRestoreDir();
+  document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("#cx").classList.contains("on")&&!$("#popup[style*=flex]"))cxClose();});}
+
+/* 😏 Mỉa mai: nghèo linh thạch lâu không kiếm thêm · tâm ma chất đống không chém */
+const NAG_POOR=["Đã gà mà còn nghèo. {xp} 💎 thì mua nổi cái gì? Một cọng hành của Tàng Thư Các cũng không.","{h} giờ rồi chưa kiếm thêm được viên linh thạch nào. Tông môn đang tính chuyển ngươi sang đội quét sân.","Ví có {xp} 💎 mà vẫn nằm im. Nghèo không đáng sợ, nghèo mà lười mới đáng sợ.","Tu sĩ khác đi mua đan dược, ngươi đi ngắm ví rỗng. Đã gà còn nghèo, combo hoàn hảo.","{xp} linh thạch. Đến NPC bán bánh bao ở chân núi còn giàu hơn ngươi.","Linh thạch không mọc trên cây đâu. Mỗi giờ tu luyện = 50 💎. Toán lớp 1 thôi mà."];
+const NAG_TM=["{n} tâm ma đang ăn chực nằm chờ trong đầu ngươi mà {h} giờ rồi chưa chém con nào. Định nuôi làm thú cưng à?","Tâm ma sinh sôi như nấm sau mưa: {n} con. Chúng đang mở đại hội bầu ngươi làm minh chủ… minh chủ của sự lười.","{n} tâm ma, 0 nhát kiếm trong {h} giờ. Đạo tâm của ngươi chắc làm bằng giấy vệ sinh.","Bọn tâm ma ({n} đứa) gửi lời cảm ơn: “Chủ nhà hiếu khách quá, bọn ta ở luôn nhé!”","{n} tâm ma tồn đọng. Thi IELTS mà mang cả đống này vào phòng thi thì band 7.5 xin kiếu.","Không chém tâm ma thì học thêm cũng như đổ nước vào giỏ tre. {n} lỗ thủng đang chờ đấy."];
+function nagState(){const now=Date.now(),n=Object.keys(S.wrong).length;const hp=Math.round((now-(S.lastGain||now))/36e5),ht=Math.round((now-(S.lastSlay||S.lastGain||now))/36e5);
+  return {poor:S.xp<150&&hp>=20?hp:0,tm:n>=12&&ht>=24?ht:0,n};}
+function nagLine(){const st=nagState();if(st.tm)return "😈 "+pick(NAG_TM).replace("{n}",st.n).replace("{h}",st.tm);if(st.poor)return "💸 "+pick(NAG_POOR).replace("{xp}",S.xp).replace("{h}",st.poor);return "";}
+function nagCheck(){if(!S.sect||($("#popup")&&$("#popup").style.display==="flex"))return;const st=nagState(),now=Date.now();S.nagAt=S.nagAt||{};
+  if(st.tm&&now-(S.nagAt.tm||0)>6*36e5){S.nagAt.tm=now;save();popup(`<div style="font-size:3rem">👹</div><h2>Tâm ma chất thành núi</h2><p>${esc(pick(NAG_TM).replace("{n}",st.n).replace("{h}",st.tm))}</p><button class="btn" onclick="closePopup();go('wrong');reviewStart()">⚔️ Chém ngay cho bõ tức</button>`);return;}
+  if(st.poor&&now-(S.nagAt.poor||0)>6*36e5){S.nagAt.poor=now;save();popup(`<div style="font-size:3rem">💸</div><h2>Đã gà còn nghèo</h2><p>${esc(pick(NAG_POOR).replace("{xp}",S.xp).replace("{h}",st.poor))}</p><button class="btn" onclick="closePopup();go('plan')">⛏️ Đi đào linh thạch (tu luyện)</button>`);}}
+setTimeout(()=>{try{nagCheck();}catch(e){}},9000);setInterval(()=>{try{nagCheck();}catch(e){}},15*6e4);
 /* =========================================================
    INIT
    ========================================================= */
 function renderAll(){if(typeof renderRank==="function")try{renderRank();}catch(e){}initDecks();vocabStart();initVTest();renderPlan();renderHome();renderBookList();renderWrongHead();renderEssays();applyLocks();updateStats();}
 $("#rate").value=S.rate;$("#rateV").textContent=(+S.rate).toFixed(2);
-["renderConn","renderDecoder","initListen","renderListen","renderPhrases","initCue","initReadTests","renderRead","setupPrompts","renderWriteStatic","renderBuilder","guInit","initVTest","renderErrRef","initMock","initGen","fillVoiceSel","realInit","initComm","scRender","applyLocks","camInit","ecoInit"].forEach(n=>{try{window[n]();}catch(e){console.error(n,e);setTimeout(()=>toast("⚠️ Lỗi khi tải phần “"+n+"”: "+e.message+". Hãy chụp màn hình gửi mình nhé!",8000),1500);}});
+["renderConn","renderDecoder","initListen","renderListen","renderPhrases","initCue","initReadTests","renderRead","setupPrompts","renderWriteStatic","renderBuilder","guInit","initVTest","renderErrRef","initMock","initGen","fillVoiceSel","realInit","initComm","scRender","applyLocks","camInit","cxInit","ecoInit"].forEach(n=>{try{window[n]();}catch(e){console.error(n,e);setTimeout(()=>toast("⚠️ Lỗi khi tải phần “"+n+"”: "+e.message+". Hãy chụp màn hình gửi mình nhé!",8000),1500);}});
 try{renderAll();}catch(e){console.error(e);setTimeout(()=>toast("⚠️ Lỗi khi hiển thị: "+e.message,8000),1500);}
 setTimeout(()=>{try{tmWake();}catch(e){}},2500);
 let startTab="home";try{startTab=localStorage.getItem(KEY+"-tab")||"home";}catch(e){}

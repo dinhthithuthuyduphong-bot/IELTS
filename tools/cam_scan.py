@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Step 2: quick OCR of every page header -> WORK/_scan.json  {book: {pdf: [page_text,...]}}
 Pages that already contain a text layer use it directly."""
+import os
+os.environ["OMP_THREAD_LIMIT"] = "1"
 import fitz, glob, hashlib, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 
@@ -23,7 +25,8 @@ def page_text(args):
             return t[:1500]
         r = p.rect
         clip = fitz.Rect(r.x0, r.y0, r.x1, r.y0 + r.height * 0.45)
-        pix = p.get_pixmap(dpi=110, clip=clip, colorspace=fitz.csGRAY)
+        z = 1100 / r.width
+        pix = p.get_pixmap(matrix=fitz.Matrix(z, z), clip=clip, colorspace=fitz.csGRAY)
         with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
             pix.save(f.name)
             txt = ocr_png(f.name)
