@@ -41,7 +41,15 @@ header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1
 .brand .logo{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--pink)}
 .brand .mini{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .brand .mini b{color:var(--ink)}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;max-width:1040px;margin:0 auto;padding:6px 16px 10px;scrollbar-width:none}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;max-width:1040px;margin:0 auto;padding:6px 16px 10px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+#menuBtn{border:1px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;border-radius:10px;padding:4px 10px;cursor:pointer;margin-right:6px}
+#menu{position:fixed;inset:0;z-index:150;background:rgba(20,10,16,.6);display:none;align-items:flex-start;justify-content:center;padding:70px 12px}
+#menu .box{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%}
+.tabgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.tabgrid button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:12px 8px;border-radius:12px;cursor:pointer;text-align:left}
+.tabgrid button.on{border-color:var(--pink);background:var(--rose)}
+.camView iframe{width:100%;height:72vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+.camView img{width:100%;border-radius:8px;margin:4px 0;border:1px solid var(--line)}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer;white-space:nowrap}
 nav.tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
@@ -165,7 +173,7 @@ th{background:var(--rose)}
 <body>
 <header class="top">
   <div class="brand">
-    <div class="logo">☯️ IELTS Tu Tiên <span class="muted small">3.5 → 7.5</span></div>
+    <div class="logo"><button id="menuBtn" onclick="menuOpen()" title="Tất cả các tab">☰</button>☯️ IELTS Tu Tiên <span class="muted small">3.5 → 7.5</span></div>
     <div class="mini" id="miniStats"></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
@@ -217,6 +225,11 @@ th{background:var(--rose)}
       <div class="row">Mỗi ngày học <input type="number" id="hpd" min="0.5" max="12" step="0.5" value="2" style="width:80px"> giờ</div>
       <div id="eta" style="margin-top:8px"></div>
     </div>
+  </div>
+
+  <div class="card">
+    <h2>🧭 Lối tắt</h2>
+    <div class="tabgrid" id="homeTabs"></div>
   </div>
 
   <div class="card">
@@ -472,8 +485,9 @@ th{background:var(--rose)}
   </div>
   <div class="card" id="camCard" style="border:2px solid var(--gold)">
     <h2>📗 Sổ luyện đề Cambridge IELTS (sách thật của bạn)</h2>
-    <p class="small" style="margin-top:0">Đề Cambridge có bản quyền của Cambridge University Press nên app không chép được vào đây. Cách dùng: <b>làm đề trong sách của bạn</b> → nhập đáp án của bạn + đáp án cuối sách → app <b>chấm điểm, quy đổi band, biến câu sai thành 👹 tâm ma</b> và <b>tự tính điều kiện độ kiếp</b>. Phần khó mở theo cảnh giới.</p>
+    <p class="small" style="margin-top:0">Đề Cambridge có bản quyền của Cambridge University Press nên app không tải sẵn được. Cách dùng: <b>nạp file đề từ sách/ebook bạn đã mua</b> (📂 bên dưới) để đề hiện ngay trong app, hoặc <b>làm đề trong sách giấy</b> → nhập đáp án của bạn + đáp án cuối sách → app <b>chấm điểm, quy đổi band, biến câu sai thành 👹 tâm ma</b> và <b>tự tính điều kiện độ kiếp</b>. Phần khó mở theo cảnh giới.</p>
     <div class="row"><span class="small">Cambridge IELTS</span><select id="camBook"></select><span class="small">Test</span><select id="camTest"></select><select id="camSkill" onchange="camParts()"></select><select id="camPart"></select><button class="btn" onclick="camStart()">▶ Bắt đầu</button></div>
+    <div id="camFiles" class="tpl small" style="margin-top:10px;white-space:normal"></div>
     <div id="camBox" style="margin-top:10px"></div>
     <div id="camHist" style="margin-top:10px"></div>
   </div>
@@ -492,6 +506,7 @@ th{background:var(--rose)}
 </section>
 
 </div>
+<div id="menu" onclick="if(event.target===this)this.style.display='none'"><div class="box"><div class="row"><b>🧭 Tất cả các tab</b><button class="btn ghost sm right" onclick="$('#menu').style.display='none'">✕</button></div><div class="tabgrid" id="menuGrid" style="margin-top:10px"></div></div></div>
 <div id="onb"><div class="onb-box"></div></div>
 <div id="toast"></div>
 <div id="trBubble"></div>
@@ -1123,10 +1138,12 @@ const hoursDone=()=>Object.keys(S.hours).length;
    NAV
    ========================================================= */
 const TABS=[["home","🏯 Động phủ"],["plan","🗺️ Lộ trình tu luyện"],["lib","📜 Tàng Thư Các"],["read","📖 Reading"],["listen","🎧 Listening"],["speak","🗣️ Speaking"],["write","✍️ Writing"],["vocab","📚 Vocabulary"],["grammar","🧩 Grammar"],["comm","💬 Giao tiếp"],["mock","📝 Mock Test"],["wrong","👹 Tâm ma"]];
-function go(id){stopSpeak();if(typeof breachMem!=="undefined"&&Object.keys(breachMem).length){breachMem={};try{["#lSel","#rSel","#wSel","#mSel"].forEach(q=>{const sel=$(q);const c=sel.selectedOptions[0];if(c&&+c.dataset.r>realm()){const f=[...sel.options].find(x=>!(+x.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;});applyLocks();camParts();renderListen();renderRead();showPrompt();}catch(e){}}document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+function go(id){stopSpeak();{const c=$("#tabs"),tb=c&&c.querySelector(`button[data-id="${id}"]`);if(tb)c.scrollLeft=tb.offsetLeft-c.clientWidth/2+tb.offsetWidth/2;}if(id==="home"&&$("#homeTabs"))setTimeout(()=>tabGrid($("#homeTabs"),true),0);if(typeof breachMem!=="undefined"&&Object.keys(breachMem).length){breachMem={};try{["#lSel","#rSel","#wSel","#mSel"].forEach(q=>{const sel=$(q);const c=sel.selectedOptions[0];if(c&&+c.dataset.r>realm()){const f=[...sel.options].find(x=>!(+x.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;});applyLocks();camParts();renderListen();renderRead();showPrompt();}catch(e){}}document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
   if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="lib"){renderBookList();renderMissions();} if(id==="home")renderHome();if(id==="plan")renderPlan();
   try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
 TABS.forEach(([id,l])=>{const b=h("button",null,l);b.dataset.id=id;b.onclick=()=>go(id);$("#tabs").append(b);});
+function tabGrid(el,skipHome){el.innerHTML=TABS.filter(t=>!(skipHome&&t[0]==="home")).map(([id,l])=>`<button data-go="${id}" class="${document.querySelector("section.page.on")&&document.querySelector("section.page.on").id==="p-"+id?"on":""}">${l}</button>`).join("");el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{$("#menu").style.display="none";go(b.dataset.go);});}
+function menuOpen(){tabGrid($("#menuGrid"));$("#menu").style.display="flex";}
 
 /* =========================================================
    TTS / SPEECH
@@ -2953,7 +2970,7 @@ const CAM_SK={L:"🎧 Listening",R:"📖 Reading",W:"✍️ Writing",S:"🗣️ 
 function bandL(n){return n>=39?9:n>=37?8.5:n>=35?8:n>=32?7.5:n>=30?7:n>=26?6.5:n>=23?6:n>=18?5.5:n>=16?5:n>=13?4.5:n>=10?4:3.5;}
 function bandR(n){return n>=39?9:n>=37?8.5:n>=35?8:n>=33?7.5:n>=30?7:n>=27?6.5:n>=23?6:n>=19?5.5:n>=15?5:n>=13?4.5:n>=10?4:3.5;}
 function camEst(k){const f=S.cam.filter(x=>x.k===k);const full=f.filter(x=>x.n===40).map(x=>x.sc);const parts=f.filter(x=>x.n&&x.n<40).slice(0,5);const est=parts.length?Math.round(parts.reduce((a,x)=>a+x.sc/x.n,0)/parts.length*40):0;return Math.max(full.length?Math.max(...full):0,est);}
-function camInit(){const b=$("#camBook");if(!b)return;b.innerHTML=Array.from({length:11},(_,i)=>`<option>${10+i}</option>`).join("");$("#camTest").innerHTML=[1,2,3,4].map(i=>`<option>${i}</option>`).join("");$("#camSkill").innerHTML=Object.entries(CAM_SK).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");camParts();renderCamHist();}
+function camInit(){const b=$("#camBook");if(!b)return;b.onchange=camFilesRender;$("#camTest").onchange=camFilesRender;setTimeout(camFilesRender,0);b.innerHTML=Array.from({length:11},(_,i)=>`<option>${10+i}</option>`).join("");$("#camTest").innerHTML=[1,2,3,4].map(i=>`<option>${i}</option>`).join("");$("#camSkill").innerHTML=Object.entries(CAM_SK).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");camParts();renderCamHist();}
 function camParts(){const k=$("#camSkill").value,r=realm();$("#camPart").innerHTML=CAM_PARTS[k].map((p,i)=>`<option value="${i}" data-r="${p[3]}">${p[0]}${p[3]>r?lockTag(p[3]):""}</option>`).join("");const f=[...$("#camPart").options].find(o=>!(+o.dataset.r>r));if(f)$("#camPart").value=f.value;}
 function camStart(){const k=$("#camSkill").value,pi=+$("#camPart").value,P=CAM_PARTS[k][pi];const label=`Cambridge ${$("#camBook").value} · Test ${$("#camTest").value} · ${CAM_SK[k]} ${P[0]}`;const B=$("#camBox");
   if(k==="L"||k==="R"){const qs=[];for(let i=P[1];i<=P[2];i++)qs.push(i);
@@ -3079,17 +3096,46 @@ const _renderListen=renderListen;renderListen=function(){guardSel($("#lSel"),o=>
 const _renderRead=renderRead;renderRead=function(){guardSel($("#rSel"),o=>"Reading: "+o.textContent.replace(/ 🔒.*$/,""),_renderRead);};
 const _showPrompt=showPrompt;showPrompt=function(){guardSel($("#wSel"),o=>"Writing: "+o.textContent.replace(/ 🔒.*$/,""),_showPrompt);};
 const _mockStart=mockStart;mockStart=function(){guardSel($("#mSel"),o=>"Mock Test: "+o.textContent.replace(/ 🔒.*$/,""),_mockStart);};
-const _camStart=camStart;camStart=function(){const sel=$("#camPart");const o=sel.selectedOptions[0];const r=+o.dataset.r||0;const key="cam"+$("#camSkill").value+sel.value;
-  if(r<=realm()||breachMem[key])return _camStart();breach(key,"Cambridge "+CAM_SK[$("#camSkill").value]+" "+o.textContent.replace(/ 🔒.*$/,""),r,()=>_camStart());};
+const _camStart=camStart;function camRun(){_camStart();camViewer();}camStart=function(){const sel=$("#camPart");const o=sel.selectedOptions[0];const r=+o.dataset.r||0;const key="cam"+$("#camSkill").value+sel.value;
+  if(r<=realm()||breachMem[key])return camRun();breach(key,"Cambridge "+CAM_SK[$("#camSkill").value]+" "+o.textContent.replace(/ 🔒.*$/,""),r,()=>camRun());};
 const _drillNext=drillNext;drillNext=function(){if($("#drillSet").value==="p3"&&realm()<2&&!breachMem.drillp3)return breach("drillp3","Speaking Part 3",2,()=>_drillNext(),()=>{$("#drillSet").value="p1";});_drillNext();};
+
+/* =========================================================
+   📂 FILE ĐỀ CAMBRIDGE CỦA BẠN (PDF / ảnh / audio, lưu trong trình duyệt)
+   ========================================================= */
+function camKey(){return `camf-${$("#camBook").value}-${$("#camTest").value}`;}
+let camURLs=[];
+async function camFilesRender(){const E=$("#camFiles");if(!E)return;if(!S.camIdx)S.camIdx={};const k=camKey(),meta=S.camIdx[k];const all=Object.entries(S.camIdx);
+  E.innerHTML=`<b>📂 File đề của bạn: Cambridge ${$("#camBook").value} · Test ${$("#camTest").value}</b><br>
+   ${meta?`✅ Đề: ${meta.docs.length?meta.docs.map(esc).join(", "):"(chưa có)"} · 🎧 Audio: ${meta.aud.length?meta.aud.map(esc).join(", "):"(chưa có)"} <button class="btn ghost sm" onclick="camFilesDel()">🗑 Xóa</button><br>`:"Chưa nạp file nào cho test này.<br>"}
+   <label class="btn soft sm">📄 Nạp đề (PDF hoặc ảnh chụp trang)<input type="file" accept="application/pdf,image/*" multiple style="display:none" onchange="camFilesAdd(this,'docs')"></label>
+   <label class="btn soft sm">🎧 Nạp audio Listening<input type="file" accept="audio/*" multiple style="display:none" onchange="camFilesAdd(this,'aud')"></label>
+   <div class="muted" style="margin-top:4px">Dùng file từ <b>sách/ebook Cambridge bạn đã mua</b> (PDF, ảnh chụp trang sách, file audio đi kèm). File chỉ lưu trong trình duyệt máy này, không gửi đi đâu. Khi bấm ▶ Bắt đầu, đề sẽ hiện ngay phía trên bảng đáp án.</div>
+   ${all.length?`<div style="margin-top:4px">📚 Đã nạp: ${all.map(([kk,m])=>`<span class="chip" onclick="camPick('${kk}')">${kk.replace("camf-","Cam ").replace(/-(\d)$/," · Test $1")} (${m.docs.length}📄 ${m.aud.length}🎧)</span>`).join(" ")}</div>`:""}`;}
+function camPick(kk){const m=kk.match(/camf-(\d+)-(\d)/);if(!m)return;$("#camBook").value=m[1];$("#camTest").value=m[2];camFilesRender();}
+async function camFilesAdd(inp,kind){const files=[...inp.files];if(!files.length)return;const k=camKey();let rec={docs:[],aud:[]};try{rec=(await idbGet(k))||rec;}catch(e){}
+  files.forEach(f=>rec[kind].push({name:f.name,type:f.type,blob:f}));if(kind==="docs")rec.docs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  try{await idbPut(k,rec);}catch(e){toast("Không lưu được file trên trình duyệt này: "+e.message);return;}
+  S.camIdx[k]={docs:rec.docs.map(x=>x.name),aud:rec.aud.map(x=>x.name)};save();toast(`📂 Đã nạp ${files.length} file`);inp.value="";camFilesRender();}
+async function camFilesDel(){const k=camKey();if(!confirm("Xóa các file đề đã nạp cho test này?"))return;await idbDel(k);delete S.camIdx[k];save();camFilesRender();}
+async function camViewer(){const B=$("#camBox");if(!B)return;camURLs.forEach(u=>URL.revokeObjectURL(u));camURLs=[];let rec=null;try{rec=await idbGet(camKey());}catch(e){}
+  const V=h("div","camView");if(!rec||(!rec.docs.length&&!rec.aud.length)){V.innerHTML=`<p class="small muted">📂 Chưa nạp file đề cho test này. Nạp PDF/ảnh/audio ở ô phía trên để đề hiện ngay tại đây.</p>`;B.prepend(V);return;}
+  const k=$("#camSkill").value;const url=b=>{const u=URL.createObjectURL(b);camURLs.push(u);return u;};let html="";
+  if(rec.aud.length&&k==="L"){html+=`<div class="tpl" style="white-space:normal">🎧 <select id="camAudSel">${rec.aud.map((a,i)=>`<option value="${i}">${esc(a.name)}</option>`).join("")}</select><audio id="camAud" controls style="width:100%;margin-top:6px"></audio><div class="row">${[0.8,0.9,1].map(r=>`<button class="btn ghost sm" onclick="$('#camAud').playbackRate=${r}">${r}×</button>`).join("")}</div></div>`;}
+  const pdfs=rec.docs.filter(d=>/pdf/.test(d.type)),imgs=rec.docs.filter(d=>/^image/.test(d.type));
+  if(pdfs.length){html+=`<div class="row" style="margin:6px 0"><select id="camPdfSel">${pdfs.map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join("")}</select><span class="small">Trang</span><input type="number" id="camPage" min="1" value="1" style="width:70px"><button class="btn ghost sm" id="camGo">Đến trang</button><a class="btn ghost sm" id="camOpen" target="_blank" rel="noopener">↗ Mở toàn màn hình</a></div><iframe id="camPdf"></iframe>`;}
+  if(imgs.length)html+=`<details open><summary>🖼️ Ảnh đề (${imgs.length} trang)</summary>${imgs.map(d=>`<a href="${url(d.blob)}" target="_blank" rel="noopener"><img src="${camURLs[camURLs.length-1]}" alt="${esc(d.name)}"></a>`).join("")}</details>`;
+  V.innerHTML=html;B.prepend(V);
+  if($("#camAud")){const setA=()=>{$("#camAud").src=url(rec.aud[+$("#camAudSel").value].blob);};setA();$("#camAudSel").onchange=setA;}
+  if($("#camPdf")){const pu=pdfs.map(d=>url(d.blob));const show=()=>{const u=pu[+$("#camPdfSel").value]+"#page="+(+$("#camPage").value||1);$("#camPdf").src=u;$("#camOpen").href=u;};show();$("#camGo").onclick=show;$("#camPdfSel").onchange=()=>{$("#camPage").value=1;show();};}}
 
 /* =========================================================
    INIT
    ========================================================= */
 function renderAll(){initDecks();vocabStart();initVTest();renderPlan();renderHome();renderBookList();renderWrongHead();renderEssays();applyLocks();updateStats();}
 $("#rate").value=S.rate;$("#rateV").textContent=(+S.rate).toFixed(2);
-renderConn();renderDecoder();initListen();renderListen();renderPhrases();initCue();initReadTests();renderRead();setupPrompts();renderWriteStatic();renderBuilder();guInit();initVTest();renderErrRef();initMock();initGen();fillVoiceSel();realInit();initComm();applyLocks();camInit();
-renderAll();
+["renderConn","renderDecoder","initListen","renderListen","renderPhrases","initCue","initReadTests","renderRead","setupPrompts","renderWriteStatic","renderBuilder","guInit","initVTest","renderErrRef","initMock","initGen","fillVoiceSel","realInit","initComm","applyLocks","camInit"].forEach(n=>{try{window[n]();}catch(e){console.error(n,e);setTimeout(()=>toast("⚠️ Lỗi khi tải phần “"+n+"”: "+e.message+". Hãy chụp màn hình gửi mình nhé!",8000),1500);}});
+try{renderAll();}catch(e){console.error(e);setTimeout(()=>toast("⚠️ Lỗi khi hiển thị: "+e.message,8000),1500);}
 let startTab="home";try{startTab=localStorage.getItem(KEY+"-tab")||"home";}catch(e){}
 go(TABS.some(t=>t[0]===startTab)?startTab:"home");
 if(!S.sect)onbShow(1);
