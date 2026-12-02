@@ -32,6 +32,8 @@ def main():
     data += tag("data-story-coffee", json.load(open(os.path.join(A, "story_coffee.json"), encoding="utf-8")))
     data += tag("data-books-meta", meta)
     data += tag("data-ipa", json.load(open(os.path.join(A, "ipa_words.json"), encoding="utf-8")))
+    if os.path.exists(os.path.join(A, "dict_envi.json")):
+        data += tag("data-dict", json.load(open(os.path.join(A, "dict_envi.json"), encoding="utf-8")))
     cam_idx, cam_ans = cambridge_data()
     data += tag("data-cam-index", cam_idx)
     data += tag("data-cam-answers", cam_ans)

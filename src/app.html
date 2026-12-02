@@ -97,6 +97,7 @@ details.wlock>summary{opacity:.6}
 @media (min-width:1100px){#p-write.on{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}#p-write>*:not(#errSide):not(#errFab){grid-column:1}#errSide{grid-column:2;grid-row:1/span 20;position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto}#errFab{display:none}}
 @media (max-width:1099px){#errSide{position:fixed;right:0;top:0;bottom:0;width:min(94vw,420px);z-index:160;overflow:auto;transform:translateX(105%);transition:transform .25s;background:var(--bg);padding:10px;box-shadow:-8px 0 30px rgba(0,0,0,.25)}body.errOpen #errSide{transform:none}#errFab{position:fixed;right:12px;bottom:70px;z-index:161;border:0;border-radius:999px;padding:10px 14px;background:var(--pink);color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none}#p-write.on #errFab{display:block}}
 .errItem{padding:8px 4px;border-bottom:1px dashed var(--line)}
+#trBubble .dictBox{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);max-height:30vh;overflow:auto}
 #menuBtn{border:1px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;border-radius:10px;padding:4px 10px;cursor:pointer;margin-right:6px}
 #menu{position:fixed;inset:0;z-index:150;background:rgba(20,10,16,.6);display:none;align-items:flex-start;justify-content:center;padding:70px 12px}
 #menu .box{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%}
@@ -1973,7 +1974,8 @@ const TR_CACHE={};let trTimer=null,ptrDown=false,ptrType="mouse",lastSel="";
 async function translateVi(t){t=t.slice(0,600);if(TR_CACHE[t])return TR_CACHE[t];
   try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q="+encodeURIComponent(t));const j=await r.json();const out=j[0].map(x=>x[0]).join("");if(out){TR_CACHE[t]=out;return out;}}catch(e){}
   try{const r=await fetch("https://api.mymemory.translated.net/get?langpair=en|vi&q="+encodeURIComponent(t.slice(0,480)));const j=await r.json();const out=j.responseData&&j.responseData.translatedText;if(out){TR_CACHE[t]=out;return out;}}catch(e){}
-  const w=t.toLowerCase().trim();const hit=VDATA.flatMap(d=>d.w).find(x=>x.w.toLowerCase()===w)||S.myWords.find(x=>x[0].toLowerCase()===w);return hit?(hit.vi||hit[1]):"(Cần mạng để dịch)";}
+  const w=t.toLowerCase().trim();const hit=VDATA.flatMap(d=>d.w).find(x=>x.w.toLowerCase()===w)||S.myWords.find(x=>x[0].toLowerCase()===w);if(hit)return hit.vi||hit[1];
+  const d=dictLookup(w);if(d)return d.senses.map(x=>x[1].split(";")[0]).join("; ");return t.includes(" ")?"(Mất mạng: không dịch được cả câu, xem nghĩa từng từ bên dưới)":"(Không có trong từ điển offline, cần mạng để tra)";}
 function trHide(){const b=$("#trBubble");if(b){b.style.display="none";b.dataset.t="";}}
 const VI_RE=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const PAGE_LBL={"p-lib":"Tàng Thư Các","p-read":"Reading","p-listen":"Listening","p-speak":"Speaking","p-write":"Writing","p-grammar":"Grammar","p-comm":"Giao tiếp","p-mock":"Mock Test","p-wrong":"Tâm ma","p-home":"Động phủ","p-plan":"Lộ trình"};
@@ -1995,7 +1997,8 @@ async function trShow(){const sel=getSelection();const t=sel.toString().replace(
   if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=`🇻🇳 <i class="muted">đang dịch…</i>`;}b.style.display="block";
   const place=()=>{if(sheet)return;const bw=Math.min(360,window.innerWidth-24);b.style.maxWidth=bw+"px";const x=Math.max(12,Math.min(window.innerWidth-bw-12,rect.left));const y=rect.top-b.offsetHeight-8;b.style.left=x+"px";b.style.top=(y<8?rect.bottom+8:y)+"px";};place();
   const vi=await translateVi(t);if(my!==trSeq||b.dataset.t!==t||b.style.display==="none")return;const w1=t.toLowerCase().replace(/[^a-z']/g,"");const ip=!t.includes(" ")&&IPA_OFF[w1];
-  b.innerHTML=`🇻🇳 <b>${esc(vi)}</b>${ip?`<div class="small muted">/${esc(ip)}/</div>`:""}${t.split(" ").length<=6?`<button class="btn soft sm trSave" style="margin-top:6px" onpointerdown="event.preventDefault()" onclick="saveSel()">👹 Lưu vào Tâm ma</button>`:""}`;place();}
+  const tt=t.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,"");const dl=t.split(" ").length<=3?dictLookup(tt):null;const multi=!dl&&tt.includes(" ")&&tt.split(" ").length<=4?tt.split(/\s+/).map(x=>dictLookup(x)).filter(Boolean):[];const ip2=ip||(dl&&!t.includes(" ")&&dl.w===w1?dl.ipa:"");
+  b.innerHTML=`🇻🇳 <b>${esc(vi)}</b>${ip2?`<div class="small muted">/${esc(String(ip2).replace(/^\/|\/$/g,""))}/</div>`:""}${dictHTML(dl,t)}${multi.map(d=>dictHTML({...d,senses:d.senses.slice(0,1)},"")).join("")}${t.split(" ").length<=6?`<button class="btn soft sm trSave" style="margin-top:6px" onpointerdown="event.preventDefault()" onclick="saveSel()">👹 Lưu vào Tâm ma</button>`:""}`;place();}
 function initReadTests(){const s=$("#rSel");s.innerHTML="";READS.forEach((r,i)=>{const rr=READ_REALM[r.id]||0;const o=h("option",null,`${r.title} — ${r.lvl}${lockTag(rr)}`);o.value=i;o.dataset.r=rr;s.append(o);});const f=[...s.options].find(o=>!(+o.dataset.r>realm()));if(f)s.value=f.value;}
 
 /* =========================================================
@@ -3080,6 +3083,18 @@ GATES.forEach((g,p)=>{const i=g.findIndex(x=>x.go==="g"+(p+1));if(i<0)return;con
    ⚔️ MÔN PHÁI · 📜 NHIỆM VỤ TÔNG MÔN · 🎒 TÚI CÀN KHÔN · 📗 SỔ ĐỀ CAMBRIDGE
    ========================================================= */
 const IPA_OFF=J("data-ipa")||{};
+/* 📖 Từ điển Anh–Việt offline (~23.000 từ) + tìm từ gốc (went → go, studies → study) */
+let DICT=null;function dictData(){if(!DICT)DICT=J("data-dict")||{};return DICT;}
+const IRR_MAP={went:"go",gone:"go",did:"do",done:"do",does:"do",had:"have",has:"have",was:"be",were:"be",been:"be",is:"be",are:"be",am:"be",saw:"see",seen:"see",took:"take",taken:"take",made:"make",came:"come",got:"get",gotten:"get",gave:"give",given:"give",knew:"know",known:"know",thought:"think",told:"tell",said:"say",found:"find",left:"leave",felt:"feel",kept:"keep",began:"begin",begun:"begin",brought:"bring",bought:"buy",caught:"catch",taught:"teach",wrote:"write",written:"write",spoke:"speak",spoken:"speak",ran:"run",sat:"sit",stood:"stand",understood:"understand",lost:"lose",met:"meet",paid:"pay",sent:"send",spent:"spend",built:"build",ate:"eat",eaten:"eat",drank:"drink",drunk:"drink",drove:"drive",driven:"drive",fell:"fall",fallen:"fall",flew:"fly",flown:"fly",forgot:"forget",forgotten:"forget",grew:"grow",grown:"grow",heard:"hear",held:"hold",led:"lead",lay:"lie",meant:"mean",read:"read",rode:"ride",rose:"rise",sang:"sing",slept:"sleep",sold:"sell",swam:"swim",threw:"throw",thrown:"throw",woke:"wake",wore:"wear",won:"win",chose:"choose",chosen:"choose",broke:"break",broken:"break",better:"good",best:"good",worse:"bad",worst:"bad",children:"child",men:"man",women:"woman",people:"person",feet:"foot",teeth:"tooth",mice:"mouse",lives:"life",wives:"wife",knives:"knife"};
+function lemmas(w){w=w.toLowerCase().replace(/[^a-z'-]/g,"");const L=[w];if(IRR_MAP[w])L.push(IRR_MAP[w]);try{IRREG.forEach(v=>{if(v[1].split("/").includes(w)||v[2].split("/").includes(w))L.push(v[0]);});}catch(e){}const add=x=>{if(x&&x.length>1&&!L.includes(x))L.push(x);};
+  if(/ies$/.test(w))add(w.slice(0,-3)+"y");if(/ied$/.test(w))add(w.slice(0,-3)+"y");if(/es$/.test(w))add(w.slice(0,-2));if(/s$/.test(w)&&!/ss$/.test(w))add(w.slice(0,-1));
+  if(/ed$/.test(w)){add(w.slice(0,-2));add(w.slice(0,-1));if(/(.)\1ed$/.test(w))add(w.slice(0,-3));}
+  if(/ing$/.test(w)){add(w.slice(0,-3));add(w.slice(0,-3)+"e");if(/(.)\1ing$/.test(w))add(w.slice(0,-4));}
+  if(/ier$|iest$/.test(w))add(w.replace(/ier$|iest$/,"y"));if(/er$/.test(w))add(w.slice(0,-2));if(/est$/.test(w))add(w.slice(0,-3));if(/ily$/.test(w))add(w.slice(0,-3)+"y");if(/ly$/.test(w))add(w.slice(0,-2));if(/'s$/.test(w))add(w.slice(0,-2));return L;}
+function dictLookup(t){const D=dictData();const k=String(t||"").toLowerCase().trim().replace(/\s+/g," ");if(!k)return null;
+  const cands=k.includes(" ")?[k]:lemmas(k);for(const c of cands){const v=D[c];if(v){const [body,ipa]=v.split("¦");let senses=body.split("§").map(x=>{const m=x.match(/^([a-z]+\.):(.*)$/);return m?[m[1],m[2]]:["",x];});const pref=c===k?null:(IRR_MAP[k]&&!/^(better|best|worse|worst|children|men|women|people|feet|teeth|mice|lives|wives|knives)$/.test(k))||/(ed|ing)$/.test(k)?"v.":/ly$/.test(k)?"adv.":/(er|est)$/.test(k)?"adj.":/s$/.test(k)?null:null;if(pref)senses.sort((a,b)=>(b[0]===pref)-(a[0]===pref));return {w:c,ipa:ipa||IPA_OFF[c]||"",senses};}}return null;}
+function dictHTML(d,orig){if(!d)return "";const PV={"n.":"danh từ","v.":"động từ","adj.":"tính từ","adv.":"trạng từ","prep.":"giới từ","conj.":"liên từ","pron.":"đại từ","interj.":"thán từ"};
+  return `<div class="dictBox">📖 ${d.w!==String(orig).toLowerCase()?`<span class="small muted">từ gốc: </span><b>${esc(d.w)}</b> `:""}${d.ipa&&d.w!==String(orig).toLowerCase()?`<span class="small muted">/${esc(d.ipa.replace(/^\/|\/$/g,""))}/</span>`:""}${d.senses.map(([p,m])=>`<div class="small">${p?`<i>${PV[p]||p}</i> `:""}${esc(m)}</div>`).join("")}</div>`;}
 const SECTS=[
  {id:"kiem",n:"⚔️ Kiếm Tu",d:"Lấy ngôn làm kiếm, một câu trảm địch. Sở trường: Speaking & Writing.",b:["speak","write"]},
  {id:"dan",n:"⚗️ Đan Tu",d:"Luyện từ như luyện đan, tích từng vị thuốc. Sở trường: Vocabulary & Grammar.",b:["vocab","grammar"]},
@@ -3147,6 +3162,7 @@ async function wordInfo(t,ctx){const w=t.toLowerCase().replace(/[^a-z' -]/g,"").
     if(!info.ipa)info.ipa=((e.phonetic||(e.phonetics||[]).map(p=>p.text).find(Boolean))||"").replace(/\//g,"");const ms=e.meanings||[];
     if(!info.pos)info.pos=[...new Set(ms.map(m=>POS_VI[m.partOfSpeech]||m.partOfSpeech))].slice(0,3).join(" / ");const d=ms[0]&&ms[0].definitions&&ms[0].definitions[0];
     if(d){info.def=d.definition||"";if(!info.ex&&d.example)info.ex=d.example;}info.syn=[...new Set(ms.flatMap(m=>m.synonyms||[]))].slice(0,4);}}catch(e){}}
+  if(!info.pos||!info.ipa){const d=dictLookup(w);if(d){if(!info.pos)info.pos=[...new Set(d.senses.map(x=>x[0]).filter(Boolean))].join(" / ");if(!info.ipa&&d.w===w)info.ipa=d.ipa.replace(/^\/|\/$/g,"");}}
   return info;}
 function sentenceAround(t){const sel=getSelection();let p=sel.anchorNode;while(p&&p.nodeName!=="P")p=p.parentNode;if(!p)return "";const txt=p.textContent;const i=txt.toLowerCase().indexOf(t.toLowerCase());if(i<0)return "";
   const s=txt.lastIndexOf(".",i)+1,e=txt.indexOf(".",i+t.length);return txt.slice(s,e<0?txt.length:e+1).trim().slice(0,240);}
@@ -3646,7 +3662,7 @@ function viTypeTask(p,base){return Object.assign(base,{q:`⌨️ Gõ nghĩa <b>t
 /* 🏷️ loại từ → họ từ → cụm từ + đặt câu */
 const POS_CAT=[["n","Danh từ",/\bn\.|danh|noun/i],["v","Động từ",/\bv\.|động|verb/i],["adj","Tính từ",/adj|tính|adjective/i],["adv","Trạng từ",/adv|trạng|adverb/i],["phr","Cụm từ / Thành ngữ",/phr|idiom|cụm|thành ngữ/i]];
 function vEntry(en){en=String(en||"").toLowerCase();return VDATA.flatMap(d=>d.w).find(x=>x.w.toLowerCase()===en);}
-function posInfo(w,p){const v=vEntry(p&&p.en);const raw=String((v&&v.pos)||w.pos||"").toLowerCase();const cats=[];
+function posInfo(w,p){const v=vEntry(p&&p.en);let raw=String((v&&v.pos)||w.pos||"").toLowerCase();if(!raw&&p&&p.en){const d=dictLookup(p.en);if(d)raw=d.senses.map(x=>x[0]).filter(Boolean).join("/");}const cats=[];
   raw.split(/[\/,·]+/).map(x=>x.trim()).forEach(t=>{const c=/^(phr|idiom|cụm|thành)/.test(t)?"phr":/^(adv|trạng)/.test(t)?"adv":/^(adj|tính)/.test(t)?"adj":/^(n\.?$|noun|danh)/.test(t)?"n":/^(v\.?$|verb|động)/.test(t)?"v":null;if(c&&!cats.includes(c))cats.push(c);});
   const fam=String((v&&v.fam)||w.fam||"").split(/·|;|,/).map(x=>x.trim()).map(x=>{const m=x.match(/^((?:n|v|adj|adv)\.)\s*(.+)$/i);return m?{pos:m[1],w:m[2].trim()}:null;}).filter(x=>x&&x.w.toLowerCase()!==(p.en||"").toLowerCase());
   const col=((v&&v.col)||w.col||[]).filter(c=>wordRe(p.en).test(c)&&c.split(" ").length>=2&&!/\.\.\.|…|\bsb\b|\bsth\b|someone|something/.test(c));return {cats,fam,col,v};}
