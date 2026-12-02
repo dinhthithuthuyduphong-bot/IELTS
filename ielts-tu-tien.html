@@ -114,6 +114,7 @@ body.trOn #taskDock{opacity:0;pointer-events:none;transform:translateY(20px)}
 #taskDock{transition:opacity .2s,transform .2s}
 body.hasDock section.page.on{padding-bottom:70px}
 option.optDone{color:var(--ok)}.isDone{opacity:.8}
+#bandTable tr.bandCur td{background:color-mix(in srgb,var(--gold) 14%,transparent)}#bandTable tr.bandMe td{background:var(--rose);border-top:2px solid var(--pink)}
 #menuBtn{border:1px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;border-radius:10px;padding:4px 10px;cursor:pointer;margin-right:6px}
 #menu{position:fixed;inset:0;z-index:150;background:rgba(20,10,16,.6);display:none;align-items:flex-start;justify-content:center;padding:70px 12px}
 #menu .box{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%}
@@ -349,7 +350,7 @@ th{background:var(--rose)}
     <p class="small muted" style="margin:0 0 10px">950 giờ · 3.5 → 7.5 · mỗi ô = <b>1 giờ học thật</b>. Đủ giờ chưa đủ: cuối mỗi cảnh giới phải vượt <b>🌩️ lôi kiếp</b>.</p>
     <div id="planMap" class="pmap"></div>
     <details style="margin-top:10px"><summary>📊 Bảng phân bổ giờ của 5 cảnh giới</summary><div class="tw"><table id="planTable"></table></div><p class="small muted">Số giờ là ước tính (~200–250 giờ / 1 band). Nghe yếu nên giai đoạn đầu dồn nhiều giờ Nghe hơn.</p></details>
-    <details><summary>🎯 Target từng band: mình đang ở đâu?</summary><p class="small muted">Làm 1 đề Cambridge thật, đếm số câu đúng rồi đối chiếu bảng này.</p><div class="tw"><table id="bandTable"></table></div></details>
+    <details><summary>🎯 Target từng band: mình đang ở đâu? <span id="bandNow" class="pill"></span></summary><p class="small muted">Dòng 📍 lấy từ kết quả thật của ngươi: điểm 📗 Thí luyện Cambridge (Listening/Reading, kể cả làm từng Part thì quy ra /40), số từ đã thuộc, số bài Grammar đã qua, band 🧩 Giám khảo chấm gần nhất. Ô nào đạt mốc của band thì có ✅.</p><div class="tw"><table id="bandTable"></table></div></details>
   </div>
   <div id="planPhases"></div>
 </section>
@@ -1544,7 +1545,7 @@ function bank(min){S.focusTotal+=min;S.focusBank+=min;addXP(Math.round(min/5));w
 function renderPlan(){let tb=`<tr><th>Giai đoạn</th><th>Band</th><th>Giờ</th><th>Phân bổ</th><th>Trạng thái</th></tr>`;let cum=0;const cp=curPhase();
   PHASES.forEach((p,pi)=>{const tot=phaseTotal(pi);cum+=tot;tb+=`<tr><td><b>${p.name}</b></td><td>${p.from} → ${p.to}</td><td>${tot}h (tích lũy ${cum}h)</td><td class="small">${Object.entries(p.skills).map(([k,s])=>SK[k].split(" ")[0]+" "+s[0]).join(" · ")}</td><td>${S.gate[pi]?"✅ Đã qua":pi===cp?"▶️ Đang học":"🔒 Khóa"}</td></tr>`;});
   $("#planTable").innerHTML=tb;
-  $("#bandTable").innerHTML=`<tr><th>Band</th><th>🎧 Listening (đúng /40)</th><th>📖 Reading Academic (/40)</th><th>📚 Vốn từ</th><th>🧩 Ngữ pháp (Writing)</th><th>✍️ Writing</th><th>🗣️ Speaking</th></tr>`+BAND_TABLE.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+  renderBandTable();
   $("#planMap").innerHTML=PHASES.map((p,pi)=>{const tot=phaseTotal(pi),d=phaseDone(pi),st=S.gate[pi]?"done":pi===cp?"cur":"lock";return `<a href="#" class="pstep ${st}" onclick="planJump(${pi});return false"><span class="pic">${REALMS[pi].ic}</span><b>${REALMS[pi].n}</b><span class="small">${p.from}→${p.to}</span><span class="pbar"><i style="width:${d/tot*100}%"></i></span><span class="small">${st==="done"?"✅ đã qua":st==="cur"?`▶️ ${d}/${tot}h`:"🔒"}</span></a>`;}).join('<span class="parrow">›</span>')+`<a href="#" class="pstep ${cp<0?"cur":"lock"}" onclick="return false"><span class="pic">☁️</span><b>Phi Thăng</b><span class="small">7.5</span></a>`;
   const box=$("#planPhases");box.innerHTML="";
   PHASES.forEach((p,pi)=>{const tot=phaseTotal(pi);const lock=cp>=0&&pi>cp;const c=h("div","card phase "+(S.gate[pi]?"pdone":pi===cp?"pcur":"plock"));c.id="phase-"+pi;
@@ -4219,6 +4220,26 @@ function markAll(){try{
 }catch(e){console.error(e);}}
 {const _save=save;let mt=null;window.save=function(){_save();clearTimeout(mt);mt=setTimeout(markAll,250);};}
 setTimeout(markAll,800);
+
+/* 🎯 Bảng target band cá nhân hóa */
+const BAND_META=[{b:4.5,L:13,R:13,V:150,G:8,rm:0},{b:5.5,L:18,R:19,V:400,G:16,rm:1},{b:6.5,L:26,R:27,V:700,G:24,rm:2},{b:7.0,L:30,R:30,V:1000,G:30,rm:3},{b:7.5,L:32,R:33,V:1300,G:35,rm:4}];
+function estSkill(k){const L=(S.cxHist||[]).filter(x=>x.k===k&&x.sc!=null&&x.tot!==0).slice(0,6);if(L.length){const sc=L.reduce((a,x)=>a+x.sc,0),tot=L.reduce((a,x)=>a+(x.tot||x.T||40),0);return {v:Math.round(sc/Math.max(1,tot)*40),n:L.length,part:L.some(x=>(x.tot||x.T||40)<40)};}const c=camEst(k);return c?{v:c,n:1}:null;}
+function lastBand(k){const L=(S.aiScores||[]).filter(x=>(x.k===k||x.k==="C"+k)&&x.overall!=null);const ai=L.find(x=>x.src==="ai");const x=ai||L[0];return x?{v:x.overall,src:x.src}:null;}
+function myBandRow(){const eL=estSkill("L"),eR=estSkill("R"),V=learned(),G=GU.filter(guPassedU).length,W=lastBand("W"),Sp=lastBand("S");
+  const bOf=(val,key)=>{let b=null;BAND_META.forEach(m=>{if(val>=m[key])b=m.b;});return b;};
+  const parts=[eL?bandL(eL.v):null,eR?bandR(eR.v):null,W&&W.v,Sp&&Sp.v].filter(x=>x!=null);const overall=parts.length?Math.round(parts.reduce((a,x)=>a+x,0)/parts.length*2)/2:null;
+  return {eL,eR,V,G,W,Sp,overall,bands:{L:eL?bandL(eL.v):null,R:eR?bandR(eR.v):null,V:bOf(V,"V"),G:bOf(G,"G")}};}
+function renderBandTable(){const T=$("#bandTable");if(!T)return;const me=myBandRow(),r=realm();const ok=(c)=>c?` <b style="color:var(--ok)">✅</b>`:"";
+  T.innerHTML=`<tr><th>Band</th><th>Cảnh giới</th><th>🎧 Listening<br><span class="small">(đúng /40)</span></th><th>📖 Reading<br><span class="small">(đúng /40)</span></th><th>📚 Vốn từ</th><th>🧩 Ngữ pháp</th><th>✍️ Writing</th><th>🗣️ Speaking</th></tr>`+
+   BAND_TABLE.map((row,i)=>{const m=BAND_META[i];const reached=BAND_META.filter(x=>me.overall!=null&&x.b<=me.overall+.01).map(x=>x.b);const cur=me.overall!=null?m.b===Math.max(...(reached.length?reached:[-1])):i===Math.min(r,4);
+    return `<tr class="${cur?"bandCur":""}"><td><b>${row[0]}</b></td><td class="small">${REALMS[m.rm].ic} hết ${REALMS[m.rm].n}</td><td>${row[1]}${ok(me.eL&&me.eL.v>=m.L)}</td><td>${row[2]}${ok(me.eR&&me.eR.v>=m.R)}</td><td>${row[3]}<div class="small muted">trong app: thuộc ${m.V} từ</div>${ok(me.V>=m.V)}</td><td>${row[4]}<div class="small muted">qua ${m.G}/35 bài Grammar</div>${ok(me.G>=m.G)}</td><td>${row[5]}${ok(me.W&&me.W.v>=m.b)}</td><td>${row[6]}${ok(me.Sp&&me.Sp.v>=m.b)}</td></tr>`;}).join("")+
+   `<tr class="bandMe"><td><b>📍 Ngươi</b>${me.overall!=null?`<div><b>≈ ${me.overall}</b></div>`:""}</td><td class="small">${REALMS[Math.min(r,4)]?REALMS[Math.min(r,4)].ic+" "+REALMS[Math.min(r,4)].n:"☁️"}</td>
+    <td>${me.eL?`<b>${me.eL.v}/40</b> ≈ ${bandL(me.eL.v)}${me.eL.part?`<div class="small muted">⚠️ quy từ Part lẻ, thi full thường thấp hơn</div>`:""}`:`<span class="small muted">chưa có, làm 📗 Thí luyện Listening</span>`}</td>
+    <td>${me.eR?`<b>${me.eR.v}/40</b> ≈ ${bandR(me.eR.v)}${me.eR.part?`<div class="small muted">⚠️ quy từ Passage lẻ, thi full thường thấp hơn</div>`:""}`:`<span class="small muted">chưa có, làm 📗 Thí luyện Reading</span>`}</td>
+    <td><b>${me.V}</b> từ đã thuộc${me.bands.V?` ≈ ${me.bands.V}`:""}</td><td><b>${me.G}/35</b> bài${me.bands.G?` ≈ ${me.bands.G}`:""}</td>
+    <td>${me.W?`<b>${me.W.v}</b> <span class="small muted">(${me.W.src==="ai"?"🤖 AI":"📊 ước lượng"})</span>`:`<span class="small muted">chưa chấm, dùng 🧑‍⚖️ Giám khảo</span>`}</td>
+    <td>${me.Sp?`<b>${me.Sp.v}</b> <span class="small muted">(${me.Sp.src==="ai"?"🤖 AI":"📊 ước lượng"})</span>`:`<span class="small muted">chưa chấm, dùng 🧑‍⚖️ Giám khảo</span>`}</td></tr>`;
+  const bn=$("#bandNow");if(bn)bn.textContent=me.overall!=null?`📍 ≈ band ${me.overall}`:"📍 chưa đủ dữ liệu";}
 /* =========================================================
    INIT
    ========================================================= */
