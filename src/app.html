@@ -80,6 +80,8 @@ details>summary{cursor:pointer;font-weight:600}
 .hb.on::after{content:"♥";font-size:11px}
 .hb.on span{display:none}
 .hb.lock{opacity:.35;cursor:not-allowed}
+.mlink{cursor:pointer;padding:2px 6px;border-radius:8px}
+.mlink:hover,.mlink:active{background:var(--rose)}
 .layers{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:10px 0 6px}
 .layers i{display:block;height:14px;border-radius:4px;background:var(--line)}
 .layers i.on{background:linear-gradient(90deg,var(--pink),var(--gold));box-shadow:0 0 6px var(--gold)}
@@ -1748,7 +1750,7 @@ function cheer(){const L=layerInfo();if(L.done)return "☁️ Đạo hữu đã 
 const PRAISE_TT=["+1 giờ tu luyện, linh lực tăng! ✨","Đạo tâm vững như bàn thạch 💪","Linh khí hội tụ ⚡","Tông môn tự hào về đạo hữu 🏯","Tâm ma đang run sợ 👹"];
 
 function updateStats(){const hd=hoursDone();const L=layerInfo();
-  $("#miniStats").innerHTML=`<span>${L.done?"☁️ Phi Thăng":`${REALMS[L.p].ic} <b>${REALMS[L.p].n} ${L.t}</b>`}</span><span>💎 <b>${S.xp}</b></span><span>🔥 <b>${S.streak.n}</b></span><span>👹 <b>${Object.keys(S.wrong).length}</b></span>`;
+  $("#miniStats").innerHTML=`<span>${L.done?"☁️ Phi Thăng":`${REALMS[L.p].ic} <b>${REALMS[L.p].n} ${L.t}</b>`}</span><span class="mlink" title="Vào 📜 Tàng Thư Các (nhiệm vụ & bảo khố)" onclick="go('lib')">💎 <b>${S.xp}</b></span><span>🔥 <b>${S.streak.n}</b></span><span class="mlink" title="Vào 👹 Tâm ma" onclick="go('wrong')">👹 <b>${Object.keys(S.wrong).length}</b></span>`;
   if(!$("#levelTitle"))return;$("#levelTitle").textContent=levelTitle();$("#hDone").textContent=hd;$("#streakN").textContent=S.streak.n;$("#xpN").textContent=S.xp;
   if(L.done){$("#bandLine").textContent="≈ IELTS 7.5+";$("#layerBar").innerHTML="";$("#skillBars").innerHTML="";}
   else{$("#bandLine").innerHTML=`${sect()?`<b>${sect().n}</b> <a href="#" class="small" onclick="onbShow(1,true);return false">(đổi)</a> · `:""}<b>${layerText(L)}</b> · ≈ IELTS band ${PHASES[L.p].from} → ${PHASES[L.p].to} · cảnh giới ${L.p+1}/5`;
