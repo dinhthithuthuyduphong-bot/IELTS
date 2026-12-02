@@ -386,11 +386,21 @@ th{background:var(--rose)}
 <section class="page" id="p-comm">
   <div class="card">
     <h1>💬 Giao tiếp hằng ngày</h1>
-    <p style="margin-top:0">Tách riêng khỏi IELTS Speaking: chỉ luyện <b>phản xạ</b> theo tình huống đời thường (đi làm, đi học, đi chơi, ăn uống, mua sắm, hỏi đường…). Nhìn câu tiếng Việt → <b>nói to</b> tiếng Anh trước khi hết giờ → xem đáp án → bấm 🎬 để nghe người thật nói.</p>
+    <p style="margin-top:0">Tách riêng khỏi IELTS Speaking: luyện <b>phản xạ</b> theo tình huống đời thường (đi làm, đi học, đi chơi, ăn uống, mua sắm, hỏi đường…).</p>
+    <div class="row"><button class="btn sm" id="cmTabC" onclick="cmSwitch('sc')">🎭 Tình huống (hội thoại nhập vai)</button><button class="btn ghost sm" id="cmTabS" onclick="cmSwitch('cm')">⚡ Câu lẻ phản xạ nhanh</button></div>
+  </div>
+  <div id="cmScene">
+    <div class="card"><p class="small" style="margin-top:0">🎭 App đóng vai người kia và nói trước (🤖 giọng máy + chữ + nghĩa). Đến lượt bạn: đọc <b>ý cần nói</b> → <b>nói to</b> (bật 🎙️ để app nghe) hoặc <b>gõ</b> câu tiếng Anh → app kiểm tra đủ ý chưa → xem câu mẫu & cách nói khác. Lượt bí thành 👹 tâm ma.</p><div id="scList"></div></div>
+    <div id="scPlay"></div>
+  </div>
+  <div id="cmSingle" style="display:none">
+  <div class="card">
+    <p class="small muted" style="margin-top:0">Nhìn câu tiếng Việt → <b>nói to</b> tiếng Anh trước khi hết giờ → xem đáp án → bấm 🎬 để nghe người thật nói.</p>
     <div class="row"><select id="cmSel" onchange="commNext()"></select><select id="cmMode"><option value="speak">⚡ Phản xạ nói (Việt → Anh)</option><option value="listen">👂 Nghe hiểu nhanh (Anh → Việt)</option></select><button class="btn" onclick="commNext()">▶ Câu tiếp</button></div>
     <div class="small muted" id="cmInfo" style="margin-top:6px"></div>
   </div>
   <div class="card" id="cmBox"><p class="muted">Chọn chủ đề rồi bấm ▶ Câu tiếp.</p></div>
+  </div>
   <p class="small muted">Nguồn câu song ngữ: <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba.org</a> (giấy phép CC BY 2.0 FR), lấy qua <a href="https://www.manythings.org/anki/" target="_blank" rel="noopener">ManyThings.org</a>. Mỗi câu ghi mã tatoeba #id của người đóng góp.</p>
 </section>
 
@@ -2985,7 +2995,7 @@ const CAM_SK={L:"🎧 Listening",R:"📖 Reading",W:"✍️ Writing",S:"🗣️ 
 function bandL(n){return n>=39?9:n>=37?8.5:n>=35?8:n>=32?7.5:n>=30?7:n>=26?6.5:n>=23?6:n>=18?5.5:n>=16?5:n>=13?4.5:n>=10?4:3.5;}
 function bandR(n){return n>=39?9:n>=37?8.5:n>=35?8:n>=33?7.5:n>=30?7:n>=27?6.5:n>=23?6:n>=19?5.5:n>=15?5:n>=13?4.5:n>=10?4:3.5;}
 function camEst(k){const f=S.cam.filter(x=>x.k===k);const full=f.filter(x=>x.n===40).map(x=>x.sc);const parts=f.filter(x=>x.n&&x.n<40).slice(0,5);const est=parts.length?Math.round(parts.reduce((a,x)=>a+x.sc/x.n,0)/parts.length*40):0;return Math.max(full.length?Math.max(...full):0,est);}
-function camInit(){const b=$("#camBook");if(!b)return;b.onchange=camFilesRender;$("#camTest").onchange=camFilesRender;setTimeout(camFilesRender,0);b.innerHTML=Array.from({length:11},(_,i)=>`<option>${10+i}</option>`).join("");$("#camTest").innerHTML=[1,2,3,4].map(i=>`<option>${i}</option>`).join("");$("#camSkill").innerHTML=Object.entries(CAM_SK).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");camParts();renderCamHist();}
+function camInit(){const b=$("#camBook");if(!b)return;b.onchange=camFilesRender;$("#camTest").onchange=camFilesRender;setTimeout(camFilesRender,0);b.innerHTML=Array.from({length:20},(_,i)=>`<option>${20-i}</option>`).join("");$("#camTest").innerHTML=[1,2,3,4].map(i=>`<option>${i}</option>`).join("");$("#camSkill").innerHTML=Object.entries(CAM_SK).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");camParts();renderCamHist();}
 function camParts(){const k=$("#camSkill").value,r=realm();$("#camPart").innerHTML=CAM_PARTS[k].map((p,i)=>`<option value="${i}" data-r="${p[3]}">${p[0]}${p[3]>r?lockTag(p[3]):""}</option>`).join("");const f=[...$("#camPart").options].find(o=>!(+o.dataset.r>r));if(f)$("#camPart").value=f.value;}
 function camStart(){const k=$("#camSkill").value,pi=+$("#camPart").value,P=CAM_PARTS[k][pi];const label=`Cambridge ${$("#camBook").value} · Test ${$("#camTest").value} · ${CAM_SK[k]} ${P[0]}`;const B=$("#camBox");
   if(k==="L"||k==="R"){const qs=[];for(let i=P[1];i<=P[2];i++)qs.push(i);
@@ -3118,6 +3128,7 @@ const _drillNext=drillNext;drillNext=function(){if($("#drillSet").value==="p3"&&
 /* =========================================================
    📂 FILE ĐỀ CAMBRIDGE CỦA BẠN (PDF / ảnh / audio, lưu trong trình duyệt)
    ========================================================= */
+const CAM_REPO={1:"Cambridge/Cam 1/1.pdf",2:"Cambridge/Cam 2/2.pdf",3:"Cambridge/Cam 3/3.pdf",4:"Cambridge/Cam 4/4.pdf"};
 function camKey(){return `camf-${$("#camBook").value}-${$("#camTest").value}`;}
 let camURLs=[];
 async function camFilesRender(){const E=$("#camFiles");if(!E)return;if(!S.camIdx)S.camIdx={};const k=camKey(),meta=S.camIdx[k];const all=Object.entries(S.camIdx);
@@ -3127,7 +3138,7 @@ async function camFilesRender(){const E=$("#camFiles");if(!E)return;if(!S.camIdx
    <label class="btn soft sm">🎧 Nạp audio Listening<input type="file" accept="audio/*" multiple style="display:none" onchange="camFilesAdd(this,'aud')"></label>
    <label class="btn sm">📦 Nạp hàng loạt nhiều đề<input type="file" accept="application/pdf,image/*,audio/*" multiple style="display:none" onchange="camBulk(this)"></label>
    <div class="muted">📦 Hàng loạt: đặt tên file kiểu <span class="kbd">Cam15_Test2.pdf</span>, <span class="kbd">Cam15_Test2_Part1.mp3</span>, <span class="kbd">Cambridge 17 Test 3 - page 01.jpg</span>… app tự xếp vào đúng sách & test.</div>
-   <div class="muted" style="margin-top:4px">Dùng file từ <b>sách/ebook Cambridge bạn đã mua</b> (PDF, ảnh chụp trang sách, file audio đi kèm). File chỉ lưu trong trình duyệt máy này, không gửi đi đâu. Khi bấm ▶ Bắt đầu, đề sẽ hiện ngay phía trên bảng đáp án.</div>
+   ${CAM_REPO[+$("#camBook").value]?`<div style="margin-top:4px">📁 Có sẵn file PDF trong repo: <b>${esc(CAM_REPO[+$("#camBook").value])}</b> (mở được khi chạy app từ thư mục repo đã tải về máy).</div>`:""}<div class="muted" style="margin-top:4px">Dùng file từ <b>sách/ebook Cambridge bạn đã mua</b> (PDF, ảnh chụp trang sách, file audio đi kèm). File chỉ lưu trong trình duyệt máy này, không gửi đi đâu. Khi bấm ▶ Bắt đầu, đề sẽ hiện ngay phía trên bảng đáp án.</div>
    ${all.length?`<div style="margin-top:4px">📚 Đã nạp: ${all.map(([kk,m])=>`<span class="chip" onclick="camPick('${kk}')">${kk.replace("camf-","Cam ").replace(/-(\d)$/," · Test $1")} (${m.docs.length}📄 ${m.aud.length}🎧)</span>`).join(" ")}</div>`:""}`;}
 function camPick(kk){const m=kk.match(/camf-(\d+)-(\d)/);if(!m)return;$("#camBook").value=m[1];$("#camTest").value=m[2];camFilesRender();}
 async function camFilesAdd(inp,kind){const files=[...inp.files];if(!files.length)return;const k=camKey();let rec={docs:[],aud:[]};try{rec=(await idbGet(k))||rec;}catch(e){}
@@ -3136,7 +3147,7 @@ async function camFilesAdd(inp,kind){const files=[...inp.files];if(!files.length
   S.camIdx[k]={docs:rec.docs.map(x=>x.name),aud:rec.aud.map(x=>x.name)};save();toast(`📂 Đã nạp ${files.length} file`);inp.value="";camFilesRender();}
 async function camFilesDel(){const k=camKey();if(!confirm("Xóa các file đề đã nạp cho test này?"))return;await idbDel(k);delete S.camIdx[k];save();camFilesRender();}
 async function camViewer(){const B=$("#camBox");if(!B)return;camURLs.forEach(u=>URL.revokeObjectURL(u));camURLs=[];let rec=null;try{rec=await idbGet(camKey());}catch(e){}
-  const V=h("div","camView");if(!rec||(!rec.docs.length&&!rec.aud.length)){V.innerHTML=`<p class="small muted">📂 Chưa nạp file đề cho test này. Nạp PDF/ảnh/audio ở ô phía trên để đề hiện ngay tại đây.</p>`;B.prepend(V);return;}
+  const V=h("div","camView");const repo=CAM_REPO[+$("#camBook").value];if(!rec||(!rec.docs.length&&!rec.aud.length)){if(repo){const u=encodeURI(repo);V.innerHTML=`<div class="row" style="margin:6px 0"><span class="small">📁 File trong repo: ${esc(repo)}</span><span class="small">Trang</span><input type="number" id="camPage" min="1" value="1" style="width:70px"><button class="btn ghost sm" id="camGo">Đến trang</button><a class="btn ghost sm" href="${u}" target="_blank" rel="noopener">↗ Mở toàn màn hình</a></div><iframe id="camPdf" src="${u}"></iframe><p class="small muted">Nếu khung trống: bạn đang mở app ngoài thư mục repo (ví dụ trên điện thoại). Hãy tải PDF về máy rồi dùng 📄 Nạp đề ở trên. Audio nằm trong file .rar/.7z: giải nén rồi dùng 🎧 Nạp audio.</p>`;B.prepend(V);$("#camGo").onclick=()=>{$("#camPdf").src=u+"#page="+(+$("#camPage").value||1);};return;}V.innerHTML=`<p class="small muted">📂 Chưa nạp file đề cho test này. Nạp PDF/ảnh/audio ở ô phía trên để đề hiện ngay tại đây.</p>`;B.prepend(V);return;}
   const k=$("#camSkill").value;const url=b=>{const u=URL.createObjectURL(b);camURLs.push(u);return u;};let html="";
   if(rec.aud.length&&k==="L"){html+=`<div class="tpl" style="white-space:normal">🎧 <select id="camAudSel">${rec.aud.map((a,i)=>`<option value="${i}">${esc(a.name)}</option>`).join("")}</select><audio id="camAud" controls style="width:100%;margin-top:6px"></audio><div class="row">${[0.8,0.9,1].map(r=>`<button class="btn ghost sm" onclick="$('#camAud').playbackRate=${r}">${r}×</button>`).join("")}</div></div>`;}
   const pdfs=rec.docs.filter(d=>/pdf/.test(d.type)),imgs=rec.docs.filter(d=>/^image/.test(d.type));
@@ -3156,11 +3167,208 @@ async function camBulk(inp){const files=[...inp.files];if(!files.length)return;c
   save();inp.value="";camFilesRender();toast(`📦 Đã nạp ${n} file vào ${Object.keys(groups).length} đề${bad.length?`. Không nhận ra ${bad.length} file (cần tên dạng “Cam15_Test2…”): ${bad.slice(0,3).join(", ")}`:""}`,6000);}
 
 /* =========================================================
+   🎭 GIAO TIẾP THEO TÌNH HUỐNG (hội thoại nhập vai nhiều lượt)
+   Lượt: ["t", câu người kia nói (EN), nghĩa VI]
+         ["y", ý bạn cần nói (VI), "câu mẫu|cách nói khác", "từ khóa;nhóm/đồng nghĩa"]
+   ========================================================= */
+const SCENES=[
+/* 🌱 Luyện Khí */
+{id:"coffee",r:0,ic:"☕",t:"Gọi đồ ở quán cà phê",ctx:"Bạn vào một quán cà phê ở London trước giờ đi học. Mục tiêu: gọi 1 latte cỡ vừa mang đi, hỏi giá và trả bằng thẻ.",them:"Nhân viên quầy",turns:[
+ ["t","Hi there! What can I get for you today?","Chào bạn! Hôm nay bạn muốn dùng gì?"],
+ ["y","Gọi 1 ly latte cỡ vừa","Can I get a medium latte, please?|I'd like a medium latte, please.","medium;latte"],
+ ["t","Sure. Is that for here or to go?","Được ạ. Uống tại đây hay mang đi?"],
+ ["y","Nói là mang đi","To go, please.|Take away, please.","go/take away/takeaway"],
+ ["t","Would you like anything else? Our blueberry muffins are fresh.","Bạn có muốn thêm gì không? Bánh muffin việt quất mới ra lò."],
+ ["y","Từ chối lịch sự, hỏi tổng bao nhiêu tiền","No, thanks. How much is that?|No, that's all, thanks. How much do I owe you?","no/that's all;how much"],
+ ["t","That's three pounds eighty. Cash or card?","Hết 3 bảng 80. Tiền mặt hay thẻ?"],
+ ["y","Nói trả bằng thẻ","Card, please.|I'll pay by card.","card"],
+ ["t","Great. Just tap here. Your latte will be ready in a minute!","Tuyệt. Chạm thẻ vào đây nhé. Latte sẽ có ngay!"],
+ ["y","Cảm ơn","Thank you!|Thanks a lot!","thank"]]},
+{id:"newfriend",r:0,ic:"👋",t:"Làm quen bạn mới ở lớp",ctx:"Ngày đầu đến lớp tiếng Anh, bạn ngồi cạnh một bạn nước ngoài. Mục tiêu: chào hỏi, giới thiệu tên, quê, sở thích và hỏi lại bạn ấy.",them:"Bạn cùng lớp (Emma)",turns:[
+ ["t","Hi! Is this seat free?","Chào! Chỗ này còn trống không?"],
+ ["y","Nói là còn trống, mời ngồi","Yes, it's free. Please sit down.|Sure, go ahead!","yes/sure;sit/go ahead/free"],
+ ["t","Thanks! I'm Emma, by the way. What's your name?","Cảm ơn! À, mình là Emma. Bạn tên gì?"],
+ ["y","Giới thiệu tên của bạn và nói rất vui được gặp","I'm Linh. Nice to meet you.|My name's Linh. Nice to meet you, Emma.","i'm/my name;nice to meet"],
+ ["t","Nice to meet you too! Where are you from?","Mình cũng rất vui! Bạn đến từ đâu?"],
+ ["y","Nói bạn đến từ Việt Nam, từ Hà Nội","I'm from Vietnam, from Hanoi.|I come from Hanoi, in Vietnam.","from;vietnam/hanoi"],
+ ["t","Oh, cool! What do you like doing in your free time?","Ồ hay quá! Lúc rảnh bạn thích làm gì?"],
+ ["y","Nói bạn thích đọc tiểu thuyết và xem phim","I like reading novels and watching films.|I'm really into reading novels and watching dramas.","like/into/enjoy;read/novel;watch/film/movie/drama"],
+ ["t","Me too! I love romantic films.","Mình cũng vậy! Mình mê phim lãng mạn lắm."],
+ ["y","Hỏi lại Emma đến từ đâu","Where are you from, Emma?|And where are you from?","where;from"]]},
+{id:"direction",r:0,ic:"🚌",t:"Hỏi đường tới ga tàu",ctx:"Bạn bị lạc ở một thành phố mới. Mục tiêu: hỏi đường tới ga tàu, hỏi có xa không và nhắc lại để chắc chắn.",them:"Người qua đường",turns:[
+ ["y","Xin lỗi, hỏi đường tới ga tàu","Excuse me, how do I get to the train station?|Excuse me, could you tell me the way to the train station?","excuse me;station;how/way/where"],
+ ["t","Sure. Go straight ahead for two blocks, then turn left at the bank.","Được. Đi thẳng 2 dãy nhà, rồi rẽ trái ở ngân hàng."],
+ ["y","Nhắc lại: đi thẳng 2 dãy nhà, rẽ trái ở ngân hàng","So, straight ahead for two blocks, then left at the bank?|Two blocks straight, then turn left at the bank, right?","two/2;left;bank"],
+ ["t","That's right. The station is on your right, opposite a big supermarket.","Đúng rồi. Ga ở bên phải bạn, đối diện một siêu thị lớn."],
+ ["y","Hỏi đi bộ có xa không","Is it far to walk?|How long does it take on foot?","far/how long;walk/foot"],
+ ["t","Not really. It's about ten minutes on foot.","Không xa lắm. Đi bộ khoảng 10 phút."],
+ ["y","Cảm ơn rất nhiều","Thank you so much!|Thanks a lot for your help.","thank"]]},
+{id:"shirt",r:0,ic:"🛍️",t:"Mua áo ở cửa hàng",ctx:"Bạn muốn mua một chiếc áo len. Mục tiêu: hỏi size khác, xin thử, hỏi giá và hỏi có giảm giá không.",them:"Nhân viên bán hàng",turns:[
+ ["t","Hello! Can I help you?","Xin chào! Tôi giúp gì được cho bạn?"],
+ ["y","Nói bạn thích chiếc áo len này, hỏi có size M không","I like this sweater. Do you have it in a medium?|Do you have this jumper in size M?","have;medium/size m/m"],
+ ["t","Let me check… Yes, here you are.","Để tôi kiểm tra… Có đây ạ."],
+ ["y","Hỏi có thể thử ở đâu","Where can I try it on?|Can I try it on, please?","try;on"],
+ ["t","The fitting rooms are just over there.","Phòng thử đồ ở ngay đằng kia."],
+ ["y","(Sau khi thử) Nói vừa, hỏi giá bao nhiêu","It fits well. How much is it?|It fits perfectly. How much does it cost?","fit;how much"],
+ ["t","It's forty-five pounds.","Giá 45 bảng."],
+ ["y","Hỏi có đang giảm giá không","Is it on sale?|Are there any discounts at the moment?","sale/discount"],
+ ["t","Actually, yes. There's twenty per cent off this week.","Thật ra là có. Tuần này giảm 20%."],
+ ["y","Nói bạn sẽ lấy nó","Great, I'll take it.|Perfect, I'll buy it.","take/buy"]]},
+{id:"restaurant",r:0,ic:"🍜",t:"Gọi món ở nhà hàng",ctx:"Bạn đi ăn tối với bạn. Mục tiêu: nói có đặt bàn, gọi món, hỏi món có cay không, và xin hóa đơn.",them:"Phục vụ",turns:[
+ ["t","Good evening. Do you have a reservation?","Chào buổi tối. Bạn có đặt bàn trước không?"],
+ ["y","Nói có, đặt bàn cho 2 người tên Linh","Yes, a table for two under Linh.|Yes, I booked a table for two. The name is Linh.","yes;two/2;linh"],
+ ["t","Right this way. Are you ready to order?","Mời đi lối này. Bạn gọi món chưa ạ?"],
+ ["y","Hỏi món cà ri gà có cay không","Is the chicken curry spicy?|How spicy is the chicken curry?","spicy;curry/chicken"],
+ ["t","It's a little spicy, but not too hot.","Hơi cay một chút, nhưng không cay lắm."],
+ ["y","Gọi 1 phần cà ri gà và 1 chai nước","I'll have the chicken curry and a bottle of water, please.|Can I get the chicken curry and a bottle of water?","have/get/like;curry;water"],
+ ["t","(Later) How was everything?","(Lát sau) Mọi thứ thế nào ạ?"],
+ ["y","Khen ngon và xin hóa đơn","It was delicious, thank you. Could we have the bill, please?|Lovely, thanks. Can I get the check, please?","delicious/lovely/great/good;bill/check"]]},
+{id:"doctor",r:0,ic:"🏥",t:"Đi khám bác sĩ",ctx:"Bạn bị đau đầu mấy ngày nay. Mục tiêu: mô tả triệu chứng, thời gian bị, và hỏi cách uống thuốc.",them:"Bác sĩ",turns:[
+ ["t","Hello, come in. What seems to be the problem?","Chào, mời vào. Bạn bị sao vậy?"],
+ ["y","Nói bạn bị đau đầu và hơi sốt","I've got a headache and a slight fever.|I have a bad headache and I feel a bit feverish.","headache;fever/feverish/temperature"],
+ ["t","I see. How long have you had it?","Tôi hiểu. Bạn bị bao lâu rồi?"],
+ ["y","Nói khoảng 3 ngày","For about three days.|Since three days ago… about three days.","three/3;day"],
+ ["t","Are you sleeping well?","Bạn có ngủ ngon không?"],
+ ["y","Nói không, vì bạn học khuya cho kỳ thi","Not really. I've been studying late for my exam.|No, I stay up late studying for an exam.","not/no;study/studying;late/exam"],
+ ["t","That could be the cause. Take these tablets and get plenty of rest.","Có thể đó là nguyên nhân. Uống thuốc này và nghỉ ngơi nhiều vào."],
+ ["y","Hỏi uống mấy lần một ngày","How often should I take them?|How many times a day should I take them?","how often/how many times;take/day"],
+ ["t","Twice a day, after meals.","Hai lần một ngày, sau bữa ăn."],
+ ["y","Cảm ơn bác sĩ","Thank you, doctor.|Thanks very much.","thank"]]},
+/* 🪨 Trúc Cơ */
+{id:"firstday",r:1,ic:"💼",t:"Ngày đầu đi làm",ctx:"Hôm nay là ngày đầu bạn làm ở một công ty quốc tế. Mục tiêu: giới thiệu bản thân với đồng nghiệp, hỏi về công việc và xin giúp đỡ.",them:"Đồng nghiệp (Tom)",turns:[
+ ["t","Hi, you must be the new marketing assistant. I'm Tom from the sales team.","Chào, chắc bạn là trợ lý marketing mới. Mình là Tom bên phòng kinh doanh."],
+ ["y","Xác nhận, giới thiệu tên và nói rất vui được làm việc cùng","Yes, that's me. I'm Linh. It's great to be working with you.|That's right, I'm Linh. Nice to meet you, I'm looking forward to working with you.","linh;work/working"],
+ ["t","Welcome aboard! Have you been shown around yet?","Chào mừng! Đã có ai dẫn bạn đi tham quan chưa?"],
+ ["y","Nói chưa, hỏi phòng họp và nhà bếp ở đâu","Not yet. Could you tell me where the meeting room and the kitchen are?|No, not yet. Where are the meeting room and the kitchen?","not yet/no;meeting room;kitchen"],
+ ["t","Sure. The meeting room is next to reception, and the kitchen is at the end of this corridor.","Được. Phòng họp cạnh lễ tân, nhà bếp ở cuối hành lang này."],
+ ["y","Cảm ơn và hỏi team thường họp lúc nào","Thanks. When does the team usually have meetings?|Thank you. What time are the team meetings usually?","thank;when/what time;meeting"],
+ ["t","Every Monday at nine thirty. Don't be late — the boss hates that!","Thứ Hai hàng tuần lúc 9h30. Đừng đi muộn, sếp ghét lắm!"],
+ ["y","Nói bạn sẽ nhớ, và nhờ Tom giúp nếu có thắc mắc","I'll remember that. Can I ask you if I have any questions?|Got it. Would you mind if I come to you with questions?","remember/got it;ask/questions/help"],
+ ["t","Of course! Just send me a message any time.","Tất nhiên! Cứ nhắn mình bất cứ lúc nào."]]},
+{id:"appointment",r:1,ic:"📞",t:"Gọi điện đặt & đổi lịch hẹn",ctx:"Bạn gọi đến tiệm làm tóc. Mục tiêu: đặt lịch thứ Bảy, nhưng giờ đó kín nên phải thương lượng giờ khác, rồi để lại tên và số điện thoại.",them:"Lễ tân tiệm tóc",turns:[
+ ["t","Good morning, Style Studio. How can I help?","Chào buổi sáng, Style Studio đây. Tôi giúp gì được ạ?"],
+ ["y","Nói muốn đặt lịch cắt tóc vào sáng thứ Bảy","I'd like to book a haircut for Saturday morning, please.|Hi, could I make an appointment for a haircut on Saturday morning?","book/appointment;haircut/cut;saturday"],
+ ["t","I'm sorry, Saturday morning is fully booked. We have three o'clock in the afternoon.","Xin lỗi, sáng thứ Bảy kín lịch rồi. Chúng tôi còn 3 giờ chiều."],
+ ["y","Nói 3 giờ không được, hỏi có giờ nào muộn hơn không","Three o'clock doesn't work for me. Do you have anything later?|I'm afraid I can't make three. Is there anything later in the afternoon?","three/3;later"],
+ ["t","We could do five thirty.","Chúng tôi có thể xếp 5 giờ 30."],
+ ["y","Đồng ý 5 giờ 30","Five thirty is perfect.|Half past five works for me.","five thirty/5:30/half past five/530"],
+ ["t","Lovely. Can I take your name and number?","Tuyệt. Cho tôi xin tên và số điện thoại ạ?"],
+ ["y","Cho tên Linh Nguyen, đánh vần N-G-U-Y-E-N, và số 0789 123 456","It's Linh Nguyen, that's N-G-U-Y-E-N, and my number is 0789 123 456.|Linh Nguyen. N, G, U, Y, E, N. My number is 0789 123 456.","nguyen;0789/number"],
+ ["t","Thank you. See you on Saturday at five thirty!","Cảm ơn. Hẹn gặp bạn thứ Bảy lúc 5 giờ 30!"]]},
+{id:"hotel",r:1,ic:"🏨",t:"Khách sạn có sự cố",ctx:"Bạn nhận phòng khách sạn nhưng điều hòa bị hỏng. Mục tiêu: nhận phòng, báo sự cố một cách lịch sự và đề nghị đổi phòng.",them:"Lễ tân khách sạn",turns:[
+ ["t","Good evening. Welcome to the Grand Hotel. Checking in?","Chào buổi tối, chào mừng đến Grand Hotel. Bạn nhận phòng ạ?"],
+ ["y","Nói có, bạn đặt phòng đơn 2 đêm dưới tên Linh Nguyen","Yes, I have a reservation for a single room for two nights under Linh Nguyen.|Yes, I booked a single room for two nights. The name is Linh Nguyen.","reservation/booked;single;two/2;night"],
+ ["t","Here's your key. Room 305 on the third floor. Breakfast is from seven to ten.","Chìa khóa của bạn đây. Phòng 305 tầng 3. Bữa sáng từ 7 đến 10 giờ."],
+ ["y","(Quay lại lễ tân) Xin lỗi làm phiền, điều hòa phòng 305 không hoạt động","Sorry to bother you, but the air conditioning in room 305 isn't working.|Excuse me, I'm afraid the air conditioner in my room doesn't work.","sorry/excuse;air;not working/isn't working/doesn't work/broken"],
+ ["t","Oh, I do apologise. I can send someone to fix it, but it might take an hour.","Ồ, thành thật xin lỗi. Tôi có thể cử người sửa nhưng có thể mất 1 tiếng."],
+ ["y","Hỏi lịch sự liệu có thể đổi sang phòng khác không","Would it be possible to move to another room instead?|Is there any chance I could change rooms?","possible/could/chance;another room/change room"],
+ ["t","Let me see… Yes, room 412 is available, and it has a better view.","Để tôi xem… Có, phòng 412 còn trống và view đẹp hơn."],
+ ["y","Cảm ơn vì đã giúp nhanh","That's great, thank you for sorting it out so quickly.|Perfect, thanks for your help.","thank"]]},
+{id:"extension",r:1,ic:"🎓",t:"Xin giảng viên gia hạn bài tập",ctx:"Bạn bị ốm nên chưa xong bài luận. Mục tiêu: giải thích lý do, xin gia hạn và hỏi hạn mới.",them:"Giảng viên (Dr Smith)",turns:[
+ ["t","Hello, Linh. You wanted to see me?","Chào Linh. Em muốn gặp tôi à?"],
+ ["y","Nói muốn nói về bài luận, bạn bị ốm tuần trước","Yes, I wanted to talk about my essay. I was ill last week.|Yes, it's about my essay. I was sick for most of last week.","essay;ill/sick"],
+ ["t","I'm sorry to hear that. Are you feeling better now?","Tôi rất tiếc. Giờ em khỏe hơn chưa?"],
+ ["y","Nói đã khỏe hơn nhiều, nhưng chưa xong bài, hỏi có thể gia hạn không","Much better, thanks. But I haven't finished it. Would it be possible to have an extension?|Yes, thank you. I'm afraid I'm behind, so could I possibly get an extension?","better;finish;extension/more time"],
+ ["t","Do you have a doctor's note?","Em có giấy của bác sĩ không?"],
+ ["y","Nói có, bạn có thể gửi qua email hôm nay","Yes, I can email it to you today.|Yes, I'll send it to you by email this afternoon.","yes;email/send"],
+ ["t","In that case, you can hand it in next Friday.","Vậy thì em có thể nộp vào thứ Sáu tuần sau."],
+ ["y","Cảm ơn và hứa sẽ nộp đúng hạn","Thank you so much. I'll make sure it's in by Friday.|Thanks a lot. I promise I'll submit it on time.","thank;friday/on time"]]},
+{id:"weekend",r:1,ic:"🎉",t:"Rủ bạn đi chơi cuối tuần",ctx:"Bạn muốn rủ bạn thân đi xem phim. Mục tiêu: rủ, gợi ý phim, xử lý khi bạn ấy bận, chốt giờ và chỗ gặp.",them:"Bạn thân (Mai)",turns:[
+ ["y","Hỏi Mai cuối tuần này có rảnh không","Are you free this weekend?|Hey Mai, are you doing anything this weekend?","free/doing anything;weekend"],
+ ["t","I'm busy on Saturday, but Sunday's fine. Why?","Thứ Bảy mình bận, Chủ nhật thì được. Sao thế?"],
+ ["y","Rủ đi xem phim tình cảm mới ra rạp vào Chủ nhật","How about going to see the new romantic film on Sunday?|Do you fancy seeing the new romance movie on Sunday?","how about/fancy/want;film/movie;sunday"],
+ ["t","Ooh, I've heard it's really good! What time?","Ồ, nghe nói phim hay lắm! Mấy giờ?"],
+ ["y","Gợi ý suất 7 giờ tối, ăn tối trước","There's a showing at seven. We could have dinner first.|Let's go to the seven o'clock show and grab dinner before.","seven/7;dinner"],
+ ["t","Perfect. Where shall we meet?","Tuyệt. Mình gặp nhau ở đâu?"],
+ ["y","Hẹn gặp ở trước rạp lúc 6 giờ","Let's meet in front of the cinema at six.|Shall we meet outside the cinema at six?","meet;cinema;six/6"],
+ ["t","Great, see you then! Don't be late this time!","Ok, hẹn gặp nhé! Lần này đừng đến muộn đấy!"],
+ ["y","Hứa đùa là sẽ không muộn","I won't, I promise!|Don't worry, I'll be on time this time!","won't/promise/on time"]]},
+/* 🟡 Kim Đan */
+{id:"refund",r:2,ic:"🛒",t:"Trả hàng & khiếu nại",ctx:"Tai nghe bạn mua tuần trước bị hỏng một bên. Mục tiêu: giải thích vấn đề, giữ thái độ lịch sự nhưng kiên quyết, đòi hoàn tiền thay vì đổi hàng.",them:"Nhân viên chăm sóc khách hàng",turns:[
+ ["t","Hi, how can I help you today?","Xin chào, hôm nay tôi giúp gì được cho bạn?"],
+ ["y","Nói bạn mua tai nghe tuần trước và một bên không có tiếng","I bought these headphones last week, but the left side doesn't work.|I'd like to return these headphones. I bought them last week and one side has stopped working.","bought;last week;doesn't work/not working/stopped working/no sound"],
+ ["t","I'm sorry about that. Do you have the receipt?","Rất tiếc. Bạn có hóa đơn không?"],
+ ["y","Nói có hóa đơn đây","Yes, here's the receipt.|Yes, I've got it here.","yes;receipt/here"],
+ ["t","Thank you. We can exchange them for a new pair.","Cảm ơn. Chúng tôi có thể đổi cho bạn đôi mới."],
+ ["y","Từ chối đổi một cách lịch sự, vì đã hỏng sau 1 tuần nên muốn hoàn tiền","I appreciate that, but since they broke after only a week, I'd prefer a refund.|Thanks, but I'd rather have a refund, as I'm not confident in this model anymore.","refund;prefer/rather/would like"],
+ ["t","I'm afraid refunds are only possible within seven days, and it's been eight.","E là chỉ hoàn tiền trong 7 ngày, mà đã 8 ngày rồi."],
+ ["y","Lịch sự nhưng kiên quyết: sản phẩm lỗi thì theo luật vẫn được hoàn tiền, xin gặp quản lý","I understand, but the product is faulty, so I believe I'm entitled to a refund. Could I speak to the manager, please?|With respect, it's defective, so legally I should get my money back. May I speak to a manager?","faulty/defective;refund/money back;manager"],
+ ["t","Let me check with my manager… OK, we can make an exception this time.","Để tôi hỏi quản lý… Được rồi, lần này chúng tôi sẽ ngoại lệ."],
+ ["y","Cảm ơn vì đã hỗ trợ","Thank you, I really appreciate your help.|Thanks for sorting this out.","thank/appreciate"]]},
+{id:"rent",r:2,ic:"🏠",t:"Thuê nhà: hỏi chủ nhà",ctx:"Bạn đi xem một căn hộ. Mục tiêu: hỏi giá thuê đã gồm những gì, tiền cọc, thời hạn hợp đồng, và xin thương lượng giá.",them:"Chủ nhà (Mr Brown)",turns:[
+ ["t","So, this is the flat. What do you think?","Đây là căn hộ. Bạn thấy sao?"],
+ ["y","Khen căn hộ sáng sủa, hỏi tiền thuê đã gồm điện nước chưa","It's really bright. Does the rent include bills?|I love how bright it is. Are utilities included in the rent?","rent;include/included;bills/utilities"],
+ ["t","Water is included, but electricity and internet are extra.","Nước đã bao gồm, còn điện và internet tính riêng."],
+ ["y","Hỏi tiền cọc bao nhiêu và hợp đồng tối thiểu bao lâu","How much is the deposit, and what's the minimum contract length?|What's the deposit, and how long is the minimum lease?","deposit;contract/lease"],
+ ["t","The deposit is one month's rent, and the minimum contract is twelve months.","Cọc 1 tháng tiền nhà, hợp đồng tối thiểu 12 tháng."],
+ ["y","Hỏi liệu có thể giảm giá nếu bạn ký hợp đồng 18 tháng không","Would you consider lowering the rent if I signed for eighteen months?|Is there any flexibility on the rent if I agree to an eighteen-month contract?","lower/flexibility/discount/reduce;eighteen/18"],
+ ["t","Hmm, I could take fifty pounds off per month for an eighteen-month contract.","Hmm, tôi có thể giảm 50 bảng mỗi tháng nếu ký 18 tháng."],
+ ["y","Nói đó là đề nghị hợp lý, bạn sẽ suy nghĩ và trả lời trước thứ Sáu","That sounds reasonable. Let me think about it and get back to you by Friday.|That's a fair offer. Could I give you an answer by Friday?","reasonable/fair;friday"]]},
+{id:"interview",r:2,ic:"💼",t:"Phỏng vấn xin việc",ctx:"Bạn phỏng vấn vị trí trợ lý marketing. Mục tiêu: giới thiệu bản thân, nêu điểm mạnh có ví dụ, trả lời điểm yếu khéo léo, và đặt câu hỏi cho nhà tuyển dụng.",them:"Nhà tuyển dụng",turns:[
+ ["t","Thanks for coming in. Could you tell me a little about yourself?","Cảm ơn bạn đã đến. Bạn giới thiệu một chút về bản thân nhé?"],
+ ["y","Giới thiệu: tốt nghiệp ngành kinh doanh, có 1 năm kinh nghiệm mạng xã hội","I graduated in business and I've worked in social media marketing for a year.|I have a degree in business, and for the past year I've been managing social media for a small company.","graduated/degree;business;year;social media"],
+ ["t","What would you say is your greatest strength?","Bạn nghĩ điểm mạnh lớn nhất của mình là gì?"],
+ ["y","Nói điểm mạnh là sáng tạo, ví dụ chiến dịch tăng follower gấp đôi","I'm very creative. For example, I ran a campaign that doubled our followers in three months.|My biggest strength is creativity — one campaign I designed doubled our followers.","creative/creativity;example/campaign;doubled/double"],
+ ["t","And what about weaknesses?","Còn điểm yếu thì sao?"],
+ ["y","Nói khéo: đôi khi nhận quá nhiều việc, đang học cách ưu tiên","I sometimes take on too much, but I'm learning to prioritise better.|I tend to say yes to too many tasks, so I've started using a planner to prioritise.","too much/too many;prioritise/prioritize/planner"],
+ ["t","Good. Do you have any questions for us?","Tốt. Bạn có câu hỏi nào cho chúng tôi không?"],
+ ["y","Hỏi về cơ hội đào tạo và phát triển trong công ty","Yes. What training and development opportunities do you offer?|Could you tell me about opportunities for training and career development?","training/development;opportunit"]]},
+/* 👶 Nguyên Anh · 🔥 Hóa Thần */
+{id:"negotiate",r:3,ic:"🤝",t:"Thương lượng deadline với sếp",ctx:"Sếp giao thêm dự án gấp trong khi bạn đang quá tải. Mục tiêu: trình bày khối lượng công việc, đề xuất giải pháp (gia hạn hoặc thêm người), giữ thái độ hợp tác.",them:"Sếp (Ms Taylor)",turns:[
+ ["t","Linh, I need you to take over the Henderson report. It's due on Thursday.","Linh, tôi cần em nhận báo cáo Henderson. Hạn là thứ Năm."],
+ ["y","Nói bạn muốn giúp, nhưng đang làm 2 dự án lớn đến hạn tuần này","I'd be happy to help, but I'm currently working on two major projects that are due this week.|I'd like to help, but I should mention I've got two big deadlines this week already.","help;two/2;project/deadline;this week"],
+ ["t","I understand, but this client is very important.","Tôi hiểu, nhưng khách hàng này rất quan trọng."],
+ ["y","Đề xuất: nếu dời hạn sang thứ Hai thì bạn đảm bảo chất lượng tốt","If the deadline could be moved to Monday, I could make sure the quality is high.|Would it be possible to push the deadline to Monday? That way I could do it properly.","deadline;monday;quality/properly"],
+ ["t","The client won't accept a delay, I'm afraid.","Tôi e là khách hàng không chấp nhận trễ."],
+ ["y","Đề xuất phương án khác: nhờ Tom hỗ trợ phần số liệu, bạn lo phần phân tích","In that case, could Tom help with the data? Then I could focus on the analysis.|Alternatively, if Tom handled the figures, I could concentrate on the analysis and still meet Thursday.","tom;data/figures;analysis"],
+ ["t","That could work. I'll talk to Tom this afternoon.","Được đấy. Chiều nay tôi sẽ nói với Tom."],
+ ["y","Cảm ơn sếp đã linh hoạt, hứa cập nhật tiến độ thường xuyên","Thank you for being flexible. I'll keep you updated on our progress.|I appreciate it. I'll send you a progress update tomorrow.","thank/appreciate;update/progress"]]},
+{id:"date",r:3,ic:"💕",t:"Giải quyết hiểu lầm trong buổi hẹn",ctx:"Người yêu nghĩ bạn quên ngày kỷ niệm vì bạn không trả lời tin nhắn. Thật ra bạn đang chuẩn bị bất ngờ. Mục tiêu: lắng nghe, xin lỗi đúng cách, giải thích khéo, hàn gắn.",them:"Người yêu (Ethan)",turns:[
+ ["t","You didn't reply to any of my messages today. Did you forget what day it is?","Hôm nay em không trả lời tin nhắn nào. Em quên hôm nay là ngày gì à?"],
+ ["y","Xin lỗi vì đã khiến anh lo, nói bạn hiểu cảm giác của anh","I'm really sorry I made you worry. I understand why you feel upset.|I'm so sorry — I can see why you'd be hurt.","sorry;worry/upset/hurt;understand/see why"],
+ ["t","So you did forget?","Vậy là em quên thật à?"],
+ ["y","Nói không hề quên, bạn để điện thoại ở nhà vì bận chuẩn bị bất ngờ","Not at all! I left my phone at home because I was busy preparing a surprise for you.|Of course not. I was so busy organising a surprise that I left my phone at home.","not/of course not;phone;surprise"],
+ ["t","A surprise? Really?","Bất ngờ á? Thật không?"],
+ ["y","Kể: bạn đặt bàn ở nhà hàng nơi hai người hẹn hò lần đầu","Yes, I booked a table at the restaurant where we had our first date.|I've reserved a table at the place where we first went out together.","booked/reserved;restaurant/place;first date/first went out/first"],
+ ["t","I can't believe it. I'm sorry I overreacted.","Không thể tin được. Anh xin lỗi vì đã phản ứng thái quá."],
+ ["y","Nói không sao, lần sau bạn sẽ báo trước, và mời đi thôi kẻo muộn","It's fine. Next time I'll let you know in advance. Now let's go, or we'll be late!|Don't worry about it. I'll make sure to text you next time. Come on, we don't want to be late!","fine/don't worry;next time;late/go"]]},
+{id:"meeting",r:4,ic:"🗣️",t:"Bất đồng quan điểm trong cuộc họp",ctx:"Đồng nghiệp đề xuất cắt ngân sách quảng cáo online. Bạn không đồng ý. Mục tiêu: phản đối lịch sự, đưa dữ liệu, thừa nhận điểm hợp lý của họ và đề xuất thỏa hiệp.",them:"Đồng nghiệp (James)",turns:[
+ ["t","I think we should cut the online advertising budget by half. It's too expensive.","Tôi nghĩ ta nên cắt một nửa ngân sách quảng cáo online. Đắt quá."],
+ ["y","Phản đối lịch sự: hiểu lo ngại về chi phí nhưng không chắc đó là ý hay","I see your point about the cost, but I'm not sure that's the best approach.|I understand the concern about costs, but I'm not entirely convinced cutting it is wise.","see your point/understand;cost;not sure/not convinced"],
+ ["t","Why not? The numbers look bad.","Sao lại không? Số liệu trông tệ mà."],
+ ["y","Đưa dữ liệu: quảng cáo online mang về 40% khách hàng mới quý trước","Actually, online ads brought in forty per cent of our new customers last quarter.|According to our data, online advertising generated forty per cent of new clients last quarter.","forty/40;customers/clients;quarter"],
+ ["t","Maybe, but the cost per customer is still very high.","Có thể, nhưng chi phí cho mỗi khách vẫn rất cao."],
+ ["y","Thừa nhận điểm hợp lý và đề xuất thỏa hiệp: cắt các kênh kém hiệu quả thay vì cắt một nửa","That's a fair point. Instead of cutting it in half, we could drop the channels that perform poorly.|You're right that it's high. Perhaps a compromise would be to cut only the least effective channels.","fair point/you're right;instead/compromise;channels"],
+ ["t","That sounds sensible. Can you prepare the figures?","Nghe hợp lý đấy. Bạn chuẩn bị số liệu được không?"],
+ ["y","Đồng ý, hứa gửi phân tích trước thứ Tư","Absolutely. I'll send you an analysis by Wednesday.|Sure, I'll have the breakdown ready by Wednesday.","wednesday;analysis/breakdown/figures/send"]]}
+];
+let scCur=null,scI=0,scOk=0,scN=0,scMode="cm";
+function scRender(){const L=$("#scList");if(!L)return;const r=realm();L.innerHTML=[0,1,2,3,4].map(g=>{const list=SCENES.filter(s=>s.r===g);if(!list.length)return "";
+  return `<h3 style="margin:10px 0 4px">${REALMS[g].ic} ${REALMS[g].n} Kỳ${g>r?` 🔒 (vượt cấp ${BREACH_FEE}💎)`:""}</h3>`+list.map(s=>`<div class="wrongitem"><span>${s.ic} ${esc(s.t)} <span class="small muted">· ${s.turns.filter(x=>x[0]==="y").length} lượt nói</span>${S.scDone&&S.scDone[s.id]!=null?` <span class="pill ok">${S.scDone[s.id]}%</span>`:""}</span><button class="btn ${g>r?"ghost":""} sm" onclick="scOpen('${s.id}')">${g>r?"🔒 Vào":"▶ Nhập vai"}</button></div>`).join("");}).join("");}
+function scOpen(id){const s=SCENES.find(x=>x.id===id);breach("sc-"+id,"Tình huống: "+s.t,s.r,()=>{scCur=s;scI=0;scOk=0;scN=0;$("#scPlay").innerHTML=`<div class="card"><div class="row"><span class="pill">${REALMS[s.r].ic} ${REALMS[s.r].n}</span><h2 style="margin:0">${s.ic} ${esc(s.t)}</h2></div><div class="msg small" style="font-style:normal;margin:8px 0">🎬 ${esc(s.ctx)}<br>🧑 Bạn nói chuyện với: <b>${esc(s.them)}</b></div><div id="scChat"></div><div id="scTurn"></div></div>`;$("#scPlay").scrollIntoView({behavior:"smooth"});scStep();});}
+function scBubble(who,en,vi){const c=$("#scChat");const d=h("div","line");d.style.cssText=who==="t"?"background:var(--blue-bg);margin-right:18%":"background:var(--rose);margin-left:18%;text-align:right";d.innerHTML=`<b>${who==="t"?esc(scCur.them):"🧑 Bạn"}:</b> ${esc(en)}${vi?`<div class="small muted">${esc(vi)}</div>`:""}`;if(who==="t"){const b=h("button","btn ghost sm","🤖 Nghe lại");b.onclick=()=>say(en);d.append(b);}c.append(d);}
+function scStep(){const s=scCur;const T=$("#scTurn");if(scI>=s.turns.length){const pct=scN?Math.round(scOk/scN*100):100;if(!S.scDone)S.scDone={};S.scDone[s.id]=Math.max(S.scDone[s.id]||0,pct);addXP(10+scOk*5);save();
+    T.innerHTML=`<div class="msg" style="font-style:normal">🎉 Hoàn thành tình huống! Nói tốt ${scOk}/${scN} lượt (${pct}%). +${10+scOk*5} 💎 ${pct<100?"· Lượt bí đã thành 👹 tâm ma.":""}<div class="row" style="margin-top:6px"><button class="btn sm" onclick="scOpen('${s.id}')">🔄 Diễn lại</button><button class="btn ghost sm" onclick="$('#scPlay').innerHTML='';$('#scList').scrollIntoView()">📋 Tình huống khác</button></div></div>`;scRender();return;}
+  const x=s.turns[scI];if(x[0]==="t"){scBubble("t",x[1],x[2]);say(x[1]);scI++;setTimeout(scStep,350);return;}
+  const models=x[2].split("|");T.innerHTML=`<div class="tpl" style="white-space:normal;margin-top:8px">🎯 <b>Lượt của bạn:</b> ${esc(x[1])}<div id="scBar"></div><div class="ans-in" style="margin-top:6px"><input type="text" id="scIn" placeholder="Gõ câu tiếng Anh (hoặc nói to rồi bấm Xem mẫu)…"><button class="btn sm" id="scChk">⌨️ Kiểm tra</button></div>
+   <div class="row" style="margin-top:6px"><button class="btn soft sm" id="scMic">🎙️ Nói (nhận diện giọng)</button><button class="btn ghost sm" id="scShow">👀 Xem câu mẫu</button><button class="btn bad sm" id="scBi">😵 Bí</button></div><div id="scFb"></div></div>`;
+  const sec=Math.max(8,Math.min(20,models[0].split(" ").length*1.4|0));bar($("#scBar"),sec,"⏳ Suy nghĩ & nói",()=>{});
+  const finish=(ok,said)=>{clearInterval(tInt);if(SR){try{SR.stop();}catch(e){}}scN++;if(ok){scOk++;S.commOk=(S.commOk||0)+1;dailyInc("comm");}else addWrong({id:"sc-"+s.id+"-"+scI,en:models[0],vi:x[1],skill:"comm",ctx:"Tình huống: "+s.t,q:`🎭 ${esc(s.t)}: <b>${esc(x[1])}</b>`,type:"self",ans:`<b>${esc(models[0])}</b>`,audio:models[0]});
+    scBubble("y",said||models[0],"");$("#scTurn").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"✅ Tốt lắm!":"📝 Ghi nhớ nhé:"} Câu mẫu: <b>${esc(models[0])}</b>${models[1]?`<span class="ex">💡 Cách nói khác: ${esc(models[1])}</span>`:""}<div class="row" style="margin-top:6px"><button class="btn ghost sm" onclick="say('${esc(models[0]).replace(/'/g,"\\'")}')">🤖 Nghe mẫu</button><button class="btn sm" id="scNext">Tiếp →</button></div></div>`;$("#scNext").onclick=()=>{scI++;scStep();};};
+  const check=t=>{const n=" "+t.toLowerCase().replace(/[^a-z0-9: ]+/g," ").replace(/\s+/g," ")+" ";const groups=x[3].split(";");const miss=groups.filter(g=>!g.split("/").some(a=>n.includes(a.toLowerCase().replace(/[^a-z0-9: ]+/g," ").trim())));return {ok:miss.length===0||(groups.length>=3&&miss.length===1),miss};};
+  $("#scChk").onclick=()=>{const t=$("#scIn").value.trim();if(!t){toast("Gõ câu trả lời trước nhé");return;}const r=check(t);if(r.ok)finish(true,t);else $("#scFb").innerHTML=`<div class="fb no">Chưa đủ ý: thiếu <b>${esc(r.miss.map(g=>g.split("/")[0]).join(", "))}</b>. Sửa lại, hoặc bấm 👀 Xem câu mẫu.</div>`;};
+  $("#scIn").onkeydown=e=>{if(e.key==="Enter")$("#scChk").click();};
+  $("#scMic").onclick=()=>srStart($("#scFb"),t=>{const r=check(t);if(r.ok)setTimeout(()=>finish(true,t),300);});
+  $("#scShow").onclick=()=>{$("#scFb").innerHTML=`<div class="fb">Câu mẫu: <b>${esc(models[0])}</b>${models[1]?`<span class="ex">💡 ${esc(models[1])}</span>`:""}<div class="row" style="margin-top:6px"><button class="btn ok sm" id="scSelfOk">😎 Mình nói được ý này</button><button class="btn bad sm" id="scSelfNo">😵 Chưa nói được</button></div></div>`;say(models[0]);$("#scSelfOk").onclick=()=>finish(true);$("#scSelfNo").onclick=()=>finish(false);};
+  $("#scBi").onclick=()=>finish(false);}
+function cmSwitch(m){scMode=m;$("#cmSingle").style.display=m==="cm"?"block":"none";$("#cmScene").style.display=m==="sc"?"block":"none";$("#cmTabS").className="btn sm "+(m==="cm"?"":"ghost");$("#cmTabC").className="btn sm "+(m==="sc"?"":"ghost");if(m==="sc")scRender();}
+
+/* =========================================================
    INIT
    ========================================================= */
 function renderAll(){initDecks();vocabStart();initVTest();renderPlan();renderHome();renderBookList();renderWrongHead();renderEssays();applyLocks();updateStats();}
 $("#rate").value=S.rate;$("#rateV").textContent=(+S.rate).toFixed(2);
-["renderConn","renderDecoder","initListen","renderListen","renderPhrases","initCue","initReadTests","renderRead","setupPrompts","renderWriteStatic","renderBuilder","guInit","initVTest","renderErrRef","initMock","initGen","fillVoiceSel","realInit","initComm","applyLocks","camInit"].forEach(n=>{try{window[n]();}catch(e){console.error(n,e);setTimeout(()=>toast("⚠️ Lỗi khi tải phần “"+n+"”: "+e.message+". Hãy chụp màn hình gửi mình nhé!",8000),1500);}});
+["renderConn","renderDecoder","initListen","renderListen","renderPhrases","initCue","initReadTests","renderRead","setupPrompts","renderWriteStatic","renderBuilder","guInit","initVTest","renderErrRef","initMock","initGen","fillVoiceSel","realInit","initComm","scRender","applyLocks","camInit"].forEach(n=>{try{window[n]();}catch(e){console.error(n,e);setTimeout(()=>toast("⚠️ Lỗi khi tải phần “"+n+"”: "+e.message+". Hãy chụp màn hình gửi mình nhé!",8000),1500);}});
 try{renderAll();}catch(e){console.error(e);setTimeout(()=>toast("⚠️ Lỗi khi hiển thị: "+e.message,8000),1500);}
 let startTab="home";try{startTab=localStorage.getItem(KEY+"-tab")||"home";}catch(e){}
 go(TABS.some(t=>t[0]===startTab)?startTab:"home");
