@@ -482,7 +482,7 @@ th{background:var(--rose)}
 <section class="page" id="p-mock">
   <div class="card">
     <h1>📝 Mock Test (Listening + Reading)</h1>
-    <p style="margin-top:0">30 phút, giống thi thật: <b>bài nghe chỉ được phát 2 lần</b>, không xem script, không có đáp án tới khi nộp bài. Kết quả quy đổi band tham khảo. Từ giai đoạn 3 hãy làm thêm đề <b>Cambridge IELTS</b> thật.</p>
+    <p style="margin-top:0">30 phút, giống thi thật: <b>bài nghe chỉ được phát 2 lần</b>, không xem script, không có đáp án tới khi nộp bài. Kết quả quy đổi band tham khảo. Từ giai đoạn 3 hãy làm thêm đề <b>Cambridge IELTS</b> thật. Bạn có thể chọn ngay chế độ <b>📗 Cambridge phòng thi thật</b> trong danh sách đề để lấy PDF/audio từ thư mục Cambridge.</p>
     <div class="row"><select id="mSel"></select><button class="btn" onclick="mockStart()">🚀 Bắt đầu thi</button><b id="mTime" class="right" style="font-size:1.2rem;color:var(--pink)"></b></div>
     <div id="mHist" class="small muted" style="margin-top:8px"></div>
     <details><summary>🎙️ Muốn nghe giọng NGƯỜI THẬT? Đề IELTS chính thức miễn phí</summary><ul class="small" style="margin:6px 0;padding-left:18px">
@@ -496,7 +496,7 @@ th{background:var(--rose)}
   <div class="card" id="camCard" style="border:2px solid var(--gold)">
     <h2>📗 Sổ luyện đề Cambridge IELTS (sách thật của bạn)</h2>
     <p class="small" style="margin-top:0">Đề Cambridge có bản quyền của Cambridge University Press nên app không tải sẵn được. Cách dùng: <b>nạp file đề từ sách/ebook bạn đã mua</b> (📂 bên dưới) để đề hiện ngay trong app, hoặc <b>làm đề trong sách giấy</b> → nhập đáp án của bạn + đáp án cuối sách → app <b>chấm điểm, quy đổi band, biến câu sai thành 👹 tâm ma</b> và <b>tự tính điều kiện độ kiếp</b>. Phần khó mở theo cảnh giới.</p>
-    <div class="row"><span class="small">Cambridge IELTS</span><select id="camBook"></select><span class="small">Test</span><select id="camTest"></select><select id="camSkill" onchange="camParts()"></select><select id="camPart"></select><button class="btn" onclick="camStart()">▶ Bắt đầu</button></div>
+    <div class="row"><span class="small">Cambridge IELTS</span><select id="camBook"></select><span class="small">Test</span><select id="camTest"></select><select id="camSkill" onchange="camParts()"></select><select id="camPart"></select><button class="btn" onclick="camStartExamRoom()">🏛️ Bắt đầu (phòng thi thật)</button></div>
     <div id="camFiles" class="tpl small" style="margin-top:10px;white-space:normal"></div>
     <div id="camBox" style="margin-top:10px"></div>
     <div id="camHist" style="margin-top:10px"></div>
@@ -1340,10 +1340,14 @@ function renderBuilder(){const s=BUILD[bIdx%BUILD.length];const words=s.replace(
    MOCK
    ========================================================= */
 let mInt=null,mPlays=0;
-function initMock(){const s=$("#mSel");MOCKS.forEach((m,i)=>{const o=h("option",null,m.title);o.value=i;s.append(o);});const ro=h("option",null,"🎲 Đề ngẫu nhiên (trộn từ ngân hàng "+LISTENS.length+" bài nghe × "+READS.length+" bài đọc)");ro.value="rand";s.append(ro);renderMockHist();}
 function renderMockHist(){$("#mHist").innerHTML=S.mocks.length?"📈 Lịch sử: "+S.mocks.slice(0,6).map(m=>`${m.d}: ${m.l}/${m.lt||7} nghe, ${m.r}/${m.rt||7} đọc → <b>~${m.b}</b>`).join(" · "):"Chưa có lần thi nào. Thử 1 đề đi, sai cũng được 😉";}
 function pctBand(p){return p>=.93?8.5:p>=.86?8:p>=.79?7.5:p>=.7?7:p>=.6?6.5:p>=.5?6:p>=.4?5.5:p>=.3?5:p>=.2?4.5:4;}
-function mockStart(){const mv=$("#mSel").value;const M=mv==="rand"?randomMock():MOCKS[+mv];clearInterval(mInt);mPlays=0;stopSpeak();const B=$("#mBody");
+function initMock(){const s=$("#mSel");MOCKS.forEach((m,i)=>{const o=h("option",null,m.title);o.value=i;s.append(o);});const ro=h("option",null,"🎲 Đề ngẫu nhiên (trộn từ ngân hàng "+LISTENS.length+" bài nghe × "+READS.length+" bài đọc)");ro.value="rand";s.append(ro);
+  [["cam-live-L","📗 Cambridge phòng thi thật — Listening (lấy đề từ folder Cambridge)"],["cam-live-R","📗 Cambridge phòng thi thật — Reading (lấy đề từ folder Cambridge)"]].forEach(([v,t])=>{const o=h("option",null,t);o.value=v;s.append(o);});
+  renderMockHist();}
+function mockCamRoom(k){go("mock");$("#camSkill").value=k;camParts();$("#camPart").value=String(k==="L"?4:3);camStartExamRoom({lockAudioOnce:true});}
+function mockStart(){const mv=$("#mSel").value;if(/^cam-live-/.test(mv)){clearInterval(mInt);mPlays=0;stopSpeak();mockCamRoom(mv.endsWith("R")?"R":"L");return;}
+  const M=mv==="rand"?randomMock():MOCKS[+mv];clearInterval(mInt);mPlays=0;stopSpeak();const B=$("#mBody");
   B.innerHTML=`<div class="card"><h2>🎧 Part 1: Listening <span class="pill">🤖 giọng máy</span></h2><p class="small muted">Muốn nghe người thật: làm đề British Council/IDP (link ở trên) trước, rồi dùng đề mini này để luyện thêm. Đọc câu hỏi trước 30 giây. Bạn chỉ được nghe <b>2 lần</b>.</p><button class="btn" id="mPlay">▶ Phát bài nghe (còn 2 lượt)</button><div id="mLQ"></div></div>
   <div class="card"><h2>📖 Part 2: Reading — ${esc(M.title2)}</h2><div class="split"><div class="passage scroll">${esc(M.text)}</div><div id="mRQ"></div></div></div><div class="card" style="text-align:center"><button class="btn" id="mSubmit">📮 Nộp bài</button><div id="mRes"></div></div>`;
   const si=n=>[...new Set(M.lines.map(x=>x[0]))].indexOf(n);
@@ -2985,16 +2989,56 @@ function bandR(n){return n>=39?9:n>=37?8.5:n>=35?8:n>=33?7.5:n>=30?7:n>=27?6.5:n
 function camEst(k){const f=S.cam.filter(x=>x.k===k);const full=f.filter(x=>x.n===40).map(x=>x.sc);const parts=f.filter(x=>x.n&&x.n<40).slice(0,5);const est=parts.length?Math.round(parts.reduce((a,x)=>a+x.sc/x.n,0)/parts.length*40):0;return Math.max(full.length?Math.max(...full):0,est);}
 function camInit(){const b=$("#camBook");if(!b)return;b.onchange=camFilesRender;$("#camTest").onchange=camFilesRender;setTimeout(camFilesRender,0);b.innerHTML=Array.from({length:20},(_,i)=>`<option>${20-i}</option>`).join("");$("#camTest").innerHTML=[1,2,3,4].map(i=>`<option>${i}</option>`).join("");$("#camSkill").innerHTML=Object.entries(CAM_SK).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");camParts();renderCamHist();}
 function camParts(){const k=$("#camSkill").value,r=realm();$("#camPart").innerHTML=CAM_PARTS[k].map((p,i)=>`<option value="${i}" data-r="${p[3]}">${p[0]}${p[3]>r?lockTag(p[3]):""}</option>`).join("");const f=[...$("#camPart").options].find(o=>!(+o.dataset.r>r));if(f)$("#camPart").value=f.value;}
+function camExamMinutes(k,pi){const P=CAM_PARTS[k][pi];if(k==="L")return P[1]===1&&P[2]===40?40:Math.max(10,Math.round((P[2]-P[1]+1)*1.1));if(k==="R")return P[1]===1&&P[2]===40?60:Math.max(15,Math.round((P[2]-P[1]+1)*1.5));return 0;}
+function camApplyExamMode(k,timeMin,opt){opt=opt||{};const startTimer=()=>{if(!timeMin||timeMin<=0)return;clearInterval(mInt);let left=timeMin*60;
+  const tick=()=>{$("#mTime").textContent="⏱ Cambridge "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left--<=0){clearInterval(mInt);const s=$("#camExamSubmit");if(s&&!s.disabled)s.click();}};tick();mInt=setInterval(tick,1000);};
+  const apply=()=>{const box=$("#camBox");if(!box)return false;
+    const hideKey=on=>{
+      box.querySelectorAll(".camKeyCol").forEach(x=>x.style.display=on?"none":"");
+      const table=box.querySelector("table");if(!table)return;
+      [...table.querySelectorAll("tr")].forEach((tr,i)=>{const c=tr.children[2];if(c)c.style.display=on?"none":"";if(i===0&&tr.children[3])tr.children[3].style.display=on?"none":"";});
+    };
+    const gradeBtn=box.querySelector("button[onclick^=\"camGrade\"]"),paste=box.querySelector("#camPaste"),pasteBtn=box.querySelector("button[onclick=\"camPasteKey()\"]"),res=$("#camRes");
+    if(!gradeBtn)return false;
+    if(gradeBtn)gradeBtn.style.display="none";if(paste)paste.style.display="none";if(pasteBtn)pasteBtn.style.display="none";if(res)res.innerHTML="";hideKey(true);
+    if(!$("#camExamTools")){const tools=h("div","row");tools.id="camExamTools";tools.style.margin="8px 0";
+      tools.innerHTML=`<button class="btn bad" id="camExamSubmit">📮 Nộp bài Cambridge</button><button class="btn ghost sm" id="camExamReveal">🔓 Hiện cột đáp án để tự chấm</button><span class="small muted">Phòng thi: làm xong mới mở đáp án.</span>`;
+      const host=box.querySelector(".tw")||box;host.parentNode.insertBefore(tools,host);
+      $("#camExamReveal").onclick=()=>hideKey(false);
+      $("#camExamSubmit").onclick=()=>{if(!confirm("Nộp bài Cambridge? Sau khi nộp sẽ mở cột đáp án để bạn tự điền key và bấm chấm."))return;clearInterval(mInt);hideKey(false);
+        if(gradeBtn)gradeBtn.style.display="";if(paste)paste.style.display="";if(pasteBtn)pasteBtn.style.display="";$("#camExamSubmit").disabled=true;$("#camExamReveal").disabled=true;
+        if(res)res.innerHTML=`<div class="msg" style="font-style:normal">✅ Đã nộp. Giờ điền cột <b>Đáp án sách</b> rồi bấm <b>📊 Chấm điểm</b> như thi thật.</div>`;};
+    }
+    if(k==="L"){const aud=$("#camAud"),audSel=$("#camAudSel");if(audSel)audSel.disabled=true;
+      if(aud){aud.playbackRate=1;if(opt.lockAudioOnce){aud.controls=false;if(!$("#camExamPlay")){const pb=h("button","btn","▶ Phát audio 1 lần (phòng thi)");pb.id="camExamPlay";
+            pb.onclick=()=>{if(pb.disabled)return;aud.currentTime=0;aud.play().catch(()=>toast("Không phát được audio. Kiểm tra file đã nạp chưa."));pb.disabled=true;pb.textContent="🔒 Đã phát (chỉ 1 lần)";};
+            aud.parentElement.insertBefore(pb,aud);}}}}
+    startTimer();box.scrollIntoView({behavior:"smooth"});return true;};
+  let tries=0;const t=setInterval(()=>{if(apply()||++tries>25)clearInterval(t);},120);}
+function camStartExamRoom(opt){const k=$("#camSkill").value,pi=+$("#camPart").value;camStart();camApplyExamMode(k,camExamMinutes(k,pi),opt);}
+function camReadingPanelUI(label,k,pi,P){const rp=CAM_READING[camKey()];if(!rp||!rp.passage)return null;const qs=[];for(let i=P[1];i<=P[2];i++)qs.push(i);
+  return `<h3>${esc(label)}</h3><p class="small muted">Reading hiển thị dạng panel tương tác: passage bên trái, câu hỏi bên phải giống phòng thi. Tick đáp án hoặc gõ nếu là điền từ/số.</p>
+   <textarea id="camPaste" placeholder="(Tùy chọn) Dán nhanh đáp án key, mỗi dòng 1 câu theo thứ tự: A&#10;TRUE&#10;library..." style="min-height:70px"></textarea><button class="btn ghost sm" onclick="camPasteKey()">⬇️ Điền đáp án đã dán</button>
+   <div class="split"><div class="passage scroll">${esc(rp.passage).replace(/\n/g,"<br>")}</div><div class="scroll">${qs.map(i=>`<div class="q"><div class="qt"><b>${i}.</b> ${esc((rp.questions&&rp.questions[String(i)])||("Question "+i))}</div>${camAnsCell(i)}<div class="camKeyCol" style="margin-top:6px"><input type="text" data-k="${i}" style="width:100%" placeholder="Đáp án sách"></div><div class="fb camKeyCol" data-r="${i}" style="margin-top:6px"></div></div>`).join("")}</div></div>
+   <button class="btn" onclick="camGrade('${k}',${pi})">📊 Chấm điểm</button><div id="camRes"></div>`;}
 function camStart(){const k=$("#camSkill").value,pi=+$("#camPart").value,P=CAM_PARTS[k][pi];const label=`Cambridge ${$("#camBook").value} · Test ${$("#camTest").value} · ${CAM_SK[k]} ${P[0]}`;const B=$("#camBox");
-  if(k==="L"||k==="R"){const qs=[];for(let i=P[1];i<=P[2];i++)qs.push(i);
-    B.innerHTML=`<h3>${esc(label)}</h3><p class="small muted">Làm bài trong sách (${k==="L"?"nghe audio chính hãng":"bấm giờ "+(P[2]-P[1]>20?"60":"20")+" phút"}). Ghi đáp án của bạn vào cột 1. Sau khi làm xong mới mở phần đáp án cuối sách, điền cột 2 (hoặc dán nhanh bên dưới). Đáp án có nhiều cách viết thì ghi “A/B”, phần không bắt buộc để trong ngoặc như sách.</p>
+ if(k==="L"||k==="R"){
+    const qs=[];for(let i=P[1];i<=P[2];i++)qs.push(i);
+    B.innerHTML=`<h3>${esc(label)}</h3><p class="small muted">Làm bài trong sách (${k==="L"?"nghe audio chính hãng":"bấm giờ "+(P[2]-P[1]>20?"60":"20")+" phút"}). Cột 1 có thể <b>tick nhanh</b> như panel Reading (A/B/C/D, T/F/NG, Y/N/NG) hoặc gõ tay nếu là điền từ/số. Sau khi làm xong mới mở phần đáp án cuối sách, điền cột 2 (hoặc dán nhanh bên dưới). Đáp án có nhiều cách viết thì ghi “A/B”, phần không bắt buộc để trong ngoặc như sách.</p>
      <textarea id="camPaste" placeholder="(Tùy chọn) Dán nhanh đáp án, mỗi dòng 1 câu theo thứ tự (có thể ghi “1. B”): B&#10;C&#10;library card…" style="min-height:70px"></textarea><button class="btn ghost sm" onclick="camPasteKey()">⬇️ Điền đáp án đã dán</button>
-     <div class="tw"><table><tr><th>Câu</th><th>Bạn ghi</th><th>Đáp án sách</th><th></th></tr>${qs.map(i=>`<tr><td>${i}</td><td><input type="text" data-a="${i}" style="width:100%"></td><td><input type="text" data-k="${i}" style="width:100%"></td><td data-r="${i}"></td></tr>`).join("")}</table></div>
+     <div class="tw"><table><tr><th>Câu</th><th>Bạn ghi</th><th>Đáp án sách</th><th></th></tr>${qs.map(i=>`<tr><td>${i}</td><td>${camAnsCell(i)}</td><td><input type="text" data-k="${i}" style="width:100%"></td><td data-r="${i}"></td></tr>`).join("")}</table></div>
      <button class="btn" onclick="camGrade('${k}',${pi})">📊 Chấm điểm</button><div id="camRes"></div>`;}
   else if(k==="W"){B.innerHTML=`<h3>${esc(label)}</h3><p class="small muted">Chép đề trong sách vào ô đầu, viết bài vào ô thứ hai (${pi===0?"20 phút, ≥ 150 từ":pi===1?"40 phút, ≥ 250 từ":"60 phút"}). App đếm từ, soi lỗi ngữ pháp và lưu bài (tính vào điều kiện độ kiếp Writing).</p><textarea id="camPrompt" placeholder="Đề bài (chép từ sách)" style="min-height:70px"></textarea><textarea id="camEssay" placeholder="Bài viết của bạn…" style="min-height:220px" oninput="$('#camWc').textContent=wordCount(this.value)"></textarea><div class="small">Số từ: <b id="camWc">0</b></div><button class="btn" onclick="camWrite('${label.replace(/'/g,"")}')">💾 Soi lỗi & lưu bài</button><div id="camRes"></div>`;}
   else{B.innerHTML=`<h3>${esc(label)}</h3><p class="small muted">Đọc câu hỏi trong sách, trả lời thành tiếng (nên ghi âm bằng điện thoại). Part 2: 1 phút chuẩn bị + 2 phút nói. Sau đó tự chấm.</p><div id="camBar"></div><div class="row"><button class="btn soft sm" onclick="bar($('#camBar'),${pi===1?60:5},'⏳ Chuẩn bị',()=>bar($('#camBar'),${pi===1?120:pi===0?30:45},'🗣️ Nói!',()=>toast('⏰ Hết giờ')))">⏱ Chạy giờ</button></div>
    <div class="crit"><label><input type="checkbox" class="camS"> Trả lời đủ ý theo A.R.E / 5 cảnh</label></div><div class="crit"><label><input type="checkbox" class="camS"> Không im lặng quá 3 giây</label></div><div class="crit"><label><input type="checkbox" class="camS"> Dùng ít nhất 3 cụm hay / từ chủ đề</label></div><button class="btn" onclick="camSpeak('${label.replace(/'/g,"")}')">✅ Hoàn thành</button>`;}
+  if(k==="L"||k==="R")camBindAnsCell();
   B.scrollIntoView({behavior:"smooth"});}
+function camAnsCell(i){const btns=["A","B","C","D","TRUE","FALSE","NOT GIVEN","YES","NO"];
+  return `<div class="camAns" data-q="${i}"><div class="row" style="gap:4px;flex-wrap:wrap">${btns.map(v=>`<button type="button" class="btn ghost sm" data-set-a="${i}" data-v="${v}">${v}</button>`).join("")}<button type="button" class="btn ghost sm" data-clear-a="${i}">✕</button></div><input type="text" data-a="${i}" style="width:100%;margin-top:4px" placeholder="Tick hoặc gõ đáp án..."></div>`;}
+function camBindAnsCell(){const mark=i=>{const inp=$(`#camBox [data-a="${i}"]`);if(!inp)return;const v=norm(inp.value);document.querySelectorAll(`#camBox [data-set-a="${i}"]`).forEach(b=>b.classList.toggle("ok",norm(b.dataset.v)===v));};
+  document.querySelectorAll("#camBox [data-set-a]").forEach(b=>b.onclick=()=>{const i=b.dataset.setA,inp=$(`#camBox [data-a="${i}"]`);if(!inp)return;inp.value=b.dataset.v;mark(i);});
+  document.querySelectorAll("#camBox [data-clear-a]").forEach(b=>b.onclick=()=>{const i=b.dataset.clearA,inp=$(`#camBox [data-a="${i}"]`);if(!inp)return;inp.value="";mark(i);});
+  document.querySelectorAll("#camBox [data-a]").forEach(inp=>{inp.oninput=()=>mark(inp.dataset.a);mark(inp.dataset.a);});}
 function camPasteKey(){const lines=$("#camPaste").value.split(/\n/).map(x=>x.replace(/^\s*\d+\s*[.):\-]\s*/,"").trim()).filter(Boolean);const ks=[...document.querySelectorAll("#camBox [data-k]")];ks.forEach((inp,i)=>{if(lines[i]!=null)inp.value=lines[i];});toast(`Đã điền ${Math.min(lines.length,ks.length)} đáp án`);}
 function camAccept(key){const alts=[];key.split("/").forEach(k=>{k=k.trim();alts.push(k.replace(/\(([^)]*)\)/g,"$1"),k.replace(/\([^)]*\)/g,""));});const n=alts.map(norm);const map={true:"t",false:"f",notgiven:"ng",yes:"y",no:"n"};n.slice().forEach(x=>{if(map[x])n.push(map[x]);});return n;}
 function camGrade(k,pi){const P=CAM_PARTS[k][pi];let sc=0,n=0;const wrong=[];const label=`Cambridge ${$("#camBook").value} · Test ${$("#camTest").value} · ${CAM_SK[k]} ${P[0]}`;
@@ -3116,17 +3160,41 @@ const _drillNext=drillNext;drillNext=function(){if($("#drillSet").value==="p3"&&
 /* =========================================================
    📂 FILE ĐỀ CAMBRIDGE CỦA BẠN (PDF / ảnh / audio, lưu trong trình duyệt)
    ========================================================= */
-const CAM_REPO={1:"Cambridge/Cam 1/1.pdf",2:"Cambridge/Cam 2/2.pdf",3:"Cambridge/Cam 3/3.pdf",4:"Cambridge/Cam 4/4.pdf"};
+const CAM_AUTO_DATA=J("data-cambridge-bank")||{};
+const CAM_AUTO=CAM_AUTO_DATA.bank||{};
+const CAM_AUTO_EXTRACTED=CAM_AUTO_DATA.extractedArchives||[];
+const CAM_READING=CAM_AUTO_DATA.readingPanels||{};
+const CAM_PAGE=CAM_AUTO_DATA.pageAnchors||{};
 function camKey(){return `camf-${$("#camBook").value}-${$("#camTest").value}`;}
+function camAutoEntry(k){return CAM_AUTO[k]||{docs:[],aud:[]};}
+function camRepoPath(book,test){const docs=camAutoEntry(`camf-${book}-${test}`).docs||[];return docs.find(x=>/\.pdf$/i.test(x))||docs[0]||null;}
+function camPathName(p){return String(p||"").split("/").pop()||String(p||"");}
+function camPathType(p){const s=String(p||"").toLowerCase();if(/\.pdf$/.test(s))return "application/pdf";if(/\.(png|jpe?g|webp)$/.test(s))return "image/auto";if(/\.(mp3|m4a|wav|ogg|aac|flac)$/.test(s))return "audio/auto";return "";}
+function camDefaultPdfPage(){const key=camKey(),sk=$("#camSkill").value,pi=+$("#camPart").value,a=CAM_PAGE[key]||{};if(sk==="R"&&a.R){return a.R[Math.min(pi,2)]||a.R[0]||1;}if(sk==="L"&&a.L){return a.L[Math.min(pi,3)]||a.L[0]||1;}if(sk==="W"&&a.W){return a.W[Math.min(pi,1)]||a.W[0]||1;}return 1;}
+function camDefaultAudioIndex(auds){if(!auds.length)return 0;const test=+$("#camTest").value,pi=+$("#camPart").value,k=$("#camSkill").value;
+  const score=s=>{const n=s.toLowerCase();let p=0;if(new RegExp(`(?:test|t)\\s*${test}\\b`).test(n))p+=30;if(k==="L"&&/(listen|ielts|practice|section|part)/.test(n))p+=3;
+    const m=n.match(/(?:section|part)\s*([1-4])/);if(m&&k==="L"){const sec=Math.min(4,Math.max(1,pi+1));if(+m[1]===sec)p+=15;}return p;};
+  const scored=auds.map((a,i)=>({i,s:score(a.name||a.src||"")})).sort((x,y)=>y.s-x.s||x.i-y.i);if(scored[0].s>0)return scored[0].i;
+  if(auds.length===4)return Math.min(auds.length-1,Math.max(0,test-1));
+  if(auds.length===8)return Math.min(auds.length-1,Math.max(0,(test-1)*2));
+  if(auds.length>=16)return Math.min(auds.length-1,Math.max(0,(test-1)*4+Math.min(pi,3)));
+  return 0;}
+async function camSaveClip(){let txt="";try{txt=(await navigator.clipboard.readText()).trim();}catch(e){toast("Không đọc được clipboard. Hãy copy chữ trong PDF rồi bấm lại.");return;}
+  if(!txt){toast("Clipboard đang trống. Hãy bôi đen chữ trong PDF rồi copy trước.");return;}txt=txt.replace(/\s+/g," ").trim();if(txt.split(" ").length>6){toast("Chỉ lưu từ/cụm ngắn (≤ 6 từ) vào Tâm ma.");return;}
+  const vi=await translateVi(txt);const info=await wordInfo(txt,"Cambridge PDF");if(addMy(txt,vi,info.ex||"",{ipa:info.ipa,pos:info.pos,def:info.def,col:info.col,ctx:"Cambridge PDF",src:"cam",book:`Cambridge ${$("#camBook").value} Test ${$("#camTest").value}`}))renderWrongHead(true);}
 let camURLs=[];
 async function camFilesRender(){const E=$("#camFiles");if(!E)return;if(!S.camIdx)S.camIdx={};const k=camKey(),meta=S.camIdx[k];const all=Object.entries(S.camIdx);
+  const auto=camAutoEntry(k),repo=camRepoPath(+$("#camBook").value,+$("#camTest").value);
   E.innerHTML=`<b>📂 File đề của bạn: Cambridge ${$("#camBook").value} · Test ${$("#camTest").value}</b><br>
+   ${repo?`✅ <b>Tự động lấy đề từ folder repo:</b> <span class="kbd">${esc(repo)}</span> (không cần nạp PDF tay). Bấm <b>🏛️ Phòng thi thật (auto lấy đề)</b> để vào chế độ thi.<br>`:""}
+   ${(auto.docs.length||auto.aud.length)?`🤖 Auto-import: ${auto.docs.length} file đề + ${auto.aud.length} audio cho test này.${CAM_AUTO_EXTRACTED.length?` (đã auto extract ${CAM_AUTO_EXTRACTED.length} gói nén khi build)`:""}<br>`:""}
    ${meta?`✅ Đề: ${meta.docs.length?meta.docs.map(esc).join(", "):"(chưa có)"} · 🎧 Audio: ${meta.aud.length?meta.aud.map(esc).join(", "):"(chưa có)"} <button class="btn ghost sm" onclick="camFilesDel()">🗑 Xóa</button><br>`:"Chưa nạp file nào cho test này.<br>"}
-   <label class="btn soft sm">📄 Nạp đề (PDF hoặc ảnh chụp trang)<input type="file" accept="application/pdf,image/*" multiple style="display:none" onchange="camFilesAdd(this,'docs')"></label>
+   <details><summary>📥 Nạp file thủ công (tùy chọn, chỉ khi bạn muốn thay đề/audio)</summary>
+   <div style="margin-top:6px"><label class="btn soft sm">📄 Nạp đề (PDF hoặc ảnh chụp trang)<input type="file" accept="application/pdf,image/*" multiple style="display:none" onchange="camFilesAdd(this,'docs')"></label>
    <label class="btn soft sm">🎧 Nạp audio Listening<input type="file" accept="audio/*" multiple style="display:none" onchange="camFilesAdd(this,'aud')"></label>
-   <label class="btn sm">📦 Nạp hàng loạt nhiều đề<input type="file" accept="application/pdf,image/*,audio/*" multiple style="display:none" onchange="camBulk(this)"></label>
+   <label class="btn sm">📦 Nạp hàng loạt nhiều đề<input type="file" accept="application/pdf,image/*,audio/*" multiple style="display:none" onchange="camBulk(this)"></label></div>
    <div class="muted">📦 Hàng loạt: đặt tên file kiểu <span class="kbd">Cam15_Test2.pdf</span>, <span class="kbd">Cam15_Test2_Part1.mp3</span>, <span class="kbd">Cambridge 17 Test 3 - page 01.jpg</span>… app tự xếp vào đúng sách & test.</div>
-   ${CAM_REPO[+$("#camBook").value]?`<div style="margin-top:4px">📁 Có sẵn file PDF trong repo: <b>${esc(CAM_REPO[+$("#camBook").value])}</b> (mở được khi chạy app từ thư mục repo đã tải về máy).</div>`:""}<div class="muted" style="margin-top:4px">Dùng file từ <b>sách/ebook Cambridge bạn đã mua</b> (PDF, ảnh chụp trang sách, file audio đi kèm). File chỉ lưu trong trình duyệt máy này, không gửi đi đâu. Khi bấm ▶ Bắt đầu, đề sẽ hiện ngay phía trên bảng đáp án.</div>
+   ${repo?`<div style="margin-top:4px">📁 Có sẵn file PDF trong repo: <b>${esc(repo)}</b> (mở được khi chạy app từ thư mục repo đã tải về máy).</div>`:""}<div class="muted" style="margin-top:4px">Dùng file từ <b>sách/ebook Cambridge bạn đã mua</b> (PDF, ảnh chụp trang sách, file audio đi kèm). File chỉ lưu trong trình duyệt máy này, không gửi đi đâu.</div></details>
    ${all.length?`<div style="margin-top:4px">📚 Đã nạp: ${all.map(([kk,m])=>`<span class="chip" onclick="camPick('${kk}')">${kk.replace("camf-","Cam ").replace(/-(\d)$/," · Test $1")} (${m.docs.length}📄 ${m.aud.length}🎧)</span>`).join(" ")}</div>`:""}`;}
 function camPick(kk){const m=kk.match(/camf-(\d+)-(\d)/);if(!m)return;$("#camBook").value=m[1];$("#camTest").value=m[2];camFilesRender();}
 async function camFilesAdd(inp,kind){const files=[...inp.files];if(!files.length)return;const k=camKey();let rec={docs:[],aud:[]};try{rec=(await idbGet(k))||rec;}catch(e){}
@@ -3135,15 +3203,22 @@ async function camFilesAdd(inp,kind){const files=[...inp.files];if(!files.length
   S.camIdx[k]={docs:rec.docs.map(x=>x.name),aud:rec.aud.map(x=>x.name)};save();toast(`📂 Đã nạp ${files.length} file`);inp.value="";camFilesRender();}
 async function camFilesDel(){const k=camKey();if(!confirm("Xóa các file đề đã nạp cho test này?"))return;await idbDel(k);delete S.camIdx[k];save();camFilesRender();}
 async function camViewer(){const B=$("#camBox");if(!B)return;camURLs.forEach(u=>URL.revokeObjectURL(u));camURLs=[];let rec=null;try{rec=await idbGet(camKey());}catch(e){}
-  const V=h("div","camView");const repo=CAM_REPO[+$("#camBook").value];if(!rec||(!rec.docs.length&&!rec.aud.length)){if(repo){const u=encodeURI(repo);V.innerHTML=`<div class="row" style="margin:6px 0"><span class="small">📁 File trong repo: ${esc(repo)}</span><span class="small">Trang</span><input type="number" id="camPage" min="1" value="1" style="width:70px"><button class="btn ghost sm" id="camGo">Đến trang</button><a class="btn ghost sm" href="${u}" target="_blank" rel="noopener">↗ Mở toàn màn hình</a></div><iframe id="camPdf" src="${u}"></iframe><p class="small muted">Nếu khung trống: bạn đang mở app ngoài thư mục repo (ví dụ trên điện thoại). Hãy tải PDF về máy rồi dùng 📄 Nạp đề ở trên. Audio nằm trong file .rar/.7z: giải nén rồi dùng 🎧 Nạp audio.</p>`;B.prepend(V);$("#camGo").onclick=()=>{$("#camPdf").src=u+"#page="+(+$("#camPage").value||1);};return;}V.innerHTML=`<p class="small muted">📂 Chưa nạp file đề cho test này. Nạp PDF/ảnh/audio ở ô phía trên để đề hiện ngay tại đây.</p>`;B.prepend(V);return;}
-  const k=$("#camSkill").value;const url=b=>{const u=URL.createObjectURL(b);camURLs.push(u);return u;};let html="";
-  if(rec.aud.length&&k==="L"){html+=`<div class="tpl" style="white-space:normal">🎧 <select id="camAudSel">${rec.aud.map((a,i)=>`<option value="${i}">${esc(a.name)}</option>`).join("")}</select><audio id="camAud" controls style="width:100%;margin-top:6px"></audio><div class="row">${[0.8,0.9,1].map(r=>`<button class="btn ghost sm" onclick="$('#camAud').playbackRate=${r}">${r}×</button>`).join("")}</div></div>`;}
-  const pdfs=rec.docs.filter(d=>/pdf/.test(d.type)),imgs=rec.docs.filter(d=>/^image/.test(d.type));
-  if(pdfs.length){html+=`<div class="row" style="margin:6px 0"><select id="camPdfSel">${pdfs.map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join("")}</select><span class="small">Trang</span><input type="number" id="camPage" min="1" value="1" style="width:70px"><button class="btn ghost sm" id="camGo">Đến trang</button><a class="btn ghost sm" id="camOpen" target="_blank" rel="noopener">↗ Mở toàn màn hình</a></div><iframe id="camPdf"></iframe>`;}
-  if(imgs.length)html+=`<details open><summary>🖼️ Ảnh đề (${imgs.length} trang)</summary>${imgs.map(d=>`<a href="${url(d.blob)}" target="_blank" rel="noopener"><img src="${camURLs[camURLs.length-1]}" alt="${esc(d.name)}"></a>`).join("")}</details>`;
+  const auto=camAutoEntry(camKey());
+  const docs=[],auds=[];
+  if(rec&&rec.docs)rec.docs.forEach(d=>docs.push({name:d.name,type:d.type,blob:d.blob}));
+  if(rec&&rec.aud)rec.aud.forEach(a=>auds.push({name:a.name,type:a.type,blob:a.blob}));
+  auto.docs.forEach(p=>{if(!docs.some(x=>(x.src||x.name)===p))docs.push({name:camPathName(p),type:camPathType(p),src:p});});
+  auto.aud.forEach(p=>{if(!auds.some(x=>(x.src||x.name)===p))auds.push({name:camPathName(p),type:camPathType(p),src:p});});
+  const V=h("div","camView");if(!docs.length&&!auds.length){V.innerHTML=`<p class="small muted">📂 Chưa có file Cambridge cho test này trong repo. Bạn có thể dùng phần nạp tay bên trên.</p>`;B.prepend(V);return;}
+  const k=$("#camSkill").value,url=d=>d.src?encodeURI(d.src):(()=>{const u=URL.createObjectURL(d.blob);camURLs.push(u);return u;})();let html="";
+  if(auds.length&&k==="L"){html+=`<div class="tpl" style="white-space:normal">🎧 <select id="camAudSel">${auds.map((a,i)=>`<option value="${i}">${esc(a.name)}</option>`).join("")}</select><audio id="camAud" controls style="width:100%;margin-top:6px"></audio><div class="row">${[0.8,0.9,1].map(r=>`<button class="btn ghost sm" onclick="$('#camAud').playbackRate=${r}">${r}×</button>`).join("")}</div></div>`;}
+  const pdfs=docs.filter(d=>/pdf/.test((d.type||"").toLowerCase())),imgs=docs.filter(d=>/^image/.test((d.type||"").toLowerCase()));
+  if(pdfs.length){html+=`<div class="row" style="margin:6px 0"><select id="camPdfSel">${pdfs.map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join("")}</select><span class="small">Trang</span><input type="number" id="camPage" min="1" value="${camDefaultPdfPage()}" style="width:70px"><button class="btn ghost sm" id="camGo">Đến trang</button><a class="btn ghost sm" id="camOpen" target="_blank" rel="noopener">↗ Mở toàn màn hình</a><button class="btn soft sm" id="camClip">📋 Lưu chữ đã copy từ PDF → Tâm ma</button></div><iframe id="camPdf"></iframe><p class="small muted">Mẹo: bôi đen chữ trong PDF → copy (Ctrl+C) → bấm nút “📋 Lưu chữ…” để dịch và thêm vào Tâm ma.</p>`;}
+  if(imgs.length)html+=`<details open><summary>🖼️ Ảnh đề (${imgs.length} trang)</summary>${imgs.map(d=>`<a href="${url(d)}" target="_blank" rel="noopener"><img src="${url(d)}" alt="${esc(d.name)}"></a>`).join("")}</details>`;
   V.innerHTML=html;B.prepend(V);
-  if($("#camAud")){const setA=()=>{$("#camAud").src=url(rec.aud[+$("#camAudSel").value].blob);};setA();$("#camAudSel").onchange=setA;}
-  if($("#camPdf")){const pu=pdfs.map(d=>url(d.blob));const show=()=>{const u=pu[+$("#camPdfSel").value]+"#page="+(+$("#camPage").value||1);$("#camPdf").src=u;$("#camOpen").href=u;};show();$("#camGo").onclick=show;$("#camPdfSel").onchange=()=>{$("#camPage").value=1;show();};}}
+  if($("#camAud")){const def=camDefaultAudioIndex(auds);$("#camAudSel").value=String(def);const setA=()=>{$("#camAud").src=url(auds[+$("#camAudSel").value]);};setA();$("#camAudSel").onchange=setA;}
+  if($("#camPdf")){const pu=pdfs.map(d=>url(d));const show=()=>{const u=pu[+$("#camPdfSel").value]+"#page="+(+$("#camPage").value||1);$("#camPdf").src=u;$("#camOpen").href=u;};show();$("#camGo").onclick=show;$("#camPdfSel").onchange=()=>{$("#camPage").value=camDefaultPdfPage();show();};}
+  if($("#camClip"))$("#camClip").onclick=()=>camSaveClip();}
 
 /* 🍀 Phúc duyên: rơi đồ khi trảm tâm ma Vocabulary */
 function phucDuyen(){const r=Math.random();const it=r<.05?"key":r<.12?"tld":r<.19?"ttd":r<.24?"htp":null;if(!it)return;S.inv[it]=(S.inv[it]||0)+1;save();setTimeout(()=>{toast(`🍀 Phúc duyên! Tâm ma tan biến để lại ${ITEMS[it].n}`,4000);hearts(15);},700);}
