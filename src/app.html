@@ -1121,7 +1121,7 @@ const hoursDone=()=>Object.keys(S.hours).length;
    NAV
    ========================================================= */
 const TABS=[["home","🏯 Động phủ"],["plan","🗺️ Lộ trình tu luyện"],["lib","📜 Tàng Thư Các"],["read","📖 Reading"],["listen","🎧 Listening"],["speak","🗣️ Speaking"],["write","✍️ Writing"],["vocab","📚 Vocabulary"],["grammar","🧩 Grammar"],["comm","💬 Giao tiếp"],["mock","📝 Mock Test"],["wrong","👹 Tâm ma"]];
-function go(id){stopSpeak();document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+function go(id){stopSpeak();if(typeof breachMem!=="undefined"&&Object.keys(breachMem).length){breachMem={};try{["#lSel","#rSel","#wSel","#mSel"].forEach(q=>{const sel=$(q);const c=sel.selectedOptions[0];if(c&&+c.dataset.r>realm()){const f=[...sel.options].find(x=>!(+x.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;});applyLocks();camParts();renderListen();renderRead();showPrompt();}catch(e){}}document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
   if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="lib"){renderBookList();renderMissions();} if(id==="home")renderHome();if(id==="plan")renderPlan();
   try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
 TABS.forEach(([id,l])=>{const b=h("button",null,l);b.dataset.id=id;b.onclick=()=>go(id);$("#tabs").append(b);});
@@ -1731,7 +1731,7 @@ const REALMS=[{n:"Luyện Khí",en:"Qi Refining",ic:"🌱"},{n:"Trúc Cơ",en:"F
 PHASES.forEach((p,i)=>{p.name=`${REALMS[i].ic} ${REALMS[i].n} Kỳ`;});
 function realm(){const p=curPhase();return p<0?REALMS.length:p;}
 function realmName(i){return i>=REALMS.length?"☁️ Phi Thăng":`${REALMS[i].ic} ${REALMS[i].n} Kỳ`;}
-function lockTag(r){return r>realm()?` 🔒 (mở ở ${REALMS[r].n} Kỳ)`:"";}
+function lockTag(r){return r>realm()?` 🔒 ${REALMS[r].n} · ⚡ vượt cấp ${BREACH_FEE}💎`:"";}
 function skillFrac(p){return Object.entries(PHASES[p].skills).map(([k,s])=>{let d=0;for(let i=0;i<s[0];i++)if(S.hours[p+"-"+k+"-"+i])d++;return {k,f:d/s[0]};});}
 function layerInfo(){const p=curPhase();if(p<0)return {done:true};const fr=skillFrac(p);const avg=fr.reduce((a,x)=>a+x.f,0)/fr.length;const mn=fr.reduce((a,x)=>x.f<a.f?x:a,fr[0]);
   const raw=Math.min(9,1+Math.floor(avg*9));const cap=Math.min(9,1+Math.floor(mn.f*9)+2);const t=Math.min(raw,cap);
@@ -1858,14 +1858,14 @@ document.addEventListener("selectionchange",()=>{clearTimeout(trTimer);trTimer=s
   const rect=sel.getRangeAt(0).getBoundingClientRect();const b=$("#trBubble");b.textContent="…";b.style.display="block";
   const sheet=ptrType!=="mouse"||matchMedia("(pointer: coarse)").matches;b.classList.toggle("sheet",sheet);const place=()=>{if(sheet)return;const bw=Math.min(360,window.innerWidth-24);b.style.maxWidth=bw+"px";const x=Math.max(12,Math.min(window.innerWidth-bw-12,rect.left));const y=rect.top-b.offsetHeight-8;b.style.left=x+"px";b.style.top=(y<8?rect.bottom+8:y)+"px";};place();
   const vi=await translateVi(t);if(lastSel===t&&b.style.display==="block"){const w1=t.toLowerCase().replace(/[^a-z']/g,"");const ip=!t.includes(" ")&&IPA_OFF[w1];b.innerHTML=`🇻🇳 <b>${esc(vi)}</b>${ip?`<div class="small muted">/${esc(ip)}/</div>`:""}${sheet&&t.split(" ").length<=6?`<button class="btn soft sm trSave" style="margin-top:6px" onpointerdown="event.preventDefault()" onclick="saveSel()">⭐ Lưu vào Từ của tôi</button>`:""}`;place();}},220);});
-function initReadTests(){const s=$("#rSel");s.innerHTML="";READS.forEach((r,i)=>{const rr=READ_REALM[r.id]||0;const o=h("option",null,`${r.title} — ${r.lvl}${lockTag(rr)}`);o.value=i;o.disabled=rr>realm();s.append(o);});const f=[...s.options].find(o=>!o.disabled);if(f)s.value=f.value;}
+function initReadTests(){const s=$("#rSel");s.innerHTML="";READS.forEach((r,i)=>{const rr=READ_REALM[r.id]||0;const o=h("option",null,`${r.title} — ${r.lvl}${lockTag(rr)}`);o.value=i;o.dataset.r=rr;s.append(o);});const f=[...s.options].find(o=>!(+o.dataset.r>realm()));if(f)s.value=f.value;}
 
 /* =========================================================
    🎧 LISTENING / 🗣️ SPEAKING / ✍️ WRITING / 📝 MOCK: khóa theo cảnh giới
    ========================================================= */
 const LISTEN_REALM={l1:0,l2:0,l5:0,l3:1,l6:1,l7:2,l4:3,l8:3};
 const LISTEN_SEC={l1:"Warm-up",l2:"Section 1",l5:"Section 1",l3:"Section 2 (monologue)",l6:"Section 2",l7:"Section 3",l4:"Section 4",l8:"Section 4"};
-function initListen(){const s=$("#lSel");s.innerHTML="";LISTENS.forEach((l,i)=>{const rr=LISTEN_REALM[l.id]||0;const o=h("option",null,`[${LISTEN_SEC[l.id]||""}] ${l.title}${lockTag(rr)}`);o.value=i;o.disabled=rr>realm();s.append(o);});
+function initListen(){const s=$("#lSel");s.innerHTML="";LISTENS.forEach((l,i)=>{const rr=LISTEN_REALM[l.id]||0;const o=h("option",null,`[${LISTEN_SEC[l.id]||""}] ${l.title}${lockTag(rr)}`);o.value=i;o.dataset.r=rr;s.append(o);});{const f=[...s.options].find(o=>!(+o.dataset.r>realm()));if(f)s.value=f.value;}
   if(!$("#lModes").children.length)[["q","❓ Nghe & trả lời"],["chunk","🔪 Tách cụm"],["dict","✍️ Dictation"],["script","📜 Script"]].forEach(([k,l])=>{const b=h("button","btn ghost sm",l);b.dataset.m=k;b.onclick=()=>{lMode=k;renderListen();};$("#lModes").append(b);});}
 const WRITE_REALM=[];
 function setupPrompts(){PROMPTS.unshift(
@@ -1875,11 +1875,11 @@ function setupPrompts(){PROMPTS.unshift(
   ["Paragraph · Books or films? (Trúc Cơ)","Write one paragraph (100–120 words): Do you prefer reading books or watching films? Give one reason and one example.",20,100]);
   PROMPTS.push(["Full Writing Test · Task 1 + Task 2 (Hóa Thần)","TASK 1 (20 minutes, 150+ words): The table below shows the average number of hours per week spent watching dramas by four age groups in 2010 and 2020.\nAge group | 2010 | 2020\n15–24 | 6 | 12\n25–34 | 5 | 9\n35–49 | 4 | 5\n50+ | 7 | 6\n\nTASK 2 (40 minutes, 250+ words): Some people think that the government should spend more money on public libraries, while others believe this money should be spent on the internet. Discuss both views and give your opinion.",60,400]);
   PROMPTS.forEach(p=>{const l=p[0];WRITE_REALM.push(/Luyện Khí/.test(l)?0:/Trúc Cơ|Task 1 · Table/.test(l)?1:/Discuss both|Opinion/.test(l)?2:/Hóa Thần/.test(l)?4:3);});}
-function lockSelect(sel,realmOf){[...sel.options].forEach((o,i)=>{const rr=realmOf(i);o.disabled=rr>realm();if(rr>realm()&&!o.textContent.includes("🔒"))o.textContent+=lockTag(rr);});const f=[...sel.options].find(o=>!o.disabled);if(sel.selectedOptions[0]&&sel.selectedOptions[0].disabled&&f)sel.value=f.value;}
+function lockSelect(sel,realmOf){[...sel.options].forEach((o,i)=>{const rr=realmOf(i);o.dataset.r=rr;o.disabled=false;o.textContent=o.textContent.replace(/ 🔒.*$/,"")+lockTag(rr);});const cur=sel.selectedOptions[0];if(cur&&+cur.dataset.r>realm()&&!breachMem[sel.id+cur.value]){const f=[...sel.options].find(o=>!(+o.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;}
 function applyLocks(){lockSelect($("#wSel"),i=>WRITE_REALM[i]||0);lockSelect($("#mSel"),i=>[1,2,3][i]);
-  const r=realm();[...$("#drillSet").options].forEach(o=>{const rr=o.value==="p3"?2:0;o.disabled=rr>r;});
-  $("#cueLock").innerHTML=r<1?`<p class="msg small" style="font-style:normal">🔒 Part 2 mở ở <b>Trúc Cơ Kỳ</b>. Hiện tại luyện Part 1 cho vững đạo cơ đã!</p>`:"";$("#cueBox").style.display=r<1?"none":"block";
-  $("#fullLock").innerHTML=r<3?`<p class="msg small" style="font-style:normal">🔒 Full Speaking Test mở ở <b>Nguyên Anh Kỳ</b>.</p>`:"";$("#fullBox").style.display=r<3?"none":"block";
+  const r=realm();[...$("#drillSet").options].forEach(o=>{const rr=o.value==="p3"?2:0;o.textContent=o.textContent.replace(/ 🔒.*$/,"")+lockTag(rr);});if($("#drillSet").value==="p3"&&r<2&&!breachMem.drillp3)$("#drillSet").value="p1";
+  $("#cueLock").innerHTML=r<1?`<p class="msg small" style="font-style:normal">🔒 Part 2 mở ở <b>Trúc Cơ Kỳ</b>. Hiện tại luyện Part 1 cho vững đạo cơ đã! <button class="btn sm" onclick="breach('cue','Speaking Part 2',1,()=>{$('#cueBox').style.display='block';$('#cueLock').innerHTML='<span class=pill>⚡ Đang vượt cấp</span>';})">⚡ Vượt cấp (${BREACH_FEE} 💎)</button></p>`:"";$("#cueBox").style.display=r<1&&!breachMem.cue?"none":"block";
+  $("#fullLock").innerHTML=r<3?`<p class="msg small" style="font-style:normal">🔒 Full Speaking Test mở ở <b>Nguyên Anh Kỳ</b>. <button class="btn sm" onclick="breach('full','Full Speaking Test',3,()=>{$('#fullBox').style.display='block';$('#fullLock').innerHTML='<span class=pill>⚡ Đang vượt cấp</span>';})">⚡ Vượt cấp (${BREACH_FEE} 💎)</button></p>`:"";$("#fullBox").style.display=r<3&&!breachMem.full?"none":"block";
   $("#speakLv").innerHTML=`Cảnh giới hiện tại: <b>${realmName(Math.min(r,4))}</b> → ${r<1?"Part 1":r<2?"Part 1 + Part 2":r<3?"Part 1 + 2 + 3":"Part 1 + 2 + 3 + Full test"}`;}
 /* Full Speaking Test */
 let fullQ=[],fullI=0;
@@ -2948,8 +2948,8 @@ function bandL(n){return n>=39?9:n>=37?8.5:n>=35?8:n>=32?7.5:n>=30?7:n>=26?6.5:n
 function bandR(n){return n>=39?9:n>=37?8.5:n>=35?8:n>=33?7.5:n>=30?7:n>=27?6.5:n>=23?6:n>=19?5.5:n>=15?5:n>=13?4.5:n>=10?4:3.5;}
 function camEst(k){const f=S.cam.filter(x=>x.k===k);const full=f.filter(x=>x.n===40).map(x=>x.sc);const parts=f.filter(x=>x.n&&x.n<40).slice(0,5);const est=parts.length?Math.round(parts.reduce((a,x)=>a+x.sc/x.n,0)/parts.length*40):0;return Math.max(full.length?Math.max(...full):0,est);}
 function camInit(){const b=$("#camBook");if(!b)return;b.innerHTML=Array.from({length:11},(_,i)=>`<option>${10+i}</option>`).join("");$("#camTest").innerHTML=[1,2,3,4].map(i=>`<option>${i}</option>`).join("");$("#camSkill").innerHTML=Object.entries(CAM_SK).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");camParts();renderCamHist();}
-function camParts(){const k=$("#camSkill").value,r=realm();$("#camPart").innerHTML=CAM_PARTS[k].map((p,i)=>`<option value="${i}" ${p[3]>r?"disabled":""}>${p[0]}${p[3]>r?lockTag(p[3]):""}</option>`).join("");const f=[...$("#camPart").options].find(o=>!o.disabled);if(f)$("#camPart").value=f.value;}
-function camStart(){const k=$("#camSkill").value,pi=+$("#camPart").value,P=CAM_PARTS[k][pi];if(P[3]>realm()){toast("🔒 Phần này chưa mở ở cảnh giới hiện tại");return;}const label=`Cambridge ${$("#camBook").value} · Test ${$("#camTest").value} · ${CAM_SK[k]} ${P[0]}`;const B=$("#camBox");
+function camParts(){const k=$("#camSkill").value,r=realm();$("#camPart").innerHTML=CAM_PARTS[k].map((p,i)=>`<option value="${i}" data-r="${p[3]}">${p[0]}${p[3]>r?lockTag(p[3]):""}</option>`).join("");const f=[...$("#camPart").options].find(o=>!(+o.dataset.r>r));if(f)$("#camPart").value=f.value;}
+function camStart(){const k=$("#camSkill").value,pi=+$("#camPart").value,P=CAM_PARTS[k][pi];const label=`Cambridge ${$("#camBook").value} · Test ${$("#camTest").value} · ${CAM_SK[k]} ${P[0]}`;const B=$("#camBox");
   if(k==="L"||k==="R"){const qs=[];for(let i=P[1];i<=P[2];i++)qs.push(i);
     B.innerHTML=`<h3>${esc(label)}</h3><p class="small muted">Làm bài trong sách (${k==="L"?"nghe audio chính hãng":"bấm giờ "+(P[2]-P[1]>20?"60":"20")+" phút"}). Ghi đáp án của bạn vào cột 1. Sau khi làm xong mới mở phần đáp án cuối sách, điền cột 2 (hoặc dán nhanh bên dưới). Đáp án có nhiều cách viết thì ghi “A/B”, phần không bắt buộc để trong ngoặc như sách.</p>
      <textarea id="camPaste" placeholder="(Tùy chọn) Dán nhanh đáp án, mỗi dòng 1 câu theo thứ tự (có thể ghi “1. B”): B&#10;C&#10;library card…" style="min-height:70px"></textarea><button class="btn ghost sm" onclick="camPasteKey()">⬇️ Điền đáp án đã dán</button>
@@ -3030,6 +3030,25 @@ function grammarToDemons(text){let n=0;RULES.forEach((r,i)=>{if(r[4])return;cons
     const others=RULES.filter((x,j)=>j!==i&&!x[4]).map(x=>x[2]);const opts=shuffle([r[3],r[2],pick(others)]);const id="gr-"+i;const isNew=!S.wrong[id];
     addWrong({id,skill:"grammar",ctx:"Lỗi trong bài viết của bạn",q:`✍️ Bạn từng viết: “…${esc(text.slice(s,m.index))}<b style="color:var(--bad)">${esc(m[0])}</b>${esc(text.slice(m.index+m[0].length,e))}…”<br><span class="small">${esc(r[1])}</span><br>👉 Câu nào ĐÚNG?`,opts,a:opts.indexOf(r[3]),ex:esc(r[1]),audio:null});if(isNew)n++;});
   if(n)toast(`👹 ${n} tâm ma ngữ pháp mới sinh ra từ bài viết. Vào 👹 Tâm ma để trảm!`,4500);return n;}
+
+/* =========================================================
+   ⚡ VƯỢT CẤP: mở đề/task của cảnh giới cao, mỗi lần 1000 linh thạch
+   ========================================================= */
+const BREACH_FEE=1000;let breachMem={};
+function breach(key,label,r,ok,cancel){if(r<=realm()||breachMem[key]){ok();return;}
+  if(S.xp<BREACH_FEE){toast(`🔒 “${label}” thuộc ${REALMS[r].n} Kỳ. Vượt cấp cần ${BREACH_FEE} 💎 (bạn có ${S.xp} 💎). Làm 📜 nhiệm vụ tông môn để kiếm thêm!`,4500);cancel&&cancel();return;}
+  if(!confirm(`⚡ VƯỢT CẤP\n“${label}” thuộc ${REALMS[r].n} Kỳ.\nTrừ ${BREACH_FEE} 💎 (bạn đang có ${S.xp} 💎).\n\nLưu ý: chỉ mở cho lần này, đổi đề/đổi tab sẽ phong ấn lại.`)){cancel&&cancel();return;}
+  S.xp-=BREACH_FEE;save();updateStats();breachMem={[key]:1};hearts(12);toast(`⚡ Vượt cấp thành công! −${BREACH_FEE} 💎. Cẩn thận tẩu hỏa nhập ma nhé đạo hữu!`,3500);ok();}
+function guardSel(sel,label,run){const o=sel.selectedOptions[0];const r=o?+o.dataset.r||0:0;const key=sel.id+sel.value;
+  if(r<=realm()||breachMem[key]){sel.dataset.prev=sel.value;return run();}
+  breach(key,label(o),r,()=>{sel.dataset.prev=sel.value;run();},()=>{if(sel.dataset.prev!=null)sel.value=sel.dataset.prev;});}
+const _renderListen=renderListen;renderListen=function(){guardSel($("#lSel"),o=>"Listening: "+o.textContent.replace(/ 🔒.*$/,""),_renderListen);};
+const _renderRead=renderRead;renderRead=function(){guardSel($("#rSel"),o=>"Reading: "+o.textContent.replace(/ 🔒.*$/,""),_renderRead);};
+const _showPrompt=showPrompt;showPrompt=function(){guardSel($("#wSel"),o=>"Writing: "+o.textContent.replace(/ 🔒.*$/,""),_showPrompt);};
+const _mockStart=mockStart;mockStart=function(){guardSel($("#mSel"),o=>"Mock Test: "+o.textContent.replace(/ 🔒.*$/,""),_mockStart);};
+const _camStart=camStart;camStart=function(){const sel=$("#camPart");const o=sel.selectedOptions[0];const r=+o.dataset.r||0;const key="cam"+$("#camSkill").value+sel.value;
+  if(r<=realm()||breachMem[key])return _camStart();breach(key,"Cambridge "+CAM_SK[$("#camSkill").value]+" "+o.textContent.replace(/ 🔒.*$/,""),r,()=>_camStart());};
+const _drillNext=drillNext;drillNext=function(){if($("#drillSet").value==="p3"&&realm()<2&&!breachMem.drillp3)return breach("drillp3","Speaking Part 3",2,()=>_drillNext(),()=>{$("#drillSet").value="p1";});_drillNext();};
 
 /* =========================================================
    INIT
