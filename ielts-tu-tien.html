@@ -482,9 +482,9 @@ th{background:var(--rose)}
 <section class="page" id="p-wrong">
   <div class="card">
     <h1>👹 Tâm ma</h1>
-    <p style="margin-top:0">Mỗi câu làm sai sinh ra 1 <b>tâm ma</b>. Trảm tâm ma: trả lời đúng <b>2 lần liên tiếp</b> là tâm ma bị diệt. Sai lại thì nó hồi sinh, đếm lại từ đầu. Tâm ma quá nhiều sẽ cản đường độ kiếp!</p>
+    <p style="margin-top:0">Mỗi câu làm sai ở <b>mọi tab</b> (kể cả <b>lỗi ngữ pháp trong bài viết</b> khi bấm 🔍 Soi lỗi) sinh ra 1 <b>tâm ma</b>. Tâm ma có <b>máu ❤️</b>: sai càng nhiều lần, máu càng dày (2–4). Mỗi lần trả lời đúng = 1 đòn chém; trả lời sai thì nó hồi 1 máu. Hết máu = trảm xong. Mỗi lần gặp lại, tâm ma đổi sang dạng trò chơi khác để bạn nhớ thật chứ không nhớ đáp án.</p>
     <div class="row" id="wFilter"></div>
-    <div class="row" style="margin-top:8px"><button class="btn" onclick="reviewStart()">⚔️ Trảm 15 tâm ma</button><button class="btn ghost sm" onclick="showWrongList()">📋 Xem danh sách</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" onclick="reviewStart()">⚔️ Trảm liên hoàn (10)</button><button class="btn soft" onclick="matchStart()">🧩 Ghép cặp</button><button class="btn soft" onclick="bossStart()">⏱️ Boss 60 giây</button><button class="btn ghost sm" onclick="showWrongList()">📋 Danh sách</button></div>
   </div>
   <div id="wBody"></div>
 </section>
@@ -1156,9 +1156,9 @@ const SKN={vocab:"Vocabulary",grammar:"Grammar",listen:"Listening",read:"Reading
 function prep(list,prefix,skill,ctx){return list.map((x,i)=>({id:prefix+"-"+i,skill,ctx,q:x.q,opts:x.tf?["TRUE","FALSE","NOT GIVEN"]:x.o||null,a:x.tf?{T:0,F:1,NG:2}[x.tf]:x.a,ex:x.ex||"",audio:x.at||x.audio||null,type:x.type||null,ans:x.ans||null}));}
 function answerText(q){return q.opts?q.opts[q.a]:[].concat(q.a)[0];}
 function isRight(q,val){if(q.opts)return val===q.a;return [].concat(q.a).some(a=>norm(a)===norm(val));}
-function addWrong(q){const w=S.wrong[q.id]||{id:q.id,skill:q.skill,ctx:q.ctx,q:q.q,opts:q.opts,a:q.a,ex:q.ex,audio:q.audio,type:q.type,ans:q.ans,miss:0};w.miss++;w.rights=0;w.t=Date.now();S.wrong[q.id]=w;save();updateStats();}
+function addWrong(q){const w=S.wrong[q.id]||{id:q.id,skill:q.skill,ctx:q.ctx,q:q.q,opts:q.opts,a:q.a,ex:q.ex,audio:q.audio,type:q.type,ans:q.ans,en:q.en,vi:q.vi,exs:q.exs,miss:0};w.miss++;w.rights=0;w.t=Date.now();S.wrong[q.id]=w;save();updateStats();}
 function onResult(q,ok,opt){touch();
-  if(opt.review){const w=S.wrong[q.id];if(w){if(ok){w.rights=(w.rights||0)+(buffOn("ttd")?2:1);if(w.rights>=2){delete S.wrong[q.id];dailyInc("tm");toast("⚔️ Trảm tâm ma thành công!");hearts(8);addXP(10);}else toast("Đúng 1/2 – lần sau đúng nữa là xóa sổ!");}else{w.rights=0;w.miss++;}save();updateStats();}}
+  if(opt.review){const w=S.wrong[q.id];if(w){if(ok){w.rights=(w.rights||0)+(buffOn("ttd")?2:1);if(w.rights>=hpOf(w)){delete S.wrong[q.id];dailyInc("tm");toast("⚔️ Trảm tâm ma thành công!");hearts(8);addXP(10);}else toast(`⚔️ Chém trúng! Tâm ma còn ${hpOf(w)-w.rights} ❤️`,1600);}else{w.rights=Math.max(0,(w.rights||0)-1);w.miss++;}save();updateStats();}}
   else if(!ok)addWrong(q);
   if(ok)addXP(5*sectMul(q.skill));}
 function renderQuiz(el,qs,opt){opt=opt||{};el.innerHTML="";const st=qs.map(()=>({done:false,val:null}));let nD=0,nO=0;const track=ok=>{nD++;if(ok)nO++;if(nD===qs.length&&opt.set){S.best[opt.set]=Math.max(S.best[opt.set]||0,nO);save();toast(`📊 Kết quả: ${nO}/${qs.length}`,3500);}if(nD===qs.length&&opt.onDone)opt.onDone(nO,qs.length);};
@@ -1345,10 +1345,8 @@ function renderWrongHead(){const all=Object.values(S.wrong);const cnt={};all.for
   [["all","Tất cả",all.length],...Object.keys(SKN).map(k=>[k,SKN[k],cnt[k]||0])].forEach(([k,l,n])=>{if(k!=="all"&&!n)return;const b=h("button","btn sm "+(wF===k?"":"ghost"),`${l} (${n})`);b.onclick=()=>{wF=k;renderWrongHead();showWrongList();};F.append(b);});
   if(!all.length)$("#wBody").innerHTML=`<div class="card" style="text-align:center"><h2>🕊️ Tâm cảnh trong sạch!</h2><p class="muted">Không còn tâm ma nào. Đi tu luyện tiếp thôi đạo hữu.</p></div>`;}
 function wrongList(){return Object.values(S.wrong).filter(w=>wF==="all"||w.skill===wF);}
-function reviewStart(){const list=shuffle(wrongList()).slice(0,15);if(!list.length){toast("Không có câu nào để ôn 🎉");return;}const B=$("#wBody");B.innerHTML=`<div class="card"><h2>⚔️ Trảm tâm ma!</h2><p class="small muted">Đúng 2 lần liên tiếp (qua các lượt ôn) là câu đó bị gạch khỏi sổ.</p><div></div><button class="btn" onclick="reviewStart()">🔄 Lượt mới</button></div>`;
-  renderQuiz(B.querySelector(".card div"),list,{review:true});}
-function showWrongList(){const list=wrongList().sort((a,b)=>b.miss-a.miss);const B=$("#wBody");if(!list.length){renderWrongHead();return;}
-  B.innerHTML=`<div class="card"><h2>📋 ${list.length} câu trong sổ</h2>${list.map(w=>`<div class="wrongitem"><div><span class="pill">${SKN[w.skill]||""}</span> <span class="small muted">${esc(w.ctx||"")}</span><br>${w.q}<br><span class="small">✔ ${w.type==="self"?(w.ans||""):esc(answerText(w))} · sai ${w.miss} lần · đúng ${w.rights||0}/2</span></div><button class="btn ghost sm" data-del="${esc(w.id)}">✕</button></div>`).join("")}</div>`;
+function showWrongList(){clearInterval(bossT);const list=wrongList().sort((a,b)=>b.miss-a.miss);const B=$("#wBody");if(!list.length){renderWrongHead();return;}
+  B.innerHTML=`<div class="card"><h2>📋 ${list.length} câu trong sổ</h2>${list.map(w=>`<div class="wrongitem"><div><span class="pill">${SKN[w.skill]||""}</span> <span class="small muted">${esc(w.ctx||"")}</span><br>${w.q}<br><span class="small">✔ ${w.type==="self"?(w.ans||""):esc(answerText(w))} · sai ${w.miss} lần · máu ${"❤️".repeat(Math.max(0,hpOf(w)-(w.rights||0)))}</span></div><button class="btn ghost sm" data-del="${esc(w.id)}">✕</button></div>`).join("")}</div>`;
   B.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{delete S.wrong[b.dataset.del];save();updateStats();renderWrongHead();showWrongList();});}
 
 /* =========================================================
@@ -1430,12 +1428,12 @@ function runTest(el,qs,key,title,pass){el.innerHTML=`<div class="card"><h2>🏁 
    ========================================================= */
 function checkGrammar(text){const out=[];RULES.forEach(r=>{const re=new RegExp(r[0].source,r[0].flags);let m;let guard=0;while((m=re.exec(text))&&guard++<50){const s=Math.max(0,m.index-25),e=Math.min(text.length,m.index+m[0].length+25);out.push({msg:r[1],good:r[3],warn:!!r[4],snip:text.slice(s,m.index),hit:m[0],after:text.slice(m.index+m[0].length,e)});if(m[0].length===0)re.lastIndex++;}});
   text.split(/(?<=[.!?])\s+/).forEach(sn=>{const n=wordCount(sn);if(n>40)out.push({msg:`Câu quá dài (${n} từ), dễ thành câu chạy (run-on). Tách thành 2 câu.`,good:"",warn:true,snip:"",hit:sn.slice(0,60)+"…",after:""});});return out;}
-function runCheck(){const t=$("#essay").value;if(wordCount(t)<3){toast("Viết vài câu rồi soi nhé ✍️");return;}const r=checkGrammar(t);const errs=r.filter(x=>!x.warn),warns=r.filter(x=>x.warn);
+function runCheck(){const t=$("#essay").value;if(wordCount(t)<3){toast("Viết vài câu rồi soi nhé ✍️");return;}grammarToDemons(t);const r=checkGrammar(t);const errs=r.filter(x=>!x.warn),warns=r.filter(x=>x.warn);
   $("#chkOut").innerHTML=`<div class="card" style="margin-top:10px"><h3>🔍 Kết quả: <span style="color:var(--bad)">${errs.length} lỗi</span> · <span style="color:var(--gold)">${warns.length} cần xem lại</span></h3><p class="small muted" style="margin-top:0">Máy chỉ bắt được lỗi người Việt hay mắc, không thay được giáo viên. 0 lỗi ≠ bài hoàn hảo, nhưng còn lỗi ở đây chắc chắn bị trừ điểm.</p>`+
   (r.length?r.map(x=>`<div class="crit"><span>${x.warn?"⚠️":"❌"}</span><div style="flex:1"><b>${esc(x.msg)}</b><br><span class="small muted">…${esc(x.snip)}<span class="hl" style="color:var(--bad)">${esc(x.hit)}</span>${esc(x.after)}…</span>${x.good?`<br><span class="small" style="color:var(--ok)">✅ VD đúng: ${esc(x.good)}</span>`:""}</div></div>`).join(""):"<p>🎉 Không thấy lỗi quen thuộc nào. Giỏi lắm!</p>")+"</div>";
   touch();if(!errs.length)addXP(5);}
 function renderErrRef(){$("#errRef").innerHTML=`<div class="tw"><table><tr><th>Lỗi</th><th>❌ Sai</th><th>✅ Đúng</th></tr>${RULES.filter(r=>!r[4]).map(r=>`<tr><td>${esc(r[1])}</td><td style="color:var(--bad)">${esc(r[2])}</td><td style="color:var(--ok)">${esc(r[3])}</td></tr>`).join("")}</table></div>`;}
-function saveEssay(){const t=$("#essay").value.trim();if(wordCount(t)<20){toast("Viết thêm chút nữa đã nhé ✍️");return;}const p=PROMPTS[+$("#wSel").value||0];const err=checkGrammar(t).filter(x=>!x.warn).length;S.essays.unshift({d:dayStr(),p:p[0],t,err});S.draft="";$("#essay").value="";save();addXP(30);hearts();toast(`💾 Đã lưu bài (${wordCount(t)} từ, ${err} lỗi soi được). +30 💎`);wCount();renderEssays();$("#chkOut").innerHTML="";}
+function saveEssay(){const t=$("#essay").value.trim();if(wordCount(t)<20){toast("Viết thêm chút nữa đã nhé ✍️");return;}grammarToDemons(t);const p=PROMPTS[+$("#wSel").value||0];const err=checkGrammar(t).filter(x=>!x.warn).length;S.essays.unshift({d:dayStr(),p:p[0],t,err});S.draft="";$("#essay").value="";save();addXP(30);hearts();toast(`💾 Đã lưu bài (${wordCount(t)} từ, ${err} lỗi soi được). +30 💎`);wCount();renderEssays();$("#chkOut").innerHTML="";}
 
 /* =========================================================
    READING: từ khóa trước khi đọc
@@ -1801,7 +1799,7 @@ function drawCard(){if(!cur)return;const b=S.vbox[cur.w]||0;const head=`<div cla
    :`${head}<div class="muted small" style="margin-top:8px">Bấm để lật · Thuần thục: ${"✦".repeat(b)}${"✧".repeat(5-b)}</div>`;}
 function flipCard(){if(!cur)return;flipped=!flipped;drawCard();}
 function speakCur(){if(cur)say(cur.w);}
-function vocabAns(ok){if(!cur)return;const w=cur.w;if(ok){S.vbox[w]=Math.min(5,(S.vbox[w]||0)+1);addXP(2);}else{S.vbox[w]=0;addWrong({id:"v-"+w,skill:"vocab",ctx:"Flashcard",q:`Nghĩa của <b>“${esc(w)}”</b> ${cur.ipa?esc(cur.ipa):""} là gì?`,type:"self",ans:`<b>${esc(cur.vi)}</b>${cur.col&&cur.col.length?"<br>🔗 "+esc(cur.col.join(" · ")):""}${cur.ex?"<br><i>"+esc(cur.ex)+"</i>":""}`,audio:w,ex:""});touch();}save();nextCard();}
+function vocabAns(ok){if(!cur)return;const w=cur.w;if(ok){S.vbox[w]=Math.min(5,(S.vbox[w]||0)+1);addXP(2);}else{S.vbox[w]=0;addWrong({id:"v-"+w,en:w,vi:cur.vi,exs:cur.ex||cur.ctx||"",skill:"vocab",ctx:"Flashcard",q:`Nghĩa của <b>“${esc(w)}”</b> ${cur.ipa?esc(cur.ipa):""} là gì?`,type:"self",ans:`<b>${esc(cur.vi)}</b>${cur.col&&cur.col.length?"<br>🔗 "+esc(cur.col.join(" · ")):""}${cur.ex?"<br><i>"+esc(cur.ex)+"</i>":""}`,audio:w,ex:""});touch();}save();nextCard();}
 function vQs(words,pool,n,prefix,ctx){return shuffle(words).slice(0,n).map(w=>{const kind=w.ex&&Math.random()<.4?"gap":Math.random()<.5?"en":"vi";
    if(kind==="gap"){const base=w.w.split(" ")[0];const re=new RegExp("\\b"+base.slice(0,Math.max(3,base.length-2)).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[a-z]*","i");if(re.test(w.ex)){const others=shuffle(pool.filter(x=>x.w!==w.w&&x.pos===w.pos)).slice(0,3).map(x=>x.w);if(others.length===3){const opts=shuffle([w.w,...others]);return {id:prefix+norm(w.w),skill:"vocab",ctx,q:`Điền từ: <i>${esc(w.ex.replace(re,"______"))}</i>`,opts,a:opts.indexOf(w.w),ex:`${esc(w.w)} = ${esc(w.vi)}`,audio:null};}}}
    if(kind==="vi"){const opts=shuffle([w.w,...shuffle(pool.filter(x=>x.w!==w.w)).slice(0,3).map(x=>x.w)]);return {id:prefix+norm(w.w),skill:"vocab",ctx,q:`Từ tiếng Anh của “<b>${esc(w.vi)}</b>”?`,opts,a:opts.indexOf(w.w),ex:`${esc(w.w)} ${esc(w.ipa||"")}`,audio:null};}
@@ -1916,7 +1914,7 @@ function commNext(){clearTimeout(cmTimer);const pool=commPool();if(!pool.length)
     say(cmItem[0]);$("#cmPlay").onclick=()=>say(cmItem[0]);B.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.i]===cmItem[1];b.classList.add(ok?"right":"wrong");commShow(ok);});}}
 function commShow(auto){const x=cmItem;$("#cmBar")&&($("#cmBar").innerHTML="");const listen=$("#cmMode").value!=="speak";
   $("#cmAns").innerHTML=`<div class="msg" style="font-style:normal;margin-top:8px">🇬🇧 <b>${esc(x[0])}</b><br><span class="small">🇻🇳 ${esc(x[1])}</span>${x[2]?`<br><span class="small muted">tatoeba #${x[2]}</span>`:""}</div><div class="row" style="margin-top:6px"><a class="btn ok sm" href="${yg(x[0].split(/[,.!?]/)[0])}" target="_blank" rel="noopener">🎬 Người thật</a><button class="btn soft sm" id="cmTts">🤖 Nghe</button>${listen?`<button class="btn sm" id="cmNx">Câu tiếp →</button>`:`<button class="btn ok sm" id="cmOk">😎 Nói được</button><button class="btn bad sm" id="cmNo">😵 Bí</button>`}</div>`;
-  $("#cmTts").onclick=()=>say(x[0]);const item={id:"cm-"+norm(x[0]).slice(0,40),skill:"comm",ctx:"Giao tiếp",q:`💬 Nói bằng tiếng Anh: <b>${esc(x[1])}</b>`,type:"self",ans:`<b>${esc(x[0])}</b>`,audio:x[0]};
+  $("#cmTts").onclick=()=>say(x[0]);const item={id:"cm-"+norm(x[0]).slice(0,40),en:x[0],vi:x[1],skill:"comm",ctx:"Giao tiếp",q:`💬 Nói bằng tiếng Anh: <b>${esc(x[1])}</b>`,type:"self",ans:`<b>${esc(x[0])}</b>`,audio:x[0]};
   const fin=ok=>{if(ok){S.commOk=(S.commOk||0)+1;save();dailyInc("comm");}onResult(item,ok,{});renderCommHead();commNext();};
   if(listen){if(auto===false)addWrong(item);else if(auto===true){S.commOk=(S.commOk||0)+1;addXP(2);dailyInc("comm");renderCommHead();}$("#cmNx").onclick=()=>commNext();}else{$("#cmOk").onclick=()=>fin(true);$("#cmNo").onclick=()=>fin(false);}}
 
@@ -2981,7 +2979,7 @@ function camGrade(k,pi){const P=CAM_PARTS[k][pi];let sc=0,n=0;const wrong=[];con
   wrong.forEach(([i,a,key])=>addWrong({id:`cam-${$("#camBook").value}-${$("#camTest").value}-${k}-${i}`,skill:k==="L"?"listen":"read",ctx:label,q:`📗 ${esc(label)} · Câu ${i}: bạn ghi “${esc(a||"(bỏ trống)")}”. Mở lại sách, ${k==="L"?"nghe lại đoạn chứa đáp án (dùng transcript cuối sách)":"tìm câu chứa đáp án trong bài đọc"} và tìm lý do sai trước khi xem đáp án.`,type:"self",ans:`Đáp án: <b>${esc(key)}</b>`,audio:null}));
   const full=n===40;const band=full?(k==="L"?bandL(sc):bandR(sc)):null;S.cam.unshift({d:dayStr(),k,n,sc,label,band});save();dailyInc("cam");addXP(sc*3);
   $("#camRes").innerHTML=`<div class="msg" style="font-style:normal;margin-top:8px"><b>${sc}/${n} câu đúng (${Math.round(sc/n*100)}%)</b>${full?` → <b>band ${band}</b>`:` → ước tính trên thang 40: <b>${Math.round(sc/n*40)}/40</b> (≈ band ${(k==="L"?bandL:bandR)(Math.round(sc/n*40))})`}<br>${wrong.length?`${wrong.length} câu sai đã thành 👹 tâm ma (để ôn lại).`:"🎉 Không sai câu nào!"}</div>`;renderCamHist();applyCamGates();}
-function camWrite(label){const t=$("#camEssay").value.trim();if(wordCount(t)<40){toast("Bài viết quá ngắn");return;}const err=checkGrammar(t).filter(x=>!x.warn).length;S.essays.unshift({d:dayStr(),p:label+($("#camPrompt").value?" · "+$("#camPrompt").value.slice(0,60):""),t,err});S.cam.unshift({d:dayStr(),k:"W",n:0,sc:wordCount(t),label});save();dailyInc("cam");addXP(40);renderEssays();
+function camWrite(label){const t=$("#camEssay").value.trim();if(wordCount(t)<40){toast("Bài viết quá ngắn");return;}grammarToDemons(t);const err=checkGrammar(t).filter(x=>!x.warn).length;S.essays.unshift({d:dayStr(),p:label+($("#camPrompt").value?" · "+$("#camPrompt").value.slice(0,60):""),t,err});S.cam.unshift({d:dayStr(),k:"W",n:0,sc:wordCount(t),label});save();dailyInc("cam");addXP(40);renderEssays();
   $("#camRes").innerHTML=`<div class="msg" style="font-style:normal;margin-top:8px">💾 Đã lưu (${wordCount(t)} từ, ${err} lỗi soi được). Xem chi tiết lỗi: dán bài sang ✍️ Writing → 🔍 Soi lỗi.</div>`;renderCamHist();}
 function camSpeak(label){const c=[...document.querySelectorAll(".camS")].filter(x=>x.checked).length;S.cam.unshift({d:dayStr(),k:"S",n:3,sc:c,label});if(c>=2)spkPlus();save();dailyInc("cam");addXP(20+c*5);toast(c>=2?"🗣️ Tốt! +1 lượt Speaking":"Lần sau cố gắng tick đủ 2/3 tiêu chí nhé");renderCamHist();}
 function renderCamHist(){const H=$("#camHist");if(!H)return;H.innerHTML=S.cam.length?`<h3>📈 Lịch sử (ước tính hiện tại: 🎧 ${camEst("L")}/40 ≈ ${bandL(camEst("L"))} · 📖 ${camEst("R")}/40 ≈ ${bandR(camEst("R"))})</h3>`+S.cam.slice(0,12).map(x=>`<div class="wrongitem"><span class="small">${esc(x.label)}</span><span class="small muted">${x.d} · ${x.k==="W"?x.sc+" từ":x.k==="S"?x.sc+"/3 tiêu chí":x.sc+"/"+x.n+(x.band?" → band "+x.band:"")}</span></div>`).join(""):`<p class="small muted">Chưa có bài nào. Bắt đầu từ ${CAM_SK.L} Part 1 nhé!</p>`;}
@@ -2990,6 +2988,61 @@ function applyCamGates(){GATES.forEach(g=>g.forEach(it=>{const m=it.t.match(/Cam
 function camGo(){go("mock");setTimeout(()=>$("#camCard").scrollIntoView({behavior:"smooth"}),100);}
 
 applyCamGates();
+/* =========================================================
+   👹 ĐẤU TRƯỜNG TRẢM TÂM MA: trò chơi ôn lỗi sai
+   ========================================================= */
+function hpOf(w){return Math.min(4,Math.max(2,(w.miss||1)+1));}
+function stripTags(h){const d=document.createElement("div");d.innerHTML=h||"";return d.textContent.replace(/\s+/g," ").trim();}
+function pairOf(w){if(w.en&&w.vi)return {en:w.en,vi:w.vi,ex:w.exs||""};
+  if(w.id.startsWith("v-")){const parts=(w.ans||"").split("<br>");return {en:w.id.slice(2),vi:stripTags(parts[0]),ex:stripTags(parts.find(p=>p.includes("<i>"))||"")};}
+  if(w.id.startsWith("cm-")){const m=(w.q||"").match(/<b>(.*?)<\/b>/);return {en:w.audio||stripTags(w.ans),vi:m?stripTags(m[1]):"",ex:""};}return null;}
+function hintOf(en){return en.split(" ").map(x=>x[0]+"_".repeat(Math.max(1,x.replace(/[^A-Za-z]/g,"").length-1))).join(" ");}
+function textAns(w){return [].concat(w.a||[])[0];}
+function tmForms(w){const p=pairOf(w);if(p&&p.vi){const f=["en2vi","vi2en","type"];if(p.ex&&clozeRe(p.en).test(p.ex))f.push("cloze");if(p.en.split(" ").length>=4)f.push("order");return f;}
+  if(w.opts&&w.opts.length)return ["orig","tf","orig"];if(w.type==="self")return ["self"];const a=textAns(w);return a&&String(a).split(" ").length>=4?["type","order"]:["type"];}
+function clozeRe(en){const b=en.split(" ")[0].replace(/[^A-Za-z'-]/g,"");return new RegExp("\\b"+b.slice(0,Math.max(3,b.length-2)).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[a-z]*","i");}
+function tmPool(kind){const vis=Object.values(S.wrong).map(pairOf).filter(Boolean).map(p=>p[kind]).filter(Boolean);const extra=VDATA.flatMap(d=>d.w).map(x=>kind==="en"?x.w:x.vi);return [...new Set([...vis,...shuffle(extra).slice(0,40)])];}
+function tmBuild(w,form){const base={id:w.id,skill:w.skill,ctx:w.ctx,ex:w.ex||"",audio:w.audio};const p=pairOf(w);
+  if(form==="en2vi"){const o=shuffle([p.vi,...shuffle(tmPool("vi").filter(x=>x!==p.vi)).slice(0,3)]);return Object.assign(base,{q:`🔤 <b>${esc(p.en)}</b> nghĩa là?`,opts:o,a:o.indexOf(p.vi),ex:p.ex?esc(p.ex):""});}
+  if(form==="vi2en"){const o=shuffle([p.en,...shuffle(tmPool("en").filter(x=>x!==p.en)).slice(0,3)]);return Object.assign(base,{q:`🇻🇳 “<b>${esc(p.vi)}</b>” tiếng Anh là?`,opts:o,a:o.indexOf(p.en)});}
+  if(form==="type"&&p)return Object.assign(base,{q:`⌨️ Gõ tiếng Anh: “<b>${esc(p.vi)}</b>” · gợi ý: <span class="kbd">${esc(hintOf(p.en))}</span>`,a:[p.en],opts:null});
+  if(form==="cloze"){const m=p.ex.match(clozeRe(p.en));return Object.assign(base,{q:`🕳️ Điền từ còn thiếu (${esc(p.vi)}): <i>${esc(p.ex.replace(clozeRe(p.en),"______"))}</i>`,a:[m[0],p.en],opts:null});}
+  if(form==="order"){const s=p?p.en:String(textAns(w));const words=s.replace(/[.,!?]/g," ").split(/\s+/).filter(Boolean);let sh=shuffle(words);if(sh.join(" ")===words.join(" "))sh=sh.reverse();
+    return Object.assign(base,{q:`🧩 Sắp xếp lại thành câu đúng${p?` (“${esc(p.vi)}”)`:""}: ${sh.map(x=>`<span class="chip">${esc(x)}</span>`).join(" ")}`,a:[s],opts:null});}
+  if(form==="tf"){const k=Math.random()<.5?w.a:pick(w.opts.map((_,i)=>i).filter(i=>i!==w.a));return Object.assign(base,{q:`⚖️ ${w.q}<br>👉 Đáp án “<b>${esc(stripTags(w.opts[k]))}</b>” có ĐÚNG không?`,opts:["✅ Đúng","❌ Sai"],a:k===w.a?0:1,ex:`Đáp án đúng: <b>${esc(stripTags(w.opts[w.a]))}</b>. ${w.ex||""}`});}
+  if(form==="orig"){const idx=shuffle(w.opts.map((_,i)=>i));return Object.assign(base,{q:w.q,opts:idx.map(i=>w.opts[i]),a:idx.indexOf(w.a)});}
+  if(form==="type")return Object.assign(base,{q:w.q+`<div class="small muted">⌨️ Gõ lại đáp án</div>`,a:w.a,opts:null});
+  return Object.assign({},w);}
+function tmGame(w,allowed){let f=tmForms(w);if(allowed){const g=f.filter(x=>allowed.includes(x));f=g.length?g:f;}const choices=f.filter(x=>x!==w.lastMode);const form=pick(choices.length?choices:f);w.lastMode=form;return tmBuild(w,form);}
+function tmPick(n){return wrongList().sort((a,b)=>(b.miss||1)-(a.miss||1)||(a.t||0)-(b.t||0)).slice(0,Math.max(n*2,n)).sort(()=>Math.random()-.5).slice(0,n);}
+function reviewStart(){clearInterval(bossT);const list=tmPick(10);if(!list.length){toast("Không có tâm ma nào 🎉");return;}const B=$("#wBody");
+  B.innerHTML=`<div class="card"><h2>⚔️ Trảm liên hoàn</h2><p class="small muted">Mỗi tâm ma hiện ra dưới một dạng khác nhau (chọn nghĩa, gõ từ, điền vào câu, sắp xếp câu, đúng/sai…). Lần sau gặp lại sẽ đổi dạng, phải thật sự nhớ mới trảm được.</p><div id="tmQ"></div><div id="tmRes"></div></div>`;
+  renderQuiz($("#tmQ"),list.map(w=>tmGame(w)),{review:true,onDone:(ok,n)=>{save();$("#tmRes").innerHTML=`<div class="msg" style="font-style:normal">⚔️ Chém trúng ${ok}/${n} đòn. ${Object.keys(S.wrong).length} tâm ma còn lại. <button class="btn sm" onclick="reviewStart()">🔄 Lượt mới</button></div>`;renderWrongHead(true);}});}
+/* 🧩 Ghép cặp */
+let mSel=null;
+function matchStart(){clearInterval(bossT);const items=shuffle(wrongList().filter(w=>{const p=pairOf(w);return p&&p.vi&&p.en.split(" ").length<=6;})).slice(0,6);const B=$("#wBody");
+  if(items.length<3){B.innerHTML=`<div class="card"><p>🧩 Cần ít nhất 3 tâm ma Vocabulary/Giao tiếp để chơi ghép cặp (hiện có ${items.length}). Chơi ⚔️ Trảm liên hoàn trước nhé!</p></div>`;return;}
+  const L=shuffle(items.map(w=>({id:w.id,t:pairOf(w).en}))),R=shuffle(items.map(w=>({id:w.id,t:pairOf(w).vi})));let left=items.length,hits=0,miss=0;mSel=null;
+  B.innerHTML=`<div class="card"><h2>🧩 Ghép cặp</h2><p class="small muted">Chọn 1 từ tiếng Anh rồi chọn nghĩa tiếng Việt tương ứng. Ghép đúng = 1 đòn chém. Ghép sai = tâm ma hồi máu.</p><div class="grid2" style="gap:8px"><div id="mL" class="opts"></div><div id="mR" class="opts"></div></div><div id="mRes"></div></div>`;
+  const draw=()=>{$("#mL").innerHTML=L.map(x=>`<button class="opt ${mSel===x.id?"sel":""}" data-l="${esc(x.id)}">${esc(x.t)}</button>`).join("");$("#mR").innerHTML=R.map(x=>`<button class="opt" data-r="${esc(x.id)}">${esc(x.t)}</button>`).join("");
+    $("#mL").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{mSel=b.dataset.l;draw();});
+    $("#mR").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(!mSel){toast("Chọn từ tiếng Anh ở cột trái trước");return;}const ok=b.dataset.r===mSel;onResult({id:mSel},ok,{review:true});
+      if(ok){hits++;L.splice(L.findIndex(x=>x.id===mSel),1);R.splice(R.findIndex(x=>x.id===mSel),1);left--;mSel=null;draw();if(!left){$("#mRes").innerHTML=`<div class="msg" style="font-style:normal">🎉 Ghép xong! ${hits} đòn trúng, ${miss} lần ghép sai. <button class="btn sm" onclick="matchStart()">🔄 Ván mới</button></div>`;renderWrongHead(true);}}
+      else{miss++;b.classList.add("wrong");setTimeout(()=>b.classList.remove("wrong"),500);}});};draw();}
+/* ⏱️ Boss 60 giây */
+let bossT=null;
+function bossStart(){const pool=wrongList();if(!pool.length){toast("Không có tâm ma nào 🎉");return;}clearInterval(bossT);let left=60,hits=0,combo=0,best=0,n=0;const B=$("#wBody");
+  B.innerHTML=`<div class="card"><h2>⏱️ Boss Tâm Ma 60 giây</h2><div class="row"><b id="bTime">60s</b><span>⚔️ <b id="bHits">0</b></span><span>🔥 Combo <b id="bCombo">0</b></span></div><div class="timer"><i id="bBar"></i></div><div id="bQ"></div><div id="bRes"></div></div>`;
+  const next=()=>{if(left<=0||!$("#bQ"))return;const w=pick(pool);const q=tmGame(w,["en2vi","vi2en","orig","tf"]);if(!q.opts){return next();}n++;
+    renderQuiz($("#bQ"),[q],{review:true,onDone:ok=>{if(ok){hits++;combo++;best=Math.max(best,combo);}else combo=0;$("#bHits").textContent=hits;$("#bCombo").textContent=combo;setTimeout(next,ok?450:1400);}});};
+  bossT=setInterval(()=>{if(!$("#bTime")){clearInterval(bossT);left=0;return;}left--;$("#bTime").textContent=left+"s";$("#bBar").style.width=(left/60*100)+"%";if(left<=0){clearInterval(bossT);const bonus=hits*2+best*3;addXP(bonus);save();
+    $("#bQ").innerHTML="";$("#bRes").innerHTML=`<div class="msg" style="font-style:normal">⏰ Hết giờ! ⚔️ ${hits}/${n} đòn trúng · 🔥 combo cao nhất ${best} · thưởng <b>${bonus} 💎</b>. <button class="btn sm" onclick="bossStart()">🔄 Đánh lại</button></div>`;hearts(best*2);renderWrongHead(true);}},1000);next();}
+/* lỗi ngữ pháp trong bài viết → tâm ma */
+function grammarToDemons(text){let n=0;RULES.forEach((r,i)=>{if(r[4])return;const re=new RegExp(r[0].source,r[0].flags);const m=re.exec(text);if(!m)return;const s=Math.max(0,m.index-30),e=Math.min(text.length,m.index+m[0].length+30);
+    const others=RULES.filter((x,j)=>j!==i&&!x[4]).map(x=>x[2]);const opts=shuffle([r[3],r[2],pick(others)]);const id="gr-"+i;const isNew=!S.wrong[id];
+    addWrong({id,skill:"grammar",ctx:"Lỗi trong bài viết của bạn",q:`✍️ Bạn từng viết: “…${esc(text.slice(s,m.index))}<b style="color:var(--bad)">${esc(m[0])}</b>${esc(text.slice(m.index+m[0].length,e))}…”<br><span class="small">${esc(r[1])}</span><br>👉 Câu nào ĐÚNG?`,opts,a:opts.indexOf(r[3]),ex:esc(r[1]),audio:null});if(isNew)n++;});
+  if(n)toast(`👹 ${n} tâm ma ngữ pháp mới sinh ra từ bài viết. Vào 👹 Tâm ma để trảm!`,4500);return n;}
+
 /* =========================================================
    INIT
    ========================================================= */
