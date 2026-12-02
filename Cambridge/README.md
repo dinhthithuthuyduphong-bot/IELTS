@@ -22,7 +22,7 @@ nhiều đáp án chấp nhận thì ngăn bằng `/`, phần không bắt buộ
 ```json
 {
   "5": {
-    "1": { "L": ["Whale Watch Experience", "2 days", "..."], "R": ["TRUE", "NOT GIVEN", "..."] }
+    "1": { "L": ["A", "library", "..."], "R": ["TRUE", "NOT GIVEN", "..."] }
   }
 }
 ```
