@@ -226,7 +226,6 @@ th{background:var(--rose)}
   </div>
 
   <div class="card" id="bagCard"></div>
-  <div class="card" id="rankCard"></div>
   <div class="grid2">
     <div class="card">
       <h2>🎯 Giờ tu luyện tiếp theo</h2>
@@ -289,6 +288,10 @@ th{background:var(--rose)}
 </section>
 
 <!-- PLAN -->
+<section class="page" id="p-rank">
+  <div class="card" id="rankCard"></div>
+</section>
+
 <section class="page" id="p-plan">
   <div class="card">
     <h1>🗺️ Lộ trình tu luyện 950 giờ: 3.5 → 7.5</h1>
@@ -1195,11 +1198,11 @@ const hoursDone=()=>Object.keys(S.hours).length;
 /* =========================================================
    NAV
    ========================================================= */
-const TABS=[["home","🏯 Động phủ"],["plan","🗺️ Lộ trình tu luyện"],["lib","📜 Tàng Thư Các"],["read","📖 Reading"],["listen","🎧 Listening"],["speak","🗣️ Speaking"],["write","✍️ Writing"],["vocab","📚 Vocabulary"],["grammar","🧩 Grammar"],["comm","💬 Giao tiếp"],["mock","📝 Mock Test"],["wrong","👹 Tâm ma"]];
+const TABS=[["home","🏯 Động phủ"],["rank","🏆 Thiên Bảng"],["plan","🗺️ Lộ trình tu luyện"],["lib","📜 Tàng Thư Các"],["read","📖 Reading"],["listen","🎧 Listening"],["speak","🗣️ Speaking"],["write","✍️ Writing"],["vocab","📚 Vocabulary"],["grammar","🧩 Grammar"],["comm","💬 Giao tiếp"],["mock","📝 Mock Test"],["wrong","👹 Tâm ma"]];
 function go(id){stopSpeak();{const gid=navGroup(id);const c=$("#tabs"),tb=c&&c.querySelector(`button[data-id="${gid}"]`);if(tb)c.scrollLeft=tb.offsetLeft-c.clientWidth/2+tb.offsetWidth/2;}if(id==="home"&&$("#homeTabs"))setTimeout(()=>tabGrid($("#homeTabs"),true),0);if(typeof breachMem!=="undefined"&&Object.keys(breachMem).length){breachMem={};try{["#lSel","#rSel","#wSel","#mSel"].forEach(q=>{const sel=$(q);const c=sel.selectedOptions[0];if(c&&+c.dataset.r>realm()){const f=[...sel.options].find(x=>!(+x.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;});applyLocks();camParts();renderListen();renderRead();showPrompt();}catch(e){}}document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));{const gid=navGroup(id);document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===gid));const g=NAV.find(n=>n[0]===gid),st=$("#subtabs");if(g&&g[2]){S.lastSub=S.lastSub||{};S.lastSub[gid]=id;st.innerHTML=`<span class="small muted" style="align-self:center;white-space:nowrap">${g[3]}:</span>`+g[2].map(k=>`<button data-id="${k}" class="${k===id?"on":""}">${TABS.find(t=>t[0]===k)[1]}</button>`).join("");st.style.display="flex";st.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.id));}else st.style.display="none";}
-  if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="lib"){renderBookList();renderMissions();} if(id==="home")renderHome();if(id==="plan")renderPlan();
+  if(id==="rank")try{renderRank();}catch(e){}if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="lib"){renderBookList();renderMissions();} if(id==="home")renderHome();if(id==="plan")renderPlan();
   try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
-const NAV=[["home","🏯 Động phủ"],["plan","🗺️ Lộ trình"],["lib","📜 Tàng Thư Các"],["bq","🧘 Bế Quan",["vocab","grammar","comm"],"Luyện công nền tảng"],["tl","⚔️ Thí Luyện",["read","listen","speak","write","mock"],"Đột phá tu vi bằng 4 kỹ năng thi"],["wrong","👹 Tâm ma"]];
+const NAV=[["home","🏯 Động phủ"],["rank","🏆 Thiên Bảng"],["plan","🗺️ Lộ trình"],["lib","📜 Tàng Thư Các"],["bq","🧘 Bế Quan",["vocab","grammar","comm"],"Luyện công nền tảng"],["tl","⚔️ Thí Luyện",["read","listen","speak","write","mock"],"Đột phá tu vi bằng 4 kỹ năng thi"],["wrong","👹 Tâm ma"]];
 function navGroup(id){const g=NAV.find(n=>n[2]&&n[2].includes(id));return g?g[0]:id;}
 NAV.forEach(([gid,l,kids])=>{const b=h("button",null,l);b.dataset.id=gid;b.onclick=()=>go(kids?(S.lastSub&&kids.includes(S.lastSub[gid])?S.lastSub[gid]:kids[0]):gid);$("#tabs").append(b);});
 function tabGrid(el,skipHome){const cur=document.querySelector("section.page.on");el.innerHTML=NAV.filter(n=>!(skipHome&&n[0]==="home")).map(([gid,l,kids])=>kids?`<div style="grid-column:1/-1;margin-top:4px"><b>${l}</b></div>`+kids.map(k=>`<button data-go="${k}" class="${cur&&cur.id==="p-"+k?"on":""}">${TABS.find(t=>t[0]===k)[1]}</button>`).join(""):`<button data-go="${gid}" class="${cur&&cur.id==="p-"+gid?"on":""}">${l}</button>`).join("");el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{$("#menu").style.display="none";go(b.dataset.go);});}
