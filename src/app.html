@@ -232,7 +232,7 @@ th{background:var(--rose)}
     <p class="small muted" style="margin-top:0">Tiến độ được lưu trong trình duyệt của máy này. Muốn chuyển sang máy khác thì xuất file rồi nhập lại.</p>
     <button class="btn soft" onclick="exportData()">⬇️ Xuất dữ liệu</button>
     <label class="btn ghost">⬆️ Nhập dữ liệu<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
-    <button class="btn ghost sm" onclick="toggleTheme()">🌓 Đổi sáng/tối</button><button class="btn ghost sm" onclick="onbShow(1)">⚔️ Đổi môn phái & lời thề</button>
+    <button class="btn ghost sm" onclick="toggleTheme()">🌓 Đổi sáng/tối</button><button class="btn ghost sm" onclick="onbShow(1,true)">⚔️ Đổi môn phái</button><button class="btn ghost sm" onclick="onbShow(2)">⏳ Sửa lời thề giờ học</button>
   </div>
 </section>
 
@@ -379,7 +379,7 @@ th{background:var(--rose)}
 <!-- LIB -->
 <section class="page" id="p-lib">
   <div class="card">
-    <h1>📜 Tàng Thư Các</h1>
+    <div class="row"><h1 style="margin:0">📜 Tàng Thư Các</h1><button class="btn ghost sm right" onclick="onbShow(1,true)">⚔️ Đổi môn phái</button></div>
     <p style="margin-top:0">Nơi cất giữ truyện ngôn tình tiếng Anh và giao <b>nhiệm vụ tông môn</b>. Đọc truyện, bôi đen để xem nghĩa, lưu từ → hoàn thành nhiệm vụ → nhận linh thạch, đan dược và 🗝️ Chìa khóa Tàng Kinh (mở phong ấn truyện cảnh giới cao).</p>
   </div>
   <div class="grid2">
@@ -1748,7 +1748,7 @@ function updateStats(){const hd=hoursDone();const L=layerInfo();
   $("#miniStats").innerHTML=`<span>${L.done?"☁️ Phi Thăng":`${REALMS[L.p].ic} <b>${REALMS[L.p].n} ${L.t}</b>`}</span><span>💎 <b>${S.xp}</b></span><span>🔥 <b>${S.streak.n}</b></span><span>👹 <b>${Object.keys(S.wrong).length}</b></span>`;
   if(!$("#levelTitle"))return;$("#levelTitle").textContent=levelTitle();$("#hDone").textContent=hd;$("#streakN").textContent=S.streak.n;$("#xpN").textContent=S.xp;
   if(L.done){$("#bandLine").textContent="≈ IELTS 7.5+";$("#layerBar").innerHTML="";$("#skillBars").innerHTML="";}
-  else{$("#bandLine").innerHTML=`${sect()?`<b>${sect().n}</b> · `:""}<b>${layerText(L)}</b> · ≈ IELTS band ${PHASES[L.p].from} → ${PHASES[L.p].to} · cảnh giới ${L.p+1}/5`;
+  else{$("#bandLine").innerHTML=`${sect()?`<b>${sect().n}</b> <a href="#" class="small" onclick="onbShow(1,true);return false">(đổi)</a> · `:""}<b>${layerText(L)}</b> · ≈ IELTS band ${PHASES[L.p].from} → ${PHASES[L.p].to} · cảnh giới ${L.p+1}/5`;
     $("#layerBar").innerHTML=Array.from({length:9},(_,i)=>`<i class="${i<L.t?"on":""}" title="Tầng ${i+1}"></i>`).join("");
     $("#skillBars").innerHTML=L.fr.map(x=>`<div class="sk"><span>${SK[x.k]}</span><div class="bar" style="height:8px"><i style="width:${x.f*100}%"></i></div><span class="small">${Math.round(x.f*100)}%</span></div>`).join("");}
   $("#fBank").textContent=Math.floor(S.focusBank);$("#fTotal").textContent=Math.floor(S.focusTotal);}
@@ -2869,11 +2869,12 @@ const ROASTS=["Hừ! {h} giờ mỗi ngày? Với tốc độ này, đến lúc 
  "Sư phụ ta 300 tuổi vẫn bế quan mỗi ngày {r} giờ. Ngươi trẻ khỏe mà chỉ {h} giờ? Mất mặt tông môn quá đi!",
  "Ngươi tưởng band 7.5 là linh quả tự rụng từ trên cây xuống à? Với {h} giờ/ngày phải {eta} tháng nữa mới tới nơi đấy!",
  "Đạo tâm kiểu này thì tâm ma chưa tới, lười biếng đã đánh bại ngươi rồi. {h} giờ? Ít nhất {r} giờ cho ta!"];
-function onbShow(step){const O=$("#onb");O.style.display="flex";const box=O.querySelector(".onb-box");
-  if(step!==2){box.innerHTML=`<h1 style="margin-top:0">☯️ Bái nhập tông môn</h1><p>Chào mừng đạo hữu đến với con đường tu tiên IELTS (3.5 → 7.5). Trước hết, hãy chọn <b>môn phái</b>. Sở trường của môn phái được <b>+50% linh thạch</b>.</p><div class="grid2">${SECTS.map(s=>`<div class="card sect-card ${S.sect===s.id?"on":""}" data-s="${s.id}" style="margin:0;cursor:pointer"><h3 style="margin:0 0 4px">${s.n}</h3><div class="small">${s.d}</div></div>`).join("")}</div>`;
-    box.querySelectorAll("[data-s]").forEach(c=>c.onclick=()=>{S.sect=c.dataset.s;save();onbShow(2);});return;}
+function onbClose(){$("#onb").style.display="none";}
+function onbShow(step,only){const O=$("#onb");O.style.display="flex";const box=O.querySelector(".onb-box");const X=S.sect?`<button class="btn ghost sm" style="float:right" onclick="onbClose()">✕ Đóng</button>`:"";
+  if(step!==2){const cur=sect();box.innerHTML=X+(cur?`<h1 style="margin-top:0">⚔️ Đổi môn phái</h1><p>Môn phái hiện tại: <b>${cur.n}</b>. Chọn môn phái mới bên dưới. Linh thạch, cảnh giới và đồ trong túi được giữ nguyên.</p>`:`<h1 style="margin-top:0">☯️ Bái nhập tông môn</h1>`)+(cur?"":`<p>Chào mừng đạo hữu đến với con đường tu tiên IELTS (3.5 → 7.5). Trước hết, hãy chọn <b>môn phái</b>. Sở trường của môn phái được <b>+50% linh thạch</b>.</p>`)+`<div class="grid2">${SECTS.map(s=>`<div class="card sect-card ${S.sect===s.id?"on":""}" data-s="${s.id}" style="margin:0;cursor:pointer"><h3 style="margin:0 0 4px">${s.n}</h3><div class="small">${s.d}</div></div>`).join("")}</div>`;
+    box.querySelectorAll("[data-s]").forEach(c=>c.onclick=()=>{const old=sect();if(only&&old&&old.id===c.dataset.s){onbClose();return;}if(only&&old&&!confirm(`Rời ${old.n} để chuyển sang ${SECTS.find(x=>x.id===c.dataset.s).n}?`))return;S.sect=c.dataset.s;save();if(only){onbClose();hearts(20);toast(`☯️ Đã chuyển sang ${sect().n}! Sở trường mới: +50% linh thạch.`,4000);updateStats();if($("#missions"))renderMissions();}else onbShow(2);});return;}
   const months=S.targetMonths||12;const remain=950-hoursDone();
-  box.innerHTML=`<h1 style="margin-top:0">${sect().n}: 🎁 Hộp gợi ý giờ tu luyện</h1><p class="small muted">Con đường 3.5 → 7.5 cần khoảng <b>950 giờ</b> (còn ${remain} giờ). Chọn thời điểm muốn thi, sư phụ sẽ tính số giờ mỗi ngày cho ngươi.</p>
+  box.innerHTML=X+`<h1 style="margin-top:0">${sect().n}: 🎁 Hộp gợi ý giờ tu luyện</h1><p class="small muted">Con đường 3.5 → 7.5 cần khoảng <b>950 giờ</b> (còn ${remain} giờ). Chọn thời điểm muốn thi, sư phụ sẽ tính số giờ mỗi ngày cho ngươi.</p>
    <div class="row">Muốn thi sau <select id="onbM">${[6,9,12,15,18,24].map(m=>`<option ${m===months?"selected":""} value="${m}">${m} tháng</option>`).join("")}</select></div>
    <div id="onbRec" class="msg" style="font-style:normal;margin:10px 0"></div>
    <div class="row">Ta thề mỗi ngày tu luyện <input type="number" id="onbH" min="0.5" max="12" step="0.5" value="${S.hpd||2}" style="width:80px"> giờ</div>
