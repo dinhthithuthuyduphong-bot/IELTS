@@ -2134,7 +2134,7 @@ function setupPrompts(){PROMPTS.unshift(
   ["Paragraph · Books or films? (Trúc Cơ)","Write one paragraph (100–120 words): Do you prefer reading books or watching films? Give one reason and one example.",20,100]);
   PROMPTS.push(["Full Writing Test · Task 1 + Task 2 (Hóa Thần)","TASK 1 (20 minutes, 150+ words): The table below shows the average number of hours per week spent watching dramas by four age groups in 2010 and 2020.\nAge group | 2010 | 2020\n15–24 | 6 | 12\n25–34 | 5 | 9\n35–49 | 4 | 5\n50+ | 7 | 6\n\nTASK 2 (40 minutes, 250+ words): Some people think that the government should spend more money on public libraries, while others believe this money should be spent on the internet. Discuss both views and give your opinion.",60,400]);
   PROMPTS.forEach(p=>{const l=p[0];WRITE_REALM.push(/\(Kim Đan\)/.test(l)?2:/\(Nguyên Anh\)/.test(l)?3:/Luyện Khí/.test(l)?0:/Trúc Cơ|Task 1 · Table/.test(l)?1:/Discuss both|Opinion/.test(l)?2:/Hóa Thần/.test(l)?4:3);});}
-function lockSelect(sel,realmOf){[...sel.options].forEach((o,i)=>{const rr=realmOf(i);o.dataset.r=rr;o.disabled=false;o.textContent=o.textContent.replace(/ 🔒.*$/,"")+lockTag(rr);});const cur=sel.selectedOptions[0];if(cur&&+cur.dataset.r>realm()&&!breachMem[sel.id+cur.value]){const f=[...sel.options].find(o=>!(+o.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;}
+function lockSelect(sel,realmOf){[...sel.options].forEach((o,i)=>{const rr=realmOf(o.value!==""&&!isNaN(+o.value)?+o.value:i);o.dataset.r=rr;o.disabled=false;o.textContent=o.textContent.replace(/ 🔒.*$/,"")+lockTag(rr);});const cur=sel.selectedOptions[0];if(cur&&+cur.dataset.r>realm()&&!breachMem[sel.id+cur.value]){const f=[...sel.options].find(o=>!(+o.dataset.r>realm()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;}
 function applyLocks(){lockSelect($("#wSel"),i=>WRITE_REALM[i]||0);lockSelect($("#mSel"),i=>[1,2,3][i]);
   const r=realm();[...$("#drillSet").options].forEach(o=>{const rr=o.value==="p3"?2:0;o.textContent=o.textContent.replace(/ 🔒.*$/,"")+lockTag(rr);});if($("#drillSet").value==="p3"&&r<2&&!breachMem.drillp3)$("#drillSet").value="p1";
   $("#cueLock").innerHTML=r<1?`<p class="msg small" style="font-style:normal">🔒 Part 2 mở ở <b>Trúc Cơ Kỳ</b>. Hiện tại luyện Part 1 cho vững đạo cơ đã! <button class="btn sm" onclick="breach('cue','Speaking Part 2',1,()=>{$('#cueBox').style.display='block';$('#cueLock').innerHTML='<span class=pill>⚡ Đang vượt cấp</span>';})">⚡ Vượt cấp (${BREACH_FEE} 💎)</button></p>`:"";$("#cueBox").style.display=r<1&&!breachMem.cue?"none":"block";
@@ -4220,8 +4220,11 @@ function cxWSave(){const c=cxCur,W=c.k==="W",t=(W?$("#cxEssay"):$("#cxSpT")).val
   toast(W?`💾 Đã nộp bài ${n} từ. Giờ bấm 🧑‍⚖️ Giám khảo để chấm band.`:`💾 Đã lưu lượt nói (${n} từ). +1 lượt Speaking.`,4500);if(!$("#cxRedoWS"))$("#cxAns").insertAdjacentHTML("beforeend",`<button id="cxRedoWS" class="btn soft sm" style="margin-top:8px" onclick="cxRedo()">🔄 Làm lại đề này</button>`);}
 
 /* ✅ Đánh dấu đề đã làm ở mọi danh sách chọn đề */
-function markSel(sel,info){if(!sel)return;[...sel.options].forEach((o,i)=>{const base=o.textContent.replace(/^(✅|◐) /,"");const m=info(i,o);o.textContent=(m===true?"✅ ":m==="half"?"◐ ":"")+base;o.classList.toggle("optDone",m===true);});}
+function markSel(sel,info){if(!sel)return;[...sel.options].forEach((o,i)=>{const base=o.textContent.replace(/^(✅|◐) /,"");const m=info(o.value!==""&&!isNaN(+o.value)?+o.value:i,o);o.textContent=(m===true?"✅ ":m==="half"?"◐ ":"")+base;o.classList.toggle("optDone",m===true);});}
 function cxDoneMap(){const M={};(S.cxHist||[]).forEach(x=>{const k=x.b+"-"+x.t+"-"+x.k;(M[k]=M[k]||[]).push(x);});return M;}
+function sortKey(o){return o.textContent.replace(/^(✅|◐|✓)\s*/,"").replace(/^[^\p{L}\p{N}\[]+/u,"").replace(/ 🔒.*$/,"").trim().toLowerCase();}
+function sortSel(sel){if(!sel)return;const keep=sel.value;const groups=sel.querySelectorAll("optgroup");const sortIn=par=>{const os=[...par.children].filter(x=>x.tagName==="OPTION");os.sort((a,b)=>sortKey(a).localeCompare(sortKey(b),"vi",{numeric:true}));os.forEach(o=>par.append(o));};if(groups.length)groups.forEach(sortIn);else sortIn(sel);if([...sel.options].some(o=>o.value===keep))sel.value=keep;}
+function sortAll(){["#rSel","#lSel","#wSel","#cueSel","#spQ","#deckSel","#voiceA","#voiceB"].forEach(q=>{try{sortSel($(q));}catch(e){}});}
 function markAll(){try{
   markSel($("#rSel"),i=>READS[i]&&S.best[READS[i].id]!=null);
   markSel($("#lSel"),i=>LISTENS[i]&&S.best[LISTENS[i].id]!=null);
@@ -4232,7 +4235,7 @@ function markAll(){try{
   if(k){markSel($("#cxTest"),(i,o)=>{const L=M[b+"-"+o.value+"-"+k];return L?(L.some(x=>x.part&&/Full/.test(x.part)||x.T===40)?true:"half"):false;});
     markSel($("#cxBook"),(i,o)=>{const B=cxBook(o.value);if(!B)return false;const ts=Object.keys(B.tests).filter(t=>B.tests[t][k]);const d=ts.filter(t=>M[o.value+"-"+t+"-"+k]).length;return d&&d===ts.length?true:d?"half":false;});
     const parts=new Set((M[b+"-"+$("#cxTest").value+"-"+k]||[]).map(x=>x.part));markSel($("#cxPart"),(i,o)=>parts.has(o.textContent.replace(/^(✅|◐) /,"").replace(/\s*\(.*$/,"").replace(/ 🔒.*$/,"").trim()));}
-}catch(e){console.error(e);}}
+}catch(e){console.error(e);}try{sortAll();}catch(e){}}
 {const _save=save;let mt=null;window.save=function(){_save();clearTimeout(mt);mt=setTimeout(markAll,250);};}
 setTimeout(markAll,800);
 
