@@ -115,6 +115,7 @@ body.trOn #taskDock{opacity:0;pointer-events:none;transform:translateY(20px)}
 body.hasDock section.page.on{padding-bottom:70px}
 option.optDone{color:var(--ok)}.isDone{opacity:.8}
 #bandTable tr.bandCur td{background:color-mix(in srgb,var(--gold) 14%,transparent)}#bandTable tr.bandMe td{background:var(--rose);border-top:2px solid var(--pink)}
+.keyFix{padding:0 6px!important;font-size:.75rem!important;min-height:0!important;opacity:.6}.keyFix:hover{opacity:1}
 #menuBtn{border:1px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;border-radius:10px;padding:4px 10px;cursor:pointer;margin-right:6px}
 #menu{position:fixed;inset:0;z-index:150;background:rgba(20,10,16,.6);display:none;align-items:flex-start;justify-content:center;padding:70px 12px}
 #menu .box{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%}
@@ -350,6 +351,7 @@ th{background:var(--rose)}
     <p class="small muted" style="margin:0 0 10px">950 giờ · 3.5 → 7.5 · mỗi ô = <b>1 giờ học thật</b>. Đủ giờ chưa đủ: cuối mỗi cảnh giới phải vượt <b>🌩️ lôi kiếp</b>.</p>
     <div id="planMap" class="pmap"></div>
     <details style="margin-top:10px"><summary>📊 Bảng phân bổ giờ của 5 cảnh giới</summary><div class="tw"><table id="planTable"></table></div><p class="small muted">Số giờ là ước tính (~200–250 giờ / 1 band). Nghe yếu nên giai đoạn đầu dồn nhiều giờ Nghe hơn.</p></details>
+    <details open><summary>📈 Biểu đồ tiến bộ</summary><div id="progChart"></div></details>
     <details><summary>🎯 Target từng band: mình đang ở đâu? <span id="bandNow" class="pill"></span></summary><p class="small muted">Dòng 📍 lấy từ kết quả thật của ngươi: điểm 📗 Thí luyện Cambridge (Listening/Reading, kể cả làm từng Part thì quy ra /40), số từ đã thuộc, số bài Grammar đã qua, band 🧩 Giám khảo chấm gần nhất. Ô nào đạt mốc của band thì có ✅.</p><div class="tw"><table id="bandTable"></table></div></details>
   </div>
   <div id="planPhases"></div>
@@ -387,6 +389,7 @@ th{background:var(--rose)}
     <details class="guide"><summary>⚙️ Cài đặt giọng đọc & tốc độ (bấm để mở / đóng)</summary><div class="row"><span class="small">Tốc độ đọc:</span><input type="range" id="rate" min="0.7" max="1.2" step="0.05" value="0.85" oninput="setRate(this.value)"><b id="rateV">0.85</b><span class="small muted">(bắt đầu 0.75, mục tiêu 1.0)</span><button class="btn ghost sm" onclick="stopSpeak()">⏹ Dừng đọc</button></div>
     <div class="row" style="margin-top:6px"><span class="small">🗣️ Giọng A:</span><select id="voiceA" onchange="setVoice()" style="max-width:220px"></select><span class="small">Giọng B:</span><select id="voiceB" onchange="setVoice()" style="max-width:220px"></select><button class="btn soft sm" onclick="testVoice()">🔊 Thử giọng</button></div>
     <div class="small muted" id="voiceInfo"></div>
+    <label class="row small" style="margin-top:6px"><input type="checkbox" id="accMix" onchange="S.accentMix=this.checked;save();accentPick();toast(this.checked?'🌍 Mỗi bài nghe sẽ đổi giọng Anh / Mỹ / Úc… (tùy giọng máy có)':'Đã tắt xoay vòng giọng')"> 🌍 Xoay vòng giọng Anh / Mỹ / Úc / Ireland… mỗi bài (luyện quen nhiều giọng như thi thật)</label>
     </details>
     <details class="guide"><summary>🔧 Tiếng bị ồm, rè, giống robot? Đọc cái này</summary><div class="small">App không có file ghi âm. Bài nghe được <b>máy bạn tự đọc</b> bằng giọng có sẵn trong máy. Một số máy (nhất là Mac) có các giọng “vui” như <i>Albert, Bad News, Bells…</i> nghe ồm & rè. App giờ tự né các giọng đó và ưu tiên giọng tự nhiên (⭐). Muốn hay hơn nữa:
     <ul style="padding-left:18px;margin:4px 0"><li><b>Windows:</b> mở bằng <b>Microsoft Edge</b> rồi chọn giọng có chữ <b>“Online (Natural)”</b> (Aria, Jenny, Guy, Sonia…). Nghe gần như người thật.</li>
@@ -430,7 +433,7 @@ th{background:var(--rose)}
       <button class="btn sm" onclick="playScript()">▶ Nghe cả bài</button>
     </div>
     <div class="row" style="margin-top:6px" id="lModes"></div>
-    <div id="lBody"></div>
+    <div class="small" id="accNow"></div><div id="lBody"></div>
   </div>
 </section>
 
@@ -603,6 +606,7 @@ th{background:var(--rose)}
     <div id="cxInfo" class="small muted" style="margin-top:8px"></div>
     <div id="cxHist" style="margin-top:10px"></div>
   </div>
+  <div class="card" id="fmCard"></div>
   <div id="cx"><div class="cxTop"><b id="cxTitle"></b><span id="cxTimer" class="pill"></span><span id="cxAudio"></span><span class="right row" style="gap:6px"><button class="btn ghost sm" onclick="cxZoom(-1)">−</button><button class="btn ghost sm" onclick="cxZoom(1)">＋</button><button class="btn ghost sm" onclick="cxClose()">✕ Thoát</button></span></div>
     <div class="cxMain"><div id="cxPdf"></div><div id="cxAns"></div></div></div>
   <div id="mBody" style="display:none"></div>
@@ -1148,6 +1152,26 @@ const GATES=[
 
 /* ---------- SOI LỖI NGỮ PHÁP (lỗi người Việt hay mắc) ---------- */
 const RULES=[
+ [/\bmore\s+(better|worse|easier|bigger|smaller|faster|cheaper|happier|larger|higher|lower)\b/gi,"So sánh kép: không dùng “more” với tính từ đã có -er","more better","better"],
+ [/\b(discuss|discussed|discusses|emphasi[sz]e|emphasi[sz]ed|mention|mentioned)\s+about\b/gi,"Động từ này không đi với “about”","discuss about the problem","discuss the problem"],
+ [/\bmarried\s+with\b/gi,"married TO (không phải with)","She is married with him.","She is married to him."],
+ [/\bdepend(s|ed|ing)?\s+(of|in|at)\b/gi,"depend ON","It depends of the weather.","It depends on the weather."],
+ [/\b(explain|describe|suggest)\s+(me|him|her|us|them)\b/gi,"explain/describe/suggest + TO + người","Explain me the rule.","Explain the rule to me."],
+ [/\bfor\s+examples\b/gi,"“for example” (không thêm -s)","For examples, …","For example, …"],
+ [/\bthe\s+most\s+of\b/gi,"“most of” (không có the)","The most of people …","Most people … / Most of the people …"],
+ [/\b(in|on)\s+the\s+other\s+hands?\b(?<!on the other hand)/gi,"Viết đúng: “On the other hand”","In the other hand, …","On the other hand, …"],
+ [/\b(do|does|did)(\s+not|n't)\s+(has|goes|does|wants|likes|needs|knows|makes|thinks)\b/gi,"Sau do/does/did dùng động từ nguyên mẫu","He doesn't has time.","He doesn't have time."],
+ [/\b(make|makes|made|let|lets)\s+(me|him|her|us|them|people|children|students)\s+to\s+\w+/gi,"make/let + người + V (không có to)","It makes me to feel sad.","It makes me feel sad."],
+ [/\bevery\s+(students|people|children|countries|days|persons|teachers|cities)\b/gi,"every + danh từ số ít","every students","every student"],
+ [/\bone\s+of\s+the\s+(reason|problem|way|factor|cause|benefit|advantage|disadvantage|solution|country|city|person|thing)\b(?!s)/gi,"one of the + danh từ SỐ NHIỀU","one of the reason","one of the reasons"],
+ [/\baccording\s+to\s+me\b/gi,"Không nói “according to me” → In my opinion","According to me, …","In my opinion, …",1],
+ [/\b(lead|leads|led)\s+to\s+(increase|decrease|improve|reduce|make|cause)\b/gi,"lead to + danh từ / V-ing","lead to increase crime","lead to an increase in crime",1],
+ [/\bpeople\s+who\s+(is|was|has)\b/gi,"people who + are/were/have","people who is","people who are"],
+ [/\b(a|an)\s+(news|traffic|money|pollution|transport|transportation|music|work|travel)\b/gi,"Danh từ không đếm được không đi với a/an","a news","a piece of news / news"],
+ [/\bnowadays\s+(people|everyone|we)\s+(is|are)\s+(use|spend|work|live)\b/gi,"Thừa to be trước động từ thường","People are use phones.","People use phones."],
+ [/\bbecause\s+of\s+(he|she|they|it|we|people|the\s+\w+)\s+(is|are|was|were|has|have|can|will)\b/gi,"because of + danh từ; because + mệnh đề","because of it is cheap","because it is cheap"],
+ [/\b(very|so)\s+(like|love|hate|want|enjoy)\b/gi,"very/so không đứng trước động từ → really + V","I very like it.","I really like it."],
+ [/\bin\s+conclusions?,?\s+(i|we)\s+(think|believe)\b/gi,"Kết bài nên nêu lại quan điểm rõ ràng hơn “I think”","In conclusion, I think…","In conclusion, I firmly believe that…",1],
  [/\b(am|is|are|was|were)\s+(agree|disagree|want|need|think|know|believe|enjoy|hate)\b/gi,"Không dùng to be + động từ thường","I am agree.","I agree."],
  [/\b(she|he|it)\s+(very|so|really|quite)\s+(beautiful|good|bad|happy|sad|kind|important|useful|popular|interesting|boring|expensive|tired|busy|famous)\b/gi,"Thiếu “to be” trước tính từ","She very beautiful.","She is very beautiful."],
  [/\bpeople\s+(is|was|has|does)\b/gi,"“people” là số nhiều → are/were/have/do","People is worried.","People are worried."],
@@ -1369,7 +1393,7 @@ let lMode="q";
 function curL(){return LISTENS[+$("#lSel").value||0];}
 function speakerIdx(l){const sp=[];l.lines.forEach(x=>{if(!sp.includes(x[0]))sp.push(x[0]);});return n=>sp.indexOf(n);}
 function playScript(){const l=curL();const si=speakerIdx(l);chain(l.lines.map(x=>({t:x[1],v:si(x[0])})),450);}
-function renderListen(){const l=curL();const si=speakerIdx(l);document.querySelectorAll("#lModes button").forEach(b=>{b.className="btn sm "+(b.dataset.m===lMode?"":"ghost");});const B=$("#lBody");B.innerHTML="";
+function renderListen(){try{accentPick();const c=$("#accMix");if(c)c.checked=!!S.accentMix;}catch(e){}const l=curL();const si=speakerIdx(l);document.querySelectorAll("#lModes button").forEach(b=>{b.className="btn sm "+(b.dataset.m===lMode?"":"ghost");});const B=$("#lBody");B.innerHTML="";
   if(lMode==="q"){B.innerHTML=`<p class="small muted">👉 Đọc câu hỏi trước (dự đoán loại từ cần điền: số? tên? ngày?) → bấm “Nghe cả bài”. Nghe lần 1 không xem gì, lần 2 mới trả lời.</p><div></div>`;renderQuiz(B.lastChild,prep(l.qs,l.id,"listen",l.title),{set:l.id,passLabel:"✅ Pass · bài Listening tiếp",onPass:()=>{const o=nextInSel($("#lSel"),i=>S.best[LISTENS[i].id]!=null);if(o){$("#lSel").value=o.value;renderListen();scrollTo({top:0,behavior:"smooth"});}}});}
   else if(lMode==="chunk"){B.innerHTML=`<p class="small muted">Mỗi câu được tách theo dấu phẩy & từ nối (tô hồng). Bấm từng cụm để nghe → bấm ▶ để nghe cả câu. Mẹo: chỉ cần hiểu cụm CHÍNH, cụm sau “which/who/that” là thông tin phụ.</p>`;
     l.lines.forEach((x,k)=>{const d=h("div","line");const ch=chunkify(x[1]);d.innerHTML=`<span class="sp">${esc(x[0])}</span><button class="btn sm" data-k="${k}">▶</button><br>${ch.map((c,j)=>`<span class="chunk" data-c="${esc(c)}">${markConn(c)}</span>`).join(" / ")}`;
@@ -1530,7 +1554,7 @@ function bank(min){S.focusTotal+=min;S.focusBank+=min;addXP(Math.round(min/5));w
 function renderPlan(){let tb=`<tr><th>Giai đoạn</th><th>Band</th><th>Giờ</th><th>Phân bổ</th><th>Trạng thái</th></tr>`;let cum=0;const cp=curPhase();
   PHASES.forEach((p,pi)=>{const tot=phaseTotal(pi);cum+=tot;tb+=`<tr><td><b>${p.name}</b></td><td>${p.from} → ${p.to}</td><td>${tot}h (tích lũy ${cum}h)</td><td class="small">${Object.entries(p.skills).map(([k,s])=>SK[k].split(" ")[0]+" "+s[0]).join(" · ")}</td><td>${S.gate[pi]?"✅ Đã qua":pi===cp?"▶️ Đang học":"🔒 Khóa"}</td></tr>`;});
   $("#planTable").innerHTML=tb;
-  renderBandTable();
+  renderBandTable();try{renderProgChart();}catch(e){}
   $("#planMap").innerHTML=PHASES.map((p,pi)=>{const tot=phaseTotal(pi),d=phaseDone(pi),st=S.gate[pi]?"done":pi===cp?"cur":"lock";return `<a href="#" class="pstep ${st}" onclick="planJump(${pi});return false"><span class="pic">${REALMS[pi].ic}</span><b>${REALMS[pi].n}</b><span class="small">${p.from}→${p.to}</span><span class="pbar"><i style="width:${d/tot*100}%"></i></span><span class="small">${st==="done"?"✅ đã qua":st==="cur"?`▶️ ${d}/${tot}h`:"🔒"}</span></a>`;}).join('<span class="parrow">›</span>')+`<a href="#" class="pstep ${cp<0?"cur":"lock"}" onclick="return false"><span class="pic">☁️</span><b>Phi Thăng</b><span class="small">7.5</span></a>`;
   const box=$("#planPhases");box.innerHTML="";
   PHASES.forEach((p,pi)=>{const tot=phaseTotal(pi);const lock=cp>=0&&pi>cp;const c=h("div","card phase "+(S.gate[pi]?"pdone":pi===cp?"pcur":"plock"));c.id="phase-"+pi;
@@ -1569,7 +1593,24 @@ function checkGrammar(text){const out=[];RULES.forEach(r=>{const re=new RegExp(r
 function runCheck(){const t=$("#essay").value;if(wordCount(t)<3){toast("Viết vài câu rồi soi nhé ✍️");return;}grammarToDemons(t);const r=checkGrammar(t);const errs=r.filter(x=>!x.warn),warns=r.filter(x=>x.warn);
   $("#chkOut").innerHTML=`<div class="card" style="margin-top:10px"><h3>🔍 Kết quả: <span style="color:var(--bad)">${errs.length} lỗi</span> · <span style="color:var(--gold)">${warns.length} cần xem lại</span></h3><p class="small muted" style="margin-top:0">Máy chỉ bắt được lỗi người Việt hay mắc, không thay được giáo viên. 0 lỗi ≠ bài hoàn hảo, nhưng còn lỗi ở đây chắc chắn bị trừ điểm.</p>`+
   (r.length?r.map(x=>`<div class="crit"><span>${x.warn?"⚠️":"❌"}</span><div style="flex:1"><b>${esc(x.msg)}</b><br><span class="small muted">…${esc(x.snip)}<span class="hl" style="color:var(--bad)">${esc(x.hit)}</span>${esc(x.after)}…</span>${x.good?`<br><span class="small" style="color:var(--ok)">✅ VD đúng: ${esc(x.good)}</span>`:""}</div></div>`).join(""):"<p>🎉 Không thấy lỗi quen thuộc nào. Giỏi lắm!</p>")+"</div>";
-  touch();if(!errs.length)addXP(5);}
+  touch();if(!errs.length)addXP(5);try{$("#chkOut").insertAdjacentHTML("beforeend",structCheck(t,PROMPTS[+$("#wSel").value||0]));}catch(e){}}
+const WSTOP=new Set("the and that this with from have they their there which what when where were been will would could should about into than then them these those your more most some such also very just many much other being because while after before people think".split(" "));
+function structCheck(t,p){const out=[];const words=(t.toLowerCase().match(/[a-z']+/g)||[]);const n=words.length,need=p[3]||250,T1=/Task 1/.test(p[0]),T2=/Task 2|Full/.test(p[0]);const paras=t.split(/\n\s*\n/).filter(x=>x.trim()).length;
+  const sents=t.split(/(?<=[.!?])\s+/).filter(x=>x.trim().split(/\s+/).length>=3);const avg=sents.length?Math.round(n/sents.length):0;const longS=sents.filter(x=>x.split(/\s+/).length>40).length;const cplx=sents.filter(x=>SUBORD.test(x)).length;
+  const ok=(c,msg,tip)=>out.push(`<div class="crit"><span>${c?"✅":"⚠️"}</span><div><b>${msg}</b>${!c&&tip?`<br><span class="small muted">${tip}</span>`:""}</div></div>`);
+  ok(n>=need,`Độ dài: ${n}/${need} từ`,`Thiếu ${need-n} từ: thiếu số từ là bị trừ điểm Task ${T1?"Achievement":"Response"}.`);
+  if(T1||T2)ok(paras>=(T1?3:4),`Bố cục: ${paras} đoạn`,T1?"Task 1 nên có 3–4 đoạn: mở bài (paraphrase đề) · tổng quan · 1–2 đoạn chi tiết. Xuống dòng 2 lần giữa các đoạn.":"Task 2 nên có 4–5 đoạn: mở bài · 2–3 thân bài · kết bài. Xuống dòng 2 lần giữa các đoạn.");
+  if(T1)ok(/\b(overall|in general|it is (clear|evident|noticeable)|generally speaking|the most (noticeable|striking))\b/i.test(t),"Câu tổng quan (overview)","Task 1 BẮT BUỘC có câu tổng quan (Overall, …). Thiếu overview thì Task Achievement khó quá 5.");
+  if(T2){ok(/\b(in my (view|opinion)|i (firmly |strongly )?(believe|agree|disagree|think)|this essay (will|argues)|i would argue|from my perspective)\b/i.test(t),"Nêu rõ quan điểm","Task 2 phải nêu quan điểm rõ ở mở bài và nhắc lại ở kết bài.");
+    ok(/\b(in conclusion|to conclude|to sum up|in summary|overall,)\b/i.test(t),"Có kết bài","Thêm đoạn kết bắt đầu bằng In conclusion / To sum up.");}
+  if(p[1]){const key=[...new Set((p[1].toLowerCase().match(/[a-z]{5,}/g)||[]).filter(w=>!WSTOP.has(w)))].slice(0,15);const hit=key.filter(k=>t.toLowerCase().includes(k.slice(0,Math.max(4,k.length-2))));
+    ok(!key.length||hit.length/key.length>=.4,`Bám đề: dùng ${hit.length}/${key.length} ý chính của đề`,"Có vẻ bài chưa bám sát đề. Đọc lại đề, trả lời ĐỦ mọi vế (ví dụ: “discuss both views AND give your opinion”).");
+    const pw=p[1].toLowerCase().split(/\s+/);let copy=0;for(let i=0;i+7<pw.length;i++){if(t.toLowerCase().includes(pw.slice(i,i+8).join(" "))){copy=1;break;}}ok(!copy,"Không chép nguyên đề","Có đoạn chép y nguyên ≥ 8 từ của đề: giám khảo không tính số từ đó. Hãy paraphrase.");}
+  const cnt={};words.filter(w=>w.length>=4&&!WSTOP.has(w)).forEach(w=>cnt[w]=(cnt[w]||0)+1);const rep=Object.entries(cnt).filter(([w,c])=>c>=(n>200?6:4)).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  ok(!rep.length,"Lặp từ",`Lặp nhiều: ${rep.map(([w,c])=>`<b>${esc(w)}</b> ×${c}`).join(", ")}. Thay bằng từ đồng nghĩa hoặc đại từ (this, it, such…).`);
+  ok(sents.length<3||cplx/sents.length>=.35,`Câu phức: ${sents.length?Math.round(cplx/sents.length*100):0}% câu`,"Muốn band 6+ cần nhiều câu phức (although, which, while, if…). Ghép bớt câu đơn lại.");
+  ok(!longS,`Độ dài câu trung bình: ${avg} từ`,`Có ${longS} câu dài hơn 40 từ: dễ thành câu chạy (run-on). Tách bớt.`);
+  return `<div class="card" style="margin-top:10px"><h3 style="margin-top:0">📋 Kiểm tra cấu trúc bài (trước khi gửi giám khảo)</h3>${out.join("")}</div>`;}
 function renderErrRef(){$("#errRef").innerHTML=RULES.filter(r=>!r[4]).map(r=>`<div class="errItem"><b>${esc(r[1])}</b><div class="small"><span style="color:var(--bad)">❌ ${esc(r[2])}</span><br><span style="color:var(--ok)">✅ ${esc(r[3])}</span></div></div>`).join("");}
 function saveEssay(){const t=$("#essay").value.trim();if(wordCount(t)<20){toast("Viết thêm chút nữa đã nhé ✍️");return;}grammarToDemons(t);const p=PROMPTS[+$("#wSel").value||0];const err=checkGrammar(t).filter(x=>!x.warn).length;S.essays.unshift({d:dayStr(),p:p[0],t,err});S.draft="";$("#essay").value="";save();addXP(30);hearts();toast(`💾 Đã lưu bài (${wordCount(t)} từ, ${err} lỗi soi được). +30 💎`);wCount();renderEssays();$("#chkOut").innerHTML="";}
 
@@ -1791,7 +1832,9 @@ function voiceScore(v){const n=v.name;let s=0;
   if(/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|flo\b|reed|sandy|eddy|espeak|eloquence|compact|hysterical/i.test(n))s-=300;
   return s;}
 function loadVoices(){try{const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));VOICES=all.sort((a,b)=>voiceScore(b)-voiceScore(a));fillVoiceSel();}catch(e){}}
-function chosenVoice(i){const want=i%2?S.voiceB:S.voiceA;const v=want&&VOICES.find(x=>x.name===want);if(v)return v;const good=VOICES.filter(x=>voiceScore(x)>-100);if(!good.length)return VOICES[0]||null;return good[(i%2)%good.length];}
+const ACCENTS=[["en-GB","🇬🇧 Anh"],["en-US","🇺🇸 Mỹ"],["en-AU","🇦🇺 Úc"],["en-IE","🇮🇪 Ireland"],["en-CA","🇨🇦 Canada"],["en-IN","🇮🇳 Ấn Độ"]];let ACC_NOW=null;
+function accentPick(){if(!S.accentMix){ACC_NOW=null;return null;}const have=ACCENTS.filter(a=>VOICES.some(v=>v.lang.replace("_","-").startsWith(a[0])&&voiceScore(v)>-100));if(!have.length){ACC_NOW=null;return null;}ACC_NOW=pick(have);const b=$("#accNow");if(b)b.textContent="🌍 Giọng bài này: "+ACC_NOW[1];return ACC_NOW;}
+function chosenVoice(i){if(S.accentMix&&ACC_NOW){const vs=VOICES.filter(v=>v.lang.replace("_","-").startsWith(ACC_NOW[0])&&voiceScore(v)>-100).sort((a,b)=>voiceScore(b)-voiceScore(a));if(vs.length)return vs[(i%2)%vs.length];}const want=i%2?S.voiceB:S.voiceA;const v=want&&VOICES.find(x=>x.name===want);if(v)return v;const good=VOICES.filter(x=>voiceScore(x)>-100);if(!good.length)return VOICES[0]||null;return good[(i%2)%good.length];}
 function speak(text,o){o=o||{};if(!("speechSynthesis" in window)){toast("Trình duyệt này không hỗ trợ đọc. Hãy dùng Chrome/Edge/Safari.");return;}
   const u=new SpeechSynthesisUtterance(text);u.lang="en-US";const vi=o.voice||0;const v=chosenVoice(vi);if(v){u.voice=v;u.lang=v.lang;}
   if(vi%2===1&&v&&v===chosenVoice(0))u.pitch=0.85;u.rate=Math.max(0.7,o.rate||S.rate);if(o.onend)u.onend=o.onend;speechSynthesis.speak(u);}
@@ -3848,11 +3891,11 @@ function cxAnsRender(){const c=cxCur;if(c.k==="W"||c.k==="S")return cxWSRender()
   $("#cxAns").querySelectorAll("input[data-q]").forEach(i=>{i.oninput=()=>{(S.cxDraft[c.id]=S.cxDraft[c.id]||{})[i.dataset.q]=i.value;save();cnt();};i.onkeydown=ev=>{if(ev.key==="Enter"){const n=$(`#cxAns input[data-q="${+i.dataset.q+1}"]`);if(n)n.focus();}};});}
 function cxSubmit(force){const c=cxCur;if(!c)return;const n=cxFilled(),T=cxTot();if(!force&&n<T&&!confirm(`Mới làm ${n}/${T} câu. Vẫn nộp?`))return;const key=cxKey(c.b,c.t,c.k);const ans={};document.querySelectorAll("#cxAns input[data-q]").forEach(i=>ans[i.dataset.q]=i.value.trim());
   const rec={id:c.id,b:c.b,t:c.t,k:c.k,part:c.part,T,realm:c.realm,at:new Date().toISOString(),n,min:Math.round((Date.now()-c.start)/6e4),sc:null};
-  if(key){let sc=0,tot=0;for(let q=c.a;q<=c.z;q++){const kk=String(key[q-1]||"").trim();const row=$("#cxr"+q);row.classList.remove("ok","no");if(!kk){row.querySelector(".k").textContent="—";continue;}tot++;const ok=ans[q]&&camAccept(kk).includes(norm(ans[q]));if(ok)sc++;row.classList.add(ok?"ok":"no");row.querySelector(".k").innerHTML=ok?"✅":`❌ <b>${esc(kk)}</b>`;
+  if(key){let sc=0,tot=0;for(let q=c.a;q<=c.z;q++){const kk=String(key[q-1]||"").trim();const row=$("#cxr"+q);row.classList.remove("ok","no");if(!kk){row.querySelector(".k").textContent="—";continue;}tot++;const ok=ans[q]&&camAccept(kk).includes(norm(ans[q]));if(ok)sc++;row.classList.add(ok?"ok":"no");row.querySelector(".k").innerHTML=(ok?"✅":`❌ <b>${esc(kk)}</b>`)+` <button class="btn ghost sm keyFix" title="Báo đáp án này sai / sửa đáp án" onclick="cxFixKey(${q})">⚑</button>`;
       if(!ok)addWrong({id:`cx-${c.id}-${q}`,skill:c.k==="L"?"listen":"read",ctx:`Cam ${c.b} Test ${c.t} câu ${q}`,q:`📗 Cam ${c.b} · Test ${c.t} · ${c.k==="L"?"Listening":"Reading"} câu <b>${q}</b>: bạn ghi “${esc(ans[q]||"(bỏ trống)")}”. Đáp án đúng là gì? (mở lại đề để xem vì sao)`,type:"self",ans:`<b>${esc(kk)}</b>`});}
     rec.sc=sc;rec.tot=tot;if(c.k==="L"&&sc>=30&&S.bag&&S.bag.manual===2){S.xp+=100;toast("📜 Thiên Nhĩ Thông: +100 💎",3000);}const band=c.k==="L"?bandL(sc):bandR(sc);rec.band=band;if(tot>=20)S.cam.unshift({d:dayStr(),k:c.k,n:tot,sc,label:`Cambridge ${c.b} · Test ${c.t} · ${c.k==="L"?"Listening":"Reading"}`,band});addXP(sc*3);dailyInc("cam");
-    $("#cxRes").innerHTML=`<div class="msg" style="font-style:normal"><b>${sc}/${tot}${tot===40?" ≈ band "+band:` (≈ ${Math.round(sc/Math.max(1,tot)*40)}/40 nếu quy ra cả bài)`}</b>. ${sc>=35?"Thiên Bảng phải ghi tên ngươi vào sử sách.":sc>=27?"Khá đấy, nhưng đừng vội vênh mặt.":sc>=18?"Trung bình. Tâm ma vừa có thêm "+(tot-sc)+" đứa em.":"Thảm. "+(tot-sc)+" tâm ma mới vừa chui ra từ đề này, đi mà trảm."}</div>`;c.done=1;delete S.cxDraft[c.id];cxDocBtns();$("#cxRes").insertAdjacentHTML("beforeend",`<button class="btn soft sm" style="margin-top:6px" onclick="cxRedo()">🔄 Làm lại đề này</button>`);}
-  else{$("#cxRes").innerHTML=`<div class="msg" style="font-style:normal">Đã lưu bài (${n}/40 câu). Chưa có đáp án cho đề này: dán đáp án vào đây (mỗi dòng “số đáp án”, VD <code>1 A</code>, <code>2 TRUE</code>) rồi bấm Chấm.<textarea id="cxKeyIn" rows="6" style="width:100%;margin-top:6px"></textarea><button class="btn sm" onclick="cxSaveKey()">💾 Lưu đáp án & chấm</button></div>`;}
+    $("#cxRes").innerHTML=`<div class="msg" style="font-style:normal"><b>${sc}/${tot}${tot===40?" ≈ band "+band:` (≈ ${Math.round(sc/Math.max(1,tot)*40)}/40 nếu quy ra cả bài)`}</b>. ${sc>=35?"Thiên Bảng phải ghi tên ngươi vào sử sách.":sc>=27?"Khá đấy, nhưng đừng vội vênh mặt.":sc>=18?"Trung bình. Tâm ma vừa có thêm "+(tot-sc)+" đứa em.":"Thảm. "+(tot-sc)+" tâm ma mới vừa chui ra từ đề này, đi mà trảm."}</div>`;c.done=1;delete S.cxDraft[c.id];cxDocBtns();if(c.k==="L")cxPracticeBar();try{fmAfter(c.k,{sc,tot});}catch(e){}$("#cxRes").insertAdjacentHTML("beforeend",`<button class="btn soft sm" style="margin-top:6px" onclick="cxRedo()">🔄 Làm lại đề này</button>`);}
+  else{$("#cxRes").innerHTML=`<div class="msg" style="font-style:normal">Đã lưu bài (${n}/40 câu). Chưa có đáp án cho đề này: dán đáp án vào đây (mỗi dòng “số đáp án”, VD <code>1 A</code>, <code>2 TRUE</code>) rồi bấm Chấm.<textarea id="cxKeyIn" rows="6" style="width:100%;margin-top:6px"></textarea><button class="btn sm" onclick="cxSaveKey()">💾 Lưu đáp án & chấm</button></div>`;try{fmAfter(c.k,{sc:0,tot:0});}catch(e){}}
   S.cxHist=S.cxHist||[];S.cxHist.unshift(rec);S.cxHist=S.cxHist.slice(0,300);save();updateStats();}
 function cxTestEntry(){const b=cxBook(cxCur.b);return b&&b.tests[cxCur.t];}
 function cxDocBtns(){const T=cxTestEntry();if(!T)return;const r=$("#cxRes");const auto=!(S.camKeys||{})[cxCur.b+"-"+cxCur.t+"-"+cxCur.k];
@@ -3861,7 +3904,7 @@ async function cxDoc(path){const e=cxEntry2();const url=await cxUrl(path||e.pdf)
 function cxEntry2(){const T=cxTestEntry();return T&&T[cxCur.k];}
 function cxSaveKey(){const c=cxCur;const arr=Array(40).fill("");($("#cxKeyIn").value||"").split(/\n/).forEach(l=>{const m=l.match(/^\s*(\d{1,2})\s*[.):\-]?\s*(.+?)\s*$/);if(m&&+m[1]>=1&&+m[1]<=40)arr[+m[1]-1]=m[2];S.camKeys=S.camKeys||{};});if(arr.filter(Boolean).length<3){toast("Dán ít nhất vài dòng dạng “1 A”");return;}
   const kid=c.b+"-"+c.t+"-"+c.k;const old=(cxKey(c.b,c.t,c.k)||Array(40).fill("")).slice();arr.forEach((v,i)=>{if(v)old[i]=v;});S.camKeys=S.camKeys||{};S.camKeys[kid]=old;S.cxHist&&S.cxHist[0]&&S.cxHist[0].id===c.id&&S.cxHist.shift();save();cxSubmit(1);}
-function cxHist(){const H=$("#cxHist");if(!H)return;const L=S.cxHist||[];cxInfo();
+function cxHist(){try{fmRender();}catch(e){}const H=$("#cxHist");if(!H)return;const L=S.cxHist||[];cxInfo();
   H.innerHTML=L.length?`<h3 style="margin:6px 0">🗂️ Lịch sử thí luyện</h3><div class="small">${L.slice(0,30).map(x=>{const d=new Date(x.at);return `<div class="wrongitem"><span>📗 Cam ${x.b} · Test ${x.t} · ${{L:"🎧 Listening",R:"📖 Reading",W:"✍️ Writing",S:"🗣️ Speaking"}[x.k]}${x.part?" · "+x.part:""} <span class="pill">${x.realm!=null?REALM_ALL[x.realm].ic+" "+REALM_ALL[x.realm].n:"?"}</span></span><span class="muted">${d.toLocaleDateString("vi-VN")} ${d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})} · ${x.words?`${x.n} từ`:`làm ${x.n}/${x.T||40} câu`} · ${x.min} phút${x.sc!=null?` · <b>${x.sc}/${x.tot||40}${(x.tot||40)===40?" ≈ "+x.band:""}</b>`:" · chưa chấm"}</span></div>`;}).join("")}</div>`:`<p class="small muted">Chưa vào phòng thi lần nào. Sợ à?</p>`;}
 function cxInit(){cxEmbedded();if(!$("#cxBook"))return;["cxBook","cxTest","cxSkill","cxPart"].forEach(id=>$("#"+id).onchange=id==="cxBook"?cxTests:id==="cxSkill"?()=>{cxParts();cxInfo();}:cxInfo);cxParts();cxFill();cxHist();cxRemote();cxRestoreDir();
   document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("#cx").classList.contains("on")&&!$("#popup[style*=flex]"))cxClose();});}
@@ -4201,7 +4244,7 @@ function cxWCheck(){const t=$("#cxEssay").value;if(wordCount(t)<3)return;grammar
 function cxMic(){const b=$("#cxMic");if(SR){SR.stop();SR=null;b.textContent="🎙️ Bắt đầu nói";S._spDur=(Date.now()-S._spT0)/6e4;$("#cxDur").textContent=`Đã nói ${Math.round(S._spDur*60)} giây`;return;}S._spT0=Date.now();const ta=$("#cxSpT"),base=ta.value?ta.value+" ":"";srStart(h("div"),t=>{ta.value=base+t;ta.oninput&&ta.oninput();});if(SR)b.textContent="⏹ Dừng";}
 function cxWSave(){const c=cxCur,W=c.k==="W",t=(W?$("#cxEssay"):$("#cxSpT")).value.trim(),n=wordCount(t);if(n<(W?20:8)){toast(W?"Viết thêm đã rồi hẵng nộp.":"Nói thêm vài câu đã.");return;}
   if(W){const err=checkGrammar(t).filter(x=>!x.warn).length;grammarToDemons(t);S.essays.unshift({d:dayStr(),p:`Cam ${c.b} Test ${c.t} · ${c.part}`,t,err});addXP(30);try{taskAct("essay");}catch(e){}}else{spkPlus();addXP(15);}
-  try{taskAct("cam");}catch(e){}S.cxHist=S.cxHist||[];S.cxHist.unshift({id:c.id,b:c.b,t:c.t,k:c.k,part:c.part,realm:c.realm,at:new Date().toISOString(),n,T:W?aiNeed("CW"):0,min:Math.round((Date.now()-c.start)/6e4),sc:null,words:1});save();c.done=1;delete S.cxDraft[c.id];
+  try{taskAct("cam");}catch(e){}if(W&&S.fm){try{aiLocal('CW');}catch(e){}const est=(S.aiScores&&S.aiScores[0]&&S.aiScores[0].overall)||null;try{fmAfter('W',{n,band:est});}catch(e){}}S.cxHist=S.cxHist||[];S.cxHist.unshift({id:c.id,b:c.b,t:c.t,k:c.k,part:c.part,realm:c.realm,at:new Date().toISOString(),n,T:W?aiNeed("CW"):0,min:Math.round((Date.now()-c.start)/6e4),sc:null,words:1});save();c.done=1;delete S.cxDraft[c.id];
   toast(W?`💾 Đã nộp bài ${n} từ. Giờ bấm 🧑‍⚖️ Giám khảo để chấm band.`:`💾 Đã lưu lượt nói (${n} từ). +1 lượt Speaking.`,4500);if(!$("#cxRedoWS"))$("#cxAns").insertAdjacentHTML("beforeend",`<button id="cxRedoWS" class="btn soft sm" style="margin-top:8px" onclick="cxRedo()">🔄 Làm lại đề này</button>`);}
 
 /* ✅ Đánh dấu đề đã làm ở mọi danh sách chọn đề */
@@ -4258,6 +4301,50 @@ function quizResultBar(el,qs,opt,nO){const n=qs.length,pct=Math.round(nO/n*100),
   const row=bar.lastChild;const redo=h("button","btn "+(pass?"ghost":"")+" sm","🔄 Làm lại");redo.onclick=()=>{renderQuiz(el,qs,opt);el.scrollIntoView({behavior:"smooth",block:"start"});};row.append(redo);
   if(pass){const nx=h("button","btn ok sm",opt.passLabel||"✅ Pass · bài tiếp");nx.onclick=()=>{if(opt.onPass)opt.onPass();else{toast("✅ Pass! Chọn bài khác mà chiến tiếp.");el.closest(".card")&&el.closest(".card").scrollIntoView({behavior:"smooth"});}};row.append(nx);}
   el.append(bar);}
+
+/* 🎧 Công cụ luyện lại audio sau khi nộp bài */
+let cxA=null,cxB=null;
+function cxPracticeBar(){const au=$("#cxAudio audio");if(!au||$("#cxPrac"))return;cxA=cxB=null;const d=h("span");d.id="cxPrac";d.className="row";d.style.gap="4px";
+  d.innerHTML=`<button class="btn ghost sm" title="Lùi 5 giây" onclick="cxSeek(-5)">⏪5s</button><button class="btn ghost sm" title="Tới 5 giây" onclick="cxSeek(5)">5s⏩</button><select id="cxSpd" title="Tốc độ" onchange="$('#cxAudio audio').playbackRate=+this.value">${[0.75,0.85,1,1.1,1.25].map(v=>`<option ${v===1?"selected":""} value="${v}">${v}×</option>`).join("")}</select><button class="btn ghost sm" id="cxABtn" onclick="cxAB()">🔁 A–B</button>`;
+  $("#cxAudio").append(d);au.addEventListener("timeupdate",()=>{if(cxA!=null&&cxB!=null&&au.currentTime>=cxB){au.currentTime=cxA;}});toast("🎧 Đã mở công cụ luyện lại: tua 5 giây, đổi tốc độ, lặp đoạn A–B để chép chính tả câu sai.",5000);}
+function cxSeek(s){const au=$("#cxAudio audio");if(au)au.currentTime=Math.max(0,au.currentTime+s);}
+function cxAB(){const au=$("#cxAudio audio"),b=$("#cxABtn");if(!au)return;if(cxA==null){cxA=au.currentTime;b.textContent=`A=${Math.floor(cxA)}s · bấm đặt B`;}else if(cxB==null){cxB=Math.max(cxA+1,au.currentTime);b.textContent=`🔁 lặp ${Math.floor(cxA)}–${Math.floor(cxB)}s (bấm để tắt)`;au.currentTime=cxA;au.play();}else{cxA=cxB=null;b.textContent="🔁 A–B";}}
+/* ⚑ Báo đáp án sai → sửa ngay */
+function cxFixKey(q){const c=cxCur;if(!c)return;const cur=String((cxKey(c.b,c.t,c.k)||[])[q-1]||"");const v=prompt(`Đáp án ĐÚNG của câu ${q} là gì? (đáp án hiện tại: ${cur||"(trống)"})\\nNhiều đáp án chấp nhận thì ngăn bằng /`,cur);if(v==null||!v.trim())return;
+  const kid=c.b+"-"+c.t+"-"+c.k;const arr=(cxKey(c.b,c.t,c.k)||Array(40).fill("")).slice();arr[q-1]=v.trim();S.camKeys=S.camKeys||{};S.camKeys[kid]=arr;
+  if(S.cxHist&&S.cxHist[0]&&S.cxHist[0].id===c.id)S.cxHist.shift();if(S.cam&&S.cam[0]&&S.cam[0].d===dayStr()&&/Cambridge/.test(S.cam[0].label||""))S.cam.shift();delete S.wrong[`cx-${c.id}-${q}`];save();cxSubmit(1);toast(`⚑ Đã sửa đáp án câu ${q} thành “${v.trim()}” và chấm lại.`,4000);}
+
+/* 🏁 THI THỬ FULL TEST: Listening 40' → Reading 60' → Writing 60' (mở ở Nguyên Anh, không vượt cấp) */
+const FM_STEPS=[["L","🎧 Listening","40 phút"],["R","📖 Reading","60 phút"],["W","✍️ Writing","60 phút"]];
+function fmRender(){const C=$("#fmCard");if(!C)return;const r=realm();const fm=S.fm;
+  if(r<3){C.innerHTML=`<h2 style="margin-top:0">🏁 Thi thử full test</h2><p>Listening 40' → Reading 60' → Writing 60' liền một mạch như phòng thi thật, xong ra bảng band tổng.</p><div class="pill">🔒 Mở ở 👶 Nguyên Anh Kỳ · không bán vé vượt cấp</div><p class="small muted">Chưa đủ sức làm từng Part thì thi full chỉ tổ tự ngược. Lên Nguyên Anh rồi tính.</p>`;return;}
+  const bs=cxBooks().filter(b=>Object.values(b.tests).some(t=>t.L&&t.R&&t.W));
+  C.innerHTML=`<h2 style="margin-top:0">🏁 Thi thử full test</h2><p class="small">Listening 40' → Reading 60' → Writing 60' liên tục, đúng giờ thật. Xong ra bảng band tổng. Writing được chấm sơ bộ ngay; muốn chính xác thì gửi 🧑‍⚖️ AI chấm sau.</p>
+   ${fm&&fm.step<3?`<div class="msg" style="font-style:normal">⏳ Đang thi dở: Cam ${fm.b} Test ${fm.t}, phần ${FM_STEPS[fm.step][1]}. <button class="btn sm" onclick="fmGo()">▶ Vào thi tiếp</button> <button class="btn ghost sm" onclick="if(confirm('Bỏ bài thi thử này?')){S.fm=null;save();fmRender();}">✕ Bỏ</button></div>`:
+   `<div class="row"><span class="small">Cambridge</span><select id="fmBook">${bs.map(b=>`<option value="${b.n}">${b.n}</option>`).join("")}</select><span class="small">Test</span><select id="fmTest"></select><button class="btn" onclick="fmStart()">🏁 Bắt đầu thi thử</button></div>`}
+   ${(S.fmHist||[]).length?`<h3>🗂️ Kết quả thi thử</h3>${S.fmHist.slice(0,10).map(x=>`<div class="wrongitem"><span>📗 Cam ${x.b} Test ${x.t} <span class="small muted">${new Date(x.at).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})}</span></span><span class="small">🎧 ${x.L??"–"} · 📖 ${x.R??"–"} · ✍️ ${x.W??"–"} → <b>≈ ${x.overall??"–"}</b></span></div>`).join("")}`:""}`;
+  const fb=$("#fmBook");if(fb){const ft=()=>{const B=cxBook(fb.value);$("#fmTest").innerHTML=Object.keys(B.tests).filter(t=>B.tests[t].L&&B.tests[t].R&&B.tests[t].W).map(t=>`<option value="${t}">${t}</option>`).join("");};fb.onchange=ft;ft();}}
+function fmStart(){S.fm={b:$("#fmBook").value,t:$("#fmTest").value,step:0,res:{},at:Date.now()};save();fmGo();}
+function fmGo(){const fm=S.fm;if(!fm)return;if($("#cx").classList.contains("on")){if(cxCur)cxCur.done=1;cxClose();}const k=FM_STEPS[fm.step][0];
+  $("#cxBook").value=fm.b;cxTests();$("#cxTest").value=fm.t;$("#cxSkill").value=k;cxParts();const P=$("#cxPart");const full=[...P.options].find(o=>/Full/.test(o.textContent));if(full)P.value=full.value;cxInfo();
+  toast(`🏁 Thi thử phần ${fm.step+1}/3: ${FM_STEPS[fm.step][1]} (${FM_STEPS[fm.step][2]}).`,4000);cxOpen();}
+function fmAfter(k,data){const fm=S.fm;if(!fm||!cxCur||cxCur.b!==fm.b||cxCur.t!==fm.t)return;const regrade=fm.step>0&&FM_STEPS[fm.step-1][0]===k;if(!regrade&&(fm.step>=3||FM_STEPS[fm.step][0]!==k))return;fm.res[k]=data;if(!regrade)fm.step++;save();
+  if(fm.step<3){const html=`<div class="msg" style="font-style:normal;margin-top:8px">🏁 Xong phần ${fm.step}/3. <button class="btn ok sm" onclick="fmGo()">▶ Sang ${FM_STEPS[fm.step][1]}</button></div>`;(k==="W"?$("#cxAns"):$("#cxRes")).insertAdjacentHTML("beforeend",html);}else fmReport();fmRender();}
+function fmReport(){const fm=S.fm;const sc40=x=>Math.round(x.sc/x.tot*40);const L=fm.res.L&&fm.res.L.tot>=30?bandL(sc40(fm.res.L)):null,R=fm.res.R&&fm.res.R.tot>=30?bandR(sc40(fm.res.R)):null,W=fm.res.W?fm.res.W.band:null;
+  const parts=[L,R,W].filter(x=>x!=null);const overall=parts.length?Math.round(parts.reduce((a,x)=>a+x,0)/parts.length*2)/2:null;S.fmHist=S.fmHist||[];S.fmHist.unshift({b:fm.b,t:fm.t,at:Date.now(),L,R,W,overall});S.fm=null;save();addXP(100);
+  popup(`<div style="font-size:3rem">🏁</div><h2>Kết quả thi thử Cam ${fm.b} Test ${fm.t}</h2><div class="tw"><table><tr><th>Kỹ năng</th><th>Điểm</th><th>Band</th></tr><tr><td>🎧 Listening</td><td>${fm.res.L?fm.res.L.sc+"/"+(fm.res.L.tot||"?"):"–"}</td><td><b>${L??"–"}</b></td></tr><tr><td>📖 Reading</td><td>${fm.res.R?fm.res.R.sc+"/"+(fm.res.R.tot||"?"):"–"}</td><td><b>${R??"–"}</b></td></tr><tr><td>✍️ Writing</td><td>${fm.res.W?fm.res.W.n+" từ":"–"}</td><td><b>${W??"–"}</b> <span class="small muted">(ước lượng)</span></td></tr></table></div><h3>≈ Band (L+R+W): ${overall??"–"}</h3><p class="small muted">${(!L||!R)?"Phần nào chưa có đáp án (dưới 30 câu có đáp án) thì không quy ra band được. ":""}${fm.res.L&&fm.res.L.tot&&fm.res.L.tot<40||fm.res.R&&fm.res.R.tot&&fm.res.R.tot<40?"Đề thiếu đáp án vài câu nên điểm được quy ra /40. ":""}Writing chỉ là ước lượng, bấm 🤖 Copy đề chấm AI để chấm chuẩn hơn. +100 💎 vì ngồi thi đủ 2 tiếng 40 phút.</p>`);}
+/* 📈 BIỂU ĐỒ TIẾN BỘ */
+function progData(){const P={L:[],R:[],W:[],S:[]};(S.cxHist||[]).forEach(x=>{if((x.k==="L"||x.k==="R")&&x.sc!=null&&(x.tot||0)>=8){const s40=Math.round(x.sc/x.tot*40);P[x.k].push({t:+new Date(x.at),b:x.k==="L"?bandL(s40):bandR(s40),part:x.tot<30});}});
+  (S.aiScores||[]).forEach(x=>{const k=/W$/.test(x.k)?"W":"S";if(x.overall!=null)P[k].push({t:+new Date(x.at),b:x.overall,part:x.src!=="ai"});});Object.values(P).forEach(a=>a.sort((a,b)=>a.t-b.t));return P;}
+function renderProgChart(){const el=$("#progChart");if(!el)return;const P=progData();const all=Object.values(P).flat();
+  if(all.length<2){el.innerHTML=`<p class="small muted">Chưa đủ dữ liệu. Làm 📗 Thí luyện Cambridge và dùng 🧑‍⚖️ Giám khảo vài lần, biểu đồ sẽ hiện band của 4 kỹ năng theo thời gian.</p>`;return;}
+  const W=640,H=230,pl=34,pr=10,pt=10,pb=26;const t0=Math.min(...all.map(x=>x.t)),t1=Math.max(...all.map(x=>x.t))||t0+1;const X=t=>pl+(t1===t0?0.5:(t-t0)/(t1-t0))*(W-pl-pr),Y=b=>pt+(9-b)/(9-3)*(H-pt-pb);
+  const C={L:"#3b82f6",R:"#16a34a",W:"#e0457b",S:"#ea8a00"},N={L:"🎧 Listening",R:"📖 Reading",W:"✍️ Writing",S:"🗣️ Speaking"};
+  let g="";for(let b=3;b<=9;b+=.5){g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(b)}" y2="${Y(b)}" stroke="var(--line)" stroke-width="${b%1?0.5:1}"/>`+(b%1?"":`<text x="4" y="${Y(b)+4}" font-size="11" fill="var(--muted)">${b}</text>`);}
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(7.5)}" y2="${Y(7.5)}" stroke="var(--gold)" stroke-dasharray="5 4"/><text x="${W-pr-62}" y="${Y(7.5)-4}" font-size="11" fill="var(--gold)">mục tiêu 7.5</text>`;
+  Object.entries(P).forEach(([k,a])=>{if(!a.length)return;g+=`<polyline fill="none" stroke="${C[k]}" stroke-width="2.2" points="${a.map(x=>X(x.t)+","+Y(x.b)).join(" ")}"/>`+a.map(x=>`<circle cx="${X(x.t)}" cy="${Y(x.b)}" r="4" fill="${x.part?"var(--card)":C[k]}" stroke="${C[k]}" stroke-width="2"><title>${N[k]} ${x.b} · ${new Date(x.t).toLocaleDateString("vi-VN")}${x.part?" (Part lẻ / ước lượng)":""}</title></circle>`).join("");});
+  g+=`<text x="${pl}" y="${H-6}" font-size="11" fill="var(--muted)">${new Date(t0).toLocaleDateString("vi-VN")}</text><text x="${W-pr}" y="${H-6}" font-size="11" fill="var(--muted)" text-anchor="end">${new Date(t1).toLocaleDateString("vi-VN")}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg><div class="row small" style="gap:12px">${Object.entries(N).map(([k,n])=>`<span><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${C[k]};vertical-align:middle"></span> ${n} ${P[k].length?`<b>${P[k].at(-1).b}</b>`:"<span class='muted'>–</span>"}</span>`).join("")}<span class="muted">○ chấm theo Part lẻ hoặc ước lượng trong app · ● đề full / AI chấm</span></div>`;}
 /* =========================================================
    INIT
    ========================================================= */

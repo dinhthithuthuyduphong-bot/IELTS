@@ -12,7 +12,7 @@ from wordfreq import zipf_frequency
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, "assets")
 BANDS = [(4.9, 5.6, 0), (4.4, 4.9, 1), (3.9, 4.4, 2), (3.4, 3.9, 3), (2.9, 3.4, 4)]
-PER_REALM = [200, 300, 350, 300, 250]
+PER_REALM = [350, 550, 650, 600, 500]
 STOP = set("the and for that with this from have are was were been will would could should their there they them then than what when where which while who whom whose your you our ours his her hers its it's not but can may might must shall into onto upon also very much many more most some such only just even other others each every both either neither about above after again against all any because before being below between down during few further here how into itself let off once out over own same she so through too under until why yes no nor".split())
 POSV = [("ngoại động từ", "v."), ("nội động từ", "v."), ("động từ", "v."), ("danh từ", "n."), ("tính từ", "adj."), ("phó từ", "adv."), ("giới từ", "prep."), ("liên từ", "conj.")]
 
@@ -75,9 +75,17 @@ def main():
             lw = lemma(tok, D)
             if lw and lw not in have and lw not in STOP:
                 df[lw].add(key)
+    # + the graded readers / classics in the app library (public domain)
+    for b in json.load(open(os.path.join(A, "books.json"), encoding="utf-8")):
+        for i, ch in enumerate(b["chapters"]):
+            txt = " ".join(x if isinstance(x, str) else str(x) for x in ch.get("p", [])) if isinstance(ch, dict) else str(ch)
+            for tok in re.findall(r"(?<![A-Za-z])[a-z][a-z-]{2,}(?![A-Za-z])", str(txt)):
+                lw = lemma(tok, D)
+                if lw and lw not in have and lw not in STOP:
+                    df[lw].add("book-" + b["id"] + "-" + str(i // 3))
     cand = [(w, zipf_frequency(w, "en"), len(t)) for w, t in df.items() if len(t) >= 2 and not w.endswith("-")]
     decks = []
-    names = ["🌱 Từ đề thật Cambridge · cơ bản", "🪨 Từ đề thật Cambridge · Trúc Cơ", "🟡 Từ đề thật Cambridge · Kim Đan", "👶 Từ đề thật Cambridge · Nguyên Anh", "🔥 Từ đề thật Cambridge · Hóa Thần"]
+    names = ["🌱 Từ đề thật Cambridge & truyện · cơ bản", "🪨 Từ đề thật Cambridge & truyện · Trúc Cơ", "🟡 Từ đề thật Cambridge & truyện · Kim Đan", "👶 Từ đề thật Cambridge & truyện · Nguyên Anh", "🔥 Từ đề thật Cambridge & truyện · Hóa Thần"]
     total = 0
     for lo, hi, r in BANDS:
         pool = sorted([c for c in cand if lo <= c[1] < hi], key=lambda c: (-c[2], -c[1]))[: PER_REALM[r]]
