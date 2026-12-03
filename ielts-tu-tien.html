@@ -116,6 +116,10 @@ body.hasDock section.page.on{padding-bottom:70px}
 option.optDone{color:var(--ok)}.isDone{opacity:.8}
 #bandTable tr.bandCur td{background:color-mix(in srgb,var(--gold) 14%,transparent)}#bandTable tr.bandMe td{background:var(--rose);border-top:2px solid var(--pink)}
 .keyFix{padding:0 6px!important;font-size:.75rem!important;min-height:0!important;opacity:.6}.keyFix:hover{opacity:1}
+#tour{position:fixed;inset:0;z-index:400;display:none}
+#tour .tDim{position:fixed;inset:0;background:rgba(15,8,14,.68)}
+#tour .tHole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(15,8,14,.68),0 0 0 3px var(--gold),0 0 24px 6px rgba(255,200,80,.55);pointer-events:none;transition:all .25s}
+#tour .tBox{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
 #menuBtn{border:1px solid var(--pink);background:var(--card);color:var(--pink);font:inherit;font-weight:700;border-radius:10px;padding:4px 10px;cursor:pointer;margin-right:6px}
 #menu{position:fixed;inset:0;z-index:150;background:rgba(20,10,16,.6);display:none;align-items:flex-start;justify-content:center;padding:70px 12px}
 #menu .box{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%}
@@ -625,7 +629,7 @@ th{background:var(--rose)}
 
 </div>
 <div id="profBtnWrap"></div>
-<div id="menu" onclick="if(event.target===this)this.style.display='none'"><div class="box"><div class="row"><b>🧭 Tất cả các tab</b><button class="btn ghost sm right" onclick="$('#menu').style.display='none'">✕</button></div><div class="tabgrid" id="menuGrid" style="margin-top:10px"></div></div></div>
+<div id="menu" onclick="if(event.target===this)this.style.display='none'"><div class="box"><div class="row"><b>🧭 Tất cả các tab</b><button class="btn ghost sm right" onclick="$('#menu').style.display='none'">✕</button></div><div class="tabgrid" id="menuGrid" style="margin-top:10px"></div><button class="btn soft sm" style="margin-top:10px" onclick="$('#menu').style.display='none';tourStart(true)">🧭 Xem lại hướng dẫn tân thủ</button></div></div>
 <div id="onb"><div class="onb-box"></div></div>
 <div id="toast"></div>
 <div id="trBubble"></div>
@@ -4364,6 +4368,39 @@ function renderProgChart(){const el=$("#progChart");if(!el)return;const P=progDa
   Object.entries(P).forEach(([k,a])=>{if(!a.length)return;g+=`<polyline fill="none" stroke="${C[k]}" stroke-width="2.2" points="${a.map(x=>X(x.t)+","+Y(x.b)).join(" ")}"/>`+a.map(x=>`<circle cx="${X(x.t)}" cy="${Y(x.b)}" r="4" fill="${x.part?"var(--card)":C[k]}" stroke="${C[k]}" stroke-width="2"><title>${N[k]} ${x.b} · ${new Date(x.t).toLocaleDateString("vi-VN")}${x.part?" (Part lẻ / ước lượng)":""}</title></circle>`).join("");});
   g+=`<text x="${pl}" y="${H-6}" font-size="11" fill="var(--muted)">${new Date(t0).toLocaleDateString("vi-VN")}</text><text x="${W-pr}" y="${H-6}" font-size="11" fill="var(--muted)" text-anchor="end">${new Date(t1).toLocaleDateString("vi-VN")}</text>`;
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg><div class="row small" style="gap:12px">${Object.entries(N).map(([k,n])=>`<span><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${C[k]};vertical-align:middle"></span> ${n} ${P[k].length?`<b>${P[k].at(-1).b}</b>`:"<span class='muted'>–</span>"}</span>`).join("")}<span class="muted">○ chấm theo Part lẻ hoặc ước lượng trong app · ● đề full / AI chấm</span></div>`;}
+
+/* =========================================================
+   🧭 HƯỚNG DẪN TÂN THỦ: sư phụ dẫn đi một vòng (lần đầu vào app)
+   ========================================================= */
+const TOUR=[
+ {tab:"home",el:null,t:"👴 Sư phụ xuất quan",d:"Ta là sư phụ của ngươi. Tông môn này luyện IELTS từ 3.5 lên 7.5 bằng con đường tu tiên. Đi theo ta một vòng (chừng 1 phút), xong ta tặng <b>100 💎</b> làm lộ phí."},
+ {tab:"home",el:"#miniStats",t:"📊 Bảng tu vi",d:"Tên ngươi · cảnh giới · 💎 linh thạch · 🔥 chuỗi ngày học · 👹 số tâm ma. Bấm 💎 để vào cửa hàng, bấm 👹 để đi trảm tâm ma, bấm tên để đổi tài khoản."},
+ {tab:"home",el:"#bellBtn",t:"🔔 Chuông của sư phụ",d:"Ta sẽ réo khi ngươi lười, báo đạo hữu kế bên vừa học gì, và thỉnh thoảng phát quà khi ngươi chăm. Mỗi ngày tối đa 5 lần, không spam."},
+ {tab:"home",el:"#tabs",t:"🗺️ Bản đồ tông môn",d:"Thanh này dẫn tới mọi khu vực. <b>Bế Quan</b> = luyện nền (Từ vựng, Ngữ pháp, Giao tiếp). <b>Thí Luyện</b> = 4 kỹ năng thi + đề Cambridge thật. Bấm ☰ ở góc trái để xem tất cả tab."},
+ {tab:"home",el:"#nextHour",t:"🎯 Việc cần làm hôm nay",d:"Khỏi phải nghĩ học gì: ô này luôn đề xuất <b>giờ học tiếp theo</b>. Bấm <b>🚀 Đi học luôn</b> là có checklist từng bước đi theo ngươi qua mọi tab, làm xong tự tick."},
+ {tab:"home",el:"#fClock",t:"⏱ Đồng hồ bế quan",d:"Lười quá thì bấm <b>“5 phút thôi”</b>. Đủ 60 phút tập trung là tự tô 1 ô giờ trong Lộ trình."},
+ {tab:"home",el:"#bagCard",t:"🎒 Túi trữ vật",d:"Đồ của ngươi: linh thạch, đan dược… Lên cảnh giới sẽ mở thêm pháp bảo, linh thú, pháp tướng. Ô xám là đồ cảnh giới cao, nhìn được nhưng chưa dùng được."},
+ {tab:"plan",el:"#planMap",t:"🗺️ Lộ trình 950 giờ",d:"5 cảnh giới, mỗi ô = 1 giờ học thật. Đủ giờ + vượt <b>🌩️ lôi kiếp</b> (bài kiểm tra cuối cảnh giới) mới lên cấp. Bảng <b>🎯 Target band</b> bên dưới cho biết ngươi đang ở band mấy."},
+ {tab:"vocab",el:"#subtabs",t:"🧘 Bế Quan",d:"Thanh hồng này là các tab con. Mỗi chủ đề từ vựng có flashcard (IPA, họ từ, cụm từ). Chủ đề đã lướt sẽ mờ đi, app tự chuyển sang chủ đề mới."},
+ {tab:"read",el:"section.page.on .card",t:"✨ Bôi đen để dịch",d:"Ở mọi tab (trừ Vocabulary), <b>bôi đen chữ tiếng Anh</b> là hiện nghĩa + từ điển. Bấm <b>👹 Lưu vào Tâm ma</b> để biến từ lạ thành tâm ma mà ôn."},
+ {tab:"mock",el:"#camCard",t:"📗 Thí luyện Cambridge (đề thật)",d:"21 cuốn Cambridge với đề + audio thật. Chọn sách → test → kỹ năng → Part. Part khóa theo cảnh giới. Nộp bài là chấm, câu sai thành tâm ma. Writing/Speaking có 🧑‍⚖️ giám khảo chấm band."},
+ {tab:"wrong",el:"section.page.on .card",t:"👹 Tâm ma",d:"Mọi câu làm sai đều sinh tâm ma. Trảm bằng nhiều trò chơi; trảm xong nó ngủ đông 3 → 7 → 30 ngày rồi thức dậy, trảm đủ 4 lần mới chết hẳn. Không trảm là bị réo."},
+ {tab:"lib",el:"#missions",t:"📜 Tàng Thư Các",d:"Nhiệm vụ ngày/tuần để kiếm 💎 và bảo vật, cửa hàng đan dược, và kệ truyện ngôn tình tiếng Anh có audio người thật đọc."},
+ {tab:"rank",el:"#rankCard",t:"🏆 Thiên Bảng",d:"Bảng xếp hạng 100 tu sĩ. Sức mạnh = giờ học + linh thạch + túi trữ vật. Học chăm thì tăng hạng, lười là bị NPC vượt mặt."},
+ {tab:"home",el:null,t:"🎉 Xong vòng tham quan!",d:"Nhận <b>100 💎</b> lộ phí. Giờ thì bắt đầu giờ học đầu tiên đi. Muốn xem lại hướng dẫn này: bấm ☰ → 🧭 Xem lại hướng dẫn tân thủ.",last:1}];
+let tourI=0;
+function tourStart(force){if(!force&&(S.tourDone||!S.sect||!PROF.list.length))return;tourI=0;closePopup();tourShow();}
+function tourShow(){const st=TOUR[tourI];let o=$("#tour");if(!o){o=h("div");o.id="tour";document.body.append(o);}if(st.tab)go(st.tab);
+  setTimeout(()=>{const el=st.el?document.querySelector(st.el):null;if(el)el.scrollIntoView({block:"center",behavior:"instant"});setTimeout(()=>{const r=el?el.getBoundingClientRect():null;const vw=innerWidth,vh=innerHeight;
+    const hole=r&&r.width?`<div class="tHole" style="left:${Math.max(4,r.left-6)}px;top:${Math.max(4,r.top-6)}px;width:${Math.min(vw-8,r.width+12)}px;height:${Math.min(vh-8,r.height+12)}px"></div>`:`<div class="tDim"></div>`;
+    const below=r&&r.bottom<vh*0.55;const tall=r&&r.height>vh*0.45;const top=!r?vh/2-120:tall?(r.top>vh*0.3?10:vh-240):below?Math.min(vh-230,r.bottom+14):Math.max(10,r.top-14-220);
+    o.innerHTML=hole+`<div class="tBox" style="top:${Math.max(10,top)}px"><div class="row" style="align-items:center"><span style="font-size:1.8rem">👴</span><b style="font-size:1.05rem">${st.t}</b><span class="small muted right">${tourI+1}/${TOUR.length}</span></div><p style="margin:6px 0 10px">${st.d}</p><div class="row">${tourI?`<button class="btn ghost sm" onclick="tourStep(-1)">← Lùi</button>`:""}<button class="btn ghost sm" onclick="tourEnd(1)">Bỏ qua</button><button class="btn sm right" onclick="${st.last?"tourEnd()":"tourStep(1)"}">${st.last?"🎁 Nhận 100 💎 & bắt đầu học":"Tiếp →"}</button></div></div>`;o.style.display="block";},260);},120);}
+function tourStep(d){tourI=Math.max(0,Math.min(TOUR.length-1,tourI+d));tourShow();}
+function tourEnd(skip){const o=$("#tour");if(o)o.style.display="none";const first=!S.tourDone;S.tourDone=1;if(first&&!skip){S.xp+=100;hearts(25);}save();updateStats();go("home");scrollTo(0,0);
+  if(!skip)setTimeout(()=>{toast(first?"🎁 +100 💎. Bấm “🚀 Đi học luôn” để bắt đầu giờ học đầu tiên!":"Bấm “🚀 Đi học luôn” để học tiếp!",5000);const b=document.querySelector("#nextHour .btn");if(b)b.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:700,iterations:3});},300);
+  else toast("Đã bỏ qua hướng dẫn. Xem lại bất cứ lúc nào: ☰ → 🧭 Xem lại hướng dẫn tân thủ.",4500);}
+addEventListener("resize",()=>{const o=$("#tour");if(o&&o.style.display==="block")tourShow();});
+setInterval(()=>{try{if(!S.tourDone&&S.sect&&PROF.list.length&&!($("#popup")&&$("#popup").style.display==="flex")&&!($("#onb")&&$("#onb").style.display==="flex")&&!($("#tour")&&$("#tour").style.display==="block"))tourStart();}catch(e){}},2500);
 /* =========================================================
    INIT
    ========================================================= */
