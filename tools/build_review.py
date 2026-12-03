@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Bản review nội bộ: lấy ielts-tu-tien.html đã build, tắt lệnh admin, bỏ phòng thi Cambridge,
+"""Bản review nội bộ (thêm --site để ra bản web kèm Cambridge): lấy ielts-tu-tien.html đã build, tắt lệnh admin, bỏ phòng thi Cambridge,
 tự khóa sau ngày hết hạn. Dùng: python3 tools/build_review.py 2026-12-10  -> review/ielts-tu-tien-review.html"""
 import os, sys, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-exp = sys.argv[1] if len(sys.argv) > 1 else (datetime.date.today() + datetime.timedelta(days=7)).isoformat()
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+SITE = "--site" in sys.argv  # bản web: giữ phòng thi Cambridge, xuất ra review/site/index.html
+exp = args[0] if args else (datetime.date.today() + datetime.timedelta(days=7)).isoformat()
 d = datetime.date.fromisoformat(exp)
 s = open(os.path.join(ROOT, "ielts-tu-tien.html"), encoding="utf-8").read()
 
@@ -19,10 +21,10 @@ rep("<script>\n", lock + "<script>\n", ) if s.count("<script>\n") == 1 else None
 if lock not in s:  # fallback: chèn ngay sau <body>
     i = s.index("<body"); j = s.index(">", i) + 1; s = s[:j] + lock + s[j:]
 rep("function adminCmd(raw){", "function adminCmd(raw){return false;")
-rep('<div class="card" id="camCard" style="border:2px solid var(--gold)">',
+if not SITE: rep('<div class="card" id="camCard" style="border:2px solid var(--gold)">',
     '<div class="card" id="camCard" style="border:2px solid var(--gold)"><div class="msg small" style="font-style:normal">🧪 Bản review nội bộ: <b>không kèm đề Cambridge</b> (bản quyền + dung lượng), phòng thi này sẽ không mở được đề.</div>')
 s = s.replace("<title>", f"<title>[Review đến {vn}] ", 1)
-out = os.path.join(ROOT, "review"); os.makedirs(out, exist_ok=True)
-p = os.path.join(out, "ielts-tu-tien-review.html")
+out = os.path.join(ROOT, "review", "site") if SITE else os.path.join(ROOT, "review"); os.makedirs(out, exist_ok=True)
+p = os.path.join(out, "index.html" if SITE else "ielts-tu-tien-review.html")
 open(p, "w", encoding="utf-8").write(s)
 print("built", p, f"{os.path.getsize(p)/1e6:.2f} MB, hết hạn {vn}")
