@@ -86,6 +86,7 @@ nav.tabs.sub button.on{background:var(--pink);color:#fff;border-color:var(--pink
 .mWeek{border-color:#a78bfa;background:color-mix(in srgb,#a78bfa 11%,transparent)}.mWeek h3{color:#7c3aed}.mWeek .bar i{background:#8b5cf6}
 details.guide{border:1.5px dashed var(--gold);border-radius:12px;padding:6px 10px;margin:8px 0;background:var(--gold-bg)}
 details.guide>summary{cursor:pointer;font-weight:600;color:var(--ink)}details.guide[open]>summary{margin-bottom:6px}
+#themeBtn{background:none;border:1.5px solid var(--line);border-radius:12px;font-size:1.15rem;padding:4px 8px;cursor:pointer;margin-left:6px;color:var(--ink)}
 #bellBtn{position:relative;background:none;border:1.5px solid var(--line);border-radius:12px;font-size:1.15rem;padding:4px 8px;cursor:pointer;margin-left:6px}
 #bellN{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;border-radius:999px;font-size:.7rem;padding:1px 6px;display:none;animation:pulse 1.6s infinite}
 @media (min-width:1100px){#p-speak.on{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}#p-speak>*:not(#phrSide):not(#phrFab){grid-column:1}#phrSide{grid-column:2;grid-row:1/span 20;position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto}#phrFab{display:none}}
@@ -266,7 +267,7 @@ th{background:var(--rose)}
   <div class="brand">
     <div class="logo"><button id="menuBtn" onclick="menuOpen()" title="Tất cả các tab">☰</button>☯️ IELTS Tu Tiên <span class="muted small">3.5 → 7.5</span></div>
     <div class="mini" id="miniStats"></div>
-    <button id="bellBtn" onclick="bellOpen()" title="Thông báo">🔔<span id="bellN"></span></button>
+    <button id="themeBtn" onclick="toggleTheme();themeIcon()" title="Đổi giao diện sáng / tối">🌓</button><button id="bellBtn" onclick="bellOpen()" title="Thông báo">🔔<span id="bellN"></span></button>
   </div>
   <nav class="tabs" id="tabs"></nav>
   <nav class="tabs sub" id="subtabs" style="display:none"></nav>
@@ -1371,6 +1372,8 @@ function focusDone(mi){S.dayM=S.dayM||{};S.dayM[dayStr()]=(S.dayM[dayStr()]||0)+
 
 function exportData(){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=h("a");a.href=URL.createObjectURL(b);a.download="ielts-ngon-tinh-"+dayStr()+".json";a.click();}
 function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(S,JSON.parse(r.result));save();toast("Đã nhập dữ liệu ✅");renderAll();}catch(e){toast("File không hợp lệ");}};r.readAsText(f);}
+function themeIcon(){const b=$("#themeBtn");if(!b)return;const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;b.textContent=dark?"☀️":"🌙";b.title=dark?"Chuyển sang giao diện sáng":"Chuyển sang giao diện tối";}
+setTimeout(()=>{try{themeIcon();}catch(e){}},300);
 function toggleTheme(){const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const nt=dark?"light":"dark";document.documentElement.setAttribute("data-theme",nt);try{localStorage.setItem(KEY+"-theme",nt);}catch(e){}}
 try{const th=localStorage.getItem(KEY+"-theme");if(th)document.documentElement.setAttribute("data-theme",th);}catch(e){}
 
@@ -4373,28 +4376,39 @@ function renderProgChart(){const el=$("#progChart");if(!el)return;const P=progDa
    🧭 HƯỚNG DẪN TÂN THỦ: sư phụ dẫn đi một vòng (lần đầu vào app)
    ========================================================= */
 const TOUR=[
- {tab:"home",el:null,t:"👴 Sư phụ xuất quan",d:"Ta là sư phụ của ngươi. Tông môn này luyện IELTS từ 3.5 lên 7.5 bằng con đường tu tiên. Đi theo ta một vòng (chừng 1 phút), xong ta tặng <b>100 💎</b> làm lộ phí."},
+ {tab:"home",el:null,t:"👴 Sư phụ xuất quan",d:"Ta là sư phụ của ngươi. Tông môn này luyện IELTS từ 3.5 lên 7.5 bằng con đường tu tiên. Ta dẫn ngươi đi 2 chặng: <b>① làm quen giao diện</b> và <b>② cách học từng môn</b> (khoảng 3 phút). Xong ta tặng <b>100 💎</b>."},
  {tab:"home",el:"#miniStats",t:"📊 Bảng tu vi",d:"Tên ngươi · cảnh giới · 💎 linh thạch · 🔥 chuỗi ngày học · 👹 số tâm ma. Bấm 💎 để vào cửa hàng, bấm 👹 để đi trảm tâm ma, bấm tên để đổi tài khoản."},
- {tab:"home",el:"#bellBtn",t:"🔔 Chuông của sư phụ",d:"Ta sẽ réo khi ngươi lười, báo đạo hữu kế bên vừa học gì, và thỉnh thoảng phát quà khi ngươi chăm. Mỗi ngày tối đa 5 lần, không spam."},
- {tab:"home",el:"#tabs",t:"🗺️ Bản đồ tông môn",d:"Thanh này dẫn tới mọi khu vực. <b>Bế Quan</b> = luyện nền (Từ vựng, Ngữ pháp, Giao tiếp). <b>Thí Luyện</b> = 4 kỹ năng thi + đề Cambridge thật. Bấm ☰ ở góc trái để xem tất cả tab."},
- {tab:"home",el:"#nextHour",t:"🎯 Việc cần làm hôm nay",d:"Khỏi phải nghĩ học gì: ô này luôn đề xuất <b>giờ học tiếp theo</b>. Bấm <b>🚀 Đi học luôn</b> là có checklist từng bước đi theo ngươi qua mọi tab, làm xong tự tick."},
- {tab:"home",el:"#fClock",t:"⏱ Đồng hồ bế quan",d:"Lười quá thì bấm <b>“5 phút thôi”</b>. Đủ 60 phút tập trung là tự tô 1 ô giờ trong Lộ trình."},
- {tab:"home",el:"#bagCard",t:"🎒 Túi trữ vật",d:"Đồ của ngươi: linh thạch, đan dược… Lên cảnh giới sẽ mở thêm pháp bảo, linh thú, pháp tướng. Ô xám là đồ cảnh giới cao, nhìn được nhưng chưa dùng được."},
- {tab:"plan",el:"#planMap",t:"🗺️ Lộ trình 950 giờ",d:"5 cảnh giới, mỗi ô = 1 giờ học thật. Đủ giờ + vượt <b>🌩️ lôi kiếp</b> (bài kiểm tra cuối cảnh giới) mới lên cấp. Bảng <b>🎯 Target band</b> bên dưới cho biết ngươi đang ở band mấy."},
- {tab:"vocab",el:"#subtabs",t:"🧘 Bế Quan",d:"Thanh hồng này là các tab con. Mỗi chủ đề từ vựng có flashcard (IPA, họ từ, cụm từ). Chủ đề đã lướt sẽ mờ đi, app tự chuyển sang chủ đề mới."},
- {tab:"read",el:"section.page.on .card",t:"✨ Bôi đen để dịch",d:"Ở mọi tab (trừ Vocabulary), <b>bôi đen chữ tiếng Anh</b> là hiện nghĩa + từ điển. Bấm <b>👹 Lưu vào Tâm ma</b> để biến từ lạ thành tâm ma mà ôn."},
- {tab:"mock",el:"#camCard",t:"📗 Thí luyện Cambridge (đề thật)",d:"21 cuốn Cambridge với đề + audio thật. Chọn sách → test → kỹ năng → Part. Part khóa theo cảnh giới. Nộp bài là chấm, câu sai thành tâm ma. Writing/Speaking có 🧑‍⚖️ giám khảo chấm band."},
- {tab:"wrong",el:"section.page.on .card",t:"👹 Tâm ma",d:"Mọi câu làm sai đều sinh tâm ma. Trảm bằng nhiều trò chơi; trảm xong nó ngủ đông 3 → 7 → 30 ngày rồi thức dậy, trảm đủ 4 lần mới chết hẳn. Không trảm là bị réo."},
- {tab:"lib",el:"#missions",t:"📜 Tàng Thư Các",d:"Nhiệm vụ ngày/tuần để kiếm 💎 và bảo vật, cửa hàng đan dược, và kệ truyện ngôn tình tiếng Anh có audio người thật đọc."},
+ {tab:"home",el:"#bellBtn",t:"🔔 Chuông · 🌙 Đổi giao diện",d:"Nút 🌙/☀️ bên cạnh để đổi giao diện tối / sáng. Chuông: ta réo khi ngươi lười, báo đạo hữu kế bên vừa học gì, và thỉnh thoảng phát quà khi ngươi chăm. Mỗi ngày tối đa 5 lần."},
+ {tab:"home",el:"#tabs",t:"🗺️ Bản đồ tông môn",d:"<b>Bế Quan</b> = luyện nền (Từ vựng, Ngữ pháp, Giao tiếp). <b>Thí Luyện</b> = 4 kỹ năng thi + đề Cambridge thật. Bấm ☰ góc trái để xem tất cả tab."},
+ {tab:"home",el:"#nextHour",t:"🎯 Mỗi ngày bắt đầu từ đây",d:"Ô này luôn đề xuất <b>giờ học tiếp theo</b> theo Lộ trình. Bấm <b>🚀 Đi học luôn</b>: checklist từng bước hiện ở góc màn hình, đi theo ngươi qua mọi tab, làm xong việc là tự tick. Đủ bước thì bấm ✅ Xong giờ này."},
+ {tab:"home",el:"#fClock",t:"⏱ Đồng hồ bế quan",d:"Lười quá thì bấm <b>“5 phút thôi”</b>. Đủ 60 phút tập trung là tự tô 1 ô giờ."},
+ {tab:"plan",el:"#planMap",t:"🗺️ Lộ trình 950 giờ",d:"5 cảnh giới, mỗi ô = 1 giờ học thật. Đủ giờ + vượt <b>🌩️ lôi kiếp</b> mới lên cấp, mở bài khó hơn. Bảng <b>🎯 Target band</b> + 📈 biểu đồ cho biết ngươi đang ở band mấy."},
+ {tab:"vocab",el:"#flash",t:"📚 Vocabulary: học từ thế nào?",d:"<b>Mỗi buổi 1 chủ đề.</b> Nhìn từ → đoán nghĩa → bấm thẻ để lật (IPA, họ từ, cụm hay gặp, câu ví dụ) → bấm 🔊 nghe và <b>đọc to câu ví dụ</b>. Nhớ thì bấm 😎 Nhớ, quên thì 😵 Quên (từ quên thành tâm ma). Nhớ 3 lần = thuộc."},
+ {tab:"vocab",el:"#deckChips",t:"📚 Chủ đề & Quiz",d:"Chủ đề đã lướt hết sẽ mờ đi, ⭐ là chủ đề nên học tiếp. Cuối buổi bấm <b>🧠 Quiz 10 câu</b>: ≥ 80% mới bấm Pass. Bộ <b>📗 Từ đề thật Cambridge</b> là từ hay gặp trong đề thi."},
+ {tab:"grammar",el:"#guMap",t:"🧩 Grammar: học theo thứ tự",d:"Học <b>từng bài theo thứ tự</b>: đọc lý thuyết + phần ⚠️ lỗi người Việt hay mắc → làm 10–12 câu bài tập 5 dạng. Phải <b>≥ 80%</b> mới mở bài sau. Hết bài của cảnh giới thì làm 🌩️ Đại khảo. Câu sai tự thành tâm ma."},
+ {tab:"comm",el:"#scList",t:"💬 Giao tiếp: luyện phản xạ",d:"<b>Tình huống nhập vai:</b> app nói trước, ngươi <b>nói to</b> câu trả lời (hoặc gõ) rồi mới xem gợi ý. <b>Câu lẻ:</b> nhìn câu tiếng Việt, nói ra tiếng Anh trước khi hết giờ. Mục tiêu là nói không cần dịch trong đầu."},
+ {tab:"listen",el:"#decoder",t:"🎧 Listening ① Bộ giải mã câu dài",d:"Yếu nghe câu ghép thì luyện ở đây trước: nghe cả câu → đoán ý → app tách cụm, tô từ nối → nghe lại từng cụm → nghe lại cả câu. Mỗi ngày vài câu là đỡ “đứng hình”."},
+ {tab:"listen",el:"#lSel",t:"🎧 Listening ② Bài nghe 4 bước",d:"Chọn bài → <b>❓ Nghe & trả lời</b> (không xem chữ) → <b>🔪 Tách cụm</b> những câu sai → <b>✍️ Chép chính tả</b> → cuối cùng mới mở <b>📜 Script</b>. Đề thật có audio người nói ở 📗 Thí luyện Cambridge (nộp bài xong có tua 5 giây, lặp A–B, đổi tốc độ)."},
+ {tab:"read",el:"#rSel",t:"📖 Reading: đọc như đi thi",d:"① Học từ khóa đầu bài (2 phút). ② Bấm <b>⏱ Bấm giờ 20'</b>, đọc lướt rồi trả lời. ③ Gặp từ lạ: đoán nghĩa từ câu xung quanh trước, đọc xong mới bôi đen tra & lưu. TRUE/FALSE/NOT GIVEN: NOT GIVEN = bài <b>không nhắc tới</b>."},
+ {tab:"read",el:"section.page.on .card",t:"✨ Mẹo: bôi đen để dịch",d:"Ở mọi tab (trừ Vocabulary), <b>bôi đen chữ tiếng Anh</b> là hiện nghĩa + từ điển. Bấm <b>👹 Lưu vào Tâm ma</b> để biến từ lạ thành tâm ma mà ôn."},
+ {tab:"speak",el:".card:has(#drillSet)",t:"🗣️ Speaking ① Phản xạ Part 1/3",d:"Bấm 🎲 Câu hỏi mới → app đọc câu hỏi → nghĩ 5 giây → <b>nói to theo A.R.E.</b> (Trả lời · Lý do · Ví dụ) trước khi hết giờ. Bấm 🎙️ để máy ghi lại lời nói. Xong mới xem bài mẫu và nhại theo."},
+ {tab:"speak",el:"#spQ",t:"🗣️ Speaking ② Giám khảo chấm band",d:"Chọn câu hỏi → 🎙️ nói → <b>📊 Chấm sơ bộ</b> ngay trong app, hoặc <b>🤖 Copy đề chấm AI</b> dán vào Claude/ChatGPT miễn phí, rồi 📥 dán kết quả lại. <b>🛟 Cụm phao cứu sinh</b> ở cột phải (điện thoại: nút góc dưới)."},
+ {tab:"write",el:".card:has(#wSel)",t:"✍️ Writing: viết – soi – sửa",d:"Chọn đề đúng cảnh giới (dưới đề có template / cụm từ Task 1). Bấm <b>⏱ Bấm giờ</b> và viết. Viết xong bấm <b>🔍 Soi lỗi</b>: lỗi ngữ pháp + kiểm tra cấu trúc (đủ từ, overview, quan điểm, lặp từ). Sửa hết rồi 💾 Lưu, gửi <b>🧑‍⚖️ Giám khảo</b> chấm band."},
+ {tab:"write",el:"#builder",t:"✍️ Ghép câu & lỗi hay mắc",d:"<b>🧩 Ghép câu</b> luyện câu phức (although, which, if…) trước khi viết. Danh sách <b>🚫 lỗi ngữ pháp người Việt hay mắc</b> nằm ở cột phải: đọc trước khi viết để khỏi mắc lại."},
+ {tab:"wrong",el:"#p-wrong .card",t:"👹 Tâm ma ① Trảm thế nào?",d:"Mọi câu sai ở mọi tab đều thành tâm ma. Mỗi ngày dành 10 phút: <b>⚔️ Trảm liên hoàn</b> (mỗi lần hỏi một kiểu khác), <b>🧩 Ghép cặp</b>, <b>⏱️ Boss 60 giây</b>, <b>✍️ Đặt câu</b>, <b>⌨️ Gõ dịch Anh⇄Việt</b>. Trả lời đúng = chém 1 nhát, sai thì nó hồi máu."},
+ {tab:"wrong",el:"#p-wrong .card",t:"👹 Tâm ma ② Học trước, chém sau",d:"Với từ vựng: mở <b>📖 Từ điển tâm ma</b>, đọc loại từ / họ từ / cụm từ, bấm ✅ Đã thuộc, rồi mới vào <b>🏷️ Loại từ · Họ từ · Cụm từ</b>. Trảm xong, tâm ma <b>ngủ đông 3 → 7 → 30 ngày</b> rồi thức dậy; trảm đủ 4 lần mới chết hẳn (có thưởng)."},
+ {tab:"mock",el:"#camCard",t:"📗 Thí luyện Cambridge (đề thật)",d:"21 cuốn Cambridge với đề + audio thật. Chọn sách → test → kỹ năng → Part (khóa theo cảnh giới). Nộp bài là chấm, mở 📜 đáp án gốc và 🎧 audioscript để soi lỗi. Từ Nguyên Anh mở 🏁 thi thử full test."},
+ {tab:"lib",el:"#missions",t:"📜 Tàng Thư Các",d:"Nhiệm vụ ngày (xanh) / tuần (tím) để kiếm 💎 và bảo vật, cửa hàng đan dược, kệ truyện ngôn tình tiếng Anh có audio người thật đọc."},
  {tab:"rank",el:"#rankCard",t:"🏆 Thiên Bảng",d:"Bảng xếp hạng 100 tu sĩ. Sức mạnh = giờ học + linh thạch + túi trữ vật. Học chăm thì tăng hạng, lười là bị NPC vượt mặt."},
- {tab:"home",el:null,t:"🎉 Xong vòng tham quan!",d:"Nhận <b>100 💎</b> lộ phí. Giờ thì bắt đầu giờ học đầu tiên đi. Muốn xem lại hướng dẫn này: bấm ☰ → 🧭 Xem lại hướng dẫn tân thủ.",last:1}];
+ {tab:"home",el:"#bagCard",t:"🎒 Túi trữ vật",d:"Lên cảnh giới sẽ mở pháp bảo, linh thú, pháp tướng… Ô xám là đồ cảnh giới cao: nhìn được, chưa dùng được."},
+ {tab:"home",el:null,t:"🎉 Xong vòng tham quan!",d:"Tóm tắt 1 ngày học: <b>① 🚀 Đi học luôn</b> theo checklist → <b>② 10 phút trảm tâm ma</b> → <b>③ cuối tuần làm 1 đề 📗 Cambridge</b>. Nhận <b>100 💎</b> lộ phí và bắt đầu thôi. Xem lại: ☰ → 🧭 Xem lại hướng dẫn tân thủ.",last:1}];
 let tourI=0;
 function tourStart(force){if(!force&&(S.tourDone||!S.sect||!PROF.list.length))return;tourI=0;closePopup();tourShow();}
 function tourShow(){const st=TOUR[tourI];let o=$("#tour");if(!o){o=h("div");o.id="tour";document.body.append(o);}if(st.tab)go(st.tab);
   setTimeout(()=>{const el=st.el?document.querySelector(st.el):null;if(el)el.scrollIntoView({block:"center",behavior:"instant"});setTimeout(()=>{const r=el?el.getBoundingClientRect():null;const vw=innerWidth,vh=innerHeight;
     const hole=r&&r.width?`<div class="tHole" style="left:${Math.max(4,r.left-6)}px;top:${Math.max(4,r.top-6)}px;width:${Math.min(vw-8,r.width+12)}px;height:${Math.min(vh-8,r.height+12)}px"></div>`:`<div class="tDim"></div>`;
     const below=r&&r.bottom<vh*0.55;const tall=r&&r.height>vh*0.45;const top=!r?vh/2-120:tall?(r.top>vh*0.3?10:vh-240):below?Math.min(vh-230,r.bottom+14):Math.max(10,r.top-14-220);
-    o.innerHTML=hole+`<div class="tBox" style="top:${Math.max(10,top)}px"><div class="row" style="align-items:center"><span style="font-size:1.8rem">👴</span><b style="font-size:1.05rem">${st.t}</b><span class="small muted right">${tourI+1}/${TOUR.length}</span></div><p style="margin:6px 0 10px">${st.d}</p><div class="row">${tourI?`<button class="btn ghost sm" onclick="tourStep(-1)">← Lùi</button>`:""}<button class="btn ghost sm" onclick="tourEnd(1)">Bỏ qua</button><button class="btn sm right" onclick="${st.last?"tourEnd()":"tourStep(1)"}">${st.last?"🎁 Nhận 100 💎 & bắt đầu học":"Tiếp →"}</button></div></div>`;o.style.display="block";},260);},120);}
+    o.innerHTML=hole+`<div class="tBox" style="top:${Math.max(10,top)}px"><div class="row" style="align-items:center"><span style="font-size:1.8rem">👴</span><b style="font-size:1.05rem">${st.t}</b><span class="small muted right">${tourI+1}/${TOUR.length}</span></div><p style="margin:6px 0 10px">${st.d}</p><div class="row">${tourI?`<button class="btn ghost sm" onclick="tourStep(-1)">← Lùi</button>`:""}<button class="btn ghost sm" onclick="tourEnd(1)">Bỏ qua</button><button class="btn sm right" onclick="${st.last?"tourEnd()":"tourStep(1)"}">${st.last?"🎁 Nhận 100 💎 & bắt đầu học":"Tiếp →"}</button></div></div>`;o.style.display="block";const bx=o.querySelector(".tBox");const bh=bx.offsetHeight;let tp=parseFloat(bx.style.top);if(r&&r.width){const up=r.top-14,down=vh-r.bottom-14;tp=down>=bh?r.bottom+14:up>=bh?r.top-14-bh:(down>=up?vh-bh-10:10);}tp=Math.max(10,Math.min(vh-bh-10,tp));bx.style.top=tp+"px";bx.style.maxHeight=(vh-20)+"px";bx.style.overflow="auto";},260);},120);}
 function tourStep(d){tourI=Math.max(0,Math.min(TOUR.length-1,tourI+d));tourShow();}
 function tourEnd(skip){const o=$("#tour");if(o)o.style.display="none";const first=!S.tourDone;S.tourDone=1;if(first&&!skip){S.xp+=100;hearts(25);}save();updateStats();go("home");scrollTo(0,0);
   if(!skip)setTimeout(()=>{toast(first?"🎁 +100 💎. Bấm “🚀 Đi học luôn” để bắt đầu giờ học đầu tiên!":"Bấm “🚀 Đi học luôn” để học tiếp!",5000);const b=document.querySelector("#nextHour .btn");if(b)b.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:700,iterations:3});},300);
