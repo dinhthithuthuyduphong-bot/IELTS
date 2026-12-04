@@ -126,6 +126,23 @@ option.optDone{color:var(--ok)}.isDone{opacity:.8}
 body.tourSel #trBubble,body.tourSel #selChip,body.tourSel #savedFloat{z-index:460}body.tourSel #toast{z-index:470}
 #tourDemo p{font-size:1.15rem;line-height:1.8}#tourDemo mark{background:rgba(255,200,80,.45);padding:0 3px;border-radius:4px}
 .helpBtn{float:right;font:inherit;font-size:.85rem;font-weight:700;background:var(--gold,#e0a526);color:#3a2400;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;margin-top:4px;box-shadow:0 2px 8px rgba(0,0,0,.15)}.helpSteps{padding-left:20px;margin:10px 0;text-align:left}.helpSteps li{margin:6px 0;line-height:1.5}
+#skyBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.wrap{position:relative;z-index:1}
+#skyFx{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}#fxCv{position:absolute;inset:0;width:100%;height:100%}
+.cloud{position:absolute;left:0;opacity:var(--o,.5);--cf:#ffffff;--cs:#b7c8d8}.cloud svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 6px rgba(90,110,140,.18))}
+body[data-fest=noel] .cloud{--cs:#a9c6e0}body[data-fest=tet] .cloud{--cf:#fff6dc;--cs:#e2ad45}
+:root[data-theme=dark] .cloud{--cf:#2b3247;--cs:#56647f}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cloud{--cf:#2b3247;--cs:#56647f}}
+.cloud.move{animation:cloudX var(--d,100s) linear infinite;animation-delay:var(--dl,0s)}.cloud.move svg{animation:cloudBob 8s ease-in-out infinite}
+@keyframes cloudX{from{transform:translateX(-40vw)}to{transform:translateX(110vw)}}@keyframes cloudBob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.sleigh{position:absolute;top:calc(var(--hh,110px) + 30px);left:0;font-size:34px;white-space:nowrap;animation:sleigh 48s linear infinite;animation-delay:-34s}
+@keyframes sleigh{0%{transform:translateX(110vw) translateY(0)}22%{transform:translateX(45vw) translateY(-14px)}45%{transform:translateX(-45vw) translateY(6px)}100%{transform:translateX(-45vw)}}
+.lantern{position:absolute;top:var(--hh,110px);width:46px;transform-origin:50% 0}#skyBg .lantern{top:auto}.lantern.sw{animation:swing 3.2s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.lan{position:absolute;left:3vw;bottom:0;width:150px;transform:translateY(110%);animation:lanPeek 32s ease-in-out infinite;animation-delay:-24s}
+@keyframes lanPeek{0%,62%{transform:translateY(110%) rotate(0)}68%{transform:translateY(8%) rotate(-4deg)}72%{transform:translateY(3%) rotate(6deg)}76%{transform:translateY(10%) rotate(-6deg)}80%{transform:translateY(2%) rotate(5deg)}84%{transform:translateY(8%) rotate(-3deg)}90%,100%{transform:translateY(110%) rotate(0)}}
+.festSt{position:absolute;font-size:64px;opacity:.55}.festSt.mai{width:260px;opacity:.6}
+#festDeco{position:absolute;left:0;right:0;bottom:-17px;height:22px;background-repeat:repeat-x;pointer-events:none;z-index:2}
+#fwCv{position:fixed;inset:0;z-index:119;pointer-events:none}body.nyOn #popup{background:rgba(10,6,30,.35)}.nyMascot{font-size:5.5rem;animation:nyB 1.2s ease-in-out infinite}@keyframes nyB{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.08)}}
+.slot.fest{cursor:pointer}.slot.fest.lock{filter:grayscale(1);opacity:.55}.festTier{--rar:#e0a93b}
+@media (prefers-reduced-motion:reduce){.cloud.move,.sleigh,.lan,.lantern.sw,.cloud.move svg{animation:none}}
 .cxH{cursor:pointer}.cxH:hover{background:var(--soft,rgba(127,127,127,.08))}.cxRow.redo{outline:2.5px solid #f59e0b;outline-offset:2px;border-radius:6px}
 .sifu{width:58px;height:58px;flex:none;display:inline-block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}.sifu img{width:100%;height:100%;display:block;border-radius:50%;border:2px solid #c9a347;object-fit:cover}.sifuBig{float:left;width:118px;height:148px;object-fit:cover;border-radius:12px;border:2px solid #c9a347;margin:2px 12px 6px 0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 @keyframes tPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,190,60,.9);transform:scale(1)}50%{box-shadow:0 0 0 7px rgba(255,190,60,0);transform:scale(1.08)}}.tPulse{animation:tPulse 1s infinite;outline:2.5px solid #f5b630!important;outline-offset:2px;position:relative;z-index:1}
@@ -1387,6 +1404,7 @@ function exportData(){const b=new Blob([JSON.stringify(S)],{type:"application/js
 function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(S,JSON.parse(r.result));save();toast("Đã nhập dữ liệu ✅");renderAll();}catch(e){toast("File không hợp lệ");}};r.readAsText(f);}
 function themeIcon(){const b=$("#themeBtn");if(!b)return;const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;b.textContent=dark?"☀️":"🌙";b.title=dark?"Chuyển sang giao diện sáng":"Chuyển sang giao diện tối";}
 setTimeout(()=>{try{themeIcon();}catch(e){}try{bgmInit();}catch(e){}},300);
+setTimeout(()=>{try{const _g=go;go=function(id){const r=_g.apply(this,arguments);try{festApply();}catch(e){}return r;};const hh=()=>{const H=$("header.top");if(H)document.documentElement.style.setProperty("--hh",H.offsetHeight+"px");};hh();addEventListener("resize",hh);festApply();setTimeout(festTick,2500);setInterval(festTick,20000);}catch(e){}},200);
 function toggleTheme(){const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const nt=dark?"light":"dark";document.documentElement.setAttribute("data-theme",nt);try{localStorage.setItem(KEY+"-theme",nt);}catch(e){}}
 try{const th=localStorage.getItem(KEY+"-theme");if(th)document.documentElement.setAttribute("data-theme",th);}catch(e){}
 
@@ -3901,13 +3919,14 @@ function profDel(n){const x=PROF.list.find(y=>y.n===n);if(!x||n===PROF.cur)retur
 function profBtn(){updateStats();}
 function profFirst(){if(PROF.list.length)return;popup(`<div style="font-size:3rem">📜</div><h2>Xưng danh!</h2><p>Thiên Bảng Tu Chân cần biết tên ngươi. Tên này là chìa khóa sổ tu luyện: lần sau gõ đúng tên là vào lại đúng tiến độ.</p><div class="row"><input id="profNew" placeholder="VD: Thùy Dương" maxlength="60" style="flex:1"><button class="btn" onclick="profEnter()">Ghi danh</button></div><p class="small muted" style="margin:4px 0 0">Quy tắc tên: ${NAME_RULE}.</p>`);const i=$("#profNew");if(i)i.onkeydown=e=>{if(e.key==="Enter")profEnter();};bgmWhenNameShown();}
 /* 🛠️ ADMIN TEST: gõ chuỗi bí mật vào ô tên. (Xóa khối này khi test xong!) */
-function adminNorm(t){return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim();}
+function adminNorm(t){return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();}
 function adminRealm(p){S.gate={};S.hours={};S.gself={};for(let q=0;q<Math.min(p,PHASES.length);q++){S.gate[q]=1;Object.entries(PHASES[q].skills).forEach(([k,sk])=>{for(let i=0;i<sk[0];i++)S.hours[q+"-"+k+"-"+i]=1;});}S.seenRealm=Math.max(0,p-1);if(p===0)S.seenRealm=null;S.lastRank=null;save();}
 function adminCmd(raw){const t=adminNorm(raw);const P="chu nhan nha nguoi o day test ";if(!t.startsWith(P))return false;const c=t.slice(P.length);
   const realms={"luyen khi":0,"truc co":1,"kim dan":2,"nguyen anh":3,"hoa than":4,"do kiep":5};
   if(c==="linh thach"){S.xp=1e6;save();closePopup();updateStats();toast("🛠️ Chủ nhân: đã nạp 1.000.000 💎. Đi phá của đi!",4000);return true;}
   if(c==="tam ma"){adminTamMa();return true;}
   if(c in realms){adminRealm(realms[c]);S.adminMsg=`🛠️ Chủ nhân: đã chuyển tới ${c==="do kiep"?"☁️ Độ kiếp thành công → Phi Thăng":REALM_ALL[realms[c]].n+" sơ kỳ"}.`;save();location.reload();return true;}
+  if(festTest(c))return true;
   toast("🛠️ Lệnh admin không rõ: "+c);return true;}
 function adminTamMa(){const now=Date.now();S.sleep=S.sleep||{};
   [["serendipity","sự tình cờ may mắn",1],["meticulous","tỉ mỉ",2],["procrastinate","trì hoãn",3]].forEach(([w,m,sl])=>{const id="v-"+w;delete S.wrong[id];S.sleep[id]={id,skill:"vocab",ctx:"🛠️ Admin test",en:w,vi:m,exs:"",q:`Nghĩa của <b>${w}</b>?`,type:"self",ans:m,miss:2,rights:0,sl,wake:now+4000};});
@@ -4090,7 +4109,7 @@ const BAG_SLOTS=[
  {id:"title",r:4,ic:"👑",n:"Danh hiệu Lão tổ",auto:1,d:"Tự nhận khi Hóa Thần: danh hiệu lão tổ của môn phái. Hậu bối gặp phải hành lễ."},
  {id:"museum",r:5,ic:"🏛️",n:"Bảo khố sưu tầm",d:"Phi Thăng rồi thì tha hồ sưu tầm: mọi pháp bảo của mọi môn, linh thú, công pháp, pháp tướng đều mua được với giá 5.000 💎/món."},
  {id:"tien",r:5,ic:"☁️",n:"Tiên khí Phi Thăng",d:"Mở khi ☁️ Phi Thăng (band 7.5). Một món tiên khí chứng nhận ngươi đã thoát phàm. Đăng ký thi thật thôi!"}];
-function bagValue(x){const b=x.bag||{};const r=realmOfData(x);let v=0;if(b.art)v+=300+(b.lv||0)*120;if(b.pet!=null)v+=400+Math.min(2,Math.floor(((x.streak&&x.streak.n)||0)/7))*300;if(b.manual!=null)v+=1500;if(b.fx!=null)v+=3000;if(r>=5)v+=10000;v+=Object.keys(b.col||{}).length*1000;if(r>=1)v+=200;if(r>=2)v+=800;if(r>=3)v+=2000;if(r>=4)v+=5000;v+=Object.entries(x.inv||{}).reduce((a,[k,n])=>a+(ITEMS[k]?Math.round((ITEMS[k].p||100)/2)*n:0),0);return v;}
+function bagValue(x){const b=x.bag||{};const r=realmOfData(x);let v=0;if(b.art)v+=300+(b.lv||0)*120;if(b.pet!=null)v+=400+Math.min(2,Math.floor(((x.streak&&x.streak.n)||0)/7))*300;if(b.manual!=null)v+=1500;if(b.fx!=null)v+=3000;if(r>=5)v+=10000;v+=Object.keys(b.col||{}).length*1000;v+=Object.values(x.festCol||{}).reduce((a,r)=>a+(r.v||0),0);if(r>=1)v+=200;if(r>=2)v+=800;if(r>=3)v+=2000;if(r>=4)v+=5000;v+=Object.entries(x.inv||{}).reduce((a,[k,n])=>a+(ITEMS[k]?Math.round((ITEMS[k].p||100)/2)*n:0),0);return v;}
 const SECT_COL={kiem:"#5fa8d3",dan:"#e6873c",phap:"#9b6bd6",am:"#3fb39a",the:"#c23b4a",phu:"#8a6a4a"};
 const FLY={kiem:["Ngự Kiếm Phi Hành","🗡️"],dan:["Tử Kim Hồ Lô","🍶"],phap:["Phi Vân Ngọc Giản","📜"],am:["Thanh Loan Cầm Vũ","🪶"],the:["Hắc Hổ Tọa Kỵ","🐅"],phu:["Phi Hành Phù","🪁"]};
 const RARITY=["#9aa0a6","#4caf50","#3b82f6","#8b5cf6","#f97316","#eab308"];
@@ -4111,7 +4130,7 @@ function bagSlotView(sl){const r=realm(),lock=sl.r>r,b=S.bag||{},sid=S.sect&&ART
   return `<div class="slot ${lock?"lock":""} ${nw?"new":""}" data-slot="${sl.id}" style="--rar:${RARITY[sl.r]}"><div class="ic">${ic}</div><b>${sl.n}</b><span>${val}</span>${lock&&hint?`<i class="hint">${esc(hint)}</i>`:""}</div>`;}
 function renderBag(){const C=$("#bagCard");if(!C)return;S.bag=S.bag||{};const lv=artLv();if(S.bag.art&&lv>(S.bag.lv||0)){const add=lv-(S.bag.lv||0);S.bag.lv=lv;save();if(S.bag.seenLv!=null)toast(`✨ Pháp bảo bản mệnh vừa được khảm thêm ${add} ${ART[S.bag.art.s].unit}!`,3500);}S.bag.seenLv=lv;
   const opened=[...C.querySelectorAll("details.bagTier")].map(d=>d.open);const r=realm();C.innerHTML=`<div class="row"><h2 style="margin:0">🎒 Túi trữ vật</h2><span class="small muted right">Giá trị túi: <b>${bagValue(S).toLocaleString("vi-VN")}</b> · cộng vào sức mạnh Thiên Bảng</span></div><p class="small muted" style="margin:4px 0 10px">Bấm từng ô để xem công dụng. Tầng xám là đồ của cảnh giới cao hơn: nhìn thì được, dùng thì chưa.</p>`+
-    REALM_ALL.map((R,ri)=>{const sl=BAG_SLOTS.filter(x=>x.r===ri);if(!sl.length)return "";const open=ri<=r;const col=colInTier(ri);return open?`<div class="bagTier open" style="--rar:${RARITY[ri]}"><div class="bagHd"><span>${R.ic} <b>${R.n}</b></span><span class="small">${ri===r?"⭐ cảnh giới hiện tại":"✅ đã mở"}</span></div><div class="bag">${sl.map(bagSlotView).join("")}${col}</div></div>`:`<details class="bagTier scroll" style="--rar:${RARITY[ri]}"><summary class="bagHd"><span>📜 ${R.ic} <b>${R.n}</b> <span class="small muted">(${sl.length} món · bấm mở cuộn)</span></span><span class="small">🔒 chưa đủ tư cách</span></summary><div class="bag">${sl.map(bagSlotView).join("")}</div></details>`;}).join("");
+    REALM_ALL.map((R,ri)=>{const sl=BAG_SLOTS.filter(x=>x.r===ri);if(!sl.length)return "";const open=ri<=r;const col=colInTier(ri);return open?`<div class="bagTier open" style="--rar:${RARITY[ri]}"><div class="bagHd"><span>${R.ic} <b>${R.n}</b></span><span class="small">${ri===r?"⭐ cảnh giới hiện tại":"✅ đã mở"}</span></div><div class="bag">${sl.map(bagSlotView).join("")}${col}</div></div>`:`<details class="bagTier scroll" style="--rar:${RARITY[ri]}"><summary class="bagHd"><span>📜 ${R.ic} <b>${R.n}</b> <span class="small muted">(${sl.length} món · bấm mở cuộn)</span></span><span class="small">🔒 chưa đủ tư cách</span></summary><div class="bag">${sl.map(bagSlotView).join("")}</div></details>`;}).join("")+(typeof festBagHTML==="function"?festBagHTML():"");
   C.querySelectorAll("details.bagTier").forEach((d,i)=>{if(opened[i])d.open=true;});C.querySelectorAll("[data-slot]").forEach(el=>el.onclick=()=>bagOpen(el.dataset.slot));}
 const ART_DESC={kiem:"Kiếm tu lấy kiếm làm mạng. Thanh kiếm bản mệnh lớn lên cùng ngươi: mỗi tầng tu vi khảm thêm 1 món (ngọc ở chuôi, phù văn trên lưỡi, tua kiếm, kiếm quang…).",dan:"Đan tu sống nhờ linh thảo. Đan lô bản mệnh trồng 1 cây linh thảo cấp 1; mỗi tầng tu vi mọc thêm 1 cây, đủ 9 cây thì luyện ra viên đan đầu tiên.",phap:"Pháp tu tụ linh khí vào pháp trượng. Mỗi tầng tu vi, quanh viên ngọc đầu trượng hiện thêm 1 vòng phù văn.",am:"Âm tu lấy âm nhập đạo. Mỗi tầng tu vi, pháp khí âm luật thêm 1 dây đàn; đủ 7 dây thì nốt nhạc bắt đầu bay quanh.",the:"Thể tu luyện thân như thép. Mỗi tầng tu vi, hộ thủ được khảm thêm 1 đinh linh văn.",phu:"Phù tu vẽ phù như viết chữ. Mỗi tầng tu vi, cây phù bút vẽ thêm 1 lá phù bay quanh."};
 const FLY_DESC={kiem:"Ngự kiếm phi hành: đứng trên chính thanh kiếm mà bay.",dan:"Cưỡi Tử Kim Hồ Lô, vừa bay vừa luyện đan.",phap:"Ngọc giản hóa mây, chở ngươi bay đi.",am:"Gảy một khúc, chim Thanh Loan hiện ra chở đi.",the:"Cưỡi Hắc Hổ, chạy nhanh hơn người khác bay.",phu:"Dán Phi Hành Phù lên lưng, bay như diều."};
@@ -4336,6 +4355,127 @@ function bgmVoice(kind){try{if(bgmMuted()||BGM.voEl||sessionStorage.getItem("iel
 /* người mới: chỉ phát khi bảng Xưng danh thực sự hiện ra (không bị màn chọn môn phái che) */
 function bgmWhenNameShown(){clearInterval(BGM.nameT);BGM.nameT=setInterval(()=>{const i=$("#profNew"),o=$("#onb"),m=$("#popup");if(!i||!m||m.style.display!=="flex"){if(!i)clearInterval(BGM.nameT);return;}if(o&&o.style.display==="flex")return;clearInterval(BGM.nameT);bgmStart("new");},300);}
 function bgmInit(){bgmIcon();try{speechSynthesis.getVoices();}catch(e){}if(PROF&&PROF.list&&PROF.list.length)bgmStart("back");/* người mới: bắt đầu khi bảng Xưng danh hiện (profFirst) */}
+/* =========================================================
+   ☁️ MÂY TIÊN + 🎄 NOEL + 🧧 TẾT (lịch âm VN, múi giờ +7)
+   - Ngày thường: mây lượn ở Động phủ / Lộ trình / Thiên Bảng; tab khác mây tĩnh nằm SAU nội dung
+   - Noel 20–26/12, Tết 23 tháng Chạp → mùng 10: thêm hiệu ứng lễ hội
+   - Quà: 24/12, 25/12, mùng 1–3 (từ 07:00 tới hết ngày) + linh vật giao thừa 0:00–0:30
+   ========================================================= */
+function jdFromDate(dd,mm,yy){const a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;let jd=dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045;if(jd<2299161)jd=dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-32083;return jd;}
+function jdToDate(jd){let b,c;if(jd>2299160){const a=jd+32044;b=Math.floor((4*a+3)/146097);c=a-Math.floor(b*146097/4);}else{b=0;c=jd+32082;}const d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);return [e-Math.floor((153*m+2)/5)+1,m+3-12*Math.floor(m/10),b*100+d-4800+Math.floor(m/10)];}
+function lNewMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;let J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+ const C=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*dr*M)-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(dr*2*Mp)-0.0004*Math.sin(dr*3*Mp)+0.0104*Math.sin(dr*2*F)-0.0051*Math.sin(dr*(M+Mp))-0.0074*Math.sin(dr*(M-Mp))+0.0004*Math.sin(dr*(2*F+M))-0.0004*Math.sin(dr*(2*F-M))-0.0006*Math.sin(dr*(2*F+Mp))+0.0010*Math.sin(dr*(2*F-Mp))+0.0005*Math.sin(dr*(2*Mp+M));
+ const dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return J+C-dt;}
+function lSunLong(jdn){const T=(jdn-2451545)/36525,T2=T*T,dr=Math.PI/180,M=357.5291+35999.0503*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;const DL=(1.9146-0.004817*T-0.000014*T2)*Math.sin(dr*M)+(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.00029*Math.sin(dr*3*M);const L=(L0+DL)*dr;return L-Math.PI*2*Math.floor(L/(Math.PI*2));}
+const LTZ=7;function lNM(k){return Math.floor(lNewMoon(k)+0.5+LTZ/24);}function lSL(j){return Math.floor(lSunLong(j-0.5-LTZ/24)/Math.PI*6);}
+function lM11(yy){const k=Math.floor((jdFromDate(31,12,yy)-2415021)/29.530588853);let nm=lNM(k);if(lSL(nm)>=9)nm=lNM(k-1);return nm;}
+function lLeapOff(a11){const k=Math.floor((a11-2415021.076998695)/29.530588853+0.5);let last,i=1,arc=lSL(lNM(k+i));do{last=arc;i++;arc=lSL(lNM(k+i));}while(arc!==last&&i<14);return i-1;}
+function solar2lunar(dd,mm,yy){const dn=jdFromDate(dd,mm,yy),k=Math.floor((dn-2415021.076998695)/29.530588853);let ms=lNM(k+1);if(ms>dn)ms=lNM(k);let a11=lM11(yy),b11=a11,ly;if(a11>=ms){ly=yy;a11=lM11(yy-1);}else{ly=yy+1;b11=lM11(yy+1);}
+ const ld=dn-ms+1,diff=Math.floor((ms-a11)/29);let leap=0,lm=diff+11;if(b11-a11>365){const lo=lLeapOff(a11);if(diff>=lo){lm=diff+10;if(diff===lo)leap=1;}}if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return [ld,lm,ly,leap];}
+function lunar2solar(ld,lm,ly,leap){let a11,b11;if(lm<11){a11=lM11(ly-1);b11=lM11(ly);}else{a11=lM11(ly);b11=lM11(ly+1);}const k=Math.floor(0.5+(a11-2415021.076998695)/29.530588853);let off=lm-11;if(off<0)off+=12;
+ if(b11-a11>365){const lo=lLeapOff(a11);let lpm=lo-2;if(lpm<0)lpm+=12;if(leap&&lm!==lpm)return [0,0,0];else if(leap||off>=lo)off+=1;}return jdToDate(lNM(k+off)+ld-1);}
+function lunarDate(ld,lm,ly,h,mi){const [d,m,y]=lunar2solar(ld,lm,ly,0);return new Date(y,m-1,d,h||0,mi||0);}
+function lunarOf(dt){return solar2lunar(dt.getDate(),dt.getMonth()+1,dt.getFullYear());}
+
+/* đồng hồ lễ hội: giờ máy + độ lệch khi chủ nhân test (lưu trong sessionStorage, đóng tab là về giờ thật) */
+function festOff(){try{return +sessionStorage.getItem("festOff")||0;}catch(e){return 0;}}
+function festNow(){return new Date(Date.now()+festOff());}
+const CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"],CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+const MASCOT=[["🐭","Kim Thử"],["🐃","Ngưu Thần"],["🐯","Bạch Hổ"],["🐱","Linh Miêu"],["🐲","Thanh Long"],["🐍","Linh Xà"],["🐴","Thiên Mã"],["🐐","Ngọc Dương"],["🐵","Linh Hầu"],["🐓","Kim Kê"],["🐶","Thần Khuyển"],["🐷","Phúc Trư"]];
+function canChi(L){return CAN[(L+6)%10]+" "+CHI[(L+8)%12];}
+function tetYear(now){const [ld,lm,ly]=lunarOf(now);return lm===1&&ld<=10?ly:ly+1;}
+function noelYear(now){return now.getMonth()===11&&now.getDate()>26?now.getFullYear()+1:now.getFullYear();}
+function festItems(now){const Y=noelYear(now),L=tetYear(now),T=lunarDate(1,1,L),d=n=>new Date(T.getFullYear(),T.getMonth(),T.getDate()+n),at=(x,h,mi)=>new Date(x.getFullYear(),x.getMonth(),x.getDate(),h,mi||0),M=MASCOT[(L+8)%12];
+  return [
+   {k:"noel24-"+Y,f:"noel",ic:"🎄",n:"Tiên Tùng Bình An",d:"Cây thông tiên phủ tuyết linh. Đặt trong động phủ, cả mùa đông không ai dám bảo ngươi lười.",a:new Date(Y,11,24,7),b:new Date(Y,11,25),v:500,xp:88},
+   {k:"noel25-"+Y,f:"noel",ic:"🔔",n:"Chuông Bạc Thánh Dạ",d:"Chuông bạc rung một tiếng là tâm ma nhỏ tự bỏ chạy. Quà đêm Thánh của sư phụ.",a:new Date(Y,11,25,7),b:new Date(Y,11,26),v:500,xp:88},
+   {k:"mascot-"+L,f:"tet",ic:M[0],n:`${M[1]} ${canChi(L)}`,d:`Linh vật năm ${canChi(L)}. Chỉ hiện thân 30 phút đầu tiên của năm mới: ai thức đón giao thừa cùng sư phụ mới có.`,a:at(T,0),b:at(T,0,30),v:2000,xp:888,gt:1},
+   {k:"tet1-"+L,f:"tet",ic:"🧧",n:"Hồng Bao Phúc Lộc",d:"Lì xì mùng 1 của sư phụ: phúc đầy nhà, lộc đầy túi, điểm đầy bảng.",a:at(T,7),b:d(1),v:600,xp:168},
+   {k:"tet2-"+L,f:"tet",ic:"🌼",n:"Cành Mai Như Ý",d:"Mai vàng nở sớm, học gì cũng như ý. Quà mùng 2 Tết.",a:at(d(1),7),b:d(2),v:600,xp:168},
+   {k:"tet3-"+L,f:"tet",ic:"🏮",n:"Đèn Lồng Cát Tường",d:"Đèn lồng soi đường cả năm, đi thi không lạc lối. Quà mùng 3 Tết.",a:at(d(2),7),b:d(3),v:600,xp:168}];}
+function festSeason(now){const Y=now.getFullYear();if(now>=new Date(Y,11,20)&&now<new Date(Y,11,27))return "noel";const [ld,lm,,leap]=lunarOf(now);if(!leap&&((lm===12&&ld>=23)||(lm===1&&ld<=10)))return "tet";return null;}
+function festFmt(dt){return dt.toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric"});}
+
+/* ---------- hình vẽ ---------- */
+function cloudSvg(){return `<svg viewBox="0 0 220 92" xmlns="http://www.w3.org/2000/svg"><path d="M22 74 Q6 74 7 60 Q8 46 25 46 Q26 27 47 27 Q59 9 82 18 Q98 3 120 15 Q142 4 157 23 Q180 18 186 39 Q209 39 211 58 Q213 76 193 76 Z" fill="var(--cf)" stroke="var(--cs)" stroke-width="2.4"/><g fill="none" stroke="var(--cs)" stroke-width="2.2" stroke-linecap="round"><path d="M44 56 q10-15 23-5 q-6 11-15 5"/><path d="M116 47 q13-17 27-5 q-8 13-17 5"/><path d="M80 63 q9-11 19-3"/><path d="M160 60 q8-9 16-2"/></g></svg>`;}
+function lanternSvg(){return `<svg viewBox="0 0 60 110" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="0" x2="30" y2="16" stroke="#7a4b12" stroke-width="2"/><rect x="18" y="14" width="24" height="7" rx="2" fill="#e8b23a"/><ellipse cx="30" cy="46" rx="25" ry="27" fill="#d62f2f"/><ellipse cx="30" cy="46" rx="14" ry="27" fill="none" stroke="#a51d1d" stroke-width="2"/><ellipse cx="30" cy="46" rx="4" ry="27" fill="none" stroke="#a51d1d" stroke-width="2"/><text x="30" y="53" text-anchor="middle" font-size="18" fill="#f8d66a" font-weight="bold">福</text><rect x="18" y="71" width="24" height="7" rx="2" fill="#e8b23a"/><g stroke="#e8b23a" stroke-width="2"><line x1="24" y1="78" x2="22" y2="104"/><line x1="30" y1="78" x2="30" y2="108"/><line x1="36" y1="78" x2="38" y2="104"/></g></svg>`;}
+function lanSvg(){/* đầu lân (vẽ gốc): đỏ viền vàng, mắt to, sừng, lông mày trắng */return `<svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 120 Q0 60 52 30 Q100 2 148 30 Q200 60 182 120 Q170 160 100 162 Q30 160 18 120Z" fill="#d7262b" stroke="#f2c14e" stroke-width="5"/>
+<path d="M100 4 Q112 22 104 40 L96 40 Q88 22 100 4Z" fill="#f2c14e" stroke="#b8860b" stroke-width="2"/>
+<g fill="#fff" stroke="#e9e1d2" stroke-width="1"><path d="M30 64 Q50 40 82 54 Q60 50 42 70Z"/><path d="M170 64 Q150 40 118 54 Q140 50 158 70Z"/></g>
+<g><circle cx="64" cy="80" r="21" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="136" cy="80" r="21" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="68" cy="82" r="10" fill="#1d1d1d"/><circle cx="132" cy="82" r="10" fill="#1d1d1d"/><circle cx="71" cy="78" r="3.5" fill="#fff"/><circle cx="135" cy="78" r="3.5" fill="#fff"/>
+<path d="M42 64 Q64 52 86 64" stroke="#222" stroke-width="3" fill="none"/><path d="M114 64 Q136 52 158 64" stroke="#222" stroke-width="3" fill="none"/></g>
+<circle cx="100" cy="52" r="10" fill="#bfe6ff" stroke="#f2c14e" stroke-width="3"/>
+<ellipse cx="100" cy="106" rx="22" ry="15" fill="#f2c14e"/><circle cx="91" cy="106" r="4" fill="#8a1c1c"/><circle cx="109" cy="106" r="4" fill="#8a1c1c"/>
+<path d="M44 124 Q100 160 156 124 Q150 150 100 152 Q50 150 44 124Z" fill="#8a1c1c"/><path d="M58 128 L64 138 L70 130 L76 140 L82 131 L88 141 L94 132 L100 142 L106 132 L112 141 L118 131 L124 140 L130 130 L136 138 L142 128" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#fff"><circle cx="20" cy="112" r="9"/><circle cx="14" cy="96" r="8"/><circle cx="180" cy="112" r="9"/><circle cx="186" cy="96" r="8"/><circle cx="60" cy="160" r="9"/><circle cx="80" cy="166" r="9"/><circle cx="100" cy="168" r="9"/><circle cx="120" cy="166" r="9"/><circle cx="140" cy="160" r="9"/></g>
+<g fill="#f2c14e"><circle cx="40" cy="44" r="5"/><circle cx="160" cy="44" r="5"/><circle cx="24" cy="80" r="4"/><circle cx="176" cy="80" r="4"/></g></svg>`;}
+function maiSvg(){return `<svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg"><path d="M0 150 Q60 120 100 90 Q140 60 210 40" stroke="#5b3a1e" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M90 96 Q100 60 130 40" stroke="#5b3a1e" stroke-width="4" fill="none" stroke-linecap="round"/>${[[60,118],[100,90],[128,42],[150,62],[190,46],[40,135],[116,70]].map(([x,y])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-8" rx="6" ry="9" fill="#ffd23f" transform="rotate(${a})"/>`).join("")}<circle r="4" fill="#e07b00"/></g>`).join("")}</svg>`;}
+const GARLAND={noel:`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="22"><path d="M0 4 Q30 18 60 4 Q90 18 120 4" stroke="#1f7a3a" stroke-width="5" fill="none"/><path d="M0 4 Q30 18 60 4 Q90 18 120 4" stroke="#2fa34f" stroke-width="2" stroke-dasharray="3 3" fill="none"/><circle cx="18" cy="14" r="4" fill="#e53935"/><circle cx="42" cy="14" r="4" fill="#fdd835"/><circle cx="78" cy="14" r="4" fill="#1e88e5"/><circle cx="102" cy="14" r="4" fill="#e53935"/></svg>')}")`,
+ tet:`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="140" height="22"><path d="M0 3 Q35 15 70 3 Q105 15 140 3" stroke="#c62828" stroke-width="4" fill="none"/><g fill="#f2c14e"><circle cx="35" cy="12" r="5"/><circle cx="105" cy="12" r="5"/></g><g fill="#ffd23f"><circle cx="70" cy="6" r="3"/></g></svg>')}")`};
+
+/* ---------- lớp hiệu ứng ---------- */
+const FX_DYN=["home","plan","rank"];let fxKey="",fxRaf=0,fxParts=[];
+function fxPage(){const p=document.querySelector('[id^="p-"].on');return p?p.id.slice(2):"home";}
+function fxLayers(){let bg=$("#skyBg"),fx=$("#skyFx");if(!bg){bg=h("div");bg.id="skyBg";document.body.prepend(bg);}if(!fx){fx=h("div");fx.id="skyFx";document.body.append(fx);}return [bg,fx];}
+function festApply(){try{const now=festNow(),fest=festSeason(now),dyn=FX_DYN.includes(fxPage());const key=(fest||"-")+(dyn?"D":"S");document.body.dataset.fest=fest||"";
+  const hd=$("header.top");let g=$("#festDeco");if(fest){if(!g){g=h("div");g.id="festDeco";hd.append(g);}g.style.backgroundImage=GARLAND[fest];}else if(g)g.remove();
+  if(key===fxKey)return;fxKey=key;const [bg,fx]=fxLayers();fxStop();
+  const cl=(top,w,cls,st)=>`<div class="cloud ${cls}" style="top:${top};width:${w}px;${st||""}">${cloudSvg()}</div>`;
+  if(dyn){bg.innerHTML="";fx.innerHTML=[["9%",230,95,-10],["24%",170,130,-70],["43%",280,110,-35],["63%",200,150,-100],["80%",250,120,-55]].map(([t,w,d,dl],i)=>cl(t,w,"move",`--d:${d}s;--dl:${dl}s;--o:${i%2?.42:.55}`)).join("");
+    if(fest==="noel")fx.insertAdjacentHTML("beforeend",`<canvas id="fxCv"></canvas><div class="sleigh">🦌🦌🛷🎅</div>`);
+    if(fest==="tet")fx.insertAdjacentHTML("beforeend",`<canvas id="fxCv"></canvas><div class="lantern sw" style="left:2vw">${lanternSvg()}</div><div class="lantern sw" style="right:2vw;animation-delay:-1.4s">${lanternSvg()}</div><div class="lan">${lanSvg()}</div>`);
+    if(fest)fxStart(fest);}
+  else{fx.innerHTML="";bg.innerHTML=cl("16%",210,"st","left:-40px;--o:.5")+cl("52%",170,"st","right:-30px;left:auto;--o:.42")+cl("82%",240,"st","left:6vw;--o:.38")+
+    (fest==="noel"?`<div class="festSt" style="left:1vw;bottom:2vh">🎄</div><div class="festSt" style="right:1vw;bottom:2vh">⛄</div>`:fest==="tet"?`<div class="festSt mai" style="left:0;bottom:0">${maiSvg()}</div><div class="lantern" style="right:1.5vw;top:120px">${lanternSvg()}</div>`:"");}}catch(e){}}
+function fxStart(kind){const cv=$("#fxCv");if(!cv||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const ctx=cv.getContext("2d");const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;};rs();addEventListener("resize",rs);
+  const N=kind==="noel"?70:34;fxParts=Array.from({length:N},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:kind==="noel"?1.2+Math.random()*2.6:5+Math.random()*5,vy:kind==="noel"?.4+Math.random()*1:.5+Math.random()*.8,ph:Math.random()*6.28,rot:Math.random()*6.28,c:Math.random()<.6?"#ffd23f":"#ff9fb8"}));
+  const flower=(p)=>{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;for(let i=0;i<5;i++){ctx.rotate(1.2566);ctx.beginPath();ctx.ellipse(0,-p.r*.8,p.r*.55,p.r*.85,0,0,6.28);ctx.fill();}ctx.fillStyle="#e07b00";ctx.beginPath();ctx.arc(0,0,p.r*.3,0,6.28);ctx.fill();ctx.restore();};
+  const step=()=>{fxRaf=requestAnimationFrame(step);if(document.hidden)return;ctx.clearRect(0,0,cv.width,cv.height);fxParts.forEach(p=>{p.ph+=.01;p.y+=p.vy;p.x+=Math.sin(p.ph)*.6;p.rot+=.01;if(p.y>cv.height+12){p.y=-12;p.x=Math.random()*cv.width;}
+    if(kind==="noel"){ctx.globalAlpha=.85;ctx.fillStyle="#fff";ctx.shadowColor="rgba(120,150,190,.6)";ctx.shadowBlur=3;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill();}else{ctx.globalAlpha=.9;flower(p);}});};step();}
+function fxStop(){cancelAnimationFrame(fxRaf);fxRaf=0;fxParts=[];}
+
+/* ---------- pháo hoa giao thừa ---------- */
+function fireworks(sec){document.body.classList.add("nyOn");setTimeout(()=>document.body.classList.remove("nyOn"),sec*1000+3000);let cv=$("#fwCv");if(cv)cv.remove();cv=h("canvas");cv.id="fwCv";document.body.append(cv);const ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;const P=[],end=Date.now()+sec*1000;let last=0;
+  const burst=()=>{const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.1+Math.random()*.38),hue=Math.floor(Math.random()*360),n=60+Math.floor(Math.random()*40);for(let i=0;i<n;i++){const a=Math.random()*6.28,s=1.5+Math.random()*4.2;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:`hsl(${(hue+Math.random()*40)%360},100%,${55+Math.random()*20}%)`});}};
+  const step=t=>{if(Date.now()>end&&!P.length){cv.remove();return;}requestAnimationFrame(step);if(Date.now()<end&&t-last>420+Math.random()*500){burst();last=t;}ctx.globalCompositeOperation="destination-out";ctx.fillStyle="rgba(0,0,0,.18)";ctx.fillRect(0,0,cv.width,cv.height);ctx.globalCompositeOperation="lighter";
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.vy*=.985;p.l-=.012;if(p.l<=0){P.splice(i,1);continue;}ctx.globalAlpha=p.l;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.1,0,6.28);ctx.fill();}};requestAnimationFrame(step);}
+const NY_WISH=["Năm mới, chúc {n} mỗi sáng thức dậy đều thấy mình giỏi hơn hôm qua một chút, để cuối năm nhìn lại phải giật mình vì đã đi xa đến thế. Band 7.5 không còn là giấc mơ, chỉ là một cột mốc trên đường ngươi bay.",
+ "Chúc {n} một năm được thương nhiều hơn được khen, được ôm nhiều hơn phải gồng. Học hành hanh thông, tiền vào như nước, người mình thương đều khỏe mạnh bình an.",
+ "Sư phụ chúc đồ đệ năm nay nghe tiếng Anh như nghe nhạc, nói như gió, viết như thơ. Và quan trọng hơn hết: luôn có người đợi cơm, luôn có chỗ để về.",
+ "Chúc {n} năm mới đi thi trúng tủ, ra đường gặp quý nhân, về nhà có người thương. Mọi cố gắng âm thầm của năm cũ đều nở hoa đúng lúc.",
+ "Năm mới chúc {n} ngủ ngon, ăn ngon, cười thật nhiều. Ước gì được nấy, thấy gì cũng vui. Có ngày mệt mỏi thì nhớ: ngươi đã mạnh mẽ hơn chính ngươi tưởng rất nhiều.",
+ "Chúc {n} một năm mà mọi cánh cửa đều mở đúng lúc: cửa học bổng, cửa công việc mơ ước, cửa trái tim của người ngươi thích. Sư phụ tin ngươi xứng đáng với tất cả.",
+ "Pháo hoa này là dành cho ngươi đấy, {n}. Năm qua ngươi đã kiên trì hơn rất nhiều người. Năm nay trời đất sẽ trả lại gấp bội: sức khỏe, niềm vui, và tấm bảng điểm làm cả nhà tự hào.",
+ "Chúc {n} năm mới tâm an như mặt hồ, chí vững như núi, vận đỏ như pháo Tết. Ai thương ngươi thì thương mãi, điều ngươi mong thì tới sớm hơn ngươi nghĩ."];
+
+/* ---------- quà & nhắc nhở ---------- */
+function festGrant(it,now){S.festCol=S.festCol||{};if(S.festCol[it.k])return;S.festCol[it.k]={t:Date.now(),ic:it.ic,n:it.n,v:it.v};S.xp+=it.xp;save();updateStats();try{renderBag();}catch(e){}
+  if(it.gt){const nm=esc(PROF.cur||"đạo hữu");const L=+it.k.split("-")[1];fireworks(30);popup(`<div class="nyMascot">${it.ic}</div><h2 style="margin:4px 0">🎆 Chúc mừng năm mới ${canChi(L)}!</h2><p style="font-size:1.05rem;line-height:1.7">${pick(NY_WISH).replace("{n}",`<b>${nm}</b>`)}</p><div class="msg" style="font-style:normal">🎁 Linh vật năm mới về túi: <b>${it.ic} ${esc(it.n)}</b> · +${it.xp} 💎<br><span class="small muted">Chỉ ai mở app trong 30 phút đầu năm mới có.</span></div>`,true);return;}
+  popup(`<div style="font-size:3.6rem">${it.ic}</div><h2 style="margin:4px 0">🎁 Quà ${it.f==="noel"?"Giáng sinh":"Tết"} của sư phụ</h2><p>Nhận được <b>${esc(it.n)}</b> · +${it.xp} 💎</p><p class="small muted">${esc(it.d)}<br>Đã cất vào 🎒 Túi trữ vật → 🎊 Bộ sưu tập lễ hội.</p>`);try{hearts(25);}catch(e){}}
+function festRemind(now){const its=festItems(now),fest=festSeason(now);if(!fest)return;const pend=its.filter(it=>it.f===fest&&!(S.festCol||{})[it.k]&&it.b>now).sort((a,b)=>a.a-b.a);if(!pend.length)return;/* hết quà là thôi nhắc */
+  const it=pend[0],k=it.k+"@"+dayStr();S.festNote=S.festNote||{};if(S.festNote[k])return;S.festNote[k]=1;
+  const list=pend.map(x=>`${x.ic} <b>${esc(x.n)}</b>: ${x.gt?"0:00–0:30 đêm giao thừa":"07:00 tới hết ngày "+String(x.a.getDate()).padStart(2,"0")+"/"+String(x.a.getMonth()+1).padStart(2,"0")}`).join("<br>");
+  const txt=`${fest==="noel"?"🎄 Mùa Noel":"🧧 Mùa Tết"} đang ở tông môn! Canh giờ mở app để săn quà, hết ngày là mất lượt:<br>${list}`;
+  S.notif=S.notif||[];S.notif.push({id:Date.now(),ic:fest==="noel"?"🎄":"🧧",txt,act:"",t:Date.now()});save();try{bellDraw();}catch(e){}
+  toast(`${fest==="noel"?"🎄":"🧧"} Mùa lễ hội: quà kế tiếp ${it.ic} ${it.n} mở lúc ${it.gt?"0:00 đêm giao thừa":festFmt(it.a)}. Bấm 🔔 để xem lịch săn quà.`,6000);}
+function festTick(){try{const now=festNow();festItems(now).forEach(it=>{if(now>=it.a&&now<it.b)festGrant(it,now);});festRemind(now);festApply();}catch(e){}}
+
+/* ---------- túi trữ vật: bộ sưu tập lễ hội ---------- */
+function festBagHTML(){const now=festNow(),its=festItems(now),own=S.festCol||{};const Y=noelYear(now),L=tetYear(now);
+  const cell=it=>{const o=own[it.k],live=now>=it.a&&now<it.b,miss=!o&&now>=it.b;const st=o?`✅ Đã nhận ${new Date(o.t).toLocaleDateString("vi-VN")}`:live?"🎁 Đang mở!":miss?"⌛ Đã lỡ":`📅 ${it.gt?"0:00–0:30 giao thừa "+it.a.toLocaleDateString("vi-VN"):"07:00 "+it.a.toLocaleDateString("vi-VN")}`;
+    return `<div class="slot fest ${o?"":"lock"}" title="${esc(it.d)}" onclick="festInfo('${it.k}')"><div class="ic">${it.ic}</div><b>${esc(it.n)}</b><span>${st}</span></div>`;};
+  const past=Object.entries(own).filter(([k])=>!its.some(it=>it.k===k)).map(([k,o])=>`<div class="slot fest" title="${esc(o.n)}"><div class="ic">${o.ic}</div><b>${esc(o.n)}</b><span>✅ ${k.split("-")[1]}</span></div>`).join("");
+  return `<div class="bagTier open festTier"><div class="bagHd"><span>🎊 <b>Bộ sưu tập lễ hội</b></span><span class="small">🎄 Noel ${Y} · 🧧 Tết ${canChi(L)} ${L}</span></div><p class="small muted" style="margin:4px 8px">Ô xám là quà chưa tới ngày: mở app từ 07:00 đúng ngày là tự nhận, hết ngày là mất lượt. Linh vật năm mới chỉ có 0:00–0:30 đêm giao thừa.</p><div class="bag">${its.map(cell).join("")}${past}</div></div>`;}
+function festInfo(k){const it=festItems(festNow()).find(x=>x.k===k);if(!it)return;const o=(S.festCol||{})[k];popup(`<div style="font-size:3.4rem;${o?"":"filter:grayscale(1);opacity:.55"}">${it.ic}</div><h2 style="margin:4px 0">${esc(it.n)}</h2><p>${esc(it.d)}</p><p class="small">${o?`✅ Đã nhận ${new Date(o.t).toLocaleString("vi-VN")}`:`⏰ Thời gian nhận: ${it.gt?"0:00 – 0:30 đêm giao thừa ("+it.a.toLocaleDateString("vi-VN")+")":festFmt(it.a)+" → hết ngày"}`}<br>Phần thưởng: +${it.xp} 💎 · +${it.v} giá trị túi</p>`);}
+
+/* ---------- 🛠️ test (admin) ---------- */
+function festTest(c){const real=new Date(),Y=real.getMonth()===11&&real.getDate()>26?real.getFullYear()+1:real.getFullYear();const L=tetYear(real),T=lunarDate(1,1,L),day=n=>new Date(T.getFullYear(),T.getMonth(),T.getDate()+n,7);
+  const M={"noel":[new Date(Y,11,20,8)],"noel24":[new Date(Y,11,24,7),"noel24-"+Y],"noel25":[new Date(Y,11,25,7),"noel25-"+Y],"tet":[lunarDate(23,12,L-1,8)],"giao thua":[new Date(T.getFullYear(),T.getMonth(),T.getDate(),0,0,0),"mascot-"+L],"tet m1":[day(0),"tet1-"+L],"tet m2":[day(1),"tet2-"+L],"tet m3":[day(2),"tet3-"+L]};
+  if(c==="het le"){try{sessionStorage.removeItem("festOff");}catch(e){}fxKey="";closePopup();festApply();toast("🛠️ Đã về giờ thật.",3000);return true;}
+  const m=M[c];if(!m)return false;try{sessionStorage.setItem("festOff",String(m[0]-Date.now()));}catch(e){}S.festCol=S.festCol||{};if(m[1])delete S.festCol[m[1]];S.festNote={};save();fxKey="";closePopup();
+  toast(`🛠️ Đồng hồ lễ hội nhảy tới ${festFmt(m[0])} (chỉ trong tab này; gõ “…test hết lễ” để về giờ thật).`,5000);setTimeout(festTick,600);return true;}
+
 /* checklist "Đi →": sang tab + nhấp nháy đúng nút cần bấm */
 /* nút cần nhấp nháy cho từng bước checklist: [regex trên chữ bước, selector] theo tab; khớp đầu tiên thắng */
 const GO_RULES={
