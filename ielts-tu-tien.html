@@ -4295,7 +4295,7 @@ const SIFU_SVG=`<img src="${SIFU_AV}" alt="Sư phụ">`;
 /* 🎵 nhạc nền tu tiên: bản sáng tác gốc (tools/make_bgm.py) + giọng lồng tiếng chào mừng bằng giọng đọc tiếng Việt của máy */
 const BGM={el:null,on:false,duck:null,vol:.38,vo:false};
 function bgmMuted(){try{return localStorage.getItem("ieltsMute")==="1";}catch(e){return false;}}
-function bgmIcon(){const b=$("#musicBtn");if(b){b.textContent=bgmMuted()?"🔇":"🔊";b.title=(bgmMuted()?"Bật nhạc nền":"Tắt nhạc nền")+" · Nhạc: sáng tác riêng cho app · Giọng lồng tiếng: Piper TTS, dữ liệu VAIS-1000 (CC BY 4.0)";}}
+function bgmIcon(){const b=$("#musicBtn");if(b){b.textContent=bgmMuted()?"🔇":"🔊";b.title=(bgmMuted()?"Bật nhạc nền":"Tắt nhạc nền")+" · Nhạc: sáng tác riêng cho app";}}
 function bgmToggle(){const m=!bgmMuted();try{localStorage.setItem("ieltsMute",m?"1":"0");}catch(e){}bgmIcon();if(m){bgmStop();if(BGM.voEl)try{BGM.voEl.pause();}catch(e){}if(BGM.vo)try{speechSynthesis.cancel();}catch(e){}}else bgmStart(false);}
 function bgmSrc(){try{const t=document.getElementById("data-bgm");return t?JSON.parse(t.textContent):"";}catch(e){return "";}}
 function bgmStart(intro){if(bgmMuted()||BGM.on)return;try{if(!BGM.el){const src=bgmSrc();if(!src)return;BGM.el=new Audio(src);BGM.el.loop=true;BGM.el.volume=0;BGM.el.dataset.bgm="1";}
