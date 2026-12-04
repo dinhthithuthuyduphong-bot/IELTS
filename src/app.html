@@ -4467,7 +4467,9 @@ function festRemind(now){const its=festItems(now),fest=festSeason(now);if(!fest)
   const txt=`${fest==="noel"?"🎄 Mùa Noel":"🧧 Mùa Tết"} đang ở tông môn! Canh giờ mở app để săn quà, hết ngày là mất lượt:<br>${list}`;
   S.notif=S.notif||[];S.notif.push({id:Date.now(),ic:fest==="noel"?"🎄":"🧧",txt,act:"",t:Date.now()});save();try{bellDraw();}catch(e){}
   toast(`${fest==="noel"?"🎄":"🧧"} Mùa lễ hội: quà kế tiếp ${it.ic} ${it.n} mở lúc ${it.gt?"0:00 đêm giao thừa":festFmt(it.a)}. Bấm 🔔 để xem lịch săn quà.`,6000);}
-function festTick(){try{const now=festNow();festItems(now).forEach(it=>{if(now>=it.a&&now<it.b)festGrant(it,now);});festRemind(now);festApply();}catch(e){}}
+function festMigrate(){/* đổi tên quà 25/12 cũ (🔔 Chuông Bạc Thánh Dạ → 🎅 Tuyết Lĩnh Lão Tiên) trong thông báo & túi đã lưu */if(S.festMig25)return;S.festMig25=1;const fx=t=>typeof t==="string"?t.replace(/🔔\s*(<b>)?\s*Chuông Bạc Thánh Dạ/g,"🎅 $1Tuyết Lĩnh Lão Tiên").replace(/Chuông Bạc Thánh Dạ/g,"Tuyết Lĩnh Lão Tiên"):t;
+  (S.notif||[]).forEach(n=>{n.txt=fx(n.txt);});Object.entries(S.festCol||{}).forEach(([k,o])=>{if(/^noel25-/.test(k)){o.ic="🎅";o.n="Tuyết Lĩnh Lão Tiên";}});save();try{bellDraw();}catch(e){}}
+function festTick(){try{festMigrate();const now=festNow();festItems(now).forEach(it=>{if(now>=it.a&&now<it.b)festGrant(it,now);});festRemind(now);festApply();}catch(e){}}
 
 /* ---------- túi trữ vật: bộ sưu tập lễ hội ---------- */
 function festBagHTML(){const now=festNow(),its=festItems(now),own=S.festCol||{};const Y=noelYear(now),L=tetYear(now);
