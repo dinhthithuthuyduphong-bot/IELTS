@@ -37,6 +37,10 @@ def main():
     data += tag("data-ipa", json.load(open(os.path.join(A, "ipa_words.json"), encoding="utf-8")))
     if os.path.exists(os.path.join(A, "dict_envi.json")):
         data += tag("data-dict", json.load(open(os.path.join(A, "dict_envi.json"), encoding="utf-8")))
+    bgm = os.path.join(A, "bgm.mp3")
+    if os.path.exists(bgm):
+        import base64
+        data += tag("data-bgm", "data:audio/mpeg;base64," + base64.b64encode(open(bgm, "rb").read()).decode())
     cam_idx, cam_ans = cambridge_data()
     data += tag("data-cam-index", cam_idx)
     data += tag("data-cam-answers", cam_ans)
