@@ -41,6 +41,10 @@ def main():
     if os.path.exists(bgm):
         import base64
         data += tag("data-bgm", "data:audio/mpeg;base64," + base64.b64encode(open(bgm, "rb").read()).decode())
+        for k in ("new", "back"):
+            f = os.path.join(A, f"vo_{k}.mp3")
+            if os.path.exists(f):
+                data += tag("data-vo-" + k, "data:audio/mpeg;base64," + base64.b64encode(open(f, "rb").read()).decode())
     cam_idx, cam_ans = cambridge_data()
     data += tag("data-cam-index", cam_idx)
     data += tag("data-cam-answers", cam_ans)
