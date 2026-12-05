@@ -1075,10 +1075,100 @@
     g.add(tube([[-1.1 * s, 0.1, 0], [-1.6 * s, 0.6, 0.2], [-1.8 * s, 1.1, 0.1]], 0.1 * s, fur, 12));
     return g;
   }
+  /* ---------- linh thú chibi dễ thương (mặt hướng ra người xem) ---------- */
+  function cuteFace(g, y, z, r, o) {
+    o = o || {};
+    const blk = P(0x1a1420, { roughness: 0.15 }), wh = P(0xffffff, { roughness: 0.1, emissive: 0xffffff, emissiveIntensity: 0.4 });
+    [-1, 1].forEach((s) => {
+      const ex = 0.36 * r * s, ey = y + 0.05 * r;
+      const e = ball(0.2 * r, blk, ex, ey, z, 0.85, 1.05, 0.55);
+      e.lookAt(ex * 3, ey, z + 6);
+      g.add(e);
+      g.add(ball(0.075 * r, wh, ex + 0.05 * r * s * 0.3 + 0.04 * r, ey + 0.08 * r, z + 0.1 * r));
+      g.add(ball(0.035 * r, wh, ex - 0.06 * r, ey - 0.07 * r, z + 0.1 * r));
+      g.add(ball(0.13 * r, P(0xff8fa8, { roughness: 0.9, transparent: true, opacity: 0.75 }), 0.58 * r * s, y - 0.2 * r, z - 0.1 * r, 1.3, 0.75, 0.35));
+    });
+    if (!o.noMouth) { const m = mesh(new T.TorusGeometry(0.08 * r, 0.018 * r, 6, 16, Math.PI), blk, 0, y - 0.2 * r, z + 0.02 * r); m.rotation.z = Math.PI; g.add(m); }
+  }
+  function cutePhoenix(col, baby) {
+    const g = new T.Group(), m = P(col, { roughness: 0.45 }), gold = GOLD();
+    const belly = P(new T.Color(col).lerp(new T.Color(0xfff1c8), 0.6).getHex(), { roughness: 0.6 });
+    const R = baby ? 1.25 : 1.1;
+    g.add(ball(R, m, 0, 0, 0, 1, 0.95, 0.95));
+    g.add(ball(R * 0.62, belly, 0, -0.3 * R, 0.55 * R, 1, 0.9, 0.5));
+    cuteFace(g, 0.15 * R, 0.86 * R, R);
+    const bk = mesh(new T.ConeGeometry(0.11 * R, 0.25 * R, 12), P(0xffb02e, { roughness: 0.4 }), 0, -0.02 * R, 0.98 * R); bk.rotation.x = Math.PI / 2; g.add(bk);
+    const cr = baby ? 3 : 5;
+    for (let i = 0; i < cr; i++) { const a = (i - (cr - 1) / 2) * 0.32; const c = ball(0.13 * R, i % 2 ? gold : m, Math.sin(a) * 0.35 * R, R * (0.95 + Math.cos(a) * 0.25) + (baby ? 0 : 0.15), -0.1, 0.7, baby ? 1.6 : 2.6, 0.7); c.rotation.z = -a * 1.2; g.add(c); }
+    [-1, 1].forEach((s) => {
+      if (baby) { const w = ball(0.35 * R, m, 0.95 * R * s, -0.1 * R, 0, 0.5, 0.9, 0.7); w.rotation.z = 0.5 * s; g.add(w); }
+      else for (let k = 0; k < 4; k++) { const f = ball(0.32 * R, k % 2 ? gold : m, (1.05 + k * 0.32) * R * s, (0.25 + k * 0.22) * R, -0.2, 0.55, 1.5 - k * 0.15, 0.25); f.rotation.z = (-0.5 - k * 0.25) * s; g.add(f); }
+      g.add(ball(0.13 * R, P(0xffb02e), 0.32 * R * s, -0.92 * R, 0.25 * R, 1.3, 0.6, 1.4));
+    });
+    if (baby) for (let i = 0; i < 3; i++) g.add(ball(0.14 * R, m, (i - 1) * 0.2 * R, -0.25 * R, -0.95 * R, 0.8, 1.6, 0.8));
+    else for (let i = 0; i < 5; i++) { const s = (i - 2) * 0.5; const pts = [[s * 0.3, -0.4 * R, -0.7 * R], [s * 0.9, -0.5 * R, -1.5 * R], [s * 1.5, 0.0, -2.0 * R], [s * 1.8, 0.7 * R, -2.2 * R]]; g.add(tube(pts, 0.1 * R, i % 2 ? gold : m, 16)); const e = pts[3]; const tip = ball(0.24 * R, i % 2 ? m : gold, e[0], e[1], e[2], 0.7, 1.3, 0.5); g.add(tip); g.add(ball(0.1 * R, P(0x3fb3ff, { emissive: 0x1166aa, emissiveIntensity: 0.5 }), e[0], e[1], e[2] + 0.12 * R)); }
+    if (!baby) { const a = glowSprite(col, 4.2); a.position.z = -1.5; g.add(a); }
+    g.rotation.y = -0.3;
+    return g;
+  }
+  function cuteDragon(col, baby) {
+    const g = new T.Group(), m = P(col, { roughness: 0.35, metalness: 0.1 }), gold = GOLD();
+    const belly = P(new T.Color(col).lerp(new T.Color(0xfff6dc), 0.7).getHex(), { roughness: 0.6 });
+    const R = baby ? 1.0 : 0.95;
+    const hd = pivot(0, 0.75 * R, 0);
+    hd.add(ball(R, m, 0, 0, 0, 1.08, 0.95, 0.95));
+    hd.add(ball(0.45 * R, belly, 0, -0.35 * R, 0.7 * R, 1.3, 0.85, 0.75));
+    [-1, 1].forEach((s) => hd.add(ball(0.05 * R, P(0x2a4a3a), 0.15 * R * s, -0.25 * R, 1.06 * R)));
+    cuteFace(hd, 0.12 * R, 0.85 * R, R, { noMouth: true });
+    const sm = mesh(new T.TorusGeometry(0.1 * R, 0.02 * R, 6, 16, Math.PI), P(0x1a1420), 0, -0.48 * R, 0.98 * R); sm.rotation.z = Math.PI; hd.add(sm);
+    [-1, 1].forEach((s) => {
+      if (baby) hd.add(mesh(new T.ConeGeometry(0.13 * R, 0.4 * R, 12), P(0xfff2b0, { roughness: 0.4 }), 0.42 * R * s, 0.92 * R, -0.1));
+      else { hd.add(tube([[0.35 * R * s, 0.8 * R, -0.1], [0.55 * R * s, 1.35 * R, -0.2], [0.85 * R * s, 1.7 * R, -0.3]], 0.07 * R, gold, 10)); hd.add(tube([[0.58 * R * s, 1.38 * R, -0.2], [0.95 * R * s, 1.45 * R, -0.25]], 0.05 * R, gold, 6)); hd.add(tube([[0.35 * R * s, -0.4 * R, 0.9 * R], [0.9 * R * s, -0.55 * R, 0.8 * R], [1.3 * R * s, -0.3 * R, 0.6 * R]], 0.025 * R, gold, 10)); }
+      const ear = ball(0.22 * R, m, 0.9 * R * s, 0.35 * R, -0.1, 0.4, 0.9, 0.5); ear.rotation.z = -0.7 * s; hd.add(ear);
+    });
+    for (let i = 0; i < 3; i++) hd.add(mesh(new T.ConeGeometry(0.1 * R, 0.25 * R, 8), P(0xffcf57), 0, (0.95 - i * 0.05) * R, (-0.25 - i * 0.3) * R));
+    g.add(hd);
+    g.add(ball(0.75 * R, m, 0, -0.55 * R, -0.05, 1, 0.9, 0.9));
+    g.add(ball(0.5 * R, belly, 0, -0.55 * R, 0.4 * R, 1, 1.05, 0.6));
+    [-1, 1].forEach((s) => { g.add(ball(0.2 * R, m, 0.6 * R * s, -0.45 * R, 0.4 * R, 0.8, 1.2, 0.8)); g.add(ball(0.24 * R, m, 0.48 * R * s, -1.2 * R, 0.25 * R, 1, 0.7, 1.3)); });
+    const tl = baby ? [[0.4, -1.0, -0.6], [1.0, -1.0, -0.6], [1.35, -0.6, -0.4], [1.2, -0.3, -0.2]] : [[0.4, -1.0, -0.6], [1.3, -1.1, -0.8], [1.9, -0.5, -0.9], [1.7, 0.4, -1.0], [1.2, 0.9, -1.1]];
+    g.add(tube(tl.map(([x, y, z]) => [x * R, y * R, z * R]), 0.16 * R, m, 24));
+    const e = tl[tl.length - 1]; g.add(ball(0.2 * R, baby ? m : gold, e[0] * R, e[1] * R, e[2] * R, 1, 1.2, 1));
+    if (!baby) { const c = cloud("", false, 5); c.scale.setScalar(0.24); c.position.set(0, -1.55 * R, 0.2); g.add(c); const a = glowSprite(col, 4.4); a.position.z = -1.5; g.add(a); }
+    g.rotation.y = 0.25;
+    return g;
+  }
+  function cuteTiger(baby, black) {
+    const g = new T.Group();
+    const fur = P(black ? 0x34343c : 0xf6a33a, { roughness: 0.65 }), wh = P(0xfffaf0, { roughness: 0.8 }), st = P(black ? 0x7b7b8a : 0x3a2414, { roughness: 0.7 });
+    const R = baby ? 1.0 : 0.95;
+    const hd = pivot(0, 0.7 * R, 0);
+    hd.add(ball(R, fur, 0, 0, 0, 1.12, 0.95, 0.95));
+    hd.add(ball(0.42 * R, wh, 0, -0.32 * R, 0.72 * R, 1.35, 0.8, 0.7));
+    hd.add(ball(0.1 * R, P(0xff8fa8, { roughness: 0.4 }), 0, -0.15 * R, 1.02 * R, 1.3, 0.8, 0.8));
+    cuteFace(hd, 0.15 * R, 0.86 * R, R, { noMouth: true });
+    const sm = mesh(new T.TorusGeometry(0.08 * R, 0.018 * R, 6, 16, Math.PI), P(0x1a1420), 0, -0.36 * R, 1.0 * R); sm.rotation.z = Math.PI; hd.add(sm);
+    [-1, 1].forEach((s) => { hd.add(ball(0.3 * R, fur, 0.68 * R * s, 0.78 * R, -0.1, 1, 1, 0.55)); hd.add(ball(0.17 * R, P(0xffc0cc), 0.68 * R * s, 0.78 * R, 0.08, 1, 1, 0.4)); for (let k = 0; k < 3; k++) { const c = mesh(new T.CapsuleGeometry(0.03 * R, 0.3 * R, 4, 8), P(0x6b4a30), 0.62 * R * s, (-0.22 - k * 0.1) * R, 0.78 * R); c.rotation.z = Math.PI / 2 + (k - 1) * 0.25 * s; hd.add(c); } });
+    [[-0.18, 0.85], [0, 0.88], [0.18, 0.85]].forEach(([x, y], i) => { const c = mesh(new T.CapsuleGeometry(0.035 * R, (i === 1 ? 0.28 : 0.2) * R, 4, 8), st, x * R, y * R - 0.15 * R, 0.6 * R); c.rotation.x = -0.5; if (i !== 1) c.rotation.z = Math.PI / 2; hd.add(c); });
+    g.add(hd);
+    g.add(ball(0.72 * R, fur, 0, -0.55 * R, -0.05, 1, 0.9, 0.9));
+    g.add(ball(0.45 * R, wh, 0, -0.55 * R, 0.4 * R, 1, 1.05, 0.6));
+    [-1, 1].forEach((s) => g.add(ball(0.24 * R, wh, 0.42 * R * s, -1.2 * R, 0.35 * R, 1, 0.7, 1.3)));
+    g.add(tube([[0.5 * R, -1.0 * R, -0.5 * R], [1.2 * R, -0.9 * R, -0.6 * R], [1.35 * R, -0.3 * R, -0.5 * R], [1.1 * R, 0.0, -0.4 * R]], 0.12 * R, fur, 20));
+    for (let k = 0; k < 3; k++) { const r = mesh(new T.TorusGeometry(0.13 * R, 0.035 * R, 6, 14), st, (1.2 + (k === 2 ? 0.05 : 0)) * R, (-0.85 + k * 0.28) * R, -0.58 * R); r.rotation.y = Math.PI / 2; g.add(r); }
+    if (!baby) {
+      const col = mesh(new T.TorusGeometry(0.62 * R, 0.07 * R, 8, 28), GOLD(), 0, -0.05 * R, 0.05); col.rotation.x = Math.PI / 2 - 0.3; g.add(col);
+      g.add(ball(0.12 * R, P(black ? 0x9a7dff : 0x5ec8ff, { roughness: 0.05, emissive: 0x224488, emissiveIntensity: 0.5 }), 0, -0.25 * R, 0.6 * R));
+      const a = glowSprite(black ? 0x9a7dff : 0xffe14a, 4.4); a.position.z = -1.5; g.add(a);
+      if (!black) for (let k = 0; k < 2; k++) { const sh = new T.Shape(); sh.moveTo(0, 0); sh.lineTo(0.25, 0.5); sh.lineTo(0.08, 0.5); sh.lineTo(0.3, 1.0); sh.lineTo(-0.05, 0.4); sh.lineTo(0.12, 0.4); sh.lineTo(0, 0); const b = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false }), P(0xffe14a, { emissive: 0xffc000, emissiveIntensity: 0.8 })); b.position.set((k ? 1.25 : -1.5) * R, (k ? 0.9 : 0.6) * R, 0); b.scale.setScalar(R); g.add(b); }
+    }
+    g.rotation.y = -0.2;
+    return g;
+  }
   function pet(i, st, col) {
     if (st === 0) return egg(new T.Color(col).getHex());
     const c = new T.Color(col).getHex();
-    return i === 0 ? phoenix(c, st === 1) : i === 1 ? dragon(c, st === 1) : tiger(c, st === 1);
+    return i === 0 ? cutePhoenix(c, st === 1) : i === 1 ? cuteDragon(c, st === 1) : cuteTiger(st === 1, false);
   }
   function scroll(txt) {
     const g = new T.Group();
@@ -1193,7 +1283,7 @@
     robe: (o) => robe(o.col || "#888"), cave, title: crown, museum: () => pagoda(true), tien: jadeToken, manual: () => scroll(),
     art: (o) => artifact(o.sid, o.ci, o.col, o.lv || 0),
     pet: (o) => (o.i == null ? (() => { const g = new T.Group(); [0xe0533d, 0x5fa8d3, 0xe8b931].forEach((c, k) => { const e = egg(c); e.scale.setScalar(0.62); e.position.set((k - 1) * 1.35, k === 1 ? 0.2 : 0, k === 1 ? -0.4 : 0); g.add(e); }); return g; })() : pet(o.i, o.st, o.col)),
-    fly: (o) => ({ kiem: () => { const g = new T.Group(); const s = sword(0x5fa8d3, 0, 1); s.rotation.z = -Math.PI / 2; g.add(s); const c = cloud("", false, 4); c.scale.setScalar(0.28); c.position.set(0, -0.7, 0); g.add(c); return g; }, dan: () => gourd(0x8e3fbf, 1), phap: () => scroll("玉\n簡"), am: () => phoenix(0x3fb39a, false), the: () => tiger(0, false, true), phu: () => { const t = talisman("飛", 1.6, 2.2); t.rotation.set(0.2, -0.4, 0.5); return t; } }[o.sid] || (() => sword(0x5fa8d3, 0, 1)))(),
+    fly: (o) => ({ kiem: () => { const g = new T.Group(); const s = sword(0x5fa8d3, 0, 1); s.rotation.z = -Math.PI / 2; g.add(s); const c = cloud("", false, 4); c.scale.setScalar(0.28); c.position.set(0, -0.7, 0); g.add(c); return g; }, dan: () => gourd(0x8e3fbf, 1), phap: () => scroll("玉\n簡"), am: () => cutePhoenix(0x3fb39a, false), the: () => cuteTiger(false, true), phu: () => { const t = talisman("飛", 1.6, 2.2); t.rotation.set(0.2, -0.4, 0.5); return t; } }[o.sid] || (() => sword(0x5fa8d3, 0, 1)))(),
     fx: (o) => (o.i == null ? (() => { const g = new T.Group(); const s = ball(0.9, P(0xb39dff, { roughness: 0.05, emissive: 0x6a4cff, emissiveIntensity: 0.6, transparent: true, opacity: 0.9 })); g.add(s); g.add(glowSprite(0x9a7dff, 4)); return g; })() : faxiang(o.i)),
     noel24: xmasTree, noel25: snowman, mascot: (o) => medallion(o.e || "🐐"), tet1: () => { const l = lixi(); l.rotation.set(0.1, -0.5, 0.15); return l; }, tet2: maiSprig, tet3: lantern3, gift: giftBox, lantern: lantern3,
   };
