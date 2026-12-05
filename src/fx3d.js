@@ -1,0 +1,862 @@
+/* =========================================================
+   FX3 – hiệu ứng 3D (three.js, WebGL) cho mây / Noel / Tết
+   Tất cả mô hình dựng bằng khối hình học (vẽ gốc), có ánh sáng & bóng đổ khối.
+   API: FX3.ok, FX3.show(fest, dyn, host), FX3.stop(), FX3.garland(fest) -> dataURL,
+        FX3.snap("sleigh") -> dataURL
+   ========================================================= */
+(function () {
+  "use strict";
+  const T = window.THREE;
+  const FX3 = (window.FX3 = { ok: false });
+  if (!T) return;
+  try {
+    const c = document.createElement("canvas");
+    FX3.ok = !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch (e) { FX3.ok = false; }
+  if (!FX3.ok) return;
+
+  const FOV = 30, CZ = 100;
+  const isDark = () => {
+    const c = document.documentElement.getAttribute("data-theme");
+    return c ? c === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- vật liệu & khối cơ bản ---------- */
+  const matCache = {};
+  function M(color, o) {
+    o = o || {};
+    const k = color + JSON.stringify(o);
+    if (matCache[k]) return matCache[k];
+    const m = new T.MeshStandardMaterial({
+      color, roughness: o.r != null ? o.r : 0.55, metalness: o.m || 0,
+      emissive: o.e || 0x000000, emissiveIntensity: o.ei != null ? o.ei : 1,
+      transparent: o.op != null, opacity: o.op != null ? o.op : 1,
+      side: o.ds ? T.DoubleSide : T.FrontSide, flatShading: !!o.flat,
+    });
+    return (matCache[k] = m);
+  }
+  const GOLD = () => M(0xf2b632, { r: 0.28, m: 0.75, e: 0x3a2400, ei: 0.35 });
+  const geoCache = {};
+  const G = (k, f) => geoCache[k] || (geoCache[k] = f());
+  const sph = (r, ws, hs) => G("s" + r + ws, () => new T.SphereGeometry(r, ws || 24, hs || 16));
+  function mesh(geo, mat, x, y, z, sx, sy, sz) {
+    const m = new T.Mesh(geo, mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    if (sx != null) m.scale.set(sx, sy != null ? sy : sx, sz != null ? sz : sx);
+    return m;
+  }
+  const ball = (r, mat, x, y, z, sx, sy, sz) => mesh(sph(1), mat, x, y, z, r * (sx || 1), r * (sy || 1), r * (sz || 1));
+  function cyl(rt, rb, h, mat, x, y, z, seg) {
+    return mesh(G("c" + rt + rb + h + (seg || 20), () => new T.CylinderGeometry(rt, rb, h, seg || 20)), mat, x, y, z);
+  }
+  function tube(points, r, mat, seg) {
+    const curve = new T.CatmullRomCurve3(points.map((p) => new T.Vector3(p[0], p[1], p[2] || 0)));
+    return new T.Mesh(new T.TubeGeometry(curve, seg || 40, r, 10, false), mat);
+  }
+  function rot(o, x, y, z) { o.rotation.set(x, y, z); return o; }
+  function pivot(x, y, z, child) {
+    const g = new T.Group();
+    g.position.set(x, y, z || 0);
+    if (child) g.add(child);
+    return g;
+  }
+  function spriteTex(stops) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const x = c.getContext("2d");
+    const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    stops.forEach(([o, col]) => g.addColorStop(o, col));
+    x.fillStyle = g;
+    x.fillRect(0, 0, 64, 64);
+    const t = new T.CanvasTexture(c);
+    return t;
+  }
+
+  /* ---------- mây tường vân 3D ---------- */
+  function cloud(kind, dark) {
+    const g = new T.Group();
+    const col = dark ? 0x6f7795 : kind === "tet" ? 0xfff3d6 : kind === "noel" ? 0xf4f9ff : 0xffffff;
+    const mat = M(col, { r: 0.95, e: dark ? 0x1b2140 : kind === "tet" ? 0x3a2a00 : 0x1a2230, ei: dark ? 0.75 : 0.25, op: dark ? 0.72 : 0.62 });
+    [[0, 0, 0, 3.2], [3.4, -0.5, 0.4, 2.6], [-3.3, -0.6, 0.2, 2.4], [1.5, 1.7, -0.4, 2.4], [-1.5, 1.3, 0.5, 2.1],
+     [5.9, -1.1, 0, 1.75], [-5.7, -1.2, 0, 1.6], [0.2, -1.3, 1.2, 2.2]].forEach(([x, y, z, r]) => g.add(ball(r, mat, x, y, z, 1, 0.82, 0.9)));
+    g.userData.w = 15;
+    return g;
+  }
+
+  /* ---------- tuần lộc ---------- */
+  function reindeer(red) {
+    const g = new T.Group();
+    const fur = M(0x8a5a2c, { r: 0.75 }), light = M(0xcfa070, { r: 0.8 }), dark = M(0x3a2414, { r: 0.6 });
+    const body = mesh(G("rdB", () => new T.CapsuleGeometry(0.78, 2.3, 8, 16)), fur, 0, 0, 0);
+    body.rotation.z = Math.PI / 2;
+    g.add(body);
+    const belly = mesh(G("rdB2", () => new T.CapsuleGeometry(0.6, 1.6, 6, 12)), light, 0.1, -0.35, 0);
+    belly.rotation.z = Math.PI / 2;
+    g.add(belly);
+    const neck = cyl(0.34, 0.55, 1.9, fur, -1.55, 0.95, 0);
+    neck.rotation.z = -0.65;
+    g.add(neck);
+    const head = pivot(-2.25, 1.85, 0);
+    head.add(ball(0.72, fur, 0, 0, 0, 1.35, 0.92, 0.88));
+    head.add(ball(0.46, light, -0.72, -0.22, 0, 1.1, 0.85, 0.9));
+    head.add(ball(red ? 0.3 : 0.2, red ? M(0xff1a1a, { r: 0.25, e: 0xff0000, ei: 0.9 }) : dark, -1.2, -0.12, 0));
+    if (red) head.userData.nose = head.children[2];
+    [-1, 1].forEach((s) => {
+      head.add(ball(0.11, M(0x111111, { r: 0.2 }), -0.42, 0.24, 0.5 * s));
+      head.add(ball(0.04, M(0xffffff, { r: 0.1 }), -0.47, 0.28, 0.58 * s));
+      const ear = mesh(G("ear", () => new T.ConeGeometry(0.2, 0.7, 12)), fur, 0.35, 0.55, 0.5 * s);
+      ear.rotation.set(0.9 * s, 0, -0.9);
+      head.add(ear);
+      const ant = M(0xd9b27c, { r: 0.6 });
+      head.add(tube([[0.2, 0.5, 0.25 * s], [0.35, 1.3, 0.5 * s], [0.8, 2.1, 0.75 * s], [1.3, 2.5, 0.85 * s]], 0.09, ant, 16));
+      head.add(tube([[0.42, 1.45, 0.55 * s], [0.05, 2.05, 0.7 * s]], 0.07, ant, 8));
+      head.add(tube([[0.85, 2.15, 0.78 * s], [0.7, 2.8, 0.9 * s]], 0.06, ant, 8));
+    });
+    g.add(head);
+    g.add(mesh(G("collar", () => new T.TorusGeometry(0.62, 0.12, 10, 24)), M(0xb71c1c, { r: 0.4 }), -1.15, 0.55, 0)).children;
+    g.children[g.children.length - 1].rotation.set(0, Math.PI / 2, 0.75);
+    [-1, 1].forEach((s) => g.add(ball(0.09, GOLD(), -1.45, 0.25, 0.55 * s)));
+    g.add(ball(0.32, M(0xfaf3e6, { r: 0.9 }), 1.95, 0.45, 0));
+    const legs = [];
+    [[-1.0, 1], [-0.7, -1], [1.0, 1], [1.3, -1]].forEach(([x, s], i) => {
+      const p = pivot(x, -0.45, 0.42 * s);
+      p.add(cyl(0.13, 0.09, 1.75, fur, 0, -0.87, 0, 12));
+      p.add(cyl(0.11, 0.15, 0.26, dark, 0, -1.8, 0, 12));
+      p.userData.ph = (i < 2 ? 0 : Math.PI) + (s > 0 ? 0 : 0.5);
+      legs.push(p);
+      g.add(p);
+    });
+    g.userData.tick = (t) => {
+      legs.forEach((p) => (p.rotation.z = Math.sin(t * 11 + p.userData.ph) * 0.65));
+      head.rotation.z = Math.sin(t * 11) * 0.06;
+      g.position.y = g.userData.y0 + Math.sin(t * 11) * 0.18;
+      if (head.userData.nose) head.userData.nose.material.emissiveIntensity = 0.6 + 0.4 * Math.sin(t * 6);
+    };
+    return g;
+  }
+
+  /* ---------- ông già Noel trên xe trượt ---------- */
+  function santa() {
+    const g = new T.Group();
+    const red = M(0xd32f2f, { r: 0.55 }), white = M(0xffffff, { r: 0.9 }), skin = M(0xf5c3a0, { r: 0.7 });
+    const body = ball(1.3, red, 0, 0, 0, 1, 1.08, 1);
+    g.add(body);
+    g.add(cyl(1.31, 1.31, 0.32, M(0x1b1b1b, { r: 0.35 }), 0, -0.25, 0, 28));
+    g.add(mesh(G("bk", () => new T.BoxGeometry(0.2, 0.5, 0.55)), GOLD(), -1.3, -0.25, 0));
+    const trim = mesh(G("st", () => new T.TorusGeometry(1.15, 0.22, 12, 28)), white, 0, -1.15, 0);
+    trim.rotation.x = Math.PI / 2;
+    g.add(trim);
+    g.add(cyl(0.18, 0.18, 2.3, white, -1.2, 0.2, 0, 10)).children;
+    g.children[g.children.length - 1].scale.set(0.6, 0.7, 0.6);
+    const head = pivot(-0.15, 1.85, 0);
+    head.add(ball(0.78, skin));
+    head.add(ball(0.82, white, -0.22, -0.42, 0, 0.92, 1.05, 1));
+    [-1, 1].forEach((s) => {
+      const mu = mesh(G("mu", () => new T.CapsuleGeometry(0.16, 0.42, 6, 10)), white, -0.75, -0.1, 0.24 * s);
+      mu.rotation.set(0.9 * s, 0, 0.2);
+      head.add(mu);
+      head.add(ball(0.1, M(0x1a1a1a, { r: 0.2 }), -0.7, 0.22, 0.27 * s));
+      head.add(rot(mesh(G("brow", () => new T.CapsuleGeometry(0.06, 0.22, 4, 8)), white, -0.72, 0.38, 0.28 * s), Math.PI / 2, 0, 0));
+      head.add(ball(0.17, M(0xf29a9a, { r: 0.8 }), -0.6, -0.02, 0.48 * s, 1, 0.8, 1));
+    });
+    head.add(ball(0.17, M(0xec8b7d, { r: 0.5 }), -0.85, 0.05, 0));
+    const hat = pivot(0.05, 0.55, 0);
+    hat.add(mesh(G("hat", () => new T.ConeGeometry(0.74, 1.6, 24)), red, 0, 0.75, 0));
+    hat.children[0].rotation.z = 0.55;
+    hat.children[0].position.x = 0.35;
+    hat.add(ball(0.27, white, 0.95, 1.35, 0));
+    const brim = mesh(G("brim", () => new T.TorusGeometry(0.74, 0.2, 12, 28)), white, 0, 0, 0);
+    brim.rotation.x = Math.PI / 2;
+    hat.add(brim);
+    head.add(hat);
+    g.add(head);
+    const arm = pivot(-0.35, 0.75, 1.0);
+    arm.add(mesh(G("arm", () => new T.CapsuleGeometry(0.28, 1.0, 6, 12)), red, 0, 0.6, 0));
+    arm.add(ball(0.26, M(0x2e7d32, { r: 0.7 }), 0, 1.35, 0));
+    g.add(arm);
+    const arm2 = pivot(-0.6, 0.4, -0.9);
+    arm2.add(mesh(G("arm", () => 0), red, -0.5, 0, 0));
+    arm2.children[0].rotation.z = Math.PI / 2;
+    arm2.add(ball(0.26, M(0x2e7d32, { r: 0.7 }), -1.15, 0, 0));
+    g.add(arm2);
+    g.userData.tick = (t) => {
+      arm.rotation.z = 0.5 + Math.sin(t * 5) * 0.45;
+      arm.rotation.x = -0.25;
+      head.rotation.z = Math.sin(t * 2.2) * 0.08;
+    };
+    return g;
+  }
+  function sleighBody() {
+    const g = new T.Group();
+    const shape = new T.Shape();
+    shape.moveTo(-2.2, -0.6);
+    shape.bezierCurveTo(-3.3, -0.4, -3.6, 1.3, -2.6, 1.7);
+    shape.bezierCurveTo(-2.0, 1.9, -1.6, 1.2, -1.2, 0.9);
+    shape.lineTo(2.2, 0.9);
+    shape.bezierCurveTo(2.6, 1.3, 3.0, 2.8, 3.6, 2.9);
+    shape.bezierCurveTo(4.2, 2.9, 4.1, 0.6, 3.6, -0.6);
+    shape.lineTo(-2.2, -0.6);
+    const geo = new T.ExtrudeGeometry(shape, { depth: 2.4, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 4, curveSegments: 24 });
+    geo.translate(0, 0, -1.2);
+    g.add(new T.Mesh(geo, M(0xc4161c, { r: 0.28, m: 0.25 })));
+    g.add(tube([[-3.05, 1.6, 1.45], [-2.3, 1.75, 1.45], [-1.2, 1.1, 1.45], [2.2, 1.1, 1.45], [3.1, 2.6, 1.45], [3.7, 3.05, 1.45]], 0.13, GOLD()));
+    g.add(tube([[-2.6, 0.2, 1.47], [-1, 0.45, 1.47], [1, 0.0, 1.47], [3.2, 0.45, 1.47]], 0.08, GOLD()));
+    [-1, 1].forEach((s) => {
+      g.add(tube([[-3.6, -0.3, 1.0 * s], [-3.9, -1.1, 1.0 * s], [-3.2, -1.55, 1.0 * s], [0, -1.55, 1.0 * s], [3.8, -1.55, 1.0 * s], [4.4, -1.2, 1.0 * s]], 0.15, GOLD(), 50));
+      [-2, 0.5, 3].forEach((x) => g.add(cyl(0.1, 0.1, 0.95, GOLD(), x, -1.1, 1.0 * s, 10)));
+    });
+    return g;
+  }
+  function giftSack() {
+    const g = new T.Group();
+    g.add(ball(1.35, M(0x8a5a2e, { r: 0.95 }), 0, 0, 0, 1, 1.15, 1));
+    const tie = mesh(G("tie", () => new T.TorusGeometry(0.55, 0.12, 8, 20)), M(0xd4a017, { r: 0.6 }), 0, 1.3, 0);
+    tie.rotation.x = Math.PI / 2;
+    g.add(tie);
+    const box = (s, col, rib, x, y, z, ry) => {
+      const b = pivot(x, y, z);
+      b.add(mesh(G("bx", () => new T.BoxGeometry(1, 1, 1)), M(col, { r: 0.45 }), 0, 0, 0, s));
+      b.add(mesh(G("bx", () => 0), M(rib, { r: 0.3, m: 0.3 }), 0, 0, 0, s * 1.02, s * 1.02, s * 0.22));
+      b.add(mesh(G("bx", () => 0), M(rib, { r: 0.3, m: 0.3 }), 0, 0, 0, s * 0.22, s * 1.02, s * 1.02));
+      b.add(ball(s * 0.18, M(rib, { r: 0.3 }), 0, s * 0.55, 0, 1.4, 0.8, 1.4));
+      b.rotation.y = ry;
+      g.add(b);
+    };
+    box(0.95, 0x2e8b57, 0xffd54a, -0.5, 1.75, 0.3, 0.4);
+    box(0.75, 0x2f6fd8, 0xe53935, 0.55, 1.65, -0.35, -0.3);
+    box(0.6, 0xf2f2f2, 0xd32f2f, 0.1, 2.35, 0.5, 0.8);
+    return g;
+  }
+  function sleighTeam() {
+    const g = new T.Group();
+    const s = sleighBody();
+    g.add(s);
+    const sa = santa();
+    sa.position.set(0.7, 2.5, 0);
+    sa.scale.setScalar(1.35);
+    sa.rotation.y = 0.75;
+    g.add(sa);
+    const sack = giftSack();
+    sack.position.set(3.2, 2.6, -0.4);
+    g.add(sack);
+    const deer = [];
+    [[-8.6, 0], [-14.4, 0], [-20.2, 1]].forEach(([x, red], i) => {
+      const d = reindeer(!!red);
+      d.position.set(x, 0.9 + i * 0.25, i % 2 ? -0.4 : 0.4);
+      d.userData.y0 = d.position.y;
+      d.userData.off = i * 0.7;
+      deer.push(d);
+      g.add(d);
+    });
+    const rein = M(0xe0a526, { r: 0.3, m: 0.6 });
+    g.add(tube([[-3.4, 0.6, 0.6], [-6, 1.4, 0.5], [-7.4, 1.3, 0.4]], 0.06, rein));
+    g.add(tube([[-9.8, 1.4, 0.4], [-11.8, 1.6, 0], [-13.2, 1.6, -0.4]], 0.06, rein));
+    g.add(tube([[-15.6, 1.65, -0.4], [-17.6, 1.9, 0.4], [-19.0, 2.0, 1]], 0.06, rein));
+    g.add(tube([[0.2, 2.3, -0.9], [-4, 2.0, 0], [-8.0, 1.9, 0.4]], 0.04, rein));
+    g.userData.tick = (t) => {
+      deer.forEach((d) => d.userData.tick(t + d.userData.off));
+      sa.userData.tick(t);
+      s.position.y = Math.sin(t * 5.5) * 0.12;
+    };
+    g.userData.w = 25;
+    return g;
+  }
+
+  /* ---------- Noel tĩnh: cây thông & người tuyết ---------- */
+  function xmasTree() {
+    const g = new T.Group();
+    const green = M(0x1f7a3a, { r: 0.7 }), green2 = M(0x2b9a4b, { r: 0.7 });
+    g.add(cyl(0.6, 0.75, 1.6, M(0x6b4320, { r: 0.9 }), 0, 0.8, 0));
+    [[4.2, 3.2, 3.1], [3.4, 3.0, 5.2], [2.5, 2.7, 7.1], [1.6, 2.3, 8.8]].forEach(([r, h, y], i) =>
+      g.add(mesh(G("tc" + i, () => new T.ConeGeometry(r, h, 28)), i % 2 ? green2 : green, 0, y, 0)));
+    const cols = [0xe53935, 0xfdd835, 0x1e88e5, 0xffffff, 0xff7043, 0xab47bc];
+    for (let i = 0; i < 22; i++) {
+      const lvl = i % 4, a = i * 2.39 + lvl, y = [2.2, 4.3, 6.3, 8.1][lvl] + (Math.random() - 0.5) * 0.6;
+      const r = [3.3, 2.6, 1.8, 1.0][lvl] * (0.82 + Math.random() * 0.15);
+      g.add(ball(0.26, M(cols[i % cols.length], { r: 0.15, m: 0.55 }), Math.cos(a) * r, y, Math.sin(a) * r));
+    }
+    const star = new T.Shape();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 0.45 : 1.05, a = Math.PI / 2 + (i * Math.PI) / 5;
+      i ? star.lineTo(Math.cos(a) * r, Math.sin(a) * r) : star.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    const sg = new T.ExtrudeGeometry(star, { depth: 0.35, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.08, bevelSegments: 2 });
+    sg.translate(0, 0, -0.17);
+    g.add(mesh(sg, M(0xffd23f, { r: 0.25, m: 0.6, e: 0x664400, ei: 0.6 }), 0, 10.6, 0));
+    g.rotation.y = 0.3;
+    return g;
+  }
+  function snowman() {
+    const g = new T.Group();
+    const snow = M(0xfbfdff, { r: 0.85, e: 0x1a2a3a, ei: 0.2 });
+    g.add(ball(2.3, snow, 0, 2.2, 0));
+    g.add(ball(1.65, snow, 0, 5.2, 0));
+    g.add(ball(1.15, snow, 0, 7.4, 0));
+    const coal = M(0x1a1a1a, { r: 0.4 });
+    [-1, 1].forEach((s) => g.add(ball(0.13, coal, 0.4 * s, 7.7, 1.05)));
+    for (let i = 0; i < 5; i++) g.add(ball(0.08, coal, (i - 2) * 0.22, 7.05 - Math.abs(i - 2) * -0.06 - (2 - Math.abs(i - 2)) * 0.06, 1.08));
+    [5.6, 4.6, 3.0].forEach((y, i) => g.add(ball(0.16, coal, 0, y, [1.6, 1.62, 2.25][i])));
+    const nose = mesh(G("nose", () => new T.ConeGeometry(0.16, 1.1, 14)), M(0xff8a1f, { r: 0.5 }), 0, 7.35, 1.5);
+    nose.rotation.x = Math.PI / 2;
+    g.add(nose);
+    const sc = mesh(G("sc", () => new T.TorusGeometry(1.15, 0.3, 12, 28)), M(0xd32f2f, { r: 0.8 }), 0, 6.4, 0);
+    sc.rotation.x = Math.PI / 2;
+    g.add(sc);
+    const tail = mesh(G("bx", () => new T.BoxGeometry(1, 1, 1)), M(0xd32f2f, { r: 0.8 }), 0.7, 5.6, 1.0, 0.45, 1.3, 0.2);
+    tail.rotation.z = 0.2;
+    g.add(tail);
+    g.add(cyl(1.3, 1.3, 0.12, M(0x222222, { r: 0.4 }), 0, 8.35, 0, 28));
+    g.add(cyl(0.85, 0.85, 1.3, M(0x222222, { r: 0.4 }), 0, 9.05, 0, 28));
+    g.add(cyl(0.87, 0.87, 0.25, M(0xd32f2f, { r: 0.5 }), 0, 8.6, 0, 28));
+    const stick = M(0x6b4320, { r: 0.9 });
+    g.add(tube([[1.5, 5.4, 0], [2.8, 6.4, 0.2], [3.6, 7.3, 0]], 0.1, stick, 10));
+    g.add(tube([[-1.5, 5.4, 0], [-2.8, 6.0, 0.2], [-3.7, 6.2, 0]], 0.1, stick, 10));
+    g.rotation.y = -0.3;
+    return g;
+  }
+
+  /* ---------- Tết: hoa mai/đào, lì xì ---------- */
+  function flower(col, center) {
+    const g = new T.Group();
+    const pm = M(col, { r: 0.55, ds: true });
+    for (let i = 0; i < 5; i++) {
+      const p = pivot(0, 0, 0);
+      const m = ball(1, pm, 0, 0.8, 0, 0.5, 0.82, 0.16);
+      m.rotation.x = 0.35;
+      p.add(m);
+      p.rotation.z = (i * Math.PI * 2) / 5;
+      g.add(p);
+    }
+    g.add(ball(0.32, M(center, { r: 0.5 }), 0, 0, 0.15));
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI * 2) / 6;
+      g.add(ball(0.07, M(0xffe08a, { r: 0.4 }), Math.cos(a) * 0.42, Math.sin(a) * 0.42, 0.35));
+    }
+    return g;
+  }
+  function lixi() {
+    const g = new T.Group();
+    g.add(mesh(G("bx", () => new T.BoxGeometry(1, 1, 1)), M(0xd61f1f, { r: 0.35, m: 0.1 }), 0, 0, 0, 1.3, 1.9, 0.08));
+    g.add(mesh(G("bx", () => 0), GOLD(), 0, 0.72, 0, 1.32, 0.3, 0.1));
+    g.add(rot(mesh(G("lxc", () => new T.CylinderGeometry(0.32, 0.32, 0.12, 24)), GOLD(), 0, 0.05, 0.06), Math.PI / 2, 0, 0));
+    return g;
+  }
+  function maiBranch() {
+    const g = new T.Group();
+    const bark = M(0x5b3a1e, { r: 0.95 });
+    g.add(tube([[0, 0, 0], [5, 2.5, 0.5], [10, 5.5, 0], [16, 8, -0.5], [21, 10, 0]], 0.45, bark, 40));
+    g.add(tube([[9, 5, 0], [10.5, 8.5, 0.6], [13, 12, 0]], 0.28, bark, 20));
+    g.add(tube([[15, 7.7, -0.4], [18.5, 7, 0.4], [21, 6, 0]], 0.22, bark, 16));
+    [[4, 2.3], [7.5, 4.3], [10.6, 8.8], [12.8, 11.8], [14.5, 7.2], [18, 9.3], [20.8, 10.3], [19, 6.8], [2, 1.4], [16.5, 8.4]].forEach(([x, y], i) => {
+      const f = flower(i % 4 === 3 ? 0xff9fb8 : 0xffd23f, 0xe07b00);
+      f.position.set(x, y + 0.6, 0.8);
+      f.scale.setScalar(0.85 + (i % 3) * 0.12);
+      f.rotation.set(0.2 * (i % 2 ? 1 : -1), 0.3, i);
+      g.add(f);
+    });
+    [[6, 3.4], [13.5, 10], [17, 9.5]].forEach(([x, y]) => g.add(ball(0.3, M(0x8bc34a, { r: 0.6 }), x, y + 0.4, 0.5, 1, 1.6, 1)));
+    return g;
+  }
+  function phao(glow) {
+    const g = new T.Group();
+    const red = M(0xd62424, { r: 0.3, m: 0.1 }), gold = GOLD();
+    g.add(mesh(G("bx", () => new T.BoxGeometry(1, 1, 1)), M(0xc81d1d, { r: 0.35 }), 0, 0, 0, 2.6, 1.6, 0.4));
+    g.add(mesh(G("bx", () => 0), gold, 0, 0, -0.05, 2.9, 1.9, 0.3));
+    g.add(mesh(G("fu", () => new T.TorusGeometry(0.5, 0.09, 8, 24)), gold, 0, 0, 0.25));
+    g.add(cyl(0.05, 0.05, 15, M(0x8e1010, { r: 0.6 }), 0, -8.2, 0, 8));
+    for (let i = 0; i < 16; i++) {
+      const p = pivot(0, -1.6 - i * 0.92, 0);
+      const c = pivot(0, 0, 0);
+      c.add(cyl(0.3, 0.3, 1.15, red, 0, 0, 0, 16));
+      c.add(cyl(0.31, 0.31, 0.22, gold, 0, 0.5, 0, 16));
+      c.add(cyl(0.31, 0.31, 0.12, gold, 0, -0.45, 0, 16));
+      c.position.x = i % 2 ? 0.55 : -0.55;
+      c.rotation.z = i % 2 ? -1.05 : 1.05;
+      c.rotation.y = (i % 4) * 0.5;
+      p.add(c);
+      g.add(p);
+    }
+    const spark = new T.Sprite(new T.SpriteMaterial({ map: glow, color: 0xffc23a, blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
+    spark.position.y = -16.6;
+    spark.scale.set(2.6, 2.6, 1);
+    g.add(spark);
+    const light = new T.PointLight(0xffa020, 0.8, 9);
+    light.position.set(0, -16.4, 1.5);
+    g.add(light);
+    g.userData.tick = (t, ph) => {
+      g.rotation.z = Math.sin(t * 2.4 + (ph || 0)) * 0.06;
+      const f = 0.6 + Math.random() * 0.8;
+      spark.scale.set(2.2 * f + 0.6, 2.2 * f + 0.6, 1);
+      spark.material.rotation = t * 7;
+      light.intensity = 0.4 + f * 0.8;
+    };
+    return g;
+  }
+
+  /* ---------- Tết: đội múa lân + ông Địa ---------- */
+  function lionHead() {
+    const g = new T.Group();
+    const red = M(0xd7262b, { r: 0.35, m: 0.1 }), gold = GOLD(), white = M(0xffffff, { r: 0.95 }), black = M(0x141414, { r: 0.2 });
+    g.add(ball(2.2, red, 0, 0, 0, 1.1, 1, 1.08));
+    g.add(ball(1.0, M(0xf6c445, { r: 0.35, m: 0.4 }), 0.9, 1.75, 0, 1.1, 0.5, 1.2));
+    [-1, 1].forEach((s) => {
+      const eye = pivot(1.75, 0.65, 0.82 * s);
+      eye.add(ball(0.66, white));
+      eye.add(ball(0.34, black, 0.42, 0, 0.1 * s));
+      eye.add(ball(0.11, white, 0.7, 0.12, 0.12 * s));
+      const lid = ball(0.7, gold, -0.12, 0.42, 0, 0.9, 0.38, 1);
+      eye.add(lid);
+      eye.userData.lid = lid;
+      g.add(eye);
+      const brow = mesh(G("brow2", () => new T.CapsuleGeometry(0.28, 1.0, 6, 12)), white, 1.7, 1.45, 0.85 * s);
+      brow.rotation.set(Math.PI / 2, 0, 0.25);
+      g.add(brow);
+      const ear = mesh(G("lear", () => new T.ConeGeometry(0.55, 1.5, 16)), red, -0.4, 1.95, 1.35 * s);
+      ear.rotation.set(0.6 * s, 0, 0.3);
+      g.add(ear);
+      g.add(ball(0.3, gold, -0.5, 2.6, 1.75 * s));
+      for (let i = 0; i < 7; i++) {
+        const a = -1.2 + i * 0.4;
+        g.add(ball(0.42, white, -0.6 + Math.sin(a) * 0.4, Math.sin(a) * 1.8, (2.15 + Math.cos(a) * 0.1) * s));
+      }
+    });
+    const mirror = cyl(0.42, 0.42, 0.18, M(0xbfe6ff, { r: 0.05, m: 0.95, e: 0x224466, ei: 0.4 }), 2.05, 1.75, 0, 24);
+    mirror.rotation.z = Math.PI / 2 - 0.5;
+    g.add(mirror);
+    g.add(rot(mesh(G("mr", () => new T.TorusGeometry(0.44, 0.08, 8, 24)), gold, 2.07, 1.76, 0), 0, Math.PI / 2, 0.5));
+    const horn = mesh(G("horn", () => new T.ConeGeometry(0.35, 1.3, 16)), gold, 1.0, 2.55, 0);
+    horn.rotation.z = -0.4;
+    g.add(horn);
+    g.add(ball(0.58, gold, 2.4, -0.15, 0, 1, 0.8, 1));
+    [-1, 1].forEach((s) => g.add(ball(0.17, M(0x8a1c1c, { r: 0.5 }), 2.85, -0.15, 0.25 * s)));
+    for (let i = 0; i < 9; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 8;
+      g.add(ball(0.32, white, 2.05 + Math.cos(a) * 0.15, -0.55, Math.sin(a) * 1.55));
+    }
+    const jaw = pivot(0.5, -0.9, 0);
+    jaw.add(ball(1.4, M(0x8a1c1c, { r: 0.5 }), 1.1, -0.2, 0, 1.15, 0.45, 1.05));
+    for (let i = 0; i < 7; i++) {
+      const a = -1.3 + i * 0.43;
+      const th = mesh(G("teeth", () => new T.ConeGeometry(0.13, 0.35, 8)), white, 1.1 + Math.cos(a) * 1.35, 0.25, Math.sin(a) * 1.2);
+      jaw.add(th);
+    }
+    for (let i = 0; i < 9; i++) {
+      const a = -1.4 + i * 0.35;
+      jaw.add(ball(0.42, white, 1.0 + Math.cos(a) * 1.25, -0.8, Math.sin(a) * 1.3));
+    }
+    g.add(jaw);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 7) * Math.PI - Math.PI / 2;
+      g.add(ball(0.18, gold, 0.4 + Math.cos(a) * 0.1, 2.2 * Math.cos(a) * 0.95, 2.25 * Math.sin(a)));
+    }
+    g.userData.tick = (t) => {
+      jaw.rotation.z = -0.15 - (Math.sin(t * 6) * 0.5 + 0.5) * 0.35;
+      g.children.forEach((c) => { if (c.userData.lid) c.userData.lid.position.y = Math.sin(t * 0.9) > 0.97 ? -0.25 : 0.12; });
+    };
+    return g;
+  }
+  function lionDance() {
+    const g = new T.Group();
+    const red = M(0xd7262b, { r: 0.45 }), gold = GOLD(), white = M(0xffffff, { r: 0.95 });
+    const pants = M(0xc81d1d, { r: 0.7 }), shoe = M(0x1a1a1a, { r: 0.5 });
+    const head = lionHead();
+    head.scale.setScalar(1.3);
+    const hp = pivot(1.6, 4.2, 0, head);
+    g.add(hp);
+    const segs = [];
+    for (let i = 0; i < 9; i++) {
+      const s = pivot(-1.3 - i * 1.35, 3.6, 0);
+      s.add(ball(1.85 - Math.abs(i - 3) * 0.06, i % 2 ? red : M(0xe23a2f, { r: 0.4 }), 0, 0, 0, 1, 0.92, 1));
+      const rim = mesh(G("rim", () => new T.TorusGeometry(1.6, 0.11, 8, 28, Math.PI)), gold, 0, 0.1, 0);
+      rim.rotation.y = Math.PI / 2;
+      s.add(rim);
+      for (let j = -2; j <= 2; j++) s.add(ball(0.32, white, 0, -1.7, j * 0.65));
+      segs.push(s);
+      g.add(s);
+    }
+    const tail = pivot(-13.8, 4.2, 0);
+    tail.add(ball(0.9, white, 0, 0, 0));
+    tail.add(ball(0.6, red, -0.6, 0.5, 0));
+    tail.add(ball(0.55, gold, -1.1, 0.9, 0));
+    g.add(tail);
+    const legs = [];
+    [[0.4, 0.55], [-0.6, -0.55], [-10.2, 0.55], [-11.2, -0.55]].forEach(([x, z], i) => {
+      const p = pivot(x, 2.4, z);
+      p.add(cyl(0.45, 0.4, 2.2, pants, 0, -1.1, 0, 14));
+      p.add(ball(0.47, gold, 0, -0.1, 0, 1, 0.4, 1));
+      for (let k = 0; k < 4; k++) p.add(ball(0.18, white, 0, -0.5 - k * 0.45, 0.42 * (z > 0 ? 1 : -1)));
+      p.add(mesh(G("bx", () => new T.BoxGeometry(1, 1, 1)), shoe, 0.25, -2.25, 0, 0.95, 0.35, 0.55));
+      p.userData.ph = i % 2 ? Math.PI : 0;
+      legs.push(p);
+      g.add(p);
+    });
+    g.userData.tick = (t) => {
+      const b = Math.abs(Math.sin(t * 5));
+      hp.position.y = 4.2 + b * 0.9;
+      hp.rotation.z = Math.sin(t * 2.6) * 0.18;
+      hp.rotation.y = Math.sin(t * 1.7) * 0.25;
+      head.userData.tick(t);
+      segs.forEach((s, i) => { s.position.y = 3.6 + Math.sin(t * 5 - i * 0.55) * 0.45; s.rotation.z = Math.cos(t * 5 - i * 0.55) * 0.08; });
+      tail.position.y = 4.2 + Math.sin(t * 5 - 5) * 0.5;
+      tail.rotation.z = Math.sin(t * 8) * 0.4;
+      legs.forEach((p) => (p.rotation.z = Math.sin(t * 10 + p.userData.ph) * 0.45));
+    };
+    g.userData.w = 19;
+    return g;
+  }
+  function ongDia() {
+    const g = new T.Group();
+    const skin = M(0xf8cfaa, { r: 0.65 }), robe = M(0xf0b43c, { r: 0.5, m: 0.1 }), black = M(0x161616, { r: 0.4 });
+    const legs = [];
+    [-0.8, 0.8].forEach((x, i) => {
+      const p = pivot(x, 1.9, 0);
+      p.add(cyl(0.45, 0.4, 1.6, M(0x3b2a1a, { r: 0.8 }), 0, -0.8, 0, 12));
+      p.add(mesh(G("bx", () => new T.BoxGeometry(1, 1, 1)), black, 0, -1.65, 0.25, 0.75, 0.32, 1.0));
+      p.userData.ph = i ? Math.PI : 0;
+      legs.push(p);
+      g.add(p);
+    });
+    const torso = pivot(0, 0, 0);
+    torso.add(ball(2.15, robe, 0, 3.6, -0.25, 1, 0.95, 0.9));
+    torso.add(ball(1.55, skin, 0, 3.3, 0.85, 1, 1.05, 0.8));
+    torso.add(ball(0.12, M(0xc98a5e, { r: 0.6 }), 0, 3.2, 2.05));
+    [-1, 1].forEach((s) => {
+      const arm = mesh(G("odarm", () => new T.CapsuleGeometry(0.42, 1.3, 6, 12)), robe, 2.1 * s, 3.8, 0);
+      arm.rotation.z = 0.7 * s;
+      torso.add(arm);
+    });
+    const head = pivot(0, 6.7, 0.2);
+    head.add(ball(1.95, skin, 0, 0, 0, 1.05, 0.98, 1));
+    [-1, 1].forEach((s) => {
+      head.add(ball(0.5, skin, 1.95 * s, 0.1, -0.1, 0.5, 0.9, 0.7));
+      const eye = mesh(G("odeye", () => new T.TorusGeometry(0.34, 0.08, 8, 16, Math.PI)), black, 0.72 * s, 0.45, 1.72);
+      eye.rotation.z = 0;
+      head.add(eye);
+      head.add(ball(0.42, M(0xf29a9a, { r: 0.8 }), 1.15 * s, -0.25, 1.45, 1, 0.65, 0.4));
+      const brow = mesh(G("odbrow", () => new T.TorusGeometry(0.42, 0.06, 6, 16, Math.PI)), M(0x6b4320, { r: 0.8 }), 0.75 * s, 1.0, 1.66);
+      head.add(brow);
+    });
+    const mouth = mesh(G("odm", () => new T.SphereGeometry(1, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), M(0xa8261f, { r: 0.6 }), 0, -0.35, 1.45, 0.95, 0.75, 0.45);
+    head.add(mouth);
+    head.add(mesh(G("bx", () => new T.BoxGeometry(1, 1, 1)), M(0xffffff, { r: 0.4 }), 0, -0.45, 1.88, 1.25, 0.18, 0.12));
+    head.add(ball(0.22, M(0xf3b08f, { r: 0.6 }), 0, 0.15, 1.95));
+    torso.add(head);
+    const fanP = pivot(2.9, 4.6, 0.6);
+    fanP.add(ball(0.42, skin, 0, 0, 0));
+    const fan = new T.Mesh(G("fan", () => new T.CircleGeometry(2.0, 24, Math.PI / 4, Math.PI / 2)), M(0xfff3d6, { r: 0.6, ds: true }));
+    fan.position.y = 0.1;
+    fanP.add(fan);
+    const rim = mesh(G("fanR", () => new T.TorusGeometry(2.0, 0.07, 6, 24, Math.PI / 2)), GOLD(), 0, 0.1, 0);
+    rim.rotation.z = Math.PI / 4;
+    fanP.add(rim);
+    for (let i = 0; i < 5; i++) {
+      const a = Math.PI / 4 + (i * Math.PI) / 8;
+      const rib = cyl(0.04, 0.04, 2.0, M(0xc8902e, { r: 0.5 }), Math.cos(a), 0.1 + Math.sin(a), 0.02, 6);
+      rib.rotation.z = a - Math.PI / 2;
+      fanP.add(rib);
+    }
+    fanP.add(ball(0.32, M(0xc81d1d, { r: 0.5 }), 0, 1.45, 0.06, 1, 1, 0.3));
+    torso.add(fanP);
+    g.add(torso);
+    g.userData.tick = (t) => {
+      legs.forEach((p) => (p.rotation.x = Math.sin(t * 9 + p.userData.ph) * 0.5));
+      torso.position.y = Math.abs(Math.sin(t * 9)) * 0.35;
+      torso.rotation.z = Math.sin(t * 4.5) * 0.06;
+      head.rotation.z = Math.sin(t * 3) * 0.1;
+      fanP.rotation.z = -0.3 + Math.sin(t * 7) * 0.45;
+    };
+    return g;
+  }
+  function troupe() {
+    const g = new T.Group();
+    const ln = lionDance();
+    ln.rotation.y = -0.38;
+    g.add(ln);
+    const od = ongDia();
+    od.position.set(7.2, 0, 1.5);
+    od.rotation.y = 0.35;
+    od.scale.setScalar(0.95);
+    g.add(od);
+    g.userData.tick = (t) => { ln.userData.tick(t); od.userData.tick(t + 0.3); };
+    g.userData.w = 25;
+    return g;
+  }
+
+  /* ---------- sân khấu ---------- */
+  let R = null, scene = null, cam = null, raf = 0, items = [], snow = null, petals = [], W = 0, H = 0, hw = 0, hh = 0, cur = "", host = null, t0 = performance.now(), dynMode = false;
+  const glowTex = spriteTex([[0, "rgba(255,255,255,1)"], [0.25, "rgba(255,230,150,.95)"], [0.6, "rgba(255,150,40,.35)"], [1, "rgba(255,120,0,0)"]]);
+  const snowTex = spriteTex([[0, "rgba(255,255,255,1)"], [0.45, "rgba(255,255,255,.85)"], [1, "rgba(255,255,255,0)"]]);
+  function ensure() {
+    if (R) return;
+    const cv = document.createElement("canvas");
+    cv.id = "fx3";
+    cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
+    R = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: "low-power", preserveDrawingBuffer: false });
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    scene = new T.Scene();
+    cam = new T.PerspectiveCamera(FOV, 1, 1, 400);
+    cam.position.set(0, 0, CZ);
+    addEventListener("resize", () => { if (cur) { const c = cur; cur = ""; FX3.show.apply(null, c.split("|").slice(0, 2).map((v, i) => (i ? v === "1" : v || null)).concat([host])); } });
+  }
+  function size() {
+    W = innerWidth; H = innerHeight;
+    R.setSize(W, H, false);
+    cam.aspect = W / H;
+    cam.updateProjectionMatrix();
+    hh = Math.tan((FOV / 2) * Math.PI / 180) * CZ;
+    hw = hh * cam.aspect;
+  }
+  const pxU = () => H / (2 * hh);
+  const wx = (px) => (px / W - 0.5) * 2 * hw;
+  const wy = (py) => (0.5 - py / H) * 2 * hh;
+  const zf = (z) => (CZ - z) / CZ;
+  const hdr = () => { const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hh")); return isNaN(v) ? 110 : v; };
+  const fit = (obj, px) => obj.scale.setScalar(px / (obj.userData.w * pxU()));
+  function lights(dark, fest) {
+    scene.add(new T.HemisphereLight(dark ? 0xb4bedc : 0xffffff, dark ? 0x221a2a : 0xd9c7b8, dark ? 0.75 : 0.95));
+    const d = new T.DirectionalLight(dark ? 0xc8d4ff : 0xfff4e0, dark ? 0.75 : 0.95);
+    d.position.set(-30, 45, 60);
+    scene.add(d);
+    const f = new T.DirectionalLight(fest === "tet" ? 0xffd27a : 0xbfd6ff, 0.35);
+    f.position.set(40, -10, 30);
+    scene.add(f);
+  }
+  function clear() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (scene) while (scene.children.length) scene.remove(scene.children[0]);
+    items = []; snow = null; petals = [];
+  }
+  function add(obj, tick) { scene.add(obj); if (tick) items.push(tick); return obj; }
+
+  function buildDyn(fest, dark) {
+    const sc = Math.max(0.75, Math.min(1.25, W / 1200));
+    [[0.09, 230, 95, -0.1], [0.24, 170, 130, -0.7], [0.43, 280, 110, -0.35], [0.63, 200, 150, -0.95], [0.8, 250, 120, -0.55]].forEach(([fy, px, dur, ph], i) => {
+      const c = cloud(fest, dark);
+      fit(c, px * sc);
+      const z = i % 2 ? -6 : 4;
+      c.position.set(0, wy(fy * H), z);
+      const span = 2 * hw + 30, sp = span / dur;
+      add(c, (t) => {
+        c.position.x = -hw - 15 + ((t * sp + (ph + 1) * span) % span);
+        c.position.y = wy(fy * H) + Math.sin(t * 0.8 + i) * 0.6;
+        c.rotation.y = Math.sin(t * 0.3 + i) * 0.25;
+      });
+    });
+    if (fest === "noel") {
+      const N = Math.round(260 * Math.min(1.4, W / 1000) + 60), pos = new Float32Array(N * 3), vel = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        pos[i * 3] = (Math.random() * 2 - 1) * hw * 1.3;
+        pos[i * 3 + 1] = (Math.random() * 2 - 1) * hh * 1.2;
+        pos[i * 3 + 2] = -40 + Math.random() * 70;
+        vel[i] = 2 + Math.random() * 3.5;
+      }
+      const geo = new T.BufferGeometry();
+      geo.setAttribute("position", new T.BufferAttribute(pos, 3));
+      const pts = new T.Points(geo, new T.PointsMaterial({ size: 1.15, map: snowTex, transparent: true, depthWrite: false, color: dark ? 0xe6eeff : 0xffffff, opacity: 0.95 }));
+      if (!dark) pts.material.color.set(0xffffff);
+      add(pts, (t, dt) => {
+        for (let i = 0; i < N; i++) {
+          pos[i * 3 + 1] -= vel[i] * dt;
+          pos[i * 3] += Math.sin(t * 0.9 + i) * 0.03;
+          if (pos[i * 3 + 1] < -hh * 1.25) { pos[i * 3 + 1] = hh * 1.2; pos[i * 3] = (Math.random() * 2 - 1) * hw * 1.3; }
+        }
+        geo.attributes.position.needsUpdate = true;
+      });
+      if (!dark) {
+        const shade = new T.Points(geo, new T.PointsMaterial({ size: 1.45, map: snowTex, transparent: true, depthWrite: false, color: 0x8fa6c8, opacity: 0.45 }));
+        add(shade);
+      }
+      const sl = sleighTeam();
+      fit(sl, Math.max(250, Math.min(0.32 * W, 400)));
+      sl.rotation.y = 0.3;
+      sl.rotation.x = 0.08;
+      const y0 = wy(hdr() + 175) * zf(6);
+      add(sl, (t) => {
+        const P = 36, a = ((t + 35) % P) / 14;
+        sl.visible = a <= 1;
+        if (!sl.visible) return;
+        sl.position.set(hw + 30 - a * (2 * hw + 65), y0 + Math.sin(a * Math.PI) * 2.5 - a * 1.5, 6);
+        sl.rotation.z = Math.cos(a * Math.PI) * -0.07;
+        sl.userData.tick(t);
+      });
+    }
+    if (fest === "tet") {
+      const NF = Math.round(22 * Math.min(1.3, W / 1000) + 8);
+      for (let i = 0; i < NF; i++) {
+        const lx = i % 5 === 4;
+        const o = lx ? lixi() : flower(i % 3 === 2 ? 0xff9fb8 : 0xffd23f, i % 3 === 2 ? 0xd2547a : 0xe07b00);
+        const s = (lx ? 15 : 13) / pxU() * (0.8 + Math.random() * 0.5);
+        o.scale.setScalar(s);
+        const st = { x: (Math.random() * 2 - 1) * hw, y: (Math.random() * 2 - 1) * hh, z: -25 + Math.random() * 40, v: 2.2 + Math.random() * 2.4, rx: Math.random() * 2, ry: Math.random() * 2, ph: Math.random() * 6 };
+        o.position.set(st.x, st.y, st.z);
+        add(o, (t, dt) => {
+          st.y -= st.v * dt;
+          if (st.y < -hh * 1.15) { st.y = hh * 1.15; st.x = (Math.random() * 2 - 1) * hw; }
+          o.position.set(st.x + Math.sin(t * 0.8 + st.ph) * 1.5, st.y, st.z);
+          o.rotation.set(t * st.rx, t * st.ry, Math.sin(t + st.ph));
+        });
+      }
+      const hp = Math.max(120, Math.min(250, H * 0.3, W * 0.4)), top = hdr() + 4;
+      [[1, 0], [-1, 1.1]].forEach(([side, ph]) => {
+        const p = phao(glowTex);
+        p.userData.w = 3.2;
+        p.scale.setScalar(hp / (18 * pxU()));
+        p.position.set((side > 0 ? wx(30) : wx(W - 30)) * zf(8), wy(top + 0.95 * hp / 18) * zf(8), 8);
+        add(p, (t) => p.userData.tick(t, ph));
+      });
+      const tr = troupe();
+      fit(tr, Math.max(300, Math.min(0.36 * W, 460)));
+      const s = tr.scale.x, yb = -hh + 0.4 * s;
+      add(tr, (t) => {
+        const P = 40, a = ((t + 37) % P) / 18;
+        tr.visible = a <= 1;
+        if (!tr.visible) return;
+        tr.position.set(-hw - 20 * s + a * (2 * hw + 32 * s), yb, 10);
+        tr.userData.tick(t);
+      });
+    }
+  }
+  function buildStatic(fest, dark) {
+    const sc = Math.max(0.75, Math.min(1.2, W / 1200));
+    [[-40, 0.16, 210, 0.5], [W + 30, 0.52, 170, -0.4], [0.06 * W + 120, 0.82, 240, 0.2]].forEach(([px, fy, w, ry]) => {
+      const c = cloud(fest, dark);
+      fit(c, w * sc);
+      c.position.set(wx(px < 0 ? px + w * sc * 0.5 : px > W ? px - w * sc * 0.5 : px), wy(fy * H), -4);
+      c.rotation.y = ry;
+      add(c);
+    });
+    if (fest === "noel") {
+      const tr = xmasTree();
+      tr.userData.w = 9;
+      fit(tr, 110 * sc);
+      tr.position.set(wx(20 + 55 * sc), wy(H - 12), 0);
+      tr.position.y -= 0;
+      add(tr);
+      const sm = snowman();
+      sm.userData.w = 8;
+      fit(sm, 95 * sc);
+      sm.position.set(wx(W - 20 - 48 * sc), wy(H - 10), 0);
+      add(sm);
+    }
+    if (fest === "tet") {
+      const mb = maiBranch();
+      mb.userData.w = 22;
+      fit(mb, 270 * sc);
+      mb.position.set(wx(-10), wy(H - 8), 0);
+      add(mb);
+      const p = phao(glowTex);
+      const hp = Math.min(200 * sc, W * 0.4);
+      p.scale.setScalar(hp / (18 * pxU()));
+      p.position.set(wx(W - 30) * zf(6), wy(130 + 0.95 * hp / 18) * zf(6), 6);
+      add(p);
+    }
+  }
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (document.hidden) return;
+    const t = (now - t0) / 1000;
+    const dt = Math.min(0.05, FX3._last ? t - FX3._last : 0.016);
+    FX3._last = t;
+    items.forEach((f) => f(t, dt));
+    R.render(scene, cam);
+  }
+  FX3.show = function (fest, dyn, el) {
+    if (!el) return;
+    ensure();
+    const dark = isDark();
+    const key = (fest || "") + "|" + (dyn ? 1 : 0) + "|" + (dark ? 1 : 0) + "|" + innerWidth + "x" + innerHeight;
+    if (key === cur && R.domElement.parentNode === el) return;
+    cur = key; host = el;
+    clear();
+    size();
+    if (R.domElement.parentNode !== el) el.prepend(R.domElement);
+    R.domElement.style.opacity = dyn ? "1" : dark ? ".9" : ".8";
+    lights(dark, fest);
+    dynMode = dyn && !reduce();
+    (dyn ? buildDyn : buildStatic)(fest, dark);
+    if (dynMode) { FX3._last = 0; t0 = performance.now(); raf = requestAnimationFrame(loop); }
+    else { items.forEach((f) => f(8, 0)); R.render(scene, cam); }
+  };
+  FX3._m = { sleighTeam, troupe, lionHead, ongDia, xmasTree, snowman, maiBranch, phao: () => phao(glowTex), cloud, flower, lixi, reindeer, santa };
+  FX3.view = function (name, w, h, sc, ry) {
+    return snapRender((S, cm) => {
+      const o = FX3._m[name](); if (o.userData.tick) o.userData.tick(0.3); o.rotation.y = ry || 0; o.scale.setScalar(1);
+      let b = new T.Box3().setFromObject(o), z = b.getSize(new T.Vector3());
+      const vh = 2 * Math.tan((FOV / 2) * Math.PI / 180) * CZ, vw = vh * (w / h);
+      o.scale.setScalar(sc || Math.min((0.92 * vw) / z.x, (0.9 * vh) / z.y));
+      b = new T.Box3().setFromObject(o); o.position.sub(b.getCenter(new T.Vector3()));
+      S.add(o); cm.aspect = w / h; cm.updateProjectionMatrix();
+    }, w, h);
+  };
+  FX3.stop = function () { clear(); cur = ""; if (R && R.domElement.parentNode) R.domElement.remove(); };
+
+  /* ---------- ảnh chụp 3D: dây trang trí header, xe tuần lộc cho popup ---------- */
+  let snapR = null;
+  function snapRender(build, w, h, ortho) {
+    if (!snapR) { snapR = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); }
+    snapR.setPixelRatio(2);
+    snapR.setSize(w, h, false);
+    const sc = new T.Scene();
+    const cm = ortho || new T.PerspectiveCamera(FOV, w / h, 1, 400);
+    if (!ortho) cm.position.set(0, 0, CZ);
+    sc.add(new T.HemisphereLight(0xffffff, 0xd9c7b8, 0.95));
+    const d = new T.DirectionalLight(0xfff4e0, 0.95);
+    d.position.set(-30, 45, 60);
+    sc.add(d);
+    build(sc, cm);
+    snapR.render(sc, cm);
+    return snapR.domElement.toDataURL("image/png");
+  }
+  const gCache = {};
+  FX3.garland = function (fest) {
+    if (gCache[fest]) return gCache[fest];
+    const cam2 = new T.OrthographicCamera(0, 120, 11, -11, -50, 50);
+    const url = snapRender((sc) => {
+      const wave = [];
+      for (let x = -10; x <= 130; x += 5) wave.push([x, 7 - 7 * Math.sin(((x % 60) / 60) * Math.PI), 0]);
+      if (fest === "noel") {
+        const gm = [M(0x1f7a3a, { r: 0.7 }), M(0x2fa34f, { r: 0.7 }), M(0x15602b, { r: 0.7 })];
+        sc.add(tube(wave, 1.6, gm[0], 120));
+        let seed = 7;
+        const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+        for (let x = 0; x < 120; x += 0.9) {
+          const y = 7 - 7 * Math.sin(((x % 60) / 60) * Math.PI);
+          const n = mesh(G("needle", () => new T.ConeGeometry(0.35, 2.4, 6)), gm[Math.floor(rnd() * 3)], x, y + (rnd() - 0.5) * 1.6, (rnd() - 0.5) * 2);
+          n.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6);
+          sc.add(n);
+        }
+        [[18, 0xe53935], [42, 0xfdd835], [78, 0x1e88e5], [102, 0xe53935]].forEach(([x, c]) => {
+          const y = 7 - 7 * Math.sin(((x % 60) / 60) * Math.PI) - 3.2;
+          sc.add(ball(2.3, M(c, { r: 0.12, m: 0.45, e: c, ei: 0.25 }), x, y, 2));
+          sc.add(cyl(0.8, 0.8, 1, GOLD(), x, y + 2.3, 2, 12));
+        });
+      } else {
+        sc.add(tube(wave, 0.7, M(0xc81d1d, { r: 0.4 }), 120));
+        for (let x = 6; x < 120; x += 12) {
+          const y = 7 - 7 * Math.sin(((x % 60) / 60) * Math.PI);
+          if (x % 24 === 6) {
+            const l = pivot(x, y - 3.6, 2);
+            l.add(ball(2.3, M(0xd62424, { r: 0.35, e: 0x550000, ei: 0.4 }), 0, 0, 0, 1.15, 1, 1));
+            l.add(cyl(1.2, 1.2, 0.6, GOLD(), 0, 2.3, 0, 16));
+            l.add(cyl(1.2, 1.2, 0.6, GOLD(), 0, -2.3, 0, 16));
+            l.add(cyl(0.18, 0.05, 2.4, GOLD(), 0, -3.8, 0, 6));
+            sc.add(l);
+          } else {
+            const c = cyl(1.6, 1.6, 0.4, GOLD(), x, y - 1.2, 2, 24);
+            c.rotation.x = Math.PI / 2;
+            sc.add(c);
+            sc.add(mesh(G("bx", () => new T.BoxGeometry(1, 1, 1)), M(0x7a4b12, { r: 0.6 }), x, y - 1.2, 2.25, 0.9, 0.9, 0.1));
+          }
+        }
+      }
+    }, 240, 44, cam2);
+    return (gCache[fest] = 'url("' + url + '")');
+  };
+  const sCache = {};
+  FX3.snap = function (what) {
+    if (sCache[what]) return sCache[what];
+    return (sCache[what] = FX3.view("sleighTeam", 400, 140, 0, 0.3));
+  };
+})();

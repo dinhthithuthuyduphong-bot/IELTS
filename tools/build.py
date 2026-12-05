@@ -45,6 +45,14 @@ def main():
             f = os.path.join(A, f"vo_{k}.mp3")
             if os.path.exists(f):
                 data += tag("data-vo-" + k, "data:audio/mpeg;base64," + base64.b64encode(open(f, "rb").read()).decode())
+    # 3D: three.js (MIT, assets/vendor) + hiệu ứng lễ hội src/fx3d.js
+    three = os.path.join(A, "vendor", "three.min.js")
+    fx = os.path.join(ROOT, "src", "fx3d.js")
+    if os.path.exists(three) and os.path.exists(fx):
+        for f in (three, fx):
+            js = open(f, encoding="utf-8").read()
+            assert "</script" not in js.lower()
+            data += "<script>" + js + "</script>\n"
     cam_idx, cam_ans = cambridge_data()
     data += tag("data-cam-index", cam_idx)
     data += tag("data-cam-answers", cam_ans)
