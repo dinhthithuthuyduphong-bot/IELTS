@@ -1195,7 +1195,7 @@
     pet: (o) => (o.i == null ? (() => { const g = new T.Group(); [0xe0533d, 0x5fa8d3, 0xe8b931].forEach((c, k) => { const e = egg(c); e.scale.setScalar(0.62); e.position.set((k - 1) * 1.35, k === 1 ? 0.2 : 0, k === 1 ? -0.4 : 0); g.add(e); }); return g; })() : pet(o.i, o.st, o.col)),
     fly: (o) => ({ kiem: () => { const g = new T.Group(); const s = sword(0x5fa8d3, 0, 1); s.rotation.z = -Math.PI / 2; g.add(s); const c = cloud("", false, 4); c.scale.setScalar(0.28); c.position.set(0, -0.7, 0); g.add(c); return g; }, dan: () => gourd(0x8e3fbf, 1), phap: () => scroll("玉\n簡"), am: () => phoenix(0x3fb39a, false), the: () => tiger(0, false, true), phu: () => { const t = talisman("飛", 1.6, 2.2); t.rotation.set(0.2, -0.4, 0.5); return t; } }[o.sid] || (() => sword(0x5fa8d3, 0, 1)))(),
     fx: (o) => (o.i == null ? (() => { const g = new T.Group(); const s = ball(0.9, P(0xb39dff, { roughness: 0.05, emissive: 0x6a4cff, emissiveIntensity: 0.6, transparent: true, opacity: 0.9 })); g.add(s); g.add(glowSprite(0x9a7dff, 4)); return g; })() : faxiang(o.i)),
-    noel24: xmasTree, noel25: santaBust, mascot: (o) => medallion(o.e || "🐐"), tet1: () => { const l = lixi(); l.rotation.set(0.1, -0.5, 0.15); return l; }, tet2: maiSprig, tet3: lantern3, gift: giftBox, lantern: lantern3,
+    noel24: xmasTree, noel25: snowman, mascot: (o) => medallion(o.e || "🐐"), tet1: () => { const l = lixi(); l.rotation.set(0.1, -0.5, 0.15); return l; }, tet2: maiSprig, tet3: lantern3, gift: giftBox, lantern: lantern3,
   };
   const iconCache = {};
   FX3.icon = function (kind, o) {
