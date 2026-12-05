@@ -74,13 +74,51 @@
   }
 
   /* ---------- mây tường vân 3D ---------- */
-  function cloud(kind, dark) {
+  /* mây tự nhiên: nhiều "búi" sprite mềm, chồng lên nhau, đỉnh sáng – đáy hơi xám như mây thật */
+  const puffTex = [];
+  function mkPuff(seed) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const x = c.getContext("2d");
+    let sd = seed * 9973 + 17;
+    const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 12; i++) {
+      const a = rnd() * 6.283, d = Math.pow(rnd(), 0.8) * 24, r = 16 + rnd() * 18;
+      const cx = 64 + Math.cos(a) * d, cy = 64 + Math.sin(a) * d * 0.7;
+      const g = x.createRadialGradient(cx, cy - r * 0.25, 0, cx, cy, r);
+      g.addColorStop(0, "rgba(255,255,255,.8)");
+      g.addColorStop(0.45, "rgba(255,255,255,.55)");
+      g.addColorStop(0.75, "rgba(255,255,255,.18)");
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = g;
+      x.fillRect(0, 0, 128, 128);
+    }
+    const t = new T.CanvasTexture(c);
+    return t;
+  }
+  function cloud(kind, dark, seed) {
+    if (!puffTex.length) for (let i = 0; i < 5; i++) puffTex.push(mkPuff(i + 1));
     const g = new T.Group();
-    const col = dark ? 0x6f7795 : kind === "tet" ? 0xfff3d6 : kind === "noel" ? 0xf4f9ff : 0xffffff;
-    const mat = M(col, { r: 0.95, e: dark ? 0x1b2140 : kind === "tet" ? 0x3a2a00 : 0x1a2230, ei: dark ? 0.75 : 0.25, op: dark ? 0.72 : 0.62 });
-    [[0, 0, 0, 3.2], [3.4, -0.5, 0.4, 2.6], [-3.3, -0.6, 0.2, 2.4], [1.5, 1.7, -0.4, 2.4], [-1.5, 1.3, 0.5, 2.1],
-     [5.9, -1.1, 0, 1.75], [-5.7, -1.2, 0, 1.6], [0.2, -1.3, 1.2, 2.2]].forEach(([x, y, z, r]) => g.add(ball(r, mat, x, y, z, 1, 0.82, 0.9)));
-    g.userData.w = 15;
+    let sd = ((seed || Math.random() * 1000) * 7919 + 11) | 0;
+    const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    const top = new T.Color(dark ? 0xa3a9c0 : kind === "tet" ? 0xfff7e8 : 0xffffff);
+    const bot = new T.Color(dark ? 0x454a60 : kind === "tet" ? 0xf2e2cc : kind === "noel" ? 0xe2e6ee : 0xe9e6ec);
+    const L = 5 + rnd() * 3, N = 48;
+    for (let i = 0; i < N; i++) {
+      const u = (rnd() + rnd()) - 1, x = u * L, hgt = Math.pow(1 - u * u, 1.3) * (1.4 + rnd() * 1.4);
+      const y = -0.2 + Math.pow(rnd(), 1.4) * hgt, z = (rnd() - 0.5) * 2.5;
+      const k = Math.min(1, Math.max(0, (y + 0.4) / 2.6));
+      const m = new T.SpriteMaterial({ map: puffTex[i % puffTex.length], color: bot.clone().lerp(top, k), transparent: true, depthWrite: false, opacity: (dark ? 0.45 : 0.72) * (0.75 + rnd() * 0.25) });
+      m.rotation = rnd() * 6.28;
+      const sp = new T.Sprite(m);
+      const sz = (2.2 + rnd() * 2.2) * (1 - Math.abs(u) * 0.35);
+      sp.scale.set(sz * 1.35, sz * (y < 0.4 ? 0.75 : 1), 1);
+      sp.position.set(x, y, z);
+      sp.userData.vr = (rnd() - 0.5) * 0.04;
+      g.add(sp);
+    }
+    g.userData.w = 2 * L + 4;
+    g.userData.tick = (t, dt) => g.children.forEach((sp) => (sp.material.rotation += sp.userData.vr * (dt || 0)));
     return g;
   }
 
@@ -584,6 +622,7 @@
   }
 
   /* ---------- sân khấu ---------- */
+
   let R = null, scene = null, cam = null, raf = 0, items = [], snow = null, petals = [], W = 0, H = 0, hw = 0, hh = 0, cur = "", host = null, t0 = performance.now(), dynMode = false;
   const glowTex = spriteTex([[0, "rgba(255,255,255,1)"], [0.25, "rgba(255,230,150,.95)"], [0.6, "rgba(255,150,40,.35)"], [1, "rgba(255,120,0,0)"]]);
   const snowTex = spriteTex([[0, "rgba(255,255,255,1)"], [0.45, "rgba(255,255,255,.85)"], [1, "rgba(255,255,255,0)"]]);
@@ -614,7 +653,7 @@
   const hdr = () => { const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hh")); return isNaN(v) ? 110 : v; };
   const fit = (obj, px) => obj.scale.setScalar(px / (obj.userData.w * pxU()));
   function lights(dark, fest) {
-    scene.add(new T.HemisphereLight(dark ? 0xb4bedc : 0xffffff, dark ? 0x221a2a : 0xd9c7b8, dark ? 0.75 : 0.95));
+    scene.add(new T.HemisphereLight(dark ? 0xb4bedc : 0xffffff, dark ? 0x221a2a : 0xd9c7b8, dark ? 0.5 : 0.6));
     const d = new T.DirectionalLight(dark ? 0xc8d4ff : 0xfff4e0, dark ? 0.75 : 0.95);
     d.position.set(-30, 45, 60);
     scene.add(d);
@@ -633,15 +672,15 @@
   function buildDyn(fest, dark) {
     const sc = Math.max(0.75, Math.min(1.25, W / 1200));
     [[0.09, 230, 95, -0.1], [0.24, 170, 130, -0.7], [0.43, 280, 110, -0.35], [0.63, 200, 150, -0.95], [0.8, 250, 120, -0.55]].forEach(([fy, px, dur, ph], i) => {
-      const c = cloud(fest, dark);
-      fit(c, px * sc);
+      const c = cloud(fest, dark, i + 3);
+      fit(c, px * sc * 1.15);
       const z = i % 2 ? -6 : 4;
       c.position.set(0, wy(fy * H), z);
       const span = 2 * hw + 30, sp = span / dur;
       add(c, (t) => {
         c.position.x = -hw - 15 + ((t * sp + (ph + 1) * span) % span);
         c.position.y = wy(fy * H) + Math.sin(t * 0.8 + i) * 0.6;
-        c.rotation.y = Math.sin(t * 0.3 + i) * 0.25;
+        c.userData.tick(t, 0.016);
       });
     });
     if (fest === "noel") {
@@ -721,8 +760,8 @@
   function buildStatic(fest, dark) {
     const sc = Math.max(0.75, Math.min(1.2, W / 1200));
     [[-40, 0.16, 210, 0.5], [W + 30, 0.52, 170, -0.4], [0.06 * W + 120, 0.82, 240, 0.2]].forEach(([px, fy, w, ry]) => {
-      const c = cloud(fest, dark);
-      fit(c, w * sc);
+      const c = cloud(fest, dark, px + 7);
+      fit(c, w * sc * 1.15);
       c.position.set(wx(px < 0 ? px + w * sc * 0.5 : px > W ? px - w * sc * 0.5 : px), wy(fy * H), -4);
       c.rotation.y = ry;
       add(c);
@@ -773,6 +812,7 @@
     size();
     if (R.domElement.parentNode !== el) el.prepend(R.domElement);
     R.domElement.style.opacity = dyn ? "1" : dark ? ".9" : ".8";
+    scene.environment = envFor(R);
     lights(dark, fest);
     dynMode = dyn && !reduce();
     (dyn ? buildDyn : buildStatic)(fest, dark);
@@ -782,18 +822,408 @@
   FX3._m = { sleighTeam, troupe, lionHead, ongDia, xmasTree, snowman, maiBranch, phao: () => phao(glowTex), cloud, flower, lixi, reindeer, santa };
   FX3.view = function (name, w, h, sc, ry) {
     return snapRender((S, cm) => {
-      const o = FX3._m[name](); if (o.userData.tick) o.userData.tick(0.3); o.rotation.y = ry || 0; o.scale.setScalar(1);
+      const o = FX3._m[name](); if (o.userData.tick) o.userData.tick(0.3); if (ry != null) o.rotation.y = ry; o.scale.setScalar(1);
       let b = new T.Box3().setFromObject(o), z = b.getSize(new T.Vector3());
       const vh = 2 * Math.tan((FOV / 2) * Math.PI / 180) * CZ, vw = vh * (w / h);
-      o.scale.setScalar(sc || Math.min((0.92 * vw) / z.x, (0.9 * vh) / z.y));
+      o.scale.setScalar(sc || Math.min((0.8 * vw) / z.x, (0.8 * vh) / z.y));
       b = new T.Box3().setFromObject(o); o.position.sub(b.getCenter(new T.Vector3()));
       S.add(o); cm.aspect = w / h; cm.updateProjectionMatrix();
     }, w, h);
   };
+  /* =========================================================
+     VẬT PHẨM TÚI TRỮ VẬT 3D
+     ========================================================= */
+  const P = (color, o) => new T.MeshStandardMaterial(Object.assign({ color, roughness: 0.4, metalness: 0 }, o || {}));
+  function lathe(pts, mat, seg) { return new T.Mesh(new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), seg || 32), mat); }
+  function texText(txt, w, h, bg, fg, font) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x = c.getContext("2d"); if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
+    x.fillStyle = fg || "#c81d1d"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = font || `bold ${Math.floor(h * 0.6)}px serif`;
+    String(txt).split("\n").forEach((ln, i, a) => x.fillText(ln, w / 2, h / 2 + (i - (a.length - 1) / 2) * h * 0.3));
+    return new T.CanvasTexture(c);
+  }
+  function glowSprite(col, s) {
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: col, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.85 }));
+    sp.scale.set(s, s, 1); return sp;
+  }
+  function gem(col) {
+    const g = new T.Group();
+    const m = P(col, { roughness: 0.08, metalness: 0.15, flatShading: true, emissive: col, emissiveIntensity: 0.18 });
+    g.add(mesh(new T.CylinderGeometry(0.62, 1.0, 0.45, 10), m, 0, 0.42, 0));
+    g.add(mesh(new T.ConeGeometry(1.0, 1.35, 10), m, 0, -0.48, 0)).children;
+    g.children[1].rotation.x = Math.PI;
+    g.add(mesh(new T.CylinderGeometry(0.4, 0.62, 0.02, 10), P(0xffffff, { roughness: 0.05, flatShading: true }), 0, 0.66, 0));
+    return g;
+  }
+  function flame() {
+    const g = new T.Group();
+    const prof = (s, h) => { const p = []; for (let i = 0; i <= 24; i++) { const t = i / 24; p.push([Math.max(0.001, Math.sin(Math.PI * Math.pow(t, 0.75)) * Math.pow(1 - t, 0.9) * s), t * h - 0.9]); } return p; };
+    const tongue = (s, h, c, x, z, rz, op) => { const f = lathe(prof(s, h), P(c, { emissive: c, emissiveIntensity: 0.85, roughness: 0.6, transparent: true, opacity: op }), 24); f.position.set(x, 0, z); f.rotation.z = rz; g.add(f); };
+    tongue(1.0, 3.0, 0xe2301a, 0, 0, 0, 0.92);
+    tongue(0.55, 2.3, 0xe8461c, -0.62, 0.1, 0.38, 0.92);
+    tongue(0.5, 2.1, 0xe8461c, 0.6, -0.1, -0.42, 0.92);
+    tongue(0.4, 1.7, 0xff6a1e, 0.2, 0.5, -0.15, 0.92);
+    tongue(0.72, 2.3, 0xff8f1f, 0, 0.25, 0.05, 0.95);
+    tongue(0.42, 1.5, 0xffe14a, 0, 0.55, 0, 1);
+    for (let i = 0; i < 6; i++) g.add(ball(0.06 + (i % 3) * 0.02, P(0xffc040, { emissive: 0xff9000, emissiveIntensity: 1 }), Math.sin(i * 2.1) * 0.9, 1.4 + (i % 3) * 0.45, Math.cos(i * 1.7) * 0.5));
+    const gl = glowSprite(0xff8a20, 4.2); gl.position.y = 0.3; g.add(gl);
+    return g;
+  }
+  function hourglass() {
+    const g = new T.Group();
+    const wood = P(0x8a5a2b, { roughness: 0.55 }), glass = P(0xdff3ff, { roughness: 0.05, transparent: true, opacity: 0.35 }), sand = P(0xf2a33a, { roughness: 0.8 });
+    [1.35, -1.35].forEach((y) => g.add(cyl(1.05, 1.05, 0.28, wood, 0, y, 0, 28)));
+    for (let i = 0; i < 3; i++) { const a = (i * Math.PI * 2) / 3; g.add(cyl(0.08, 0.08, 2.5, wood, Math.cos(a) * 0.9, 0, Math.sin(a) * 0.9, 10)); }
+    g.add(lathe([[0.001, -1.2], [0.75, -1.15], [0.8, -0.7], [0.12, -0.05], [0.12, 0.05], [0.8, 0.7], [0.75, 1.15], [0.001, 1.2]], glass));
+    g.add(lathe([[0.001, 0.25], [0.45, 0.45], [0.66, 0.85], [0.001, 0.85]], sand));
+    g.add(lathe([[0.001, -1.15], [0.7, -1.1], [0.35, -0.75], [0.001, -0.55]], sand));
+    g.add(cyl(0.03, 0.03, 0.8, sand, 0, -0.4, 0, 6));
+    return g;
+  }
+  function gourd(col, gold) {
+    const g = new T.Group();
+    g.add(lathe([[0.001, -1.4], [0.8, -1.25], [1.0, -0.75], [0.85, -0.2], [0.42, 0.15], [0.62, 0.55], [0.6, 0.95], [0.3, 1.25], [0.22, 1.45], [0.001, 1.5]], P(col, { roughness: 0.3, metalness: gold ? 0.5 : 0.05 })));
+    g.add(cyl(0.2, 0.18, 0.35, P(0x6b3b17, { roughness: 0.8 }), 0, 1.6, 0, 12));
+    g.add(mesh(new T.TorusGeometry(0.44, 0.07, 8, 24), GOLD(), 0, 0.12, 0)).children;
+    g.children[g.children.length - 1].rotation.x = Math.PI / 2;
+    g.add(tube([[0.4, 0.12, 0.2], [0.75, -0.4, 0.5], [0.8, -0.95, 0.55]], 0.05, P(0xd61f1f)));
+    g.add(ball(0.12, P(0xd61f1f), 0.82, -1.05, 0.55, 1, 1.6, 1));
+    return g;
+  }
+  function talisman(txt, w, h) {
+    const m = new T.Mesh(new T.PlaneGeometry(w || 0.9, h || 2.0), new T.MeshStandardMaterial({ map: texText(txt || "符", 64, 140, "#f6d35b", "#c81d1d", "bold 46px serif"), side: T.DoubleSide, roughness: 0.8 }));
+    return m;
+  }
+  function sword(col, lv, big) {
+    const g = new T.Group();
+    const sh = new T.Shape();
+    sh.moveTo(-0.22, 0); sh.lineTo(-0.2, 3.6); sh.lineTo(0, 4.25); sh.lineTo(0.2, 3.6); sh.lineTo(0.22, 0); sh.lineTo(-0.22, 0);
+    const bg = new T.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 2 }); bg.translate(0, 0, -0.025);
+    g.add(new T.Mesh(bg, P(new T.Color(col).lerp(new T.Color(0xffffff), 0.55), { metalness: 0.85, roughness: 0.18, emissive: col, emissiveIntensity: 0.08 + Math.min(lv, 14) * 0.03 })));
+    g.add(mesh(new T.BoxGeometry(1.25, 0.18, 0.32), GOLD(), 0, -0.05, 0));
+    [-1, 1].forEach((s) => g.add(ball(0.13, GOLD(), 0.66 * s, 0.02, 0)));
+    g.add(cyl(0.11, 0.12, 1.0, P(0x3a2416, { roughness: 0.7 }), 0, -0.65, 0, 12));
+    for (let i = 0; i < 4; i++) g.add(mesh(new T.TorusGeometry(0.12, 0.025, 6, 16), GOLD(), 0, -0.3 - i * 0.22, 0)).children[g.children.length - 1].rotation.x = Math.PI / 2;
+    g.add(ball(0.17, P(col, { roughness: 0.1, metalness: 0.2, emissive: col, emissiveIntensity: 0.3 }), 0, -1.25, 0));
+    const n = Math.min(lv, 14);
+    for (let i = 0; i < Math.min(n, 5); i++) g.add(ball(0.07, P([0xff4d4d, 0x4dd2ff, 0x7dff8a, 0xffe14d, 0xd38bff][i], { roughness: 0.1, emissive: 0x222222 }), -0.42 + i * 0.21, -0.05, 0.17));
+    if (n >= 3) g.add(tube([[0, -1.3, 0], [0.15, -1.7, 0.1], [0.05, -2.2, 0.15]], 0.06, P(0xd61f1f, { roughness: 0.8 })));
+    for (let i = 0; i < Math.min(Math.max(0, n - 5), 6); i++) g.add(mesh(new T.BoxGeometry(0.12, 0.12, 0.02), P(col, { emissive: col, emissiveIntensity: 1 }), 0, 0.6 + i * 0.5, 0.09)).children[g.children.length - 1].rotation.z = Math.PI / 4;
+    if (n >= 10 || big) { const a = glowSprite(col, 4.5); a.position.y = 1.6; a.scale.set(2.5, 6, 1); g.add(a); }
+    g.rotation.z = -0.65;
+    return g;
+  }
+  function cauldron(col, lv) {
+    const g = new T.Group();
+    const br = P(0x9c6b2e, { metalness: 0.75, roughness: 0.35 });
+    g.add(lathe([[0.001, -0.9], [0.9, -0.85], [1.25, -0.3], [1.2, 0.3], [0.95, 0.6], [1.05, 0.7], [0.001, 0.7]], br));
+    for (let i = 0; i < 3; i++) { const a = (i * Math.PI * 2) / 3 + 0.5; const l = cyl(0.12, 0.08, 0.7, br, Math.cos(a) * 0.75, -1.1, Math.sin(a) * 0.75, 10); g.add(l); }
+    [-1, 1].forEach((s) => { const h = mesh(new T.TorusGeometry(0.28, 0.07, 8, 16), br, 1.25 * s, 0.45, 0); h.rotation.y = Math.PI / 2; g.add(h); });
+    g.add(mesh(new T.TorusGeometry(0.9, 0.05, 6, 32), GOLD(), 0, 0.05, 0)).children[g.children.length - 1].rotation.x = Math.PI / 2;
+    const n = Math.min(lv + 1, 9);
+    for (let i = 0; i < n; i++) {
+      const a = (i / 9) * Math.PI * 2, r = 0.55 * (i % 2 ? 0.5 : 1);
+      const st = pivot(Math.cos(a) * r, 0.7, Math.sin(a) * r);
+      st.add(cyl(0.03, 0.04, 0.7, P(0x3f7d2a), 0, 0.35, 0, 6));
+      [[-1, 0.35], [1, 0.55]].forEach(([s, y]) => { const lf = ball(0.18, P(col, { roughness: 0.5 }), 0.15 * s, y, 0, 1.2, 0.45, 0.6); lf.rotation.z = -0.6 * s; st.add(lf); });
+      st.add(ball(0.08, P(0xfff2a0, { emissive: 0xffd040, emissiveIntensity: 0.6 }), 0, 0.75, 0));
+      g.add(st);
+    }
+    if (lv >= 9) { const pill = ball(0.25, P(0xffd54a, { metalness: 0.6, roughness: 0.2, emissive: 0xff9900, emissiveIntensity: 0.6 }), 0, 2.1, 0); g.add(pill); const a = glowSprite(0xffc040, 1.6); a.position.y = 2.1; g.add(a); }
+    return g;
+  }
+  function staff(col, lv) {
+    const g = new T.Group();
+    g.add(tube([[0, -2.6, 0], [0.05, -1, 0], [-0.05, 0.6, 0], [0, 1.6, 0]], 0.1, P(0x6b4320, { roughness: 0.7 }), 20));
+    [[-0.35, 1.7], [0.35, 1.7]].forEach(([x, y]) => g.add(tube([[0, 1.5, 0], [x, y + 0.2, 0], [x * 0.6, y + 0.8, 0], [0, 2.75, 0]], 0.05, GOLD(), 16)));
+    g.add(ball(0.42, P(col, { roughness: 0.05, metalness: 0.1, emissive: col, emissiveIntensity: 0.45, transparent: true, opacity: 0.92 }), 0, 2.2, 0));
+    const n = Math.min(lv, 6);
+    for (let i = 0; i < n; i++) { const r = mesh(new T.TorusGeometry(0.62 + i * 0.12, 0.025, 6, 40), P(0xffe08a, { emissive: col, emissiveIntensity: 0.6, metalness: 0.5 }), 0, 2.2, 0); r.rotation.set(1.2 + i * 0.5, i * 0.7, 0); g.add(r); }
+    const a = glowSprite(col, 1.6 + n * 0.25); a.position.y = 2.2; g.add(a);
+    g.rotation.z = -0.25;
+    return g;
+  }
+  function instrument(ci, col, lv) {
+    const g = new T.Group();
+    const wood = P(0x7a3e1d, { roughness: 0.35 }), n = Math.min(lv + 1, 7);
+    if (ci === 1) {
+      g.add(cyl(0.16, 0.16, 4.2, P(col, { roughness: 0.15, metalness: 0.1 }), 0, 0, 0, 20));
+      for (let i = 0; i < 6; i++) g.add(cyl(0.06, 0.06, 0.05, P(0x1a1a1a), 0, -0.9 + i * 0.35, 0.15, 10)).children[g.children.length - 1].rotation.x = Math.PI / 2;
+      [1.9, -1.9].forEach((y) => g.add(cyl(0.18, 0.18, 0.15, GOLD(), 0, y, 0, 20)));
+      g.add(tube([[0, -2.1, 0], [0.2, -2.5, 0.1], [0.1, -3.0, 0.1]], 0.05, P(0xd61f1f)));
+      for (let i = 0; i < Math.max(0, n - 3); i++) { const nt = ball(0.14, P(0xffe08a, { emissive: col, emissiveIntensity: 0.8 }), 0.7 + i * 0.25, 1.0 + Math.sin(i) * 0.6, 0); g.add(nt); }
+      g.rotation.z = -0.9;
+    } else if (ci === 2) {
+      g.add(mesh(new T.SphereGeometry(1.2, 32, 20), P(col, { roughness: 0.3 }), 0, -0.6, 0, 1, 1.25, 0.32));
+      g.add(mesh(new T.BoxGeometry(0.38, 2.0, 0.22), wood, 0, 1.35, 0.05));
+      g.add(mesh(new T.BoxGeometry(0.5, 0.5, 0.3), wood, 0, 2.5, 0)).children[g.children.length - 1].rotation.z = 0.3;
+      for (let i = 0; i < 4; i++) g.add(cyl(0.012, 0.012, 3.6, P(0xeeeeee, { metalness: 0.8 }), -0.12 + i * 0.08, 0.6, 0.42, 4));
+      g.add(ball(0.3, P(0x3a2416), 0, -0.25, 0.38, 1, 1, 0.2));
+      g.rotation.z = -0.35;
+    } else {
+      const sh = new T.Shape(); sh.moveTo(-2.4, -0.45); sh.lineTo(2.4, -0.4); sh.quadraticCurveTo(2.6, 0, 2.3, 0.4); sh.lineTo(-2.3, 0.45); sh.quadraticCurveTo(-2.6, 0, -2.4, -0.45);
+      const geo = new T.ExtrudeGeometry(sh, { depth: 0.25, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 3 });
+      const body = new T.Mesh(geo, P(col, { roughness: 0.3 })); body.rotation.x = -Math.PI / 2 + 0.25; g.add(body);
+      for (let i = 0; i < n; i++) g.add(cyl(0.012, 0.012, 4.5, P(0xf2e6c8, { metalness: 0.6 }), 0, 0.42 - 0.05 * i + 0.1, -0.33 + i * 0.11, 4)).children[g.children.length - 1].rotation.z = Math.PI / 2;
+      for (let i = 0; i < 13; i++) g.add(ball(0.035, P(0xffffff), -1.9 + i * 0.28, 0.38, -0.5));
+      g.rotation.set(0.15, -0.3, 0.2);
+    }
+    return g;
+  }
+  function gauntlet(col, lv) {
+    const g = new T.Group();
+    const m = P(col, { metalness: 0.8, roughness: 0.28 });
+    g.add(lathe([[0.001, -1.6], [0.62, -1.55], [0.7, -0.6], [0.78, 0.2], [0.82, 0.3], [0.001, 0.3]], m));
+    g.add(mesh(new T.BoxGeometry(1.5, 1.1, 1.1), m, 0, 0.9, 0));
+    for (let i = 0; i < 4; i++) g.add(ball(0.2, m, -0.55 + i * 0.37, 1.48, 0.4, 1, 0.8, 1));
+    g.add(ball(0.24, m, 0.8, 0.85, 0.35, 0.8, 1.2, 0.8));
+    g.add(mesh(new T.TorusGeometry(0.78, 0.07, 8, 32), GOLD(), 0, 0.25, 0)).children[g.children.length - 1].rotation.x = Math.PI / 2;
+    const n = Math.min(lv, 10);
+    for (let i = 0; i < n; i++) { const a = (i / 10) * Math.PI * 2; g.add(ball(0.09, GOLD(), Math.cos(a) * 0.72, -0.7, Math.sin(a) * 0.72)); }
+    g.rotation.set(0.25, -0.5, -0.15);
+    return g;
+  }
+  function brush(col, lv) {
+    const g = new T.Group();
+    g.add(cyl(0.13, 0.15, 3.2, P(col, { roughness: 0.2, metalness: 0.15 }), 0, 0.6, 0, 20));
+    g.add(cyl(0.16, 0.13, 0.3, GOLD(), 0, -1.05, 0, 20));
+    g.add(lathe([[0.001, -2.2], [0.1, -1.95], [0.2, -1.5], [0.16, -1.2], [0.001, -1.2]], P(col === 0xd0342c ? 0xb3201a : 0x2a2420, { roughness: 0.9 })));
+    g.add(tube([[0, 2.2, 0], [0.25, 2.5, 0.1], [0.2, 2.9, 0.1]], 0.05, P(0xd61f1f)));
+    const n = Math.min(lv, 6);
+    for (let i = 0; i < n; i++) { const t = talisman("符", 0.45, 0.95); const a = (i / 6) * Math.PI * 2; t.position.set(Math.cos(a) * 1.3, 0.3 + Math.sin(a * 2) * 0.4, Math.sin(a) * 1.3); t.rotation.set(0, -a, 0.2); g.add(t); }
+    g.rotation.z = -0.55;
+    return g;
+  }
+  function artifact(sid, ci, col, lv) {
+    col = new T.Color(col).getHex();
+    if (sid === "dan") return cauldron(col, lv);
+    if (sid === "phap") return staff(col, lv);
+    if (sid === "am") return instrument(ci, col, lv);
+    if (sid === "the") return gauntlet(col, lv);
+    if (sid === "phu") return brush(col, lv);
+    return sword(col, lv);
+  }
+  function robe(col) {
+    const g = new T.Group();
+    const sh = new T.Shape();
+    [[-0.6, 2], [0, 1.6], [0.6, 2], [2.3, 1.2], [1.8, 0.3], [1.1, 0.6], [1.25, -2.4], [-1.25, -2.4], [-1.1, 0.6], [-1.8, 0.3], [-2.3, 1.2]].forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
+    const geo = new T.ExtrudeGeometry(sh, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.2, bevelSegments: 5 });
+    geo.translate(0, 0, -0.25);
+    g.add(new T.Mesh(geo, P(new T.Color(col).getHex(), { roughness: 0.6 })));
+    g.add(tube([[-0.6, 2.05, 0.5], [0.0, 0.2, 0.52], [0.6, 2.05, 0.5]], 0.09, GOLD()));
+    g.add(mesh(new T.BoxGeometry(2.3, 0.3, 0.1), GOLD(), 0, -0.3, 0.52));
+    g.add(ball(0.18, P(0x3fb3ff, { roughness: 0.1, emissive: 0x114466 }), 0, -0.3, 0.6));
+    g.rotation.y = -0.25;
+    return g;
+  }
+  function egg(col) {
+    const g = new T.Group();
+    const base = new T.Color(0xfff6e8).lerp(new T.Color(col), 0.22).getHex();
+    g.add(lathe([[0.001, -1.2], [0.5, -1.12], [0.85, -0.75], [0.96, -0.15], [0.86, 0.5], [0.55, 1.05], [0.001, 1.3]], P(base, { roughness: 0.3 }), 40));
+    const R = (y) => 0.96 * Math.sqrt(Math.max(0, 1 - Math.pow((y + 0.1) / 1.3, 2)));
+    for (let i = 0; i < 14; i++) { const a = i * 2.39, y = -0.8 + ((i * 0.37) % 1.6); const r = R(y) * 0.93; const sp = ball(0.16 + (i % 3) * 0.05, P(col, { roughness: 0.35 }), Math.cos(a) * r, y, Math.sin(a) * r, 1, 1, 0.5); sp.lookAt(Math.cos(a) * 3, y, Math.sin(a) * 3); g.add(sp); }
+    const gl = glowSprite(col, 2.6); gl.position.z = -1.2; gl.material.opacity = 0.5; g.add(gl);
+    return g;
+  }
+  function phoenix(col, baby) {
+    const g = new T.Group(), m = P(col, { roughness: 0.35 }), gold = GOLD();
+    g.add(ball(baby ? 1 : 0.85, m, 0, 0, 0, 1.1, 1, 1));
+    g.add(ball(baby ? 0.7 : 0.5, m, 0.6, baby ? 0.9 : 1.0, 0));
+    const bk = mesh(new T.ConeGeometry(0.13, 0.4, 10), gold, baby ? 1.3 : 1.15, baby ? 0.85 : 0.98, 0); bk.rotation.z = -Math.PI / 2; g.add(bk);
+    [-1, 1].forEach((s) => g.add(ball(0.08, P(0x111111), baby ? 1.1 : 0.95, baby ? 1.05 : 1.12, 0.3 * s)));
+    for (let i = 0; i < 3; i++) { const c = mesh(new T.ConeGeometry(0.07, 0.5, 8), gold, 0.45 - i * 0.12, (baby ? 1.55 : 1.5) + i * 0.05, 0); c.rotation.z = 0.4 + i * 0.25; g.add(c); }
+    [-1, 1].forEach((s) => { const w = ball(baby ? 0.5 : 1.2, P(new T.Color(col).lerp(new T.Color(0xffd54a), 0.35).getHex(), { roughness: 0.4 }), -0.2, 0.3, 0.85 * s, baby ? 1 : 1.3, 0.45, 0.25); w.rotation.set(0.5 * s, 0, baby ? 0.2 : 0.7); g.add(w); });
+    if (!baby) for (let i = 0; i < 5; i++) g.add(tube([[-0.7, -0.1, 0], [-1.6, -0.3 - i * 0.1, (i - 2) * 0.3], [-2.6, -0.1 - i * 0.35, (i - 2) * 0.5]], 0.07, i % 2 ? gold : m, 12));
+    if (!baby) g.add(glowSprite(col, 3.5));
+    return g;
+  }
+  function dragon(col, baby) {
+    const g = new T.Group(), m = P(col, { roughness: 0.3, metalness: 0.25 }), gold = GOLD();
+    if (baby) {
+      g.add(ball(0.9, m, 0, 0, 0, 1.3, 0.8, 0.8));
+      g.add(ball(0.6, m, 1.1, 0.5, 0));
+      g.add(tube([[-1, 0, 0], [-1.7, -0.2, 0.3], [-2.2, 0.1, 0.5]], 0.18, m, 10));
+      [-1, 1].forEach((s) => { g.add(ball(0.12, P(0xffffff), 1.45, 0.7, 0.28 * s)); g.add(ball(0.06, P(0x111111), 1.52, 0.7, 0.3 * s)); g.add(cyl(0.12, 0.1, 0.5, m, 0.6 * (s > 0 ? 1 : -0.6), -0.6, 0.4 * s, 8)); });
+      return g;
+    }
+    const pts = []; for (let i = 0; i <= 16; i++) { const t = i / 16; pts.push([-2.6 + t * 4.6, Math.sin(t * 7) * 0.6, Math.cos(t * 5) * 0.5]); }
+    const curve = new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p)));
+    g.add(new T.Mesh(new T.TubeGeometry(curve, 60, 0.32, 12), m));
+    for (let i = 1; i < 15; i += 2) { const p = curve.getPoint(i / 16); const f = mesh(new T.ConeGeometry(0.1, 0.35, 6), gold, p.x, p.y + 0.35, p.z); g.add(f); }
+    const hd = pivot(2.2, 0.3, 0.4);
+    hd.add(ball(0.5, m, 0, 0, 0, 1.3, 0.85, 0.9));
+    hd.add(ball(0.3, m, 0.55, -0.15, 0, 1.2, 0.7, 0.9));
+    [-1, 1].forEach((s) => { hd.add(tube([[0, 0.35, 0.2 * s], [-0.4, 0.9, 0.35 * s], [-0.9, 1.1, 0.4 * s]], 0.06, gold, 10)); hd.add(ball(0.09, P(0xffe14a, { emissive: 0xff8800, emissiveIntensity: 0.6 }), 0.3, 0.2, 0.33 * s)); hd.add(tube([[0.8, -0.2, 0.15 * s], [1.2, -0.4, 0.5 * s], [1.3, -0.9, 0.7 * s]], 0.025, gold, 10)); });
+    g.add(hd);
+    g.add(glowSprite(col, 3.5));
+    return g;
+  }
+  function tiger(col, baby, black) {
+    const g = new T.Group(), fur = P(black ? 0x2a2a2a : 0xf28c28, { roughness: 0.6 }), wh = P(0xfaf3e6, { roughness: 0.8 }), st = P(black ? 0x6b6b6b : 0x1a1a1a, { roughness: 0.7 });
+    const s = baby ? 0.85 : 1;
+    g.add(mesh(new T.CapsuleGeometry(0.6 * s, (baby ? 0.8 : 1.6) * s, 6, 14), fur, 0, 0, 0)).children[0].rotation.z = Math.PI / 2;
+    for (let i = 0; i < 4; i++) { const r = mesh(new T.TorusGeometry(0.6 * s, 0.05, 6, 20, Math.PI), st, (-0.6 + i * 0.35) * s, 0, 0); r.rotation.y = Math.PI / 2; g.add(r); }
+    const hd = pivot(1.25 * s, 0.45 * s, 0);
+    hd.add(ball(0.62 * s * (baby ? 1.2 : 1), fur));
+    hd.add(ball(0.32 * s, wh, 0.45 * s, -0.15 * s, 0, 1, 0.8, 1.2));
+    hd.add(ball(0.09 * s, P(0x222222), 0.75 * s, -0.05 * s, 0));
+    [-1, 1].forEach((k) => { hd.add(ball(0.18 * s, fur, -0.1, 0.55 * s, 0.4 * s * k, 1, 1, 0.6)); hd.add(ball(0.09 * s, P(0xffe14a, { emissive: 0x664400 }), 0.5 * s, 0.18 * s, 0.25 * s * k)); hd.add(ball(0.045 * s, P(0x111111), 0.57 * s, 0.18 * s, 0.26 * s * k)); });
+    for (let i = 0; i < 3; i++) hd.add(mesh(new T.BoxGeometry(0.05, 0.25, 0.04), st, 0.35 * s, (0.35 + i * 0.08) * s, (-0.1 + i * 0.1) * s));
+    g.add(hd);
+    [[0.6, 1], [0.6, -1], [-0.7, 1], [-0.7, -1]].forEach(([x, k]) => g.add(cyl(0.18 * s, 0.16 * s, 0.9 * s, fur, x * s, -0.6 * s, 0.35 * s * k, 10)));
+    g.add(tube([[-1.1 * s, 0.1, 0], [-1.6 * s, 0.6, 0.2], [-1.8 * s, 1.1, 0.1]], 0.1 * s, fur, 12));
+    return g;
+  }
+  function pet(i, st, col) {
+    if (st === 0) return egg(new T.Color(col).getHex());
+    const c = new T.Color(col).getHex();
+    return i === 0 ? phoenix(c, st === 1) : i === 1 ? dragon(c, st === 1) : tiger(c, st === 1);
+  }
+  function scroll(txt) {
+    const g = new T.Group();
+    const paper = new T.Mesh(new T.PlaneGeometry(2.4, 2.8), new T.MeshStandardMaterial({ map: texText(txt || "秘\n笈", 120, 140, "#f3e2b8", "#5a2d0c", "bold 50px serif"), side: T.DoubleSide, roughness: 0.85 }));
+    g.add(paper);
+    [1.45, -1.45].forEach((y) => { g.add(cyl(0.16, 0.16, 2.8, P(0x7a3e1d, { roughness: 0.4 }), 0, y, 0, 16)).children[g.children.length - 1].rotation.z = Math.PI / 2; [-1, 1].forEach((s) => g.add(ball(0.2, GOLD(), 1.45 * s, y, 0))); });
+    g.rotation.set(-0.15, 0.35, 0.08);
+    return g;
+  }
+  function roof(w, col) { const r = mesh(new T.ConeGeometry(w, w * 0.45, 4), P(col, { roughness: 0.5 }), 0, 0, 0); r.rotation.y = Math.PI / 4; return r; }
+  function pagoda(wide) {
+    const g = new T.Group(), red = P(0xb3261e, { roughness: 0.5 }), wall = P(0xf4ead2, { roughness: 0.8 }), rf = 0x2f5d50;
+    const tiers = wide ? 2 : 3;
+    let y = 0;
+    g.add(mesh(new T.BoxGeometry(wide ? 3.6 : 2.6, 0.3, wide ? 2.2 : 2.6), P(0x9a9a9a, { roughness: 0.9 }), 0, -0.15, 0));
+    for (let i = 0; i < tiers; i++) {
+      const w = (wide ? 3.0 : 2.0) * (1 - i * 0.22), d = wide ? 1.6 * (1 - i * 0.2) : w;
+      g.add(mesh(new T.BoxGeometry(w, 0.8, d), wall, 0, y + 0.4, 0));
+      for (let k = -1; k <= 1; k += 2) g.add(cyl(0.07, 0.07, 0.8, red, (w / 2 - 0.1) * k, y + 0.4, d / 2, 8));
+      g.add(mesh(new T.BoxGeometry(w * 0.3, 0.5, 0.05), red, 0, y + 0.3, d / 2 + 0.01));
+      const r = roof(Math.max(w, d) * 0.95, rf); r.position.y = y + 0.95; r.scale.set(1, 1, wide ? d / w + 0.25 : 1); g.add(r);
+      y += 1.05;
+    }
+    g.add(cyl(0.04, 0.04, 0.6, GOLD(), 0, y + 0.1, 0, 8));
+    g.add(ball(0.12, GOLD(), 0, y + 0.45, 0));
+    g.rotation.y = -0.5;
+    return g;
+  }
+  function cave() {
+    const g = new T.Group();
+    const rock = P(0x6f7b72, { roughness: 0.95, flatShading: true });
+    g.add(mesh(new T.ConeGeometry(2.4, 3.2, 7), rock, -0.6, 0.4, -1.0));
+    g.add(mesh(new T.ConeGeometry(1.6, 2.4, 6), rock, 1.6, 0, -1.2));
+    g.add(ball(0.9, P(0x3f8a4a, { roughness: 0.9, flatShading: true }), -1.8, -0.9, 0.2, 1, 0.6, 1));
+    const p = pagoda(false); p.scale.setScalar(0.6); p.position.set(0.5, -1.0, 0.6); g.add(p);
+    const sp = glowSprite(0x7fffd4, 2.2); sp.position.set(-0.4, -1.1, 1.2); g.add(sp);
+    return g;
+  }
+  function crown() {
+    const g = new T.Group();
+    g.add(cyl(1.1, 1.0, 0.7, GOLD(), 0, 0, 0, 40));
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; const c = mesh(new T.ConeGeometry(0.25, 0.9, 8), GOLD(), Math.cos(a) * 1.0, 0.75, Math.sin(a) * 1.0); g.add(c); g.add(ball(0.1, GOLD(), Math.cos(a) * 1.0, 1.25, Math.sin(a) * 1.0)); }
+    [0xe53935, 0x1e88e5, 0x43a047, 0xe53935].forEach((c, i) => { const a = (i / 4) * Math.PI * 2 + 0.4; g.add(ball(0.16, P(c, { roughness: 0.05, emissive: c, emissiveIntensity: 0.25 }), Math.cos(a) * 1.08, 0, Math.sin(a) * 1.08)); });
+    g.rotation.x = 0.35;
+    return g;
+  }
+  function jadeToken() {
+    const g = new T.Group();
+    const sh = new T.Shape(); sh.moveTo(-1, -1.5); sh.lineTo(1, -1.5); sh.lineTo(1, 1.0); sh.quadraticCurveTo(0, 1.9, -1, 1.0); sh.lineTo(-1, -1.5);
+    const geo = new T.ExtrudeGeometry(sh, { depth: 0.25, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 4 }); geo.translate(0, 0, -0.12);
+    g.add(new T.Mesh(geo, P(0x4fbf8f, { roughness: 0.15, metalness: 0.05, emissive: 0x0d3a26, emissiveIntensity: 0.6 })));
+    const face = new T.Mesh(new T.PlaneGeometry(1.4, 1.6), new T.MeshStandardMaterial({ map: texText("飛\n昇", 80, 100, null, "#f2c14e", "bold 40px serif"), transparent: true, roughness: 0.4 }));
+    face.position.set(0, -0.1, 0.27); g.add(face);
+    g.add(tube([[-0.2, 1.55, 0], [0, 2.0, 0], [0.2, 1.55, 0]], 0.06, GOLD()));
+    const cl = cloud("", false, 9); cl.scale.setScalar(0.22); cl.position.set(0, -1.6, 0.4); g.add(cl);
+    g.add(glowSprite(0x9fffd0, 3.2));
+    return g;
+  }
+  function faxiang(i) {
+    if (i === 1) return dragon(0x2fae7a, false);
+    if (i === 2) {
+      const g = new T.Group(), m = P(0xffffff, { roughness: 0.6, emissive: 0x3355aa, emissiveIntensity: 0.15 });
+      g.add(mesh(new T.CapsuleGeometry(0.55, 1.0, 6, 14), m, 0, 0, 0)).children[0].rotation.z = Math.PI / 2;
+      const hd = pivot(1.0, 0.55, 0); hd.add(ball(0.5, m)); hd.add(mesh(new T.ConeGeometry(0.22, 0.6, 10), m, 0.55, -0.1, 0)).children[1].rotation.z = -Math.PI / 2;
+      [-1, 1].forEach((s) => { hd.add(mesh(new T.ConeGeometry(0.16, 0.5, 8), m, -0.05, 0.5, 0.25 * s)); hd.add(ball(0.06, P(0x6a2dbd, { emissive: 0x6a2dbd }), 0.35, 0.12, 0.22 * s)); });
+      g.add(hd);
+      for (let k = 0; k < 9; k++) { const a = -0.2 + (k / 8) * 2.2; g.add(tube([[-0.8, 0, 0], [-1.4, Math.sin(a) * 0.8, Math.cos(a) * 0.6], [-2.0, Math.sin(a) * 1.8, Math.cos(a) * 1.3]], 0.12, m, 12)); }
+      g.add(glowSprite(0x9fb8ff, 3.5));
+      return g;
+    }
+    const g = new T.Group(), gm = P(0xf2b632, { metalness: 0.85, roughness: 0.25, emissive: 0x553300, emissiveIntensity: 0.4 });
+    g.add(ball(1.0, gm, 0, -0.6, 0, 1.3, 0.8, 1));
+    g.add(ball(0.7, gm, 0, 0.5, 0, 1, 1.1, 0.9));
+    g.add(ball(0.48, gm, 0, 1.45, 0));
+    g.add(ball(0.18, gm, 0, 1.95, 0));
+    const halo = mesh(new T.TorusGeometry(0.85, 0.06, 8, 40), P(0xffe08a, { emissive: 0xffaa00, emissiveIntensity: 0.9 }), 0, 1.45, -0.5); g.add(halo);
+    const a = glowSprite(0xffcc55, 4.5); a.position.y = 0.6; g.add(a);
+    return g;
+  }
+  function lantern3() {
+    const g = new T.Group();
+    g.add(lathe([[0.001, -1.1], [0.55, -1.05], [1.05, -0.5], [1.15, 0], [1.05, 0.5], [0.55, 1.05], [0.001, 1.1]], P(0xd62424, { roughness: 0.4, emissive: 0x661010, emissiveIntensity: 0.6 }), 12));
+    [1.1, -1.1].forEach((y) => g.add(cyl(0.55, 0.55, 0.22, GOLD(), 0, y, 0, 20)));
+    for (let i = 0; i < 5; i++) g.add(cyl(0.03, 0.03, 1.1, GOLD(), -0.24 + i * 0.12, -1.75, 0.3, 6));
+    g.add(cyl(0.03, 0.03, 0.6, P(0x7a4b12), 0, 1.5, 0, 6));
+    const f = new T.Mesh(new T.PlaneGeometry(0.9, 0.9), new T.MeshBasicMaterial({ map: texText("福", 64, 64, null, "#ffd54a"), transparent: true }));
+    f.position.set(0, 0, 1.13); g.add(f);
+    g.add(glowSprite(0xff7a30, 3.2));
+    return g;
+  }
+  function maiSprig() {
+    const g = new T.Group(), bark = P(0x5b3a1e, { roughness: 0.95 });
+    g.add(tube([[-1.6, -1.6, 0], [-0.4, -0.3, 0], [0.6, 0.6, 0], [1.6, 1.8, 0]], 0.12, bark, 20));
+    g.add(tube([[-0.2, -0.1, 0], [0.8, -0.3, 0.2], [1.6, -0.1, 0]], 0.07, bark, 10));
+    [[-0.9, -0.8], [0.0, 0.3], [0.9, 1.0], [1.5, 1.9], [1.0, -0.2], [1.7, 0.0], [0.3, -0.4]].forEach(([x, y], i) => { const f = flower(i === 2 ? 0xff9fb8 : 0xffd23f, 0xe07b00); f.scale.setScalar(0.32); f.position.set(x, y, 0.3); f.rotation.set(0.3, 0.3 * i, i); g.add(f); });
+    return g;
+  }
+  function medallion(emoji) {
+    const g = new T.Group();
+    const c = cyl(1.4, 1.4, 0.3, GOLD(), 0, 0, 0, 48); c.rotation.x = Math.PI / 2; g.add(c);
+    const rim = mesh(new T.TorusGeometry(1.35, 0.12, 10, 48), GOLD(), 0, 0, 0.12); g.add(rim);
+    const f = new T.Mesh(new T.CircleGeometry(1.1, 48), new T.MeshStandardMaterial({ map: texText(emoji, 128, 128, "#b3261e", "#fff", "84px serif"), roughness: 0.5 }));
+    f.position.z = 0.16; g.add(f);
+    g.add(glowSprite(0xffd54a, 4.2));
+    g.rotation.y = -0.3;
+    return g;
+  }
+  function santaBust() { const s = santa(); s.userData.tick(0.25); s.rotation.y = 1.25; return s; }
+  function giftBox() { const g = giftSack(); return g; }
+  const ICON = {
+    xp: () => gem(0x5ec8ff), streak: flame, hours: hourglass, items: () => { const g = new T.Group(); const a = gourd(0xd98a1e); a.position.x = -0.5; g.add(a); const t = talisman(); t.position.set(1.0, -0.2, 0.4); t.rotation.set(0, -0.4, 0.15); g.add(t); return g; },
+    robe: (o) => robe(o.col || "#888"), cave, title: crown, museum: () => pagoda(true), tien: jadeToken, manual: () => scroll(),
+    art: (o) => artifact(o.sid, o.ci, o.col, o.lv || 0),
+    pet: (o) => (o.i == null ? (() => { const g = new T.Group(); [0xe0533d, 0x5fa8d3, 0xe8b931].forEach((c, k) => { const e = egg(c); e.scale.setScalar(0.62); e.position.set((k - 1) * 1.35, k === 1 ? 0.2 : 0, k === 1 ? -0.4 : 0); g.add(e); }); return g; })() : pet(o.i, o.st, o.col)),
+    fly: (o) => ({ kiem: () => { const g = new T.Group(); const s = sword(0x5fa8d3, 0, 1); s.rotation.z = -Math.PI / 2; g.add(s); const c = cloud("", false, 4); c.scale.setScalar(0.28); c.position.set(0, -0.7, 0); g.add(c); return g; }, dan: () => gourd(0x8e3fbf, 1), phap: () => scroll("玉\n簡"), am: () => phoenix(0x3fb39a, false), the: () => tiger(0, false, true), phu: () => { const t = talisman("飛", 1.6, 2.2); t.rotation.set(0.2, -0.4, 0.5); return t; } }[o.sid] || (() => sword(0x5fa8d3, 0, 1)))(),
+    fx: (o) => (o.i == null ? (() => { const g = new T.Group(); const s = ball(0.9, P(0xb39dff, { roughness: 0.05, emissive: 0x6a4cff, emissiveIntensity: 0.6, transparent: true, opacity: 0.9 })); g.add(s); g.add(glowSprite(0x9a7dff, 4)); return g; })() : faxiang(o.i)),
+    noel24: xmasTree, noel25: santaBust, mascot: (o) => medallion(o.e || "🐐"), tet1: () => { const l = lixi(); l.rotation.set(0.1, -0.5, 0.15); return l; }, tet2: maiSprig, tet3: lantern3, gift: giftBox, lantern: lantern3,
+  };
+  const iconCache = {};
+  FX3.icon = function (kind, o) {
+    o = o || {};
+    const k = kind + JSON.stringify(o);
+    if (iconCache[k]) return iconCache[k];
+    if (!ICON[kind]) return null;
+    FX3._m.__ic = () => ICON[kind](o);
+    return (iconCache[k] = FX3.view("__ic", 128, 128, 0, o.ry));
+  };
+
   FX3.stop = function () { clear(); cur = ""; if (R && R.domElement.parentNode) R.domElement.remove(); };
 
   /* ---------- ảnh chụp 3D: dây trang trí header, xe tuần lộc cho popup ---------- */
   let snapR = null;
+  function envFor(r) {
+    if (r.__env) return r.__env;
+    const pm = new T.PMREMGenerator(r), es = new T.Scene();
+    es.background = new T.Color(0x16171c);
+    const bx = (c, k, x, y, z, sx, sy, sz) => { const m = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k) })); m.position.set(x, y, z); m.scale.set(sx, sy, sz); es.add(m); };
+    bx(0xffffff, 2.2, 0, 9, 0, 10, 0.5, 10);
+    bx(0xfff0d8, 1.1, -9, 2, 3, 0.5, 6, 8);
+    bx(0xcfe0ff, 0.8, 9, 1, -2, 0.5, 5, 8);
+    bx(0x2a2420, 1, 0, -6, 0, 30, 0.5, 30);
+    r.__env = pm.fromScene(es, 0.04).texture;
+    pm.dispose();
+    return r.__env;
+  }
   function snapRender(build, w, h, ortho) {
     if (!snapR) { snapR = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); }
     snapR.setPixelRatio(2);
@@ -801,10 +1231,11 @@
     const sc = new T.Scene();
     const cm = ortho || new T.PerspectiveCamera(FOV, w / h, 1, 400);
     if (!ortho) cm.position.set(0, 0, CZ);
-    sc.add(new T.HemisphereLight(0xffffff, 0xd9c7b8, 0.95));
-    const d = new T.DirectionalLight(0xfff4e0, 0.95);
+    sc.add(new T.HemisphereLight(0xffffff, 0xb8a898, 0.55));
+    const d = new T.DirectionalLight(0xfff4e0, 0.9);
     d.position.set(-30, 45, 60);
     sc.add(d);
+    sc.environment = envFor(snapR);
     build(sc, cm);
     snapR.render(sc, cm);
     return snapR.domElement.toDataURL("image/png");
