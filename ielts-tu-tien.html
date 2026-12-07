@@ -5741,6 +5741,8 @@ const SIFU_AV="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAw
 const SIFU_SVG=`<img src="${SIFU_AV}" alt="Sư phụ">`;
 /* 🎵 nhạc nền tu tiên: bản sáng tác gốc (tools/make_bgm.py) + giọng lồng tiếng chào mừng bằng giọng đọc tiếng Việt của máy */
 const BGM={el:null,on:false,duck:null,vol:.55,vo:false};
+/* #cx nằm trong .wrap (z-index:1) nên bị header đè → đưa ra thẳng body */
+(()=>{const f=()=>{const c=document.getElementById("cx");if(c&&c.parentNode!==document.body)document.body.appendChild(c);};if(document.readyState==="loading")addEventListener("DOMContentLoaded",f);else f();})();
 function bgmMuted(){try{return localStorage.getItem("ieltsMute")==="1";}catch(e){return false;}}
 function bgmIcon(){const b=$("#musicBtn");if(b){b.textContent=bgmMuted()?"🔇":"🔊";b.title=(bgmMuted()?"Bật nhạc nền":"Tắt nhạc nền")+" · Nhạc: sáng tác riêng cho app";}}
 function bgmToggle(){const m=!bgmMuted();try{localStorage.setItem("ieltsMute",m?"1":"0");}catch(e){}bgmIcon();if(m){bgmStop();if(BGM.voEl)try{BGM.voEl.pause();}catch(e){}if(BGM.vo)try{speechSynthesis.cancel();}catch(e){}}else bgmStart(false);}
@@ -5750,8 +5752,8 @@ function bgmArm(kind){if(BGM.armed)return;BGM.armed=1;if(kind==="back")setTimeou
 function bgmStart(kind){if(bgmMuted())return;if(BGM.on){if(kind)bgmVoice(kind);return;}try{if(!BGM.el){const src=bgmSrc();if(!src)return;BGM.el=new Audio(src);BGM.el.loop=true;BGM.el.volume=0;BGM.el.dataset.bgm="1";}
   BGM.on=true;clearInterval(BGM.duck);BGM.duck=setInterval(bgmDuck,250);const ok=()=>{if(kind)bgmVoice(kind);};const pr=BGM.el.play();if(pr&&pr.then)pr.then(ok,()=>{BGM.on=false;clearInterval(BGM.duck);bgmArm(kind);});else ok();}catch(e){}}
 function bgmStop(){BGM.on=false;clearInterval(BGM.duck);if(BGM.el){const el=BGM.el;let v=el.volume;const f=setInterval(()=>{v=Math.max(0,v-.05);el.volume=v;if(v<=0){clearInterval(f);el.pause();}},40);}}
-/* nhỏ dần về 0 khi đang luyện nghe/nói, máy đang đọc bài, hoặc có audio/video khác; lồng tiếng thì chỉ hạ còn 35% */
-function bgmDuck(){if(!BGM.on||!BGM.el)return;const pg=document.querySelector('[id^="p-"].on');const id=pg?pg.id.slice(2):"";let busy=["listen","mock","speak"].includes(id)||document.hidden;let sp=false;try{sp=speechSynthesis.speaking;}catch(e){}
+/* nhỏ dần về 0 khi đang luyện nói (thu âm), khi audio đề nghe đang phát, máy đang đọc bài, hoặc có audio/video khác; lồng tiếng thì chỉ hạ còn 35% */
+function bgmDuck(){if(!BGM.on||!BGM.el)return;const pg=document.querySelector('[id^="p-"].on');const id=pg?pg.id.slice(2):"";let busy=id==="speak"||document.hidden;let sp=false;try{sp=speechSynthesis.speaking;}catch(e){}
   if(BGM.voEl&&!BGM.voEl.paused)sp=true;if(sp&&!BGM.vo)busy=true;if(!busy)busy=[...document.querySelectorAll("audio,video")].some(m=>!m.paused&&!m.dataset.bgm);const target=busy?0:BGM.vol*(BGM.vo&&sp?.75:1);const el=BGM.el;el.volume=Math.max(0,Math.min(1,el.volume+(target-el.volume)*.35));}
 function viVoice(){try{const V=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));return V.find(v=>/NamMinh/i.test(v.name))||V.find(v=>/Natural|Online/i.test(v.name))||V.find(v=>/Google/i.test(v.name))||V[0]||null;}catch(e){return null;}}
 function voSrc(k){try{const t=document.getElementById("data-vo-"+k);return t?JSON.parse(t.textContent):"";}catch(e){return "";}}
