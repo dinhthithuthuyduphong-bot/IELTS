@@ -2141,7 +2141,7 @@ function trHide(){const b=$("#trBubble");if(b){b.style.display="none";b.dataset.
 const VI_RE=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const PAGE_LBL={"p-lib":"Tàng Thư Các","p-read":"Reading","p-listen":"Listening","p-speak":"Speaking","p-write":"Writing","p-grammar":"Grammar","p-comm":"Giao tiếp","p-mock":"Mock Test","p-wrong":"Tâm ma","p-home":"Động phủ","p-plan":"Lộ trình"};
 let lastCtx="",lastPage="";
-function selScope(node){if(!node)return null;const el=node.nodeType===3?node.parentNode:node;if(!el||!el.closest||el.closest("input,textarea,select,#trBubble,#selChip,#savedFloat,header,#onb"))return null;const pg=el.closest("section.page");return pg&&pg.id!=="p-vocab"?pg:null;}
+function selScope(node){if(!node)return null;const el=node.nodeType===3?node.parentNode:node;if(!el||!el.closest||el.closest("input,textarea,select,#trBubble,#selChip,#savedFloat,header,#onb"))return null;const pg=el.closest("section.page")||(el.closest("#cx")?document.getElementById("p-mock"):null);return pg&&pg.id!=="p-vocab"?pg:null;}
 function inReader(node){return !!selScope(node);}
 function ctxOf(node,t){let el=node&&(node.nodeType===3?node.parentNode:node);while(el&&el.parentNode&&!/^(P|DIV|LI|TD|SPAN)$/.test(el.nodeName))el=el.parentNode;while(el&&el.textContent.length<t.length+3&&el.parentNode)el=el.parentNode;if(!el)return "";const txt=el.textContent.replace(/\s+/g," ");const i=txt.toLowerCase().indexOf(t.toLowerCase());if(i<0)return "";
   const s=Math.max(txt.lastIndexOf(". ",i),txt.lastIndexOf("? ",i),txt.lastIndexOf("! ",i))+1;let e=txt.slice(i+t.length).search(/[.!?](\s|$)/);e=e<0?txt.length:i+t.length+e+1;return txt.slice(s,e).trim().replace(/^[A-Z][A-Za-z]+:\s*/,"").slice(0,240);}
