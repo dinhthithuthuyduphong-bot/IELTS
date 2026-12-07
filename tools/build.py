@@ -41,7 +41,7 @@ def main():
     if os.path.exists(bgm):
         import base64
         data += tag("data-bgm", "data:audio/mpeg;base64," + base64.b64encode(open(bgm, "rb").read()).decode())
-        for k in ("noel", "tet"):  # nhạc lễ hội: đoạn 24s (20s + 4s nhỏ dần)
+        for k in ("noel", "tet"):  # nhạc lễ hội: bài hát từ giây 23 (Noel) / giây 3 (Tết) tới hết
             f = os.path.join(A, f"bgm_{k}.mp3")
             if os.path.exists(f):
                 data += tag("data-bgm-" + k, "data:audio/mpeg;base64," + base64.b64encode(open(f, "rb").read()).decode())
