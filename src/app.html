@@ -304,7 +304,7 @@ th{background:var(--rose)}
 
 /* ===== nền sơn thủy: núi rõ hai bên, giữa phủ sương + card bán trong suốt ===== */
 :root{--scBase:#e9f0f8;--veil:rgba(244,248,253,.78);--veil2:rgba(248,250,254,.9);--mc:rgba(255,255,255,.9);--mc2:rgba(255,255,255,.55);--cardG:rgba(255,255,255,.86);--hdrG:rgba(250,252,255,.9);--wfc:rgba(255,255,255,.9)}
-#scenery{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--scBase);--sL:var(--lL);--sR:var(--lR);--sB:var(--lB)}
+#scenery{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--scBase);--sL:var(--lL);--sR:var(--lR);--sB:var(--lB);--sLc:var(--lLc);--sRc:var(--lRc)}
 #scenery .scB{position:absolute;inset:-24px;background:var(--sB) center 40%/cover no-repeat;filter:blur(4px) saturate(.9);opacity:.6}
 #scenery .scV{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,var(--veil) 20%,var(--veil2) 50%,var(--veil) 80%,transparent 100%)}
 #scenery .scS{position:absolute;top:0;height:100vh;min-height:620px;width:calc(max(100vh,620px)*283/842);background-size:100% 100%;background-repeat:no-repeat}
@@ -316,17 +316,15 @@ th{background:var(--rose)}
 @keyframes wfFlow{from{background-position:0 0}to{background-position:0 76px}}#scenery .wf::after{animation-name:wfFlow2}@keyframes wfFlow2{from{background-position:0 0}to{background-position:0 52px}}
 #scenery .wfm{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,var(--wfc),transparent 68%);opacity:.55;animation:wfMist 3.4s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
 @keyframes wfMist{from{transform:scale(.85) translateY(4%);opacity:.35}to{transform:scale(1.15) translateY(-6%);opacity:.7}}
-#scenery .mist{position:absolute;left:0;width:200%;background-repeat:repeat-x;background-size:50% 100%;animation:mistX var(--md,140s) linear infinite;will-change:transform}
-#scenery .m1{top:14%;height:30%;--md:170s;opacity:.55;background-image:radial-gradient(ellipse 14% 30% at 8% 55%,var(--mc2),transparent 70%),radial-gradient(ellipse 18% 24% at 40% 40%,var(--mc2),transparent 70%),radial-gradient(ellipse 12% 28% at 74% 60%,var(--mc2),transparent 70%)}
-#scenery .m2{top:46%;height:30%;--md:120s;opacity:.6;animation-direction:reverse;background-image:radial-gradient(ellipse 16% 30% at 15% 50%,var(--mc),transparent 70%),radial-gradient(ellipse 12% 22% at 55% 60%,var(--mc2),transparent 70%),radial-gradient(ellipse 20% 30% at 86% 45%,var(--mc),transparent 70%)}
-#scenery .m3{bottom:-6%;height:34%;--md:90s;opacity:.85;background-image:radial-gradient(ellipse 22% 55% at 10% 70%,var(--mc),transparent 70%),radial-gradient(ellipse 20% 50% at 42% 75%,var(--mc),transparent 70%),radial-gradient(ellipse 24% 55% at 75% 70%,var(--mc),transparent 70%)}
-@keyframes mistX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#scenery .scC{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;animation:cloudDrift 16s ease-in-out infinite alternate;will-change:transform}
+#scenery .scS.L .scC{background-image:var(--sLc)}#scenery .scS.R .scC{background-image:var(--sRc);animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes cloudDrift{0%{transform:translate(-9px,0)}50%{transform:translate(3px,-3px)}100%{transform:translate(12px,1px)}}
 .card{background:var(--cardG);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 header.top{background:linear-gradient(90deg,transparent 0,var(--hdrG) 22%,var(--hdrG) 78%,transparent 100%);border-bottom-color:transparent}section.page.multi .card[class*="acc"]{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,var(--cardG)) 0,var(--cardG) 140px)}
 @media (max-width:1180px){#scenery .scS{opacity:.6}}@media (max-width:760px){#scenery .scS{opacity:.32}#scenery .scV{background:var(--veil)}header.top{background:var(--hdrG)}}
-@media (prefers-reduced-motion:reduce){#scenery .mist,#scenery .wf::before,#scenery .wf::after,#scenery .wfm{animation:none}}
+@media (prefers-reduced-motion:reduce){#scenery .scC,#scenery .wf::before,#scenery .wf::after,#scenery .wfm{animation:none}}
 :root[data-theme=dark]{--scBase:#18142e;--veil:rgba(28,22,52,.66);--veil2:rgba(26,20,48,.82);--mc:rgba(196,180,255,.32);--mc2:rgba(196,180,255,.2);--cardG:rgba(38,30,66,.84);--hdrG:rgba(26,20,48,.9);--wfc:rgba(225,220,255,.85);--bg:#1d1736;--line:rgba(190,165,255,.2);--rose:#33264a;--slot-bg:#2e2550}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--scBase:#18142e;--veil:rgba(28,22,52,.66);--veil2:rgba(26,20,48,.82);--mc:rgba(196,180,255,.32);--mc2:rgba(196,180,255,.2);--cardG:rgba(38,30,66,.84);--hdrG:rgba(26,20,48,.9);--wfc:rgba(225,220,255,.85);--bg:#1d1736;--line:rgba(190,165,255,.2);--rose:#33264a;--slot-bg:#2e2550}}
-:root[data-theme=dark] #scenery{--sL:var(--dL);--sR:var(--dR);--sB:var(--dB)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery{--sL:var(--dL);--sR:var(--dR);--sB:var(--dB)}}:root[data-theme=dark] #scenery .wfs.lt{display:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .wfs.lt{display:none}}:root[data-theme=dark] #scenery .wfs.dk{display:block}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .wfs.dk{display:block}}:root[data-theme=dark] #scenery .scB{opacity:.75;filter:blur(3px)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .scB{opacity:.75;filter:blur(3px)}}
+:root[data-theme=dark] #scenery{--sL:var(--dL);--sR:var(--dR);--sB:var(--dB);--sLc:var(--dLc);--sRc:var(--dRc)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery{--sL:var(--dL);--sR:var(--dR);--sB:var(--dB);--sLc:var(--dLc);--sRc:var(--dRc)}}:root[data-theme=dark] #scenery .wfs.lt{display:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .wfs.lt{display:none}}:root[data-theme=dark] #scenery .wfs.dk{display:block}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .wfs.dk{display:block}}:root[data-theme=dark] #scenery .scB{opacity:.75;filter:blur(3px)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .scB{opacity:.75;filter:blur(3px)}}
 </style>
 </head>
 <body>
@@ -4511,11 +4509,11 @@ const GARLAND={noel:`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="h
 const FX_DYN=["home","plan","rank"];let fxKey="",fxRaf=0,fxParts=[];
 function fxPage(){const p=document.querySelector('[id^="p-"].on');return p?p.id.slice(2):"home";}
 function sceneInit(){if(document.getElementById("scenery"))return;const g=n=>{try{const t=document.getElementById("data-scene-"+n);return t?JSON.parse(t.textContent):"";}catch(e){return "";}};if(!g("lL"))return;
-  const d=document.createElement("div");d.id="scenery";d.setAttribute("aria-hidden","true");["lL","lR","lB","dL","dR","dB"].forEach(k=>d.style.setProperty("--"+k,`url("${g(k)}")`));
+  const d=document.createElement("div");d.id="scenery";d.setAttribute("aria-hidden","true");["lL","lR","lB","dL","dR","dB","lLc","lRc","dLc","dRc"].forEach(k=>d.style.setProperty("--"+k,`url("${g(k)}")`));
   /* vị trí thác nước trong ảnh núi (% bề ngang/dọc dải ảnh): trái, trên, rộng, cao */
   const WF={dL:[[37.2,41,19.5,14.8]],dR:[[39.1,23.8,21.7,14.3],[42.8,79,23.6,14]],lL:[[67.1,45.7,7,10.1]],lR:[[30.8,49.9,9,9.5],[68.5,49.9,9,4.8],[59.5,66.5,14.3,14.3]]};
-  const side=s=>`<div class="scS ${s}">`+["l","d"].map(t=>`<div class="wfs ${t==="l"?"lt":"dk"}">${WF[t+s].map(([l,tp,w,hh],i)=>`<i class="wf" style="left:${l}%;top:${tp}%;width:${w}%;height:${hh}%;--dl:${-i*.37}s"></i><i class="wfm" style="left:${(l-w*.45).toFixed(1)}%;top:${(tp+hh*.72).toFixed(1)}%;width:${(w*1.9).toFixed(1)}%;height:${(hh*.5).toFixed(1)}%;--dl:${-i*1.3}s"></i>`).join("")}</div>`).join("")+`</div>`;
-  d.innerHTML=`<div class="scB"></div><div class="scV"></div>${side("L")}${side("R")}<div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div>`;document.body.prepend(d);}
+  const side=s=>`<div class="scS ${s}">`+["l","d"].map(t=>`<div class="wfs ${t==="l"?"lt":"dk"}">${WF[t+s].map(([l,tp,w,hh],i)=>`<i class="wf" style="left:${l}%;top:${tp}%;width:${w}%;height:${hh}%;--dl:${-i*.37}s"></i><i class="wfm" style="left:${(l-w*.45).toFixed(1)}%;top:${(tp+hh*.72).toFixed(1)}%;width:${(w*1.9).toFixed(1)}%;height:${(hh*.5).toFixed(1)}%;--dl:${-i*1.3}s"></i>`).join("")}</div>`).join("")+`<div class="scC"></div></div>`;
+  d.innerHTML=`<div class="scB"></div><div class="scV"></div>${side("L")}${side("R")}`;document.body.prepend(d);}
 if(document.body)try{sceneInit();}catch(e){}else addEventListener("DOMContentLoaded",()=>{try{sceneInit();}catch(e){}});
 function fxLayers(){let bg=$("#skyBg"),fx=$("#skyFx");if(!bg){bg=h("div");bg.id="skyBg";document.body.prepend(bg);}if(!fx){fx=h("div");fx.id="skyFx";document.body.append(fx);}return [bg,fx];}
 const FX3ON=()=>!!(window.FX3&&FX3.ok);
@@ -4524,7 +4522,7 @@ function festApply(){try{const now=festNow(),fest=festSeason(now),dyn=FX_DYN.inc
   if(!fest&&document.getElementById("scenery")){if(fxKey!=="sc"){try{if(FX3ON()&&FX3.stop)FX3.stop();}catch(e){}fxStop();const [bg,fx]=fxLayers();bg.innerHTML="";fx.innerHTML="";fxKey="sc";}return;}/* ngày thường: nền sơn thủy + sương trôi thay cho mây */
   if(FX3ON()){const [bg,fx]=fxLayers();if(fxKey&&!fxKey.startsWith("3"))fxStop();fxKey="3"+key;const clr=el=>[...el.children].forEach(c=>{if(c.id!=="fx3")c.remove();});try{clr(bg);clr(fx);FX3.show(fest,dyn,dyn?fx:bg);}catch(e){console.warn(e);fxKey="";}return;}
   if(key===fxKey)return;fxKey=key;const [bg,fx]=fxLayers();fxStop();
-  const cl=(top,w,cls,st)=>`<div class="cloud ${cls}" style="top:${top};width:${w}px;${st||""}">${cloudSvg()}</div>`;
+  const cl=(top,w,cls,st)=>document.getElementById("scenery")?"":`<div class="cloud ${cls}" style="top:${top};width:${w}px;${st||""}">${cloudSvg()}</div>`;
   if(dyn){bg.innerHTML="";fx.innerHTML=[["9%",230,95,-10],["24%",170,130,-70],["43%",280,110,-35],["63%",200,150,-100],["80%",250,120,-55]].map(([t,w,d,dl],i)=>cl(t,w,"move",`--d:${d}s;--dl:${dl}s;--o:${i%2?.42:.55}`)).join("");
     if(fest==="noel")fx.insertAdjacentHTML("beforeend",`<canvas id="fxCv"></canvas><div class="sleigh">${santaSvg()}</div>`);
     if(fest==="tet")fx.insertAdjacentHTML("beforeend",`<canvas id="fxCv"></canvas><div class="phao sw" style="left:1vw">${phaoSvg()}</div><div class="phao sw" style="right:1vw;animation-delay:-1.1s">${phaoSvg()}</div><div class="lanTroupe">${festGif("lion")&&festGif("thantai")?`<img class="ttImg" src="${festGif("thantai")}" alt=""><img class="lanImg" src="${festGif("lion")}" alt="">`:`<div class="ongDia">${ongDiaSvg()}</div><div class="lanD">${lanDanceSvg()}</div>`}</div>`);

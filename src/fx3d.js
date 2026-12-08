@@ -806,9 +806,10 @@
   }
   function add(obj, tick) { scene.add(obj); if (tick) items.push(tick); return obj; }
 
+  const noCloud = () => !!document.getElementById("scenery"); /* đã có mây trong ảnh nền sơn thủy */
   function buildDyn(fest, dark) {
     const sc = Math.max(0.75, Math.min(1.25, W / 1200));
-    [[0.09, 230, 95, -0.1], [0.24, 170, 130, -0.7], [0.43, 280, 110, -0.35], [0.63, 200, 150, -0.95], [0.8, 250, 120, -0.55]].forEach(([fy, px, dur, ph], i) => {
+    if (!noCloud()) [[0.09, 230, 95, -0.1], [0.24, 170, 130, -0.7], [0.43, 280, 110, -0.35], [0.63, 200, 150, -0.95], [0.8, 250, 120, -0.55]].forEach(([fy, px, dur, ph], i) => {
       const c = cloud(fest, dark, i + 3);
       fit(c, px * sc * 1.15);
       const z = i % 2 ? -6 : 4;
@@ -897,7 +898,7 @@
   }
   function buildStatic(fest, dark) {
     const sc = Math.max(0.75, Math.min(1.2, W / 1200));
-    [[-40, 0.16, 210, 0.5], [W + 30, 0.52, 170, -0.4], [0.06 * W + 120, 0.82, 240, 0.2]].forEach(([px, fy, w, ry]) => {
+    if (!noCloud()) [[-40, 0.16, 210, 0.5], [W + 30, 0.52, 170, -0.4], [0.06 * W + 120, 0.82, 240, 0.2]].forEach(([px, fy, w, ry]) => {
       const c = cloud(fest, dark, px + 7);
       fit(c, w * sc * 1.15);
       c.position.set(wx(px < 0 ? px + w * sc * 0.5 : px > W ? px - w * sc * 0.5 : px), wy(fy * H), -4);

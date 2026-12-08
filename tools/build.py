@@ -57,7 +57,7 @@ def main():
             if os.path.exists(f):
                 data += tag(key + n, "data:image/webp;base64," + _b64.b64encode(open(f, "rb").read()).decode())
     # nền sơn thủy: núi hai bên (l=sáng, d=tối), B = ảnh nền mờ ở giữa
-    for n in ("lL", "lR", "lB", "dL", "dR", "dB"):
+    for n in ("lL", "lR", "lB", "dL", "dR", "dB", "lLc", "lRc", "dLc", "dRc"):  # *c = lớp mây tách từ ảnh (trôi nhẹ)
         f = os.path.join(A, "scene", f"{n}.webp")
         if os.path.exists(f):
             data += tag("data-scene-" + n, "data:image/webp;base64," + _b64.b64encode(open(f, "rb").read()).decode())
