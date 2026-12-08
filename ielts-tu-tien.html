@@ -418,6 +418,19 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 @keyframes svGl{0%,55%{background-position:-40% 0;opacity:0}60%{opacity:1}85%{background-position:140% 0;opacity:1}100%{background-position:140% 0;opacity:0}}
 @media (prefers-reduced-motion:reduce){#scenery .svImg,#scenery .svGlint{animation:none}}
 :root[data-theme=dark] #scenery .svImg{filter:brightness(.86) saturate(1.1)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .svImg{filter:brightness(.86) saturate(1.1)}}
+
+/* sư phụ động: thân lắc nhẹ theo nhịp thở, áo tóc bay trong gió, kiếm vạch vòng sáng */
+#scenery .svFig{position:absolute;inset:0;transform-origin:50% 92%;animation:svSway 7s ease-in-out infinite}
+@keyframes svSway{0%,100%{transform:rotate(0) scale(1)}30%{transform:rotate(-.9deg) scale(1.012)}65%{transform:rotate(.7deg) scale(.995)}}
+#scenery .svWave{position:absolute;inset:0;background:var(--sifu) center/cover no-repeat;filter:url(#svWind);
+ -webkit-mask-image:linear-gradient(180deg,transparent 22%,#000 48%,#000 100%);mask-image:linear-gradient(180deg,transparent 22%,#000 48%,#000 100%);animation:svKB 26s ease-in-out infinite alternate;transform-origin:52% 45%}
+#scenery .svArc{position:absolute;left:42.8%;top:52.6%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-30deg);border-radius:50%;mix-blend-mode:screen;pointer-events:none;
+ background:conic-gradient(from 0deg,transparent 0 70%,rgba(200,225,255,.0) 72%,rgba(220,240,255,.85) 80%,transparent 81%);
+ -webkit-mask-image:radial-gradient(circle,transparent 60%,#000 63%,#000 67%,transparent 70%);mask-image:radial-gradient(circle,transparent 60%,#000 63%,#000 67%,transparent 70%);
+ filter:blur(1px) drop-shadow(0 0 6px #bfe0ff);opacity:0;animation:svArc 9s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes svArc{0%,48%{opacity:0;transform:translate(-50%,-50%) rotate(-40deg)}55%{opacity:1}78%{opacity:.9;transform:translate(-50%,-50%) rotate(200deg)}88%,100%{opacity:0;transform:translate(-50%,-50%) rotate(230deg)}}
+@media (prefers-reduced-motion:reduce){#scenery .svFig,#scenery .svWave,#scenery .svArc{animation:none}#scenery .svWave{filter:none}}
+:root[data-theme=dark] #scenery .svWave{filter:url(#svWind) brightness(.86) saturate(1.1)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .svWave{filter:url(#svWind) brightness(.86) saturate(1.1)}}
 </style>
 </head>
 <body>
@@ -6188,7 +6201,7 @@ function sceneInit(){if(document.getElementById("scenery"))return;const g=n=>{tr
   /* vị trí thác nước trong ảnh núi (% bề ngang/dọc dải ảnh): trái, trên, rộng, cao */
   const WF={dL:[[37.2,41,19.5,14.8]],dR:[[39.1,23.8,21.7,14.3],[42.8,79,23.6,14]],lL:[[67.1,45.7,7,10.1]],lR:[[30.8,49.9,9,9.5],[68.5,49.9,9,4.8],[59.5,66.5,14.3,14.3]]};
   const side=s=>`<div class="scS ${s}">`+["l","d"].map(t=>`<div class="wfs ${t==="l"?"lt":"dk"}">${WF[t+s].map(([l,tp,w,hh],i)=>`<i class="wf" style="left:${l}%;top:${tp}%;width:${w}%;height:${hh}%;--dl:${-i*.37}s"></i><i class="wfm" style="left:${(l-w*.45).toFixed(1)}%;top:${(tp+hh*.72).toFixed(1)}%;width:${(w*1.9).toFixed(1)}%;height:${(hh*.5).toFixed(1)}%;--dl:${-i*1.3}s"></i>`).join("")}</div>`).join("")+`<div class="scC"></div><div class="scGl"></div>${s==="R"?`<div class="moon"></div>`:""}</div>`;
-  d.innerHTML=`<div class="scB"></div><div class="scV"></div>${side("L")}${side("R")}<div class="sifuVis" title="Sư phụ luyện kiếm"><div class="svImg"><i class="svGlint"></i></div></div><div class="rays"></div><canvas id="scSpark"></canvas>`;document.body.prepend(d);sparkStart();}
+  d.innerHTML=`<div class="scB"></div><div class="scV"></div>${side("L")}${side("R")}<div class="sifuVis" title="Sư phụ luyện kiếm"><svg width="0" height="0" style="position:absolute"><filter id="svWind" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.010 0.022" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="11s" values="0.010 0.022;0.013 0.028;0.010 0.022" repeatCount="indefinite"/><animate attributeName="seed" dur="11s" values="7;8;9;8;7" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="svFig"><div class="svImg"></div><div class="svWave"></div></div><i class="svArc"></i><i class="svGlint"></i></div><div class="rays"></div><canvas id="scSpark"></canvas>`;document.body.prepend(d);sparkStart();}
 if(document.body)try{sceneInit();}catch(e){}else addEventListener("DOMContentLoaded",()=>{try{sceneInit();}catch(e){}});
 function fxLayers(){let bg=$("#skyBg"),fx=$("#skyFx");if(!bg){bg=h("div");bg.id="skyBg";document.body.prepend(bg);}if(!fx){fx=h("div");fx.id="skyFx";document.body.append(fx);}return [bg,fx];}
 const FX3ON=()=>!!(window.FX3&&FX3.ok);
