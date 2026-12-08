@@ -501,31 +501,34 @@
     const g = new T.Group();
     const red = P(0xe0262c, { roughness: 0.4 }), red2 = P(0xc4161c, { roughness: 0.45 }), wh = P(0xfffdf8, { roughness: 0.95 }), gold = GOLD(), pink = P(0xffb7c2, { roughness: 0.8 });
     const fluff = (par, x, y, z, r, n, sp, ax) => { for (let k = 0; k < n; k++) { const a = (k / Math.max(1, n - 1) - 0.5) * sp; par.add(ball(r * (0.85 + ((k * 37) % 5) * 0.05), wh, x + (ax === "z" ? 0 : Math.cos(a) * r * 0.2), y + Math.sin(a) * r * 1.6, z + (ax === "z" ? Math.sin(a) * r * 1.6 : 0))); } };
-    /* thân */
-    const body = pivot(-0.5, -1.7, 0);
-    body.add(ball(1.25, red, 0, 0, 0, 1.3, 0.85, 0.92));
-    for (let k = 0; k < 7; k++) body.add(ball(0.34, wh, -1.25 + k * 0.38, 0.95 - Math.abs(k - 3) * 0.05, 0, 1, 0.8, 1.1));
-    [[-0.3, 0.1], [0.55, -0.15], [-0.95, -0.2]].forEach(([x, y]) => [-1, 1].forEach((s) => { const c = mesh(G("lsw", () => new T.TorusGeometry(0.22, 0.05, 8, 20, Math.PI * 1.5)), gold, x, y, 1.02 * s); c.rotation.y = s > 0 ? 0 : Math.PI; body.add(c); }));
-    body.add(ball(0.24, gold, 1.25, -0.35, 0.25));
-    body.add(mesh(G("lbs", () => new T.BoxGeometry(0.05, 0.22, 0.02)), P(0x5a3a10), 1.47, -0.42, 0.28));
+    /* thân nhỏ gọn nấp sau cái đầu to (chibi) */
+    const body = pivot(-0.55, -1.55, 0);
+    body.add(ball(0.95, red, 0, 0, 0, 1.05, 0.85, 0.9));
+    for (let k = 0; k < 4; k++) body.add(ball(0.3, wh, -0.75 + k * 0.32, 0.72 - Math.abs(k - 1.5) * 0.05, 0, 1, 0.8, 1.1));
+    [[-0.35, 0.05], [0.25, -0.2]].forEach(([x, y]) => [-1, 1].forEach((s) => { const c = mesh(G("lsw", () => new T.TorusGeometry(0.2, 0.05, 8, 20, Math.PI * 1.5)), gold, x, y, 0.8 * s); c.rotation.y = s > 0 ? 0 : Math.PI; body.add(c); }));
     g.add(body);
-    const tail = pivot(-2.2, -1.25, 0);
-    [[0, 0, 0, 0.42], [-0.35, 0.35, 0.1, 0.36], [-0.25, 0.75, -0.1, 0.3], [-0.55, 0.15, -0.2, 0.3]].forEach(([x, y, z, r]) => tail.add(ball(r, wh, x, y, z)));
-    tail.add(ball(0.16, red, 0.2, 0.05, 0.3));
+    /* yếm lông trắng + chuông dưới cằm */
+    [[-0.55, 0.35], [0.0, 0.42], [0.55, 0.35], [-0.3, 0.15], [0.3, 0.15], [0, -0.1]].forEach(([z, y]) => g.add(ball(0.36, wh, 0.55, -1.3 + y, z)));
+    const bell = ball(0.26, gold, 0.95, -1.45, 0.3);
+    g.add(bell);
+    g.add(mesh(G("lbs", () => new T.BoxGeometry(0.05, 0.24, 0.02)), P(0x5a3a10), 1.2, -1.5, 0.38));
+    const tail = pivot(-1.55, -0.85, 0);
+    [[0, 0, 0, 0.4], [-0.25, 0.4, 0.1, 0.36], [-0.05, 0.8, -0.1, 0.32], [-0.45, 0.6, -0.15, 0.3], [-0.5, 0.15, 0.1, 0.3]].forEach(([x, y, z, r]) => tail.add(ball(r, wh, x, y, z)));
+    tail.add(ball(0.14, red, 0.15, 0.05, 0.3));
     g.add(tail);
     const legs = [];
-    [[0.45, 0.55], [0.3, -0.55], [-1.35, 0.55], [-1.5, -0.55]].forEach(([x, z], i) => {
-      const p = pivot(x, -2.3, z);
-      p.add(cyl(0.3, 0.27, 0.6, red2, 0, -0.3, 0, 14));
-      for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; p.add(ball(0.15, wh, Math.cos(a) * 0.3, -0.5, Math.sin(a) * 0.3)); }
-      p.add(ball(0.33, red, 0.08, -0.75, 0, 1.2, 0.55, 1.05));
-      p.add(ball(0.1, gold, 0.42, -0.72, 0));
+    [[0.2, 0.55], [0.1, -0.55], [-1.1, 0.5], [-1.2, -0.5]].forEach(([x, z], i) => {
+      const p = pivot(x, -2.05, z);
+      p.add(cyl(0.27, 0.25, 0.5, red2, 0, -0.25, 0, 14));
+      for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; p.add(ball(0.14, wh, Math.cos(a) * 0.27, -0.42, Math.sin(a) * 0.27)); }
+      p.add(ball(0.3, red, 0.08, -0.62, 0, 1.2, 0.55, 1.05));
+      p.add(ball(0.09, gold, 0.4, -0.6, 0));
       p.userData.ph = (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI : 0);
       legs.push(p);
       g.add(p);
     });
     /* đầu */
-    const hp = pivot(0.75, 0.35, 0);
+    const hp = pivot(0.35, 0.75, 0);
     const hd = new T.Group();
     hd.add(ball(1.6, red, 0, 0, 0, 1.08, 0.95, 0.95));
     for (let k = 0; k < 16; k++) { const a = -Math.PI * 0.95 + (k / 15) * Math.PI * 1.9; if (Math.abs(a) < 0.3) continue; hd.add(ball(0.34, wh, Math.sin(a) * 1.62, Math.cos(a) * 1.48, 0.2)); }
@@ -554,7 +557,8 @@
     hd.add(horn);
     const fl = flower(0xe53935, 0xffd23f); fl.scale.setScalar(0.55); fl.position.set(1.45, 0.6, 0.55); fl.rotation.set(0.3, 0.6, 0); hd.add(fl);
     const fl2 = flower(0xff6f7d, 0xffd23f); fl2.scale.setScalar(0.38); fl2.position.set(1.6, 0.15, 0.4); fl2.rotation.set(0.5, 0.8, 0.3); hd.add(fl2);
-    hd.rotation.y = 0.28;
+    hd.rotation.y = 0.22;
+    hd.scale.setScalar(1.12);
     hp.add(hd);
     g.add(hp);
     g.userData.tick = (t) => {
@@ -562,7 +566,8 @@
       g.position.y = (g.userData.y0 || 0) + b * 0.55;
       hp.rotation.z = Math.sin(t * 2.6) * 0.12;
       hp.rotation.x = Math.sin(t * 1.9) * 0.08;
-      hp.position.y = 0.35 + Math.sin(t * 10) * 0.06;
+      hp.position.y = 0.75 + Math.sin(t * 10) * 0.06;
+      bell.position.x = 0.95 + Math.sin(t * 10) * 0.05;
       body.rotation.z = Math.sin(t * 5) * 0.04;
       tail.rotation.z = Math.sin(t * 8) * 0.35;
       legs.forEach((p) => (p.rotation.z = Math.sin(t * 10 + p.userData.ph) * 0.5));
@@ -636,11 +641,11 @@
   function troupe() {
     const g = new T.Group();
     const ln = lionDance();
-    ln.scale.setScalar(1.55);
-    ln.userData.y0 = 4.85;
+    ln.scale.setScalar(1.95);
+    ln.userData.y0 = 5.5;
     g.add(ln);
     const od = ongDia();
-    od.position.set(6.8, 0, 1.5);
+    od.position.set(7.4, 0, 1.5);
     od.rotation.y = 0.35;
     od.scale.setScalar(0.95);
     g.add(od);
