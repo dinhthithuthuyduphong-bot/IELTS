@@ -1194,83 +1194,132 @@ th{background:var(--rose)}
     };
     return g;
   }
-  /* lân chibi: đầu to đỏ, lông trắng xù, mắt to long lanh, sừng gù, hoa đỏ, chuông vàng, chân ngắn (đi về phía +x) */
+  /* lân múa truyền thống: đầu đỏ viền vàng, sừng xanh ngọc, tiền vàng hai bên, mắt to mí vàng, miệng há ngậm câu đối "chúc mừng năm mới",
+     thân vải đỏ hoa văn mây + dải viền vàng gợn sóng, hai cặp chân người múa giày xanh, đuôi bông xanh ngọc (đi về phía +x) */
+  let clothT = null;
+  function clothTex() {
+    if (clothT) return clothT;
+    const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d");
+    x.fillStyle = "#c62828"; x.fillRect(0, 0, 256, 256); x.strokeStyle = "#9e1b1b"; x.lineWidth = 5; x.lineCap = "round";
+    for (let r = 0; r < 4; r++) for (let q = 0; q < 4; q++) { const cx = q * 64 + (r % 2 ? 32 : 0), cy = r * 64 + 32; x.beginPath(); x.arc(cx - 9, cy, 9, Math.PI, 0); x.arc(cx + 9, cy, 9, Math.PI, 0); x.moveTo(cx - 24, cy + 9); x.quadraticCurveTo(cx, cy + 2, cx + 24, cy + 9); x.stroke(); x.beginPath(); x.arc(cx - 9, cy, 3.5, 0, Math.PI * 2); x.arc(cx + 9, cy, 3.5, 0, Math.PI * 2); x.stroke(); }
+    clothT = new T.CanvasTexture(c); clothT.wrapS = clothT.wrapT = T.RepeatWrapping; clothT.repeat.set(4, 2);
+    return clothT;
+  }
+  function couplet() {
+    const c = document.createElement("canvas"); c.width = 128; c.height = 256; const x = c.getContext("2d");
+    x.fillStyle = "#d32f2f"; x.fillRect(0, 0, 128, 256); x.strokeStyle = "#ffd54a"; x.lineWidth = 6; x.strokeRect(6, 6, 116, 244);
+    x.fillStyle = "#ffd54a"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "italic bold 30px Georgia, serif";
+    ["chúc", "mừng", "năm", "mới"].forEach((t, k) => x.fillText(t, 64, 46 + k * 54));
+    return new T.Mesh(new T.PlaneGeometry(0.85, 1.7), new T.MeshStandardMaterial({ map: new T.CanvasTexture(c), side: T.DoubleSide, roughness: 0.7 }));
+  }
   function lionDance() {
     const g = new T.Group();
-    const red = P(0xe0262c, { roughness: 0.4 }), red2 = P(0xc4161c, { roughness: 0.45 }), wh = P(0xfffdf8, { roughness: 0.95 }), gold = GOLD(), pink = P(0xffb7c2, { roughness: 0.8 });
-    const fluff = (par, x, y, z, r, n, sp, ax) => { for (let k = 0; k < n; k++) { const a = (k / Math.max(1, n - 1) - 0.5) * sp; par.add(ball(r * (0.85 + ((k * 37) % 5) * 0.05), wh, x + (ax === "z" ? 0 : Math.cos(a) * r * 0.2), y + Math.sin(a) * r * 1.6, z + (ax === "z" ? Math.sin(a) * r * 1.6 : 0))); } };
-    /* thân nhỏ gọn nấp sau cái đầu to (chibi) */
-    const body = pivot(-0.55, -1.55, 0);
-    body.add(ball(0.95, red, 0, 0, 0, 1.05, 0.85, 0.9));
-    for (let k = 0; k < 4; k++) body.add(ball(0.3, wh, -0.75 + k * 0.32, 0.72 - Math.abs(k - 1.5) * 0.05, 0, 1, 0.8, 1.1));
-    [[-0.35, 0.05], [0.25, -0.2]].forEach(([x, y]) => [-1, 1].forEach((s) => { const c = mesh(G("lsw", () => new T.TorusGeometry(0.2, 0.05, 8, 20, Math.PI * 1.5)), gold, x, y, 0.8 * s); c.rotation.y = s > 0 ? 0 : Math.PI; body.add(c); }));
+    const red = P(0xc62828, { roughness: 0.5 }), dred = P(0x8e1414, { roughness: 0.6 }), yel = P(0xf6c042, { roughness: 0.35, metalness: 0.35 }), gold = GOLD();
+    const wh = P(0xfffaf0, { roughness: 0.9 }), teal = P(0x8fd3c7, { roughness: 0.45 }), tealD = P(0x2f6f66, { roughness: 0.5 }), blk = P(0x141414, { roughness: 0.2 });
+    /* thân vải: gù cao ở vai, thấp dần về đuôi, vạt vải buông xuống che đùi người múa */
+    const BX0 = -6.6, BX1 = 1.2, N = 48, Mr = 40;
+    const cy = (u) => 4.55 - u * 0.9, ryT = (u) => 1.75 - u * 0.25, ryB = (u) => 2.55 - u * 0.25, RZ = 1.65;
+    const tap = (u) => Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * u - 1), 6)), 1 / 6);
+    const bodyPt = (u, th) => { const x = BX1 + (BX0 - BX1) * u, k = Math.max(0.02, tap(u)), c = Math.cos(th); return [x, cy(u) + (c > 0 ? ryT(u) : ryB(u)) * c * k, RZ * Math.sin(th) * k]; };
+    const pos = [], uv = [], idx = [];
+    for (let a = 0; a <= N; a++) for (let b = 0; b <= Mr; b++) { const u = a / N, th = (b / Mr) * Math.PI * 2; pos.push(...bodyPt(u, th)); uv.push(u, b / Mr); }
+    for (let a = 0; a < N; a++) for (let b = 0; b < Mr; b++) { const p0 = a * (Mr + 1) + b, p1 = p0 + Mr + 1; idx.push(p0, p1, p0 + 1, p1, p1 + 1, p0 + 1); }
+    const bg = new T.BufferGeometry(); bg.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); bg.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); bg.setIndex(idx); bg.computeVertexNormals();
+    const body = new T.Group(); body.add(new T.Mesh(bg, new T.MeshStandardMaterial({ color: 0xffffff, map: clothTex(), roughness: 0.75, side: T.DoubleSide })));
+    [[0.75, 0.09], [1.2, 0.09], [1.65, 0.09], [2.15, 0.1], [2.75, 0.17]].forEach(([th0, r], k) => [-1, 1].forEach((sd) => {
+      const pts = []; for (let n = 0; n <= 50; n++) { const u = 0.06 + (n / 50) * 0.86; const q = bodyPt(u, th0 + Math.sin(u * 22 + k) * 0.09); pts.push([q[0], q[1], (q[2] + 0.05) * sd]); }
+      body.add(tube(pts, r, yel, 100));
+    }));
     g.add(body);
-    /* yếm lông trắng + chuông dưới cằm */
-    [[-0.55, 0.35], [0.0, 0.42], [0.55, 0.35], [-0.3, 0.15], [0.3, 0.15], [0, -0.1]].forEach(([z, y]) => g.add(ball(0.36, wh, 0.55, -1.3 + y, z)));
-    const bell = ball(0.26, gold, 0.95, -1.45, 0.3);
-    g.add(bell);
-    g.add(mesh(G("lbs", () => new T.BoxGeometry(0.05, 0.24, 0.02)), P(0x5a3a10), 1.2, -1.5, 0.38));
-    const tail = pivot(-1.55, -0.85, 0);
-    [[0, 0, 0, 0.4], [-0.25, 0.4, 0.1, 0.36], [-0.05, 0.8, -0.1, 0.32], [-0.45, 0.6, -0.15, 0.3], [-0.5, 0.15, 0.1, 0.3]].forEach(([x, y, z, r]) => tail.add(ball(r, wh, x, y, z)));
-    tail.add(ball(0.14, red, 0.15, 0.05, 0.3));
+    /* đuôi */
+    const tail = pivot(BX0 - 0.7, 4.6, 0);
+    tail.add(tube([[1.0, -0.6, 0], [0.4, -0.2, 0], [0.1, 0.5, 0], [0.3, 1.0, 0]], 0.13, yel, 16));
+    for (let k = 0; k < 7; k++) tail.add(ball(0.28, teal, 0.3 + Math.cos(k) * 0.3, 1.35 + Math.sin(k * 1.7) * 0.3, Math.sin(k * 2.3) * 0.3));
     g.add(tail);
+    /* chân người múa */
     const legs = [];
-    [[0.2, 0.55], [0.1, -0.55], [-1.1, 0.5], [-1.2, -0.5]].forEach(([x, z], i) => {
-      const p = pivot(x, -2.05, z);
-      p.add(cyl(0.27, 0.25, 0.5, red2, 0, -0.25, 0, 14));
-      for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; p.add(ball(0.14, wh, Math.cos(a) * 0.27, -0.42, Math.sin(a) * 0.27)); }
-      p.add(ball(0.3, red, 0.08, -0.62, 0, 1.2, 0.55, 1.05));
-      p.add(ball(0.09, gold, 0.4, -0.6, 0));
-      p.userData.ph = (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI : 0);
+    [[0.3, 0.6], [-0.1, -0.6], [-5.0, 0.6], [-5.4, -0.6]].forEach(([x, z], i) => {
+      const p = pivot(x, 2.35, z);
+      p.add(cyl(0.46, 0.36, 1.9, red, 0, -0.95, 0, 14));
+      p.add(mesh(G("lgr", () => new T.TorusGeometry(0.32, 0.07, 8, 20)), yel, 0, -1.55, 0, 1, 1, 1)); p.children[p.children.length - 1].rotation.x = Math.PI / 2;
+      p.add(ball(0.42, tealD, 0.28, -2.12, 0, 1.35, 0.5, 0.85));
+      p.add(ball(0.2, wh, 0.05, -1.85, 0, 1.6, 0.5, 1.6));
+      p.userData.ph = (i % 2 ? Math.PI : 0);
       legs.push(p);
       g.add(p);
     });
     /* đầu */
-    const hp = pivot(0.35, 0.75, 0);
+    const hp = pivot(2.2, 5.6, 0);
     const hd = new T.Group();
-    hd.add(ball(1.6, red, 0, 0, 0, 1.08, 0.95, 0.95));
-    for (let k = 0; k < 16; k++) { const a = -Math.PI * 0.95 + (k / 15) * Math.PI * 1.9; if (Math.abs(a) < 0.3) continue; hd.add(ball(0.34, wh, Math.sin(a) * 1.62, Math.cos(a) * 1.48, 0.2)); }
-    hd.add(ball(0.66, wh, 0, -0.78, 1.15, 1.35, 0.68, 0.72));
-    [-1, 1].forEach((s) => hd.add(ball(0.5, wh, 0.62 * s, -0.55, 1.15, 1, 0.85, 0.75)));
-    hd.add(ball(0.17, pink, 0, -0.3, 1.62, 1.3, 0.85, 0.8));
-    const sm = mesh(new T.TorusGeometry(0.15, 0.03, 6, 16, Math.PI), P(0x8a1c1c), 0, -0.68, 1.62); sm.rotation.z = Math.PI; hd.add(sm);
-    hd.add(ball(0.12, P(0xff6b81), 0, -0.84, 1.6, 1, 0.6, 0.5));
-    cuteFace(hd, 0.22, 1.4, 1.6, { noMouth: true, eye: 1.2, iris: 0x8c2a1c });
-    [-1, 1].forEach((s) => {
-      for (let k = 0; k < 4; k++) hd.add(ball(0.2, wh, (0.3 + k * 0.22) * s, 0.86 + Math.sin((k / 3) * Math.PI) * 0.12, 1.28 - k * 0.12));
-      hd.add(ball(0.17, gold, 1.05 * s, 0.75, 1.0, 1, 0.5, 0.5));
-      const ear = ball(0.42, red, 1.2 * s, 1.15, -0.15, 0.65, 1.1, 0.5); ear.rotation.z = -0.5 * s; hd.add(ear);
-      const ei = ball(0.26, pink, 1.24 * s, 1.12, 0.02, 0.6, 1.0, 0.3); ei.rotation.z = -0.5 * s; hd.add(ei);
-      hd.add(ball(0.18, wh, 1.45 * s, 1.55, -0.1));
+    hd.add(ball(1.6, red, 0, 0, 0, 1.05, 1.0, 0.9));
+    const rim = mesh(G("lrim", () => new T.TorusGeometry(1.55, 0.2, 10, 40)), yel, 0, 0.05, 0.55); rim.scale.set(1.08, 1, 0.8); hd.add(rim);
+    for (let k = 0; k < 18; k++) { const a = (k / 18) * Math.PI * 2; hd.add(ball(0.17, yel, Math.cos(a) * 1.72, 0.05 + Math.sin(a) * 1.6, 0.5)); }
+    /* mũ trán + sừng */
+    hd.add(mesh(G("lhat", () => new T.BoxGeometry(1.5, 1.1, 1.2)), red, 0, 1.6, -0.15));
+    hd.add(mesh(G("lhat2", () => new T.BoxGeometry(1.6, 0.18, 1.3)), yel, 0, 1.08, -0.15));
+    hd.add(mesh(G("lhat3", () => new T.BoxGeometry(1.6, 0.14, 1.3)), yel, 0, 2.15, -0.15));
+    const horn = mesh(G("lhorn", () => new T.ConeGeometry(0.32, 1.1, 18)), teal, 0, 1.85, 0.55); horn.rotation.x = 0.35; hd.add(horn);
+    for (let k = 0; k < 3; k++) { const r2 = mesh(G("lhr" + k, () => new T.TorusGeometry(0.27 - k * 0.07, 0.035, 6, 18)), tealD, 0, 1.55 + k * 0.25, 0.5 + k * 0.08); r2.rotation.x = Math.PI / 2 + 0.35; hd.add(r2); }
+    /* xoắn vàng trên trán */
+    [-1, 1].forEach((sd) => { const sw = mesh(G("lsw2", () => new T.TorusGeometry(0.22, 0.06, 8, 22, Math.PI * 1.6)), yel, 0.32 * sd, 1.05, 1.15); sw.rotation.y = sd > 0 ? 0 : Math.PI; hd.add(sw); });
+    /* râu tiền vàng */
+    [-1, 1].forEach((sd) => {
+      hd.add(tube([[0.7 * sd, 1.9, -0.2], [1.3 * sd, 2.3, -0.1], [1.75 * sd, 2.25, 0]], 0.04, dred, 12));
+      const coin = pivot(1.85 * sd, 2.2, 0.05);
+      coin.add(rot(cyl(0.34, 0.34, 0.08, gold, 0, 0, 0, 28), Math.PI / 2, 0, 0));
+      coin.add(mesh(G("chole", () => new T.BoxGeometry(0.17, 0.17, 0.1)), dred, 0, 0, 0));
+      hd.add(coin);
     });
-    hd.add(ball(0.24, gold, 0, 0.98, 1.25, 1, 1, 0.6));
-    hd.add(ball(0.13, P(0xff3b3b, { roughness: 0.1, emissive: 0x880000, emissiveIntensity: 0.4 }), 0, 0.98, 1.42));
-    [-1, 1].forEach((s) => hd.add(ball(0.14, wh, 0.3 * s, 1.1, 1.15)));
-    const horn = pivot(0, 1.5, 0.15);
-    horn.add(ball(0.42, red, 0, 0.2, 0, 1, 1.1, 1));
-    horn.add(rot(mesh(G("lhr", () => new T.TorusGeometry(0.4, 0.07, 8, 24)), gold, 0, 0.05, 0), Math.PI / 2, 0, 0));
-    horn.add(ball(0.18, gold, 0, 0.66, 0));
-    horn.add(ball(0.12, wh, 0.18, 0.35, 0.3));
-    horn.add(ball(0.12, wh, -0.18, 0.35, 0.3));
-    hd.add(horn);
-    const fl = flower(0xe53935, 0xffd23f); fl.scale.setScalar(0.55); fl.position.set(1.45, 0.6, 0.55); fl.rotation.set(0.3, 0.6, 0); hd.add(fl);
-    const fl2 = flower(0xff6f7d, 0xffd23f); fl2.scale.setScalar(0.38); fl2.position.set(1.6, 0.15, 0.4); fl2.rotation.set(0.5, 0.8, 0.3); hd.add(fl2);
-    hd.rotation.y = 0.22;
-    hd.scale.setScalar(1.12);
+    /* tai */
+    [-1, 1].forEach((sd) => {
+      const ear = ball(0.6, wh, 1.75 * sd, 0.75, -0.2, 0.55, 1.0, 0.35); ear.rotation.z = -0.5 * sd; hd.add(ear);
+      const ei = ball(0.38, red, 1.8 * sd, 0.72, -0.08, 0.5, 0.9, 0.3); ei.rotation.z = -0.5 * sd; hd.add(ei);
+    });
+    /* mắt */
+    const lids = [];
+    [-1, 1].forEach((sd) => {
+      const e = pivot(0.62 * sd, 0.45, 1.05);
+      e.add(ball(0.55, teal, 0, 0, -0.08, 1, 1, 0.6));
+      e.add(ball(0.47, wh, 0, 0, 0.05, 1, 1.05, 0.7));
+      e.add(ball(0.27, blk, 0.04 * sd, -0.06, 0.29, 1, 1.1, 0.5));
+      e.add(ball(0.04, P(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.5 }), -0.08, -0.16, 0.42));
+      e.add(ball(0.08, P(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.5 }), 0.1, 0.08, 0.38));
+      const lid = ball(0.5, yel, 0, 0.42, 0.0, 1.1, 0.32, 0.75); e.add(lid); lids.push(lid);
+      for (let k = 0; k < 4; k++) e.add(ball(0.15, wh, (-0.35 + k * 0.23), 0.68 + Math.sin(k) * 0.05, 0.0));
+      hd.add(e);
+    });
+    /* mũi xanh ngọc */
+    hd.add(ball(0.55, teal, 0, -0.15, 1.35, 1.55, 0.75, 0.75));
+    [-1, 1].forEach((sd) => hd.add(ball(0.12, tealD, 0.35 * sd, -0.2, 1.85, 1.2, 0.8, 0.5)));
+    /* hàm trên + răng */
+    hd.add(ball(1.0, red, 0, -0.62, 1.0, 1.25, 0.35, 0.8));
+    for (let k = 0; k < 9; k++) { const a = -1.15 + k * 0.29; const th = mesh(G("ltt", () => new T.ConeGeometry(0.1, 0.28, 8)), wh, Math.sin(a) * 1.05, -0.88, 1.0 + Math.cos(a) * 0.62); th.rotation.x = Math.PI; hd.add(th); }
+    hd.add(ball(0.95, dred, 0, -1.0, 0.85, 1.2, 0.5, 0.75));
+    /* hàm dưới */
+    const jaw = pivot(0, -1.0, 0.4);
+    jaw.add(ball(0.95, red, 0, -0.35, 0.55, 1.2, 0.35, 0.85));
+    for (let k = 0; k < 9; k++) { const a = -1.15 + k * 0.29; jaw.add(mesh(G("ltt", () => 0), wh, Math.sin(a) * 1.0, -0.1, 0.55 + Math.cos(a) * 0.62)); }
+    for (let k = 0; k < 9; k++) { const a = -1.3 + k * 0.33; jaw.add(ball(0.24, wh, Math.sin(a) * 1.05, -0.6, 0.5 + Math.cos(a) * 0.65)); }
+    const cp = couplet(); cp.position.set(0.05, -0.95, 1.42); cp.rotation.x = -0.1; jaw.add(cp);
+    hd.add(jaw);
+    hd.rotation.y = 0.32;
+    hd.scale.setScalar(1.45);
     hp.add(hd);
     g.add(hp);
     g.userData.tick = (t) => {
       const b = Math.abs(Math.sin(t * 5));
-      g.position.y = (g.userData.y0 || 0) + b * 0.55;
-      hp.rotation.z = Math.sin(t * 2.6) * 0.12;
-      hp.rotation.x = Math.sin(t * 1.9) * 0.08;
-      hp.position.y = 0.75 + Math.sin(t * 10) * 0.06;
-      bell.position.x = 0.95 + Math.sin(t * 10) * 0.05;
-      body.rotation.z = Math.sin(t * 5) * 0.04;
+      g.position.y = (g.userData.y0 || 0) + b * 0.25;
+      hp.position.y = 5.6 + b * 0.45;
+      hp.rotation.z = Math.sin(t * 2.6) * 0.14;
+      hp.rotation.y = Math.sin(t * 1.7) * 0.18;
+      jaw.rotation.x = 0.05 + (Math.sin(t * 6) * 0.5 + 0.5) * 0.18;
+      lids.forEach((l) => (l.position.y = Math.sin(t * 0.9) > 0.96 ? 0.05 : 0.42));
+      body.position.y = Math.sin(t * 5 - 1) * 0.12;
+      body.rotation.z = Math.sin(t * 5) * 0.02;
       tail.rotation.z = Math.sin(t * 8) * 0.35;
-      legs.forEach((p) => (p.rotation.z = Math.sin(t * 10 + p.userData.ph) * 0.5));
+      legs.forEach((p) => (p.rotation.z = Math.sin(t * 10 + p.userData.ph) * 0.4));
     };
-    g.userData.w = 6.5;
+    g.userData.w = 12;
     return g;
   }
   function ongDia() {
@@ -1339,16 +1388,16 @@ th{background:var(--rose)}
   function troupe() {
     const g = new T.Group();
     const ln = lionDance();
-    ln.scale.setScalar(1.95);
-    ln.userData.y0 = 5.5;
+    ln.scale.setScalar(1.15);
+    ln.userData.y0 = 0;
     g.add(ln);
     const od = ongDia();
-    od.position.set(7.4, 0, 1.5);
+    od.position.set(8.8, 0, 1.5);
     od.rotation.y = 0.35;
     od.scale.setScalar(0.95);
     g.add(od);
     g.userData.tick = (t) => { ln.userData.tick(t); od.userData.tick(t + 0.3); };
-    g.userData.w = 23;
+    g.userData.w = 25;
     return g;
   }
 
@@ -5277,7 +5326,7 @@ function tmRuleHTML(){return `<details class="guide" style="margin-top:6px"><sum
 /* popup chung (dùng cho tâm ma, cảnh giới, bảng xếp hạng) */
 let popQ=[];
 function popup(html,front){let m=$("#popup");if(m&&m.style.display==="flex"){if(front)popQ.unshift(html);else popQ.push(html);return;}if(!m){m=h("div");m.id="popup";m.onclick=e=>{if(e.target===m)closePopup();};document.body.append(m);}
-  m.innerHTML=`<div class="box" style="text-align:center">${html}<div style="margin-top:12px"><button class="btn ghost sm" onclick="closePopup()">Đóng</button></div></div>`;m.style.display="flex";}
+  m.innerHTML=`<div class="box" style="text-align:center">${html}${html.includes("giftOk")?"":`<div style="margin-top:12px"><button class="btn ghost sm" onclick="closePopup()">Đóng</button></div>`}</div>`;m.style.display="flex";}
 function closePopup(){const m=$("#popup");if(m)m.style.display="none";if(popQ.length)setTimeout(()=>popup(popQ.shift()),180);}
 function swapPopup(html){const m=$("#popup");if(m)m.style.display="none";popup(html);}
 /* ⌨️ gõ nghĩa tiếng Việt */
@@ -5969,11 +6018,11 @@ const NY_WISH=["Năm mới, chúc {n} mỗi sáng thức dậy đều thấy mì
 /* ---------- quà & nhắc nhở ---------- */
 /* 🧧 thưởng giờ học ngày lễ: 24, 25/12 dương lịch + mùng 1, 2, 3 Tết → mỗi giờ tu luyện xong +1.000 💎 */
 function festBonusDay(now){now=now||festNow();const m=now.getMonth(),d=now.getDate();if(m===11&&(d===24||d===25))return {f:"noel",ic:"🎄",n:d===24?"Đêm Giáng sinh":"Giáng sinh"};try{const [ld,lm,,leap]=lunarOf(now);if(!leap&&lm===1&&ld<=3)return {f:"tet",ic:"🧧",n:"Mùng "+ld+" Tết"};}catch(e){}return null;}
-function festBonusNote(){const b=festBonusDay();if(!b)return "";return `<div class="msg spNote" style="font-style:normal;text-align:left">🧙 <b>Sư phụ dặn:</b> hôm nay là <b>${b.n}</b>. Cứ xong <b>1 giờ tu luyện</b> là sư phụ lì xì thêm <b>+1.000 💎</b>, học bao nhiêu giờ thưởng bấy nhiêu lần. Ngày lễ người ta đi chơi, ngươi ngồi học: tu vi vượt mặt thiên hạ là ở chỗ này đấy!</div>`;}
+function festBonusNote(){const b=festBonusDay();if(!b)return "";return `<div style="font-size:3rem">🧙</div><h2 style="margin:4px 0">Sư phụ dặn</h2><p style="font-size:1.02rem;line-height:1.7">Hôm nay là <b>${b.n}</b>.<br>Cứ xong <b>1 giờ tu luyện</b>, sư phụ lì xì thêm <b>+1.000 💎</b>.<br>Học bao nhiêu giờ, thưởng bấy nhiêu lần.</p><p class="small muted">Ngày lễ người ta đi chơi, ngươi ngồi học: vượt mặt thiên hạ là ở chỗ này.</p><button class="btn giftOk" onclick="closePopup()">💪 Đi tu luyện</button>`;}
 /* 🖌️ khai bút đầu xuân: nhận quà giao thừa xong, bắt đầu học trong vòng 1 giờ (xong 1 giờ học trước mốc +2 giờ) → +5.000 💎 + Bút Khai Xuân */
 const KB_MS=2*3600e3;
 function khaiButNote(){const K=S.khaiBut;if(!K||K.done)return "";const dl=new Date(K.t+KB_MS),hh=dl.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}),st=new Date(K.t+3600e3).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
-  return `<div class="msg spNote" style="font-style:normal;text-align:left">🖌️ <b>Sư phụ mời ngươi khai bút đầu xuân!</b><br>Bắt đầu học trong vòng <b>1 giờ</b> tới (trước <b>${st}</b>), xong trọn <b>1 giờ tu luyện</b> (chậm nhất <b>${hh}</b>) là nhận <b>+5.000 💎</b> cùng <b>🖌️ Bút Khai Xuân</b> cất vào túi trữ vật. Năm mới học sớm, cả năm học trôi. Chần chừ là bút về tay đứa khác!</div>`;}
+  return `<div style="font-size:3rem">🖌️</div><h2 style="margin:4px 0">Khai bút đầu xuân</h2><p style="font-size:1.02rem;line-height:1.7">Sư phụ mời ngươi khai bút!<br>Bắt đầu học trước <b>${st}</b>, xong trọn <b>1 giờ tu luyện</b> trước <b>${hh}</b>.</p><div class="msg" style="font-style:normal">🎁 Phần thưởng: <b>+5.000 💎</b> và <b>🖌️ Bút Khai Xuân</b></div><p class="small muted">Năm mới học sớm, cả năm học trôi.</p><button class="btn giftOk" onclick="closePopup()">🖌️ Khai bút ngay</button>`;}
 function festHourBonus(id,on){S.festHr=S.festHr||{};const now=festNow();
   if(!on){if(S.festHr[id]){S.xp=Math.max(0,S.xp-1000);delete S.festHr[id];save();}return;}
   const b=festBonusDay(now);let kb=null;const K=S.khaiBut;
@@ -5983,10 +6032,12 @@ function festHourBonus(id,on){S.festHr=S.festHr||{};const now=festNow();
   const nd=Object.values(S.festHr).filter(x=>x===dayStr(now)).length;save();try{renderBag();}catch(e){}
   if(kb){fireworks(24);popup(`<div class="nyMascot">${festIc(kb,"🖌️",120)}</div><h2 style="margin:4px 0">🖌️ Khai bút đại cát!</h2><p style="font-size:1.02rem;line-height:1.7">Giờ học đầu tiên của năm mới đã xong. Nét bút đầu xuân này sư phụ chấm điểm tối đa: năm nay chữ nghĩa vào đầu như nước chảy, đề nào cũng trúng tủ.</p><div class="msg" style="font-style:normal">🎁 Về túi: <b>🖌️ Bút Khai Xuân</b> · +5.000 💎${b?`<br>🧧 Lì xì giờ học ${esc(b.n)}: +1.000 💎`:""}<br><span class="small muted">Cất ở 🎒 Túi trữ vật → 🎊 Bộ sưu tập lễ hội.</span></div>`,true);try{hearts(30);}catch(e){}return;}
   popup(`<div style="font-size:3.2rem">${b.ic}</div><h2 style="margin:4px 0">Lì xì giờ học +1.000 💎</h2><p style="line-height:1.7">🧙 Sư phụ: ${pick(b.f==="noel"?["Ngày lễ mà vẫn ngồi học, sư phụ cảm động tới rơi nước mắt. Cầm lấy, đừng tiêu hoang.","Thiên hạ đi chơi Noel, ngươi đi tu luyện. Năm sau ai giỏi hơn, khỏi cần nói.","Ông già tuyết lĩnh còn phải nể. Học thêm giờ nữa, sư phụ lì xì tiếp!"]:["Đầu năm chăm thế này, cả năm khỏi lo. Lì xì của ngươi đây!","Tết mà còn mở sách, tâm ma nghe tin đã run cầm cập.","Bánh chưng ăn từ từ, giờ học làm từ từ, lì xì sư phụ phát đều đều."]).replace("{n}","")}</p><div class="msg" style="font-style:normal">💎 Hôm nay đã nhận <b>${nd}</b> phong lì xì giờ học (${(nd*1000).toLocaleString("vi-VN")} 💎). Thêm 1 giờ nữa là thêm 1.000 💎!</div>`);try{hearts(15);}catch(e){}}
+/* panel lời dặn của sư phụ: xếp hàng sau panel quà, bấm "Nhận quà" xong mới hiện */
+function festNotes(kb){const q=[];if(kb){const a=khaiButNote();if(a)q.push(a);}const b=festBonusNote();if(b)q.push(b);q.forEach(x=>popup(x));}
 function festGrant(it,now){S.festCol=S.festCol||{};if(S.festCol[it.k])return;S.festCol[it.k]={t:Date.now(),ic:it.ic,n:it.n,v:it.v};S.xp+=it.xp;save();try{bgmReplay(it.f);}catch(e){}updateStats();try{renderBag();}catch(e){}
-  if(it.gt){const nm=esc(PROF.cur||"đạo hữu");const L=+it.k.split("-")[1];if(!S.khaiBut||S.khaiBut.L!==L){S.khaiBut={L,t:festNow().getTime()};save();}fireworks(30);popup(`<div class="nyMascot">${it.ic}</div><h2 style="margin:4px 0">🎆 Chúc mừng năm mới ${canChi(L)}!</h2><p style="font-size:1.05rem;line-height:1.7">${pick(NY_WISH).replace("{n}",`<b>${nm}</b>`)}</p><div class="msg" style="font-style:normal">🎁 Linh vật năm mới về túi: <b>${it.ic} ${esc(it.n)}</b> · +${it.xp} 💎<br><span class="small muted">Chỉ ai mở app trong 30 phút đầu năm mới có.</span></div>${khaiButNote()}${festBonusNote()}`,true);return;}
-  if(it.santa){const nm=esc(PROF.cur||"đạo hữu");popup(`<div class="santaBox"><div class="santaSky">${FX3ON()?`<img src="${FX3.snap("sleigh")}" alt="">`:santaSvg()}</div><div class="nyMascot">${festIc(it.k,"⛄",110)}</div></div><h2 style="margin:4px 0">🎄 Hô hô hô! Giáng sinh an lành, ${nm}!</h2><p style="font-size:1.02rem;line-height:1.7">Lão Tiên Ông Tuyết Lĩnh vừa đáp xe tuần lộc xuống động phủ của ngươi. Lão nghe nói cả năm nay ngươi chăm học, nên nặn tặng ngươi một người tuyết linh khí canh động phủ. Đứa nào lười thì lão chỉ để lại cục than. 🪨</p><div class="msg" style="font-style:normal">🎁 Về túi: <b>${it.ic} ${esc(it.n)}</b> · +${it.xp} 💎<br><span class="small muted">${esc(it.d)}</span></div>${festBonusNote()}`,true);try{hearts(25);}catch(e){}return;}
-  popup(`<div style="font-size:3.6rem">${festIc(it.k,it.ic,120)}</div><h2 style="margin:4px 0">🎁 Quà ${it.f==="noel"?"Giáng sinh":"Tết"} của sư phụ</h2><p>Nhận được <b>${esc(it.n)}</b> · +${it.xp} 💎</p><p class="small muted">${esc(it.d)}<br>Đã cất vào 🎒 Túi trữ vật → 🎊 Bộ sưu tập lễ hội.</p>${festBonusNote()}`);try{hearts(25);}catch(e){}}
+  if(it.gt){const nm=esc(PROF.cur||"đạo hữu");const L=+it.k.split("-")[1];if(!S.khaiBut||S.khaiBut.L!==L){S.khaiBut={L,t:festNow().getTime()};save();}fireworks(30);popup(`<div class="nyMascot">${it.ic}</div><h2 style="margin:4px 0">🎆 Chúc mừng năm mới ${canChi(L)}!</h2><p style="font-size:1.05rem;line-height:1.7">${pick(NY_WISH).replace("{n}",`<b>${nm}</b>`)}</p><div class="msg" style="font-style:normal">🎁 Linh vật năm mới về túi: <b>${it.ic} ${esc(it.n)}</b> · +${it.xp} 💎<br><span class="small muted">Chỉ ai mở app trong 30 phút đầu năm mới có.</span></div><button class="btn giftOk" style="margin-top:10px" onclick="closePopup()">🎁 Nhận quà</button>`,true);festNotes(1);return;}
+  if(it.santa){const nm=esc(PROF.cur||"đạo hữu");popup(`<div class="santaBox"><div class="santaSky">${FX3ON()?`<img src="${FX3.snap("sleigh")}" alt="">`:santaSvg()}</div><div class="nyMascot">${festIc(it.k,"⛄",110)}</div></div><h2 style="margin:4px 0">🎄 Hô hô hô! Giáng sinh an lành, ${nm}!</h2><p style="font-size:1.02rem;line-height:1.7">Lão Tiên Ông Tuyết Lĩnh vừa đáp xe tuần lộc xuống động phủ của ngươi. Lão nghe nói cả năm nay ngươi chăm học, nên nặn tặng ngươi một người tuyết linh khí canh động phủ. Đứa nào lười thì lão chỉ để lại cục than. 🪨</p><div class="msg" style="font-style:normal">🎁 Về túi: <b>${it.ic} ${esc(it.n)}</b> · +${it.xp} 💎<br><span class="small muted">${esc(it.d)}</span></div><button class="btn giftOk" style="margin-top:10px" onclick="closePopup()">🎁 Nhận quà</button>`,true);festNotes();try{hearts(25);}catch(e){}return;}
+  popup(`<div style="font-size:3.6rem">${festIc(it.k,it.ic,120)}</div><h2 style="margin:4px 0">🎁 Quà ${it.f==="noel"?"Giáng sinh":"Tết"} của sư phụ</h2><p>Nhận được <b>${esc(it.n)}</b> · +${it.xp} 💎</p><p class="small muted">${esc(it.d)}<br>Đã cất vào 🎒 Túi trữ vật → 🎊 Bộ sưu tập lễ hội.</p><button class="btn giftOk" style="margin-top:10px" onclick="closePopup()">🎁 Nhận quà</button>`);festNotes();try{hearts(25);}catch(e){}}
 function festRemind(now){const its=festItems(now),fest=festSeason(now);if(!fest)return;const pend=its.filter(it=>it.f===fest&&!(S.festCol||{})[it.k]&&it.b>now).sort((a,b)=>a.a-b.a);if(!pend.length)return;/* hết quà là thôi nhắc */
   const it=pend[0],k=it.k+"@"+dayStr();S.festNote=S.festNote||{};if(S.festNote[k])return;S.festNote[k]=1;
   const list=pend.map(x=>`${x.ic} <b>${esc(x.n)}</b>: ${x.gt?"0:00–0:30 đêm giao thừa":"07:00 tới hết ngày "+String(x.a.getDate()).padStart(2,"0")+"/"+String(x.a.getMonth()+1).padStart(2,"0")}`).join("<br>");
