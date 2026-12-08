@@ -427,7 +427,7 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 .rkTabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
 .foMem{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 .foMem .pill{font-size:.78rem}
-#foList{height:min(58vh,560px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:8px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+#foList,.foList{height:min(58vh,560px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:8px;background:color-mix(in srgb,var(--card) 70%,transparent)}
 .foMsg{display:flex;gap:8px;margin:6px 0;align-items:flex-start}
 .foMsg.mine{flex-direction:row-reverse}
 .foAv{flex:0 0 36px;height:36px;border-radius:50%;border:2px solid;display:grid;place-items:center;font-size:1.2rem;background:var(--card)}
@@ -438,7 +438,11 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 .foMsg.mine .foN{text-align:right}
 .foDay{text-align:center;font-size:.75rem;color:var(--muted);margin:10px 0 4px}
 .foBar{margin-top:8px}.foBar input{flex:1;min-width:0}
-@media (max-width:640px){.rkTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rkTabs button{padding:6px 11px;font-size:.88rem;white-space:nowrap}.foMem{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.foMem .pill{white-space:nowrap}#foList{height:62vh;padding:6px}.foB{max-width:84%}.foAv{flex-basis:30px;height:30px;font-size:1rem}}
+@media (max-width:640px){.rkTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rkTabs button{padding:6px 11px;font-size:.88rem;white-space:nowrap}.foMem{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.foMem .pill{white-space:nowrap}#foList,.foList{height:62vh;padding:6px}.foB{max-width:84%}.foAv{flex-basis:30px;height:30px;font-size:1rem}}
+
+.hasDot{position:relative}.hasDot::after{content:"";position:absolute;top:4px;right:6px;width:9px;height:9px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px var(--card,#fff)}
+.cvDot{flex:0 0 auto;min-width:22px;height:22px;border-radius:11px;background:#ff3b5c;color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.cvRow:hover{background:color-mix(in srgb,var(--pink) 8%,transparent)}
 </style>
 </head>
 <body>
@@ -3628,12 +3632,12 @@ function foFriends(){S.friends=S.friends||[];return S.friends;}
 function foFest(){const f=(document.body.dataset.fest||"");if(f)return f;try{const b=festBonusDay();if(b)return b.f;}catch(e){}return "";}
 const NPC_GEN={say:["Hôm nay ta vừa trảm được 15 tâm ma, cảm giác nhẹ cả người.","Có ai thấy Listening Part 3 khó nhất không?","Ta mới lên một tầng tu vi, khao cả diễn đàn trà sữa (tưởng tượng).","Đề Cambridge mới khó thật sự.","Học xong một passage Reading, giờ đi ăn đã."],serious:["Mẹo nhỏ: chép lại câu sai vào sổ, cuối tuần đọc lại.","Đừng học dồn, mỗi ngày một ít mới nhớ lâu."],lonely:["Ai rảnh học chung không, ta học một mình buồn quá."],noel:["Noel vui vẻ cả tông môn! 🎄"],tet:["Chúc mừng năm mới cả tông môn! 🧧"],night:["Khuya rồi, ai còn thức học không?"]};
 /* người nói trong kênh: NPC lấp chỗ + đạo hữu là NPC (đạo hữu người thật thì tự nói khi họ đăng nhập trên máy này) */
-function foNpcs(){const fr=foFriends().slice(0,FR_MAX),frN=new Set(fr.map(f=>f.n));const free=NPCS.filter(p=>!frN.has(p.n)).slice(0,Math.max(0,FMAX-2-fr.length+(isAdmin()?1:0)));
+function foNpcs(){const fr=foFriends().slice(0,FR_MAX),frN=new Set(fr.map(f=>f.n));const free=foRoster().filter(p=>!frN.has(p.n)).slice(0,Math.max(0,FMAX-2-fr.length+(isAdmin()?1:0)));
   const fp=fr.filter(f=>f.k==="npc").map(f=>NPCS.find(p=>p.n===f.n)||Object.assign({id:"npcf",n:f.n,ic:"🧙",c:"#6b7bd6",tag:"đạo hữu"},NPC_GEN));return [...free,...fp];}
 function foNpc(id){return NPCS.find(x=>x.id===id);}
 function foFill(t){return t.replace(/\{me\}/g,foMeName());}
-function foLine(np){const h=new Date().getHours(),f=foFest(),r=Math.random();
-  if(f&&np[f]&&r<.45)return pick(np[f]);if((h>=23||h<5)&&r<.35)return pick(np.night);if(r<.18)return pick(np.serious);if(r<.32)return pick(np.lonely);return pick(np.say);}
+function foLine(np){const h=new Date().getHours(),f=foFest(),r=Math.random(),g=k=>np[k]||NPC_GEN[k];
+  if(f&&r<.45)return pick(g(f));if((h>=23||h<5)&&r<.35)return pick(g("night"));if(r<.18)return pick(g("serious"));if(r<.32)return pick(g("lonely"));return pick(np.say);}
 function foPost(d,m){m.id=m.id||Date.now()+Math.random();m.t=m.t||Date.now();d.msgs.push(m);}
 /* NPC chen chuyện theo thời gian đã trôi (lúc mở diễn đàn) + nói ngẫu nhiên khi đang mở */
 function foCatchUp(){const d=foLoad(),now=Date.now(),np=foNpcs();if(!np.length){d.last=now;foSave(d);return;}
@@ -3654,7 +3658,7 @@ function foWho(m){if(m.who==="npcf")return {n:m.name||"Tu sĩ",ic:"🧙",c:"#6b7
 function foMine(m){return (m.who==="me"&&m.name===foMeName())||(m.who==="admin"&&isAdmin()&&!m.pin);}
 function foRender(keepScroll){const C=$("#forumCard");if(!C||C.style.display==="none")return;const d=foLoad();const fr=foFriends().slice(0,FR_MAX),np=foNpcs(),frN0=new Set(fr.map(f=>f.n));
   const mem=[{ic:"🧑‍🎓",n:foMeName()+(isAdmin()?" (Admin)":""),me:1},...(isAdmin()?[]:[{ic:"👑",n:"Admin"}]),...fr.map(f=>({ic:f.k==="prof"?"🧑":((NPCS.find(p=>p.n===f.n)||{}).ic||"🧙"),n:f.n+" 🤝"})),...np.filter(p=>!frN0.has(p.n)).map(p=>({ic:p.ic,n:p.n}))].slice(0,FMAX);
-  const ids=new Set(np.filter(p=>p.id!=="npcf").map(p=>p.id)),frN=new Set(fr.map(f=>f.n));
+  const ids=new Set(NPCS.map(p=>p.id)),frN=new Set(fr.map(f=>f.n));
   const L=d.msgs.filter(m=>m.who==="admin"||(m.who==="me"&&(m.name===foMeName()||frN.has(m.name)))||ids.has(m.who)||(m.who==="npcf"&&frN.has(m.name))).slice(-120);
   let lastDay="";const rows=L.map(m=>{const w=foWho(m),mine=foMine(m);const dt=new Date(m.t),ds=dt.toLocaleDateString("vi-VN");const sep=ds!==lastDay?`<div class="foDay">${ds===new Date().toLocaleDateString("vi-VN")?"Hôm nay":ds}</div>`:"";lastDay=ds;
     return sep+`<div class="foMsg ${mine?"mine":""} ${m.pin?"pin":""}"><span class="foAv" style="border-color:${w.c}">${w.ic}</span><div class="foB"><div class="foN"><b style="color:${w.c}">${esc(w.n)}</b> <span class="small muted">${w.tag?esc(w.tag)+" · ":""}${dt.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</span></div><div class="foT">${esc(m.txt)}</div></div></div>`;}).join("");
@@ -3669,12 +3673,12 @@ function foRender(keepScroll){const C=$("#forumCard");if(!C||C.style.display==="
 function frPool(){const me=foMeName();const P=PROF.list.filter(x=>x.n!==me).map(x=>({n:x.n,k:"prof",key:x.k}));let B=[];try{B=boardData().filter(x=>x.npc).map(x=>({n:x.n,k:"npc"}));}catch(e){}
   const N=NPCS.map(x=>({n:x.n,k:"npc",id:x.id}));const seen=new Set();return [...P,...N,...B].filter(x=>!seen.has(x.n)&&seen.add(x.n));}
 function frInfo(f){if(f.k==="prof"){const x=PROF.list.find(p=>p.n===f.n);const d=x?profRead(x.k):{};const r=realmOfData(d);return {rm:REALM_ALL[r],xp:d.xp||0,p:profPower(d),key:x&&x.k};}try{const b=boardData().find(x=>x.n===f.n);if(b)return {rm:b.rm,p:b.p};}catch(e){}return {rm:REALM_ALL[Math.abs([...f.n].reduce((a,c)=>a+c.charCodeAt(0),0))%4],p:0};}
-function frRender(){const C=$("#friendCard");if(!C||C.style.display==="none")return;const F=foFriends();const q=(($("#frQ")||{}).value||"").trim().toLowerCase();
+function frRender(){const C=$("#friendCard");if(!C||C.style.display==="none")return;if(cvOpenId)return cvRender();const F=foFriends();const q=(($("#frQ")||{}).value||"").trim().toLowerCase();
   const res=q?frPool().filter(x=>x.n.toLowerCase().includes(q)).slice(0,12):[];
   C.innerHTML=`<div class="row"><h2 style="margin:0">👥 Đạo hữu</h2><span class="small muted right">${F.length}/${FR_MAX} (kênh chat tối đa ${FMAX} người)</span></div>
    <div class="row" style="margin-top:8px"><input id="frQ" placeholder="🔍 Tìm tên tu sĩ (người dùng chung máy hoặc NPC trên Thiên Bảng)…" value="${esc(q)}" style="flex:1"></div>
    <div id="frRes">${q?(res.length?res.map(x=>{const on=F.some(f=>f.n===x.n);return `<div class="wrongitem" style="align-items:center"><span>${x.k==="prof"?"🧑 ":"🧙 "}<b>${esc(x.n)}</b> <span class="pill">${x.k==="prof"?"người thật":"NPC"}</span></span>${on?`<span class="small muted">✅ đã là đạo hữu</span>`:`<button class="btn sm" onclick='frAdd(${JSON.stringify(x.n)},"${x.k}")'>➕ Kết bạn</button>`}</div>`;}).join(""):`<p class="small muted">Không tìm thấy ai tên như vậy.</p>`):""}</div>
-   <h3 style="margin:12px 0 6px">Danh sách đạo hữu</h3>${F.length?F.map((f,i)=>{const I=frInfo(f);return `<div class="wrongitem" style="align-items:center"><span>${f.k==="prof"?"🧑":"🧙"} <b>${esc(f.n)}</b> <span class="small muted">${I.rm?I.rm.ic+" "+I.rm.n:""}</span></span><span class="row" style="gap:4px"><button class="btn sm" onclick="frWall(${i})">🏠 Tường nhà</button></span></div>`;}).join(""):`<p class="small muted">Chưa có đạo hữu nào. Tìm tên ở ô trên rồi bấm ➕ Kết bạn. Đạo hữu được vào chung kênh 💬 Diễn đàn với ngươi.</p>`}
+   ${cvListHTML()}<h3 style="margin:14px 0 6px">Danh sách đạo hữu</h3>${F.length?F.map((f,i)=>{const I=frInfo(f);return `<div class="wrongitem" style="align-items:center"><span>${f.k==="prof"?"🧑":((NPCS.find(p=>p.n===f.n)||{}).ic||"🧙")} <b>${esc(f.n)}</b> <span class="small muted">${I.rm?I.rm.ic+" "+I.rm.n:""}</span></span><span class="row" style="gap:4px"><button class="btn soft sm" onclick="cvDm(foFriends()[${i}])">💬 Nhắn riêng</button><button class="btn sm" onclick="frWall(${i})">🏠 Tường nhà</button></span></div>`;}).join(""):`<p class="small muted">Chưa có đạo hữu nào. Tìm tên ở ô trên rồi bấm ➕ Kết bạn. Đạo hữu được vào chung kênh 💬 Diễn đàn với ngươi.</p>`}
    <p class="small muted" style="margin-top:8px">⚠️ Bản offline: chỉ tìm được người dùng chung máy này (các hồ sơ đã xưng danh) và NPC. Khi có máy chủ + đăng nhập bằng mật khẩu, mọi người sẽ tìm và kết bạn với nhau thật.</p>`;
   const Q=$("#frQ");Q.oninput=()=>{clearTimeout(Q._t);Q._t=setTimeout(()=>{frRender();const z=$("#frQ");z.focus();z.setSelectionRange(z.value.length,z.value.length);},250);};}
 function frAdd(n,k){const F=foFriends();if(F.some(f=>f.n===n))return;if(F.length>=FR_MAX){toast(`Kênh chat tối đa ${FMAX} người (ngươi + Admin + ${FR_MAX} đạo hữu). Hủy bớt bạn rồi kết thêm.`,4500);return;}
@@ -3702,10 +3706,119 @@ function frNudge(i){const f=foFriends()[i];if(!f)return;const d=foLoad();d.rem=d
 function frPostWall(i){const f=foFriends()[i];const v=($("#wallIn").value||"").trim().slice(0,200);if(!f||!v)return;frWallAdd(f.n,foMeName(),v);if(f.k==="prof")frNotif(f,"🏠",`<b>${esc(foMeName())}</b> viết lên tường nhà ngươi: “${esc(v)}”`);frWall(i);}
 /* ---- tab con trong Thiên Bảng ---- */
 function rkTab(k){S.rkTab=k;save();document.querySelectorAll("#rkTabs [data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===k));$("#rankCard").style.display=k==="rank"?"":"none";$("#forumCard").style.display=k==="forum"?"":"none";$("#friendCard").style.display=k==="friends"?"":"none";
-  if(k==="rank")renderRank();if(k==="forum"){foCatchUp();foRender();}if(k==="friends")frRender();}
+  if(k==="rank")renderRank();if(k==="forum"){foCatchUp();foRender();}if(k==="friends")frRender();chatDots();}
 function forumInit(){if($("#rkTabs"))return;const P=$("#p-rank");if(!P)return;const T=h("div");T.id="rkTabs";T.className="rkTabs";T.innerHTML=`<button data-rt="rank" onclick="rkTab('rank')">🏆 Bảng xếp hạng</button><button data-rt="forum" onclick="rkTab('forum')">💬 Diễn đàn</button><button data-rt="friends" onclick="rkTab('friends')">👥 Đạo hữu</button>`;P.prepend(T);
   const F=h("div","card");F.id="forumCard";F.style.display="none";const G=h("div","card");G.id="friendCard";G.style.display="none";P.append(F,G);rkTab(S.rkTab||"rank");clearInterval(foT);foT=setInterval(foTick,20000);
   addEventListener("storage",e=>{if(e.key===FKEY)foRender(1);});}
+
+/* ---- thêm NPC cho đỡ trùng (thiếu loại thoại nào thì lấy NPC_GEN) ---- */
+NPCS.push(
+ {id:"tuyet",n:"Bạch Tuyết Y",ic:"🧊",tag:"băng sơn mỹ nhân",c:"#5aa9c9",say:["Ồn.","Học đi.","Ừ.","Ta không thích nói nhiều. Ta thích band 8.","Ai gửi meme nữa ta block."],serious:["Đọc câu hỏi trước. Rồi mới nghe. Đơn giản vậy thôi."],lonely:["Lạnh lùng không phải ế. Là chọn lọc."],noel:["Noel. Lạnh. Ở nhà học."],tet:["Năm mới. Mục tiêu mới. Bớt nói."],night:["Ngủ đi."]},
+ {id:"ca",n:"Vân Phi Vũ",ic:"🎤",tag:"ca sĩ tông môn",c:"#e05ca5",say:["🎵 I want it that way~ (ta học thì hiện tại đơn qua nhạc đó)","Ta vừa chế lời bài hát thành 20 từ vựng IELTS, ai nghe không?","Hát karaoke tiếng Anh là cách luyện Speaking hay nhất, tin ta đi!","🎵 Let it goooo~ tâm ma ơi buông tha ta điii~"],serious:["Nghe nhạc có lời tiếng Anh, chép lời lại: luyện Listening cực hiệu quả."],lonely:["🎵 All by myseeelf~ (đúng nghĩa đen)"],noel:["🎵 Last Christmas I gave you my heart~ năm nay ta tặng đề Cambridge."],tet:["🎵 Happy new year~ happy new yearrr~"],night:["🎵 Hát ru tông môn ngủ nè~"]},
+ {id:"mot",n:"Hàn Mặc Nhiễm",ic:"📚",tag:"mọt sách",c:"#6b5b3e",say:["Theo từ điển Oxford, 'procrastinate' nghĩa là… việc ta đang làm.","Ta đã đọc hết 21 cuốn Cambridge. Hai lần.","Ai mượn sách ta mà chưa trả thì trả đi, ta biết là ai.","Một ngày không đọc sách, miệng ta nói tiếng Việt."],serious:["Đọc báo tiếng Anh 15 phút mỗi ngày, 3 tháng sau Reading tự lên."]},
+ {id:"boi",n:"Cố Tinh Hà",ic:"🔮",tag:"thầy bói",c:"#6a4bc4",say:["Ta xem quẻ: tuần sau có người được band 7. Không phải ngươi.","Sao Thủy nghịch hành, ai thi Writing tuần này cẩn thận lạc đề.","Quẻ hôm nay: học 2 tiếng thì đại cát, lướt điện thoại thì đại hung.","Ta thấy trong quả cầu… một đống tâm ma chưa trảm."],lonely:["Ta xem được tương lai của mọi người. Của ta thì… mờ quá."],noel:["Quẻ Noel: người ế năm nay vẫn ế. Ta xin lỗi."],tet:["Quẻ đầu năm: ai học đều đặn thì cả năm hanh thông."]},
+ {id:"ao",n:"Liễu Như Yên",ic:"💄",tag:"hot girl sống ảo",c:"#ff7aa8",say:["Check-in quán cà phê học IELTS nè, học thì chưa nhưng ảnh đẹp rồi 📸","Ai biết filter nào làm Writing đẹp hơn không?","Hôm nay mặc đồ đẹp đi thi thử, điểm không đẹp lắm.","Story hôm nay: 'Đang học' (ảnh chụp từ tuần trước)."],lonely:["1000 like mà không ai rủ đi chơi 🥲"],noel:["Outfit Noel đỏ rực, ai chụp hình giùm không?"],tet:["Áo dài Tết xong rồi, giờ chỉ còn thiếu band 7."]},
+ {id:"an",n:"Tần Bất Phàm",ic:"🍜",tag:"thánh ăn",c:"#d98c2b",say:["Học xong bài này thưởng 1 tô bún bò. Học xong 2 bài thưởng 2 tô.","Từ vựng chủ đề Food là sở trường của ta. Ăn mà học, học mà ăn.","Ai biết 'bánh tráng trộn' tiếng Anh là gì không?","Đói quá không học nổi. No quá cũng không học nổi."],serious:["Học theo chủ đề mình thích (như đồ ăn) nhớ từ nhanh gấp đôi."],noel:["Noel là gà tây, bánh khúc cây và… thêm gà tây."],tet:["Bánh chưng, giò lụa, thịt kho… học sau nha."]},
+ {id:"game",n:"Mạc Cửu Ca",ic:"🎮",tag:"game thủ",c:"#4b8f3a",say:["Học IELTS như cày rank. Mỗi full test là 1 trận ranked.","Ta vừa leo 3 tầng tu vi, cảm giác như lên Cao Thủ.","Tâm ma là quái, Cambridge là boss, sư phụ là admin hay ban acc.","AFK 3 ngày, quay lại thấy tâm ma đông như hội chợ."],serious:["Chơi game tiếng Anh, bật phụ đề tiếng Anh: vừa giải trí vừa học."],night:["1 trận nữa thôi rồi học… (3 tiếng trước cũng nói vậy)"]},
+ {id:"cong",n:"Thượng Quan Nguyệt Hoa",ic:"👸",tag:"công chúa",c:"#b84fd0",say:["Bổn cung không cần học, bổn cung có người dịch riêng. Nhưng thôi học cũng được.","Kẻ nào dám xếp trên bổn cung ở Thiên Bảng?","Bổn cung muốn band 8. Ngay bây giờ.","Hôm nay bổn cung tự làm 1 passage. Cả cung điện vỗ tay."],lonely:["Bổn cung có cả cung điện mà không ai học chung."],noel:["Bổn cung muốn cây thông cao nhất tông môn."],tet:["Bổn cung ban lì xì: mỗi người 1 câu khen bổn cung."]},
+ {id:"gym",n:"Âu Dương Hạo Thiên",ic:"💪",tag:"gym bro",c:"#c0392b",say:["Học IELTS như tập gym: không đau không lớn!","Hôm nay leg day, mai vocab day.","Não cũng là cơ, phải tập mỗi ngày bro!","Vừa đẩy 100kg vừa nghe Listening Part 4. Đa nhiệm!"],serious:["Kỷ luật quan trọng hơn động lực. Đến giờ là học, như đến giờ là tập."],lonely:["Cơ bụng 6 múi mà trái tim vẫn trống trơn."]},
+ {id:"thien",n:"Lục Lạc Trần",ic:"🧘",tag:"thiền sư",c:"#7a9a6a",say:["Đừng hỏi band bao nhiêu. Hãy hỏi hôm nay đã học bao nhiêu.","Tâm ma sinh từ lười. Diệt tâm ma bằng chăm.","Một từ vựng mỗi hơi thở. Hít vào: 'resilient'. Thở ra: 'kiên cường'.","Kẻ vội vàng thì trượt. Kẻ đều đặn thì đỗ."],serious:["Thiền 5 phút trước khi học giúp tập trung hơn hẳn. Thử đi."],night:["Đêm tĩnh, tâm tĩnh, học vào nhanh."]},
+ {id:"tham",n:"Thẩm Huyền",ic:"🕵️",tag:"thám tử",c:"#555f7a",say:["Ta nghi có người đang giả vờ học. Bằng chứng: 0 giờ tu luyện hôm nay.","Vụ án hôm nay: ai đã ăn mất bánh của Tần Bất Phàm?","Manh mối Reading luôn nằm ở paraphrase. Ta chưa bao giờ sai.","Ta đã điều tra: 90% người thi trượt vì không đọc kỹ đề."],serious:["Làm Reading như phá án: gạch từ khóa, tìm chữ đồng nghĩa trong bài."]},
+ {id:"tho",n:"Hoa Tử Yên",ic:"🌸",tag:"thi sĩ",c:"#e07aa0",say:["Gió thổi qua trang sách / Từ vựng bay như hoa / Ta nhặt từng chữ một / Mà quên mất đường về.","Thơ hôm nay: 'Band bảy xa xôi quá / Tâm ma cứ ghé nhà'.","Ai cho ta một vần với 'IELTS' đi.","Viết Task 2 mà cứ muốn gieo vần."],lonely:["Trăng một mình, ta một mình, Writing cũng một mình chưa chấm."],noel:["Tuyết rơi trên mái ngói / Đèn nháy ánh mắt ai / Noel này ta lại / Ôm sách ngủ một mình."],tet:["Mai vàng nở trước ngõ / Ta chúc cả tông môn / Năm nay thi một lần / Mà đỗ luôn band bảy."]},
+ {id:"ho",n:"Tiểu Hồ Ly",ic:"🦊",tag:"linh thú tinh nghịch",c:"#e8862a",say:["Hì hì, ta vừa giấu bút của Kiếm Si.","Ta biết nói tiếng người, giờ đang học tiếng Anh. Fox nói 'What does the fox say?'","Ai cho ta kẹo ta học chung cho!","Ta nghe lén được đề thi tuần sau… đùa đó 🦊"],noel:["Ta muốn đội mũ Noel! Ai có cái nhỏ nhỏ không?"],tet:["Lì xì cho hồ ly đi mà~"]},
+ {id:"be",n:"Đường Tiểu Mễ",ic:"🍚",tag:"em bé tò mò",c:"#e6a23c",say:["Tại sao 'read' quá khứ cũng viết là 'read' vậy ạ???","Các anh chị ơi IELTS có ăn được không?","Em mới học được chữ 'apple', em giỏi chưa?","Tại sao trời mưa thì người ta nói 'it's raining cats and dogs'? Mèo chó rơi xuống thật hả?"]},
+ {id:"du",n:"Lý Thiên Hành",ic:"✈️",tag:"du học sinh",c:"#2e86c1",say:["Bên này người ta nói 'cheers' thay cho 'thank you' nha mọi người.","Hồi trước ta cũng ở Luyện Khí, giờ đang học ở Úc nè. Cố lên!","Mẹo: xem vlog người bản xứ, học được cách nói tự nhiên lắm.","Ở nước ngoài mới thấy Speaking quan trọng thế nào."],serious:["Đừng học thuộc câu mẫu Speaking. Giám khảo nghe là biết ngay."],lonely:["Xa nhà, Tết không về được, nhớ bánh chưng."]},
+ {id:"cai",n:"Diệp Vô Kỵ",ic:"😤",tag:"hay cãi",c:"#a04040",say:["Ai nói Reading dễ? Đứng ra đây cãi với ta!","Ta không đồng ý. (chưa biết đang bàn chuyện gì)","Sao Task 2 lại phải 250 từ? Ai quy định? Ta phản đối!","Ngươi sai rồi. Ta cũng sai. Nhưng ngươi sai hơn."],serious:["Cãi nhau bằng tiếng Anh là cách luyện Speaking Part 3 tốt nhất."]});
+const NPC_DUO=[
+ [["A","Có ai rảnh học chung không?"],["B","{A} rủ học hả? Lạ ghê, chắc mai trời mưa."],["A","Không đi thì thôi."],["B","Đi đi đi, đợi ta lấy sách."]],
+ [["A","Hôm nay ta làm Reading được 30/40!"],["B","Ghê vậy! Chỉ ta bí kíp với {A}."],["A","Bí kíp là… làm 50 đề trước đó."]],
+ [["A","{me} đâu rồi nhỉ, lâu rồi không thấy."],["B","Chắc đang bế quan đó."],["A","Hoặc đang ngủ."]],
+ [["A","Ai có mẹo nhớ từ vựng không?"],["B","Dán giấy khắp nhà. Nhà ta giờ như cái thư viện."],["A","Mẹ ngươi không mắng à?"],["B","Mẹ ta cũng thuộc luôn rồi."]],
+ [["A","Ta vừa bị sư phụ mắng vì lười."],["B","Ta cũng vậy. Kết nghĩa huynh đệ lười đi."],["A","Thôi, kết nghĩa huynh đệ chăm đi."]],
+ [["A","Nhóm này im quá, ai nói gì đi."],["B","Ta đang học mà."],["A","Học gì?"],["B","Học cách im lặng."]],
+ [["A","{me} ơi, hôm nay học chưa?"],["B","Hỏi vậy là {me} chưa học rồi."]],
+ [["A","Thi thử Listening ta bị nhầm 'fifteen' với 'fifty'."],["B","Kinh điển! Ai cũng từng dính."],["A","Ta dính 3 lần trong 1 đề."]]];
+const NPC_DM=["Ê {me}, hôm nay học chưa?","Rảnh không {me}, học chung đi.","{me} ơi, ta vừa thấy ngươi tụt hạng Thiên Bảng đó nha 👀","Hôm nay ta học 1 tiếng rồi, còn {me}?","Có chuyện này kể {me} nghe: ta vừa trảm 20 tâm ma!","{me}, cho ta hỏi Task 2 mở bài sao cho hay?","Nhớ {me} quá nên nhắn hỏi thăm. Học đi nha."];
+/* đội hình NPC trong kênh chung đổi theo ngày cho đỡ trùng */
+function foRoster(){const day=Math.floor(Date.now()/864e5),r=rng(day*7+3),a=NPCS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* =========================================================
+   💌 NHẮN RIÊNG + 👪 NHÓM CHAT (≤ 10 người, ít người thì NPC vào cho xôm)
+   tin mới chỉ báo bằng dấu chấm trên tab 🏆 Thiên Bảng → 👥 Đạo hữu, không bật thông báo
+   ========================================================= */
+let cvOpenId=null;
+function cvAll(d){d.convs=d.convs||{};return d.convs;}
+function cvMine(d){const me=foMeName();return Object.values(cvAll(d)).filter(c=>c.mem.includes(me));}
+function cvGen(n){return Object.assign({id:"npcf",n,ic:"🧙",c:"#6b7bd6",tag:"đạo hữu"},NPC_GEN);}
+function cvSpk(c){return [...(c.npcs||[]).map(foNpc).filter(Boolean),...(c.extra||[]).map(cvGen)];}
+function cvCount(c){return c.mem.length+(c.npcs||[]).length+(c.extra||[]).length;}
+function cvTitle(c){const me=foMeName();if(c.type==="dm"){const o=c.mem.find(x=>x!==me)||(c.extra||[])[0]||((foNpc((c.npcs||[])[0])||{}).n);return o||"?";}return c.name;}
+function cvIc(c){if(c.type==="grp")return "👪";const p=foNpc((c.npcs||[])[0]);return p?p.ic:(c.extra||[]).length?"🧙":"🧑";}
+function cvLast(c){return c.msgs.length?c.msgs[c.msgs.length-1]:null;}
+function cvUnread(c){const r=(S.chatRead||{})[c.id]||c.made||0,me=foMeName();return c.msgs.filter(m=>m.t>r&&!(m.who==="p"&&m.name===me)).length;}
+function cvPost(c,m){m.t=m.t||Date.now();c.msgs.push(m);c.msgs=c.msgs.slice(-150);c.last=Date.now();}
+function cvDm(f){const d=foLoad(),me=foMeName();const id="dm:"+[me,f.n].sort().join("|");const C=cvAll(d);
+  if(!C[id]){const np=NPCS.find(p=>p.n===f.n);C[id]={id,type:"dm",mem:f.k==="prof"?[me,f.n]:[me],npcs:np&&f.k==="npc"?[np.id]:[],extra:f.k==="npc"&&!np?[f.n]:[],msgs:[],made:Date.now(),last:Date.now()};
+    if(f.k==="npc")C[id].msgs.push({who:np?np.id:"npcf",name:f.n,txt:foFill(pick(NPC_DM)),t:Date.now()});foSave(d);}
+  if(f.k==="prof"&&!C[id].mem.includes(f.n)){C[id].mem.push(f.n);foSave(d);}cvOpen(id);}
+function cvOpen(id){cvOpenId=id;S.rkTab="friends";if(!$("#p-rank").classList.contains("on"))go("rank");else rkTab("friends");}
+function cvBack(){cvOpenId=null;frRender();}
+/* lập nhóm */
+function grNew(){const F=foFriends();if(F.length<2){toast("Cần ít nhất 2 đạo hữu mới lập được nhóm. Kết thêm bạn đã.",4000);return;}
+  swapPopup(`<div style="text-align:left"><h2 style="margin:0 0 6px">👪 Lập nhóm chat</h2><input id="grName" maxlength="40" placeholder="Tên nhóm (VD: Hội ế học IELTS)" style="width:100%">
+   <p class="small muted" style="margin:8px 0 4px">Chọn đạo hữu (ít nhất 2, tối đa ${FMAX-1}). Nhóm ít người thì NPC sẽ nhảy vào tám chung cho xôm.</p>
+   <div style="max-height:40vh;overflow:auto">${F.map((f,i)=>`<label class="wrongitem" style="cursor:pointer;align-items:center"><span><input type="checkbox" class="grPick" value="${i}"> ${f.k==="prof"?"🧑":((NPCS.find(p=>p.n===f.n)||{}).ic||"🧙")} ${esc(f.n)}</span><span class="small muted">${f.k==="prof"?"người thật":"NPC"}</span></label>`).join("")}</div>
+   <div class="row" style="margin-top:8px"><button class="btn" onclick="grMake()">✅ Lập nhóm</button><button class="btn ghost sm right" onclick="closePopup()">Hủy</button></div></div>`);}
+function grMake(){const F=foFriends();const pk=[...document.querySelectorAll(".grPick:checked")].map(x=>F[+x.value]);if(pk.length<2){toast("Chọn ít nhất 2 đạo hữu.");return;}if(pk.length>FMAX-1){toast(`Nhóm tối đa ${FMAX} người.`);return;}
+  const me=foMeName(),name=(($("#grName")||{}).value||"").trim().slice(0,40)||`Nhóm của ${me}`;
+  const mem=[me,...pk.filter(f=>f.k==="prof").map(f=>f.n)],npcs=[],extra=[];pk.filter(f=>f.k==="npc").forEach(f=>{const p=NPCS.find(x=>x.n===f.n);if(p)npcs.push(p.id);else extra.push(f.n);});
+  const c={id:"g:"+Date.now().toString(36),type:"grp",name,mem,npcs,extra,owner:me,msgs:[],made:Date.now(),last:Date.now()};
+  let tot=cvCount(c);if(tot<7){const want=Math.min(FMAX,tot+3+Math.floor(Math.random()*3));const pool=foRoster().filter(p=>!npcs.includes(p.id)&&!pk.some(f=>f.n===p.n));while(cvCount(c)<want&&pool.length){c.npcs.push(pool.shift().id);c.fill=(c.fill||0)+1;}}
+  cvPost(c,{who:"sys",txt:`${me} đã lập nhóm “${name}”.${c.fill?` ${c.fill} NPC nghe mùi tán gẫu nên tự nhảy vào.`:""}`});
+  const sp=cvSpk(c);if(sp.length){const p=pick(sp);cvPost(c,{who:p.id,name:p.n,txt:foFill(pick(["Nhóm mới hả? Cho ta góp vui với!","Chào cả nhóm, ta tới rồi đây!",`Cảm ơn {me} đã lập nhóm. Giờ học hay tám trước?`,"Nhóm này học hay chỉ để tám vậy?"])),t:Date.now()+1}); }
+  const d=foLoad();cvAll(d)[c.id]=c;foSave(d);closePopup();toast(`👪 Đã lập nhóm “${name}”.`,2500);cvOpen(c.id);}
+function grAdd(){const d=foLoad(),c=cvAll(d)[cvOpenId];if(!c)return;const F=foFriends().filter(f=>!(c.mem.includes(f.n)||(c.extra||[]).includes(f.n)||(c.npcs||[]).some(id=>(foNpc(id)||{}).n===f.n)));
+  if(!F.length){toast("Đạo hữu nào cũng ở trong nhóm rồi.");return;}
+  swapPopup(`<div style="text-align:left"><h2 style="margin:0 0 6px">➕ Thêm vào “${esc(c.name)}”</h2>${F.map(f=>`<div class="wrongitem" style="align-items:center"><span>${f.k==="prof"?"🧑":"🧙"} ${esc(f.n)}</span><button class="btn sm" onclick='grAddOne(${JSON.stringify(f.n)})'>Thêm</button></div>`).join("")}<p class="small muted">Nhóm đủ ${FMAX} người thì một NPC lấp chỗ sẽ nhường ghế.</p></div>`);}
+function grAddOne(n){const d=foLoad(),c=cvAll(d)[cvOpenId];const f=foFriends().find(x=>x.n===n);if(!c||!f)return;
+  if(cvCount(c)>=FMAX){const fillers=(c.npcs||[]).filter(id=>!foFriends().some(x=>x.n===(foNpc(id)||{}).n));if(!fillers.length){toast(`Nhóm đã đủ ${FMAX} người.`);return;}const out=fillers[fillers.length-1];c.npcs=c.npcs.filter(x=>x!==out);cvPost(c,{who:"sys",txt:`${(foNpc(out)||{}).n} nhường ghế rồi rời nhóm.`});}
+  if(f.k==="prof")c.mem.push(f.n);else{const p=NPCS.find(x=>x.n===f.n);if(p)c.npcs.push(p.id);else(c.extra=c.extra||[]).push(f.n);}
+  cvPost(c,{who:"sys",txt:`${foMeName()} đã thêm ${n} vào nhóm.`});foSave(d);closePopup();frRender();}
+function grRename(){const d=foLoad(),c=cvAll(d)[cvOpenId];if(!c)return;const v=prompt("Tên nhóm mới:",c.name);if(!v||!v.trim())return;c.name=v.trim().slice(0,40);cvPost(c,{who:"sys",txt:`${foMeName()} đổi tên nhóm thành “${c.name}”.`});foSave(d);frRender();}
+function grLeave(){const d=foLoad(),c=cvAll(d)[cvOpenId];if(!c||!confirm(`Rời nhóm “${c.name}”?`))return;const me=foMeName();c.mem=c.mem.filter(x=>x!==me);cvPost(c,{who:"sys",txt:`${me} đã rời nhóm.`});if(!c.mem.length)delete cvAll(d)[c.id];foSave(d);cvOpenId=null;frRender();chatDots();}
+/* gửi + NPC trả lời */
+function cvSend(){const I=$("#cvIn");const txt=(I.value||"").trim().slice(0,400);if(!txt)return;I.value="";const d=foLoad(),c=cvAll(d)[cvOpenId];if(!c)return;
+  cvPost(c,{who:"p",name:foMeName(),txt});foSave(d);cvRender();const sp=cvSpk(c);if(!sp.length)return;
+  const n=c.type==="dm"?1:(Math.random()<.35?2:1),used=new Set();let t=0;
+  for(let i=0;i<n;i++){const p=pick(sp);if(used.has(p.n))continue;used.add(p.n);let line;if(isAdmin()&&Math.random()<.5)line=pick(NPC_ADMIN);else{const R=NPC_REPLY.find(r=>r[0].test(txt));line=pick(R[1]);}
+    t+=2000+Math.random()*4000;const id=c.id;setTimeout(()=>{const d2=foLoad(),c2=cvAll(d2)[id];if(!c2)return;cvPost(c2,{who:p.id,name:p.n,txt:foFill(line)});foSave(d2);if(cvOpenId===id&&$("#cvList"))cvRender(1);else chatDots();},t);}}
+function cvWho(m,c){if(m.who==="p"){const me=m.name===foMeName();return {n:m.name,ic:me?"🧑‍🎓":"🧑",c:"var(--pink)",tag:me?"ngươi":"đạo hữu"};}if(m.who==="npcf")return {n:m.name,ic:"🧙",c:"#6b7bd6",tag:"đạo hữu"};const p=foNpc(m.who);return p||{n:m.name||"?",ic:"🧙",c:"#888",tag:""};}
+function cvRender(keep){const C=$("#friendCard");if(!C)return;const d=foLoad(),c=cvAll(d)[cvOpenId];if(!c){cvOpenId=null;return frRender();}const me=foMeName();
+  S.chatRead=S.chatRead||{};S.chatRead[c.id]=Date.now();save();
+  const mem=[...c.mem.map(n=>({ic:n===me?"🧑‍🎓":"🧑",n:n===me?n+" (ngươi)":n})),...cvSpk(c).map(p=>({ic:p.ic,n:p.n}))];
+  let lastDay="";const rows=c.msgs.map(m=>{if(m.who==="sys")return `<div class="foDay">${esc(m.txt)}</div>`;const w=cvWho(m,c),mine=m.who==="p"&&m.name===me;const dt=new Date(m.t),ds=dt.toLocaleDateString("vi-VN");const sep=ds!==lastDay?`<div class="foDay">${ds===new Date().toLocaleDateString("vi-VN")?"Hôm nay":ds}</div>`:"";lastDay=ds;
+    return sep+`<div class="foMsg ${mine?"mine":""}"><span class="foAv" style="border-color:${w.c}">${w.ic}</span><div class="foB"><div class="foN"><b style="color:${w.c}">${esc(w.n)}</b> <span class="small muted">${dt.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</span></div><div class="foT">${esc(m.txt)}</div></div></div>`;}).join("");
+  const box=$("#cvList"),st=box&&keep&&box.scrollHeight-box.scrollTop-box.clientHeight>80?box.scrollTop:null;
+  C.innerHTML=`<div class="row" style="align-items:center"><button class="btn ghost sm" onclick="cvBack()">← Tin nhắn</button><h2 style="margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${cvIc(c)} ${esc(cvTitle(c))}</h2>${c.type==="grp"?`<span class="small muted">${cvCount(c)}/${FMAX}</span>`:""}</div>
+   ${c.type==="grp"?`<div class="foMem">${mem.map(x=>`<span class="pill">${x.ic} ${esc(x.n.length>16?x.n.slice(0,15)+"…":x.n)}</span>`).join("")}</div><div class="row" style="gap:6px;margin-bottom:6px"><button class="btn soft sm" onclick="grAdd()">➕ Thêm đạo hữu</button><button class="btn ghost sm" onclick="grRename()">✏️ Đổi tên</button><button class="btn ghost sm right" onclick="grLeave()">🚪 Rời nhóm</button></div>`:`<p class="small muted" style="margin:4px 0 8px">💌 Tin nhắn riêng: chỉ hai người thấy.</p>`}
+   <div id="cvList" class="foList">${rows||`<p class="muted small">Chưa có tin nhắn. Mở lời trước đi.</p>`}</div>
+   <div class="row foBar"><input id="cvIn" maxlength="400" placeholder="Nhắn ${c.type==="dm"?"riêng cho "+esc(cvTitle(c)):"vào nhóm"}…" autocomplete="off"><button class="btn" onclick="cvSend()">Gửi</button></div>`;
+  const nb=$("#cvList");nb.scrollTop=st!=null?st:nb.scrollHeight;$("#cvIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();cvSend();}};chatDots();}
+function cvListHTML(){const d=foLoad(),L=cvMine(d).sort((a,b)=>((cvLast(b)||{}).t||b.made)-((cvLast(a)||{}).t||a.made));
+  return `<div class="row" style="align-items:center;margin-top:4px"><h3 style="margin:0">💌 Tin nhắn</h3><button class="btn sm right" onclick="grNew()">👪 Lập nhóm chat</button></div>
+   ${L.length?L.map(c=>{const u=cvUnread(c),m=cvLast(c);return `<div class="wrongitem cvRow" style="align-items:center;cursor:pointer" onclick="cvOpen('${c.id}')"><span style="min-width:0;flex:1"><b>${cvIc(c)} ${esc(cvTitle(c))}</b>${c.type==="grp"?` <span class="small muted">· ${cvCount(c)} người</span>`:""}<br><span class="small muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m?esc((m.who==="sys"?"":(m.name||cvWho(m,c).n)+": ")+m.txt):"Chưa có tin nhắn"}</span></span>${u?`<span class="cvDot">${u>99?"99+":u}</span>`:""}</div>`;}).join(""):`<p class="small muted">Chưa có cuộc trò chuyện nào. Bấm 💬 cạnh tên đạo hữu để nhắn riêng, hoặc 👪 Lập nhóm chat khi có từ 2 đạo hữu.</p>`}`;}
+/* dấu chấm tin mới: 🏆 Thiên Bảng (thanh tab) + 👥 Đạo hữu */
+function chatDots(){let n=0;try{if(PROF.list.length)n=cvMine(foLoad()).reduce((a,c)=>a+cvUnread(c),0);}catch(e){}
+  document.querySelectorAll('#tabs button[data-id="rank"],#rkTabs [data-rt="friends"],#menu [data-id="rank"]').forEach(b=>b.classList.toggle("hasDot",n>0));}
+/* NPC tự nhắn trong nhóm / nhắn riêng (cả khi ngươi đang ở tab khác) */
+function chatNpcLine(c){const sp=cvSpk(c);if(!sp.length)return;if(c.type==="grp"&&sp.length>=2&&Math.random()<.35){const a=pick(sp);let b=pick(sp);if(b.n===a.n)b=sp.find(x=>x.n!==a.n);const sc=pick(NPC_DUO);let t=Date.now();sc.forEach(([r,x],j)=>{const p=r==="A"?a:b;cvPost(c,{who:p.id,name:p.n,txt:foFill(x).replace(/\{A\}/g,a.n).replace(/\{B\}/g,b.n),t:t+j*1000});});return;}
+  const p=pick(sp);cvPost(c,{who:p.id,name:p.n,txt:foFill(c.type==="dm"?pick(NPC_DM):foLine(p))});}
+function chatBgTick(){if(!PROF.list.length||!S.sect||document.hidden)return;const d=foLoad(),L=cvMine(d);let ch=0;
+  L.filter(c=>c.type==="grp").forEach(c=>{if(Math.random()<.08){chatNpcLine(c);ch=1;}});
+  L.filter(c=>c.type==="dm"&&cvSpk(c).length).forEach(c=>{if(Math.random()<.015&&Date.now()-((cvLast(c)||{}).t||0)>3*36e5){chatNpcLine(c);ch=1;}});
+  if(ch){foSave(d);if(cvOpenId&&$("#cvList"))cvRender(1);}chatDots();}
+function chatCatchUp(){if(!PROF.list.length)return;const d=foLoad(),now=Date.now();let ch=0;cvMine(d).forEach(c=>{const gap=now-(c.last||now);if(c.type==="grp"){const k=Math.min(4,Math.floor(gap/(25*6e4)));for(let i=0;i<k;i++){if(Math.random()<.6){chatNpcLine(c);c.msgs[c.msgs.length-1].t=now-gap+gap*(i+1)/(k+1);ch=1;}}}
+    else if(cvSpk(c).length&&gap>8*36e5&&Math.random()<.3){chatNpcLine(c);ch=1;}c.msgs.sort((a,b)=>a.t-b.t);c.last=now;});if(ch)foSave(d);chatDots();}
+setTimeout(()=>{try{chatCatchUp();}catch(e){}setInterval(()=>{try{chatBgTick();}catch(e){}},45000);addEventListener("storage",e=>{if(e.key===FKEY){chatDots();if(cvOpenId&&$("#cvList"))cvRender(1);}});},3500);
 
 /* ---------- đếm nhiệm vụ ---------- */
 function weekId(){return Math.floor((Date.now()/864e5+3)/7);}
