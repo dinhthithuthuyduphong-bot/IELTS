@@ -418,6 +418,8 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 
 
 .lvPick{transition:transform .15s,box-shadow .15s}.lvPick:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glowA,rgba(255,150,200,.35))}
+
+#festOffB{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 120px);z-index:190;background:var(--card,#fff);border:1.5px solid var(--pink);border-radius:12px;padding:6px 10px;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;gap:8px;align-items:center}
 </style>
 </head>
 <body>
@@ -6191,7 +6193,10 @@ function lunarDate(ld,lm,ly,h,mi){const [d,m,y]=lunar2solar(ld,lm,ly,0);return n
 function lunarOf(dt){return solar2lunar(dt.getDate(),dt.getMonth()+1,dt.getFullYear());}
 
 /* đồng hồ lễ hội: giờ máy + độ lệch khi chủ nhân test (lưu trong sessionStorage, đóng tab là về giờ thật) */
-function festOff(){try{return +sessionStorage.getItem("festOff")||0;}catch(e){return 0;}}
+/* đồng hồ test lễ hội (lệnh admin): tự hết hạn sau 2 giờ, có nhãn + nút về giờ thật */
+function festOff(){try{const v=sessionStorage.getItem("festOff");if(!v)return 0;const o=JSON.parse(v);if(typeof o!=="object"||!o||Date.now()>o.u){sessionStorage.removeItem("festOff");return 0;}return +o.o||0;}catch(e){try{sessionStorage.removeItem("festOff");}catch(_){}return 0;}}
+function festOffBadge(){let b=$("#festOffB");const o=festOff();if(!o){if(b)b.remove();return;}if(!b){b=h("div");b.id="festOffB";document.body.append(b);}b.innerHTML=`🛠️ Đồng hồ test: <b>${festNow().toLocaleDateString("vi-VN")}</b> <button class="btn sm" onclick="festTest('het le')">⏹ Về giờ thật</button>`;}
+setInterval(festOffBadge,5000);setTimeout(festOffBadge,800);
 function festNow(){return new Date(Date.now()+festOff());}
 const CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"],CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
 const MASCOT=[["🐭","Kim Thử"],["🐃","Ngưu Thần"],["🐯","Bạch Hổ"],["🐱","Linh Miêu"],["🐲","Thanh Long"],["🐍","Linh Xà"],["🐴","Thiên Mã"],["🐐","Ngọc Dương"],["🐵","Linh Hầu"],["🐓","Kim Kê"],["🐶","Thần Khuyển"],["🐷","Phúc Trư"]];
@@ -6352,9 +6357,9 @@ function festInfo(k){const it=festItems(festNow()).find(x=>x.k===k);if(!it)retur
 /* ---------- 🛠️ test (admin) ---------- */
 function festTest(c){const real=new Date(),Y=real.getMonth()===11&&real.getDate()>26?real.getFullYear()+1:real.getFullYear();const L=tetYear(real),T=lunarDate(1,1,L),day=n=>new Date(T.getFullYear(),T.getMonth(),T.getDate()+n,7);
   const M={"noel":[new Date(Y,11,20,8)],"noel24":[new Date(Y,11,24,7),"noel24-"+Y],"noel25":[new Date(Y,11,25,7),"noel25-"+Y],"tet":[lunarDate(23,12,L-1,8)],"giao thua":[new Date(T.getFullYear(),T.getMonth(),T.getDate(),0,0,0),"mascot-"+L],"tet m1":[day(0),"tet1-"+L],"tet m2":[day(1),"tet2-"+L],"tet m3":[day(2),"tet3-"+L]};
-  if(c==="het le"){try{sessionStorage.removeItem("festOff");}catch(e){}fxKey="";closePopup();festApply();toast("🛠️ Đã về giờ thật.",3000);return true;}
-  const m=M[c];if(!m)return false;try{sessionStorage.setItem("festOff",String(m[0]-Date.now()));}catch(e){}S.festCol=S.festCol||{};if(m[1])delete S.festCol[m[1]];S.festNote={};save();fxKey="";closePopup();
-  toast(`🛠️ Đồng hồ lễ hội nhảy tới ${festFmt(m[0])} (chỉ trong tab này; gõ “…test hết lễ” để về giờ thật).`,5000);setTimeout(festTick,600);return true;}
+  if(c==="het le"){try{sessionStorage.removeItem("festOff");}catch(e){}festOffBadge();fxKey="";closePopup();festApply();try{renderBag&&renderBag();}catch(e){}toast("🛠️ Đã về giờ thật.",3000);return true;}
+  const m=M[c];if(!m)return false;try{sessionStorage.setItem("festOff",JSON.stringify({o:m[0]-Date.now(),u:Date.now()+2*36e5}));}catch(e){}setTimeout(festOffBadge,100);S.festCol=S.festCol||{};if(m[1])delete S.festCol[m[1]];S.festNote={};save();fxKey="";closePopup();
+  toast(`🛠️ Đồng hồ lễ hội nhảy tới ${festFmt(m[0])} (chỉ trong tab này, tự hết sau 2 giờ; bấm ⏹ Về giờ thật ở góc dưới để thoát).`,5000);setTimeout(festTick,600);return true;}
 
 /* checklist "Đi →": sang tab + nhấp nháy đúng nút cần bấm */
 /* nút cần nhấp nháy cho từng bước checklist: [regex trên chữ bước, selector] theo tab; khớp đầu tiên thắng */
