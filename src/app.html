@@ -3640,15 +3640,28 @@ function foLine(np){const h=new Date().getHours(),f=foFest(),r=Math.random(),g=k
   if(f&&r<.45)return pick(g(f));if((h>=23||h<5)&&r<.35)return pick(g("night"));if(r<.18)return pick(g("serious"));if(r<.32)return pick(g("lonely"));return pick(np.say);}
 function foPost(d,m){m.id=m.id||Date.now()+Math.random();m.t=m.t||Date.now();d.msgs.push(m);}
 /* NPC chen chuyện theo thời gian đã trôi (lúc mở diễn đàn) + nói ngẫu nhiên khi đang mở */
-function foCatchUp(){const d=foLoad(),now=Date.now(),np=foNpcs();if(!np.length){d.last=now;foSave(d);return;}
+/* 🎭 thoại theo tâm trạng (NPC nào cũng dùng được) */
+const NPC_MOOD={
+ hai:["Ta vừa ghi 'I am boring' vào bài Speaking. Giám khảo gật đầu đồng ý luôn 🥲","Hôm nay ta học được 1 điều: 'fine' không phải lúc nào cũng là ổn.","Đọc Reading xong ta hiểu hết… trừ câu hỏi.","Ta trả lời 'Yes' cho câu hỏi 'What is your name?'. Đúng là căng thẳng quá.","Nghe Listening mà tưởng radio đang dò đài.","Sư phụ hỏi ta học được gì hôm nay, ta đáp: 'học được cách tắt báo thức'.","Ai đó giải thích giúp ta vì sao 'colonel' đọc là 'kơ-nồ' với 😵","Ta viết Task 2 hết 250 từ, trong đó 80 từ là 'In my opinion'.","Hôm qua ta mơ thấy tâm ma biết nói tiếng Anh, còn nói hay hơn ta."],
+ than:["Mệt quá mọi người ơi, học mãi mà band vẫn đứng im như tượng 😮‍💨","Tại sao Listening nói nhanh vậy, cho người ta thở với chứ!","Hôm nay ngồi học 3 tiếng mà như chưa học gì.","Writing chấm được 5.5 hoài, ta muốn khóc.","Deadline dí, tâm ma dí, sư phụ dí. Ai cứu ta.","Đề Cambridge càng về sau càng khó, chơi không đẹp gì hết.","Học từ vựng hôm nay, mai quên, ngày kia học lại. Vòng lặp vô tận.","Thức khuya học bài, sáng ra mắt như gấu trúc 🐼"],
+ xin:["Ai dư linh thạch cho ta xin 100 💎 mua đan dược với 🥺","Cho vay 500 💎, hứa đột phá xong trả gấp đôi!","Đạo hữu nào hảo tâm, ủng hộ ta ít linh thạch mua đề Cambridge 21 🙏","Ví ta còn đúng 3 💎. Ai thương thì chuyển khoản qua tường nhà nha.","{me} ơi, cho mượn ít linh thạch đi, mai trả… hoặc kia trả.","Ta bán tâm ma giá rẻ, 1 💎 một con, ai mua không?","Tháng này tiêu hết linh thạch mua pháp bảo rồi, giờ ăn mì gói tu luyện."],
+ flex:["Vừa làm full Listening được 37/40. Không có gì đâu, bình thường thôi 😎","Hôm nay ta học 5 tiếng liền, không cần nghỉ. Nhẹ nhàng.","Thiên Bảng ta vừa leo 12 hạng. Ai đứng trên ta thì cẩn thận.","Task 2 vừa được chấm 7.0. Mời mọi người xem tượng đài.","Ta thuộc 50 từ trong 1 buổi sáng. Não ta là siêu máy tính.","Chuỗi học của ta 30 ngày liên tục rồi nha 🔥","Vừa trảm sạch 40 tâm ma. Sạch bong kin kít."],
+ quyet:["Từ hôm nay mỗi ngày 2 tiếng, ai thấy ta lười thì cứ nhắc thẳng mặt!","Năm nay nhất định phải đạt band 7. Thề với lò đan!","Tắt điện thoại, mở sách. Hẹn mọi người 2 tiếng nữa.","Ta sẽ làm 1 full test mỗi cuối tuần. Ghi lại đây làm bằng chứng.","Thất bại lần này là bài học. Lần sau ta sẽ đỗ!","Không học xong 1 passage Reading thì không ăn tối. Chốt!","{me} ơi, cùng thề học đủ giờ tuần này không?"]};
+function foMood(){const k=pick(Object.keys(NPC_MOOD));return pick(NPC_MOOD[k]);}
+/* nhịp diễn đàn: cứ 2 phút 1 lượt (tính theo đồng hồ, kể cả lúc không mở app: mở lại sẽ thấy tin đã nói lúc vắng, tối đa 30 lượt gần nhất) */
+const FO_SLOT=12e4;
+function foTurn(d,t,np){if(Math.random()<.25){const sc=foScript(np);if(sc){sc.forEach((x,j)=>foPost(d,{who:x[0],name:(foNpc(x[0])||{}).n,txt:foFill(x[1]),t:Math.min(Date.now(),t+j*15e3)}));return;}}
+  const rec=d.msgs.slice(-60),used=new Set(rec.map(m=>m.txt)),lastW=(rec[rec.length-1]||{}).who;let p,txt;
+  for(let k=0;k<12;k++){p=pick(np);if(p.id===lastW&&np.length>1)continue;txt=foFill(Math.random()<.45?foMood():foLine(p));if(!used.has(txt))break;}
+  foPost(d,{who:p.id,name:p.n,txt,t});}
+function foCatchUp(){const d=foLoad(),now=Date.now(),np=foNpcs(),cur=Math.floor(now/FO_SLOT);
   if(!d.msgs.length){foPost(d,{who:"admin",txt:"📌 Nội quy diễn đàn: kênh chat tối đa 10 người · tôn trọng đạo hữu · học trước, chém gió sau. Ai spam sẽ bị phạt chép 100 từ vựng.",t:now-36e5,pin:1});}
-  const gap=now-(d.last||now-3*36e5);let k=Math.min(8,Math.floor(gap/(12*6e4)));if(!d.last)k=5;
-  for(let i=0;i<k;i++){const t=now-gap+gap*(i+1)/(k+1);if(Math.random()<.35){const sc=foScript(np);if(sc){sc.forEach((x,j)=>foPost(d,{who:x[0],txt:foFill(x[1]),t:t+j*45e3}));continue;}}const p=pick(np);foPost(d,{who:p.id,name:p.n,txt:foFill(foLine(p)),t});}
-  d.msgs.sort((a,b)=>a.t-b.t);d.last=now;foSave(d);}
+  const last=d.slot!=null?d.slot:cur-6;if(!np.length||cur<=last){d.slot=Math.max(last,cur);d.last=now;foSave(d);return false;}
+  for(let s=Math.max(last+1,cur-29);s<=cur;s++){const t=Math.min(now,s*FO_SLOT+Math.floor(Math.random()*.6*FO_SLOT));foTurn(d,t,np);}
+  d.msgs.sort((a,b)=>a.t-b.t);d.slot=cur;d.last=now;foSave(d);return true;}
 function foScript(np){const ids=np.filter(x=>x.id!=="npcf").map(x=>x.id);const f=foFest();const pool=[...(f&&NPC_SCRIPTS_FEST[f]?NPC_SCRIPTS_FEST[f].concat(NPC_SCRIPTS_FEST[f]):[]),...NPC_SCRIPTS].filter(sc=>sc.every(x=>ids.includes(x[0])));return pool.length?pick(pool):null;}
 function foSay(lines,gap){let t=0;lines.forEach(x=>{t+=gap?gap():2500+Math.random()*4000;setTimeout(()=>{const d=foLoad();foPost(d,{who:x[0],name:x[2]||(foNpc(x[0])||{}).n,txt:foFill(x[1])});d.last=Date.now();foSave(d);foRender(1);},t);});}
-function foTick(){if(!$("#forumCard")||$("#forumCard").style.display==="none"||document.hidden||!$("#p-rank").classList.contains("on"))return;if(Math.random()>.33)return;const np=foNpcs();if(!np.length)return;
-  if(Math.random()<.3){const sc=foScript(np);if(sc){foSay(sc);return;}}const p=pick(np);foSay([[p.id,foLine(p),p.n]],()=>300);}
+function foTick(){if(!PROF.list.length||!S.sect)return;if(foCatchUp())foRender(1);}
 function foSend(){const I=$("#foIn");const txt=(I.value||"").trim().slice(0,400);if(!txt)return;if(!PROF.list.length){profFirst();return;}I.value="";
   const d=foLoad();foPost(d,{who:isAdmin()?"admin":"me",name:foMeName(),txt});d.last=Date.now();foSave(d);foRender(1);
   const np=foNpcs();if(!np.length)return;const n=Math.random()<.35?2:1;const used=new Set();const out=[];
@@ -3708,7 +3721,7 @@ function frPostWall(i){const f=foFriends()[i];const v=($("#wallIn").value||"").t
 function rkTab(k){S.rkTab=k;save();document.querySelectorAll("#rkTabs [data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===k));$("#rankCard").style.display=k==="rank"?"":"none";$("#forumCard").style.display=k==="forum"?"":"none";$("#friendCard").style.display=k==="friends"?"":"none";
   if(k==="rank")renderRank();if(k==="forum"){foCatchUp();foRender();}if(k==="friends")frRender();chatDots();}
 function forumInit(){if($("#rkTabs"))return;const P=$("#p-rank");if(!P)return;const T=h("div");T.id="rkTabs";T.className="rkTabs";T.innerHTML=`<button data-rt="rank" onclick="rkTab('rank')">🏆 Bảng xếp hạng</button><button data-rt="forum" onclick="rkTab('forum')">💬 Diễn đàn</button><button data-rt="friends" onclick="rkTab('friends')">👥 Đạo hữu</button>`;P.prepend(T);
-  const F=h("div","card");F.id="forumCard";F.style.display="none";const G=h("div","card");G.id="friendCard";G.style.display="none";P.append(F,G);rkTab(S.rkTab||"rank");clearInterval(foT);foT=setInterval(foTick,20000);
+  const F=h("div","card");F.id="forumCard";F.style.display="none";const G=h("div","card");G.id="friendCard";G.style.display="none";P.append(F,G);rkTab(S.rkTab||"rank");
   addEventListener("storage",e=>{if(e.key===FKEY)foRender(1);});}
 
 /* ---- thêm NPC cho đỡ trùng (thiếu loại thoại nào thì lấy NPC_GEN) ---- */
@@ -3818,7 +3831,7 @@ function chatBgTick(){if(!PROF.list.length||!S.sect||document.hidden)return;cons
   if(ch){foSave(d);if(cvOpenId&&$("#cvList"))cvRender(1);}chatDots();}
 function chatCatchUp(){if(!PROF.list.length)return;const d=foLoad(),now=Date.now();let ch=0;cvMine(d).forEach(c=>{const gap=now-(c.last||now);if(c.type==="grp"){const k=Math.min(4,Math.floor(gap/(25*6e4)));for(let i=0;i<k;i++){if(Math.random()<.6){chatNpcLine(c);c.msgs[c.msgs.length-1].t=now-gap+gap*(i+1)/(k+1);ch=1;}}}
     else if(cvSpk(c).length&&gap>8*36e5&&Math.random()<.3){chatNpcLine(c);ch=1;}c.msgs.sort((a,b)=>a.t-b.t);c.last=now;});if(ch)foSave(d);chatDots();}
-setTimeout(()=>{try{chatCatchUp();}catch(e){}setInterval(()=>{try{chatBgTick();}catch(e){}},45000);addEventListener("storage",e=>{if(e.key===FKEY){chatDots();if(cvOpenId&&$("#cvList"))cvRender(1);}});},3500);
+setTimeout(()=>{try{chatCatchUp();}catch(e){}clearInterval(foT);foT=setInterval(()=>{try{foTick();}catch(e){}},1e4);setInterval(()=>{try{chatBgTick();}catch(e){}},45000);addEventListener("storage",e=>{if(e.key===FKEY){chatDots();if(cvOpenId&&$("#cvList"))cvRender(1);}});},3500);
 
 /* ---------- đếm nhiệm vụ ---------- */
 function weekId(){return Math.floor((Date.now()/864e5+3)/7);}
