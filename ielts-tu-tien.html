@@ -420,6 +420,25 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 .lvPick{transition:transform .15s,box-shadow .15s}.lvPick:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glowA,rgba(255,150,200,.35))}
 
 #festOffB{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 120px);z-index:190;background:var(--card,#fff);border:1.5px solid var(--pink);border-radius:12px;padding:6px 10px;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;gap:8px;align-items:center}
+
+/* 💬 diễn đàn + 👥 đạo hữu */
+.rkTabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.rkTabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.rkTabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.foMem{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.foMem .pill{font-size:.78rem}
+#foList{height:min(58vh,560px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:8px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.foMsg{display:flex;gap:8px;margin:6px 0;align-items:flex-start}
+.foMsg.mine{flex-direction:row-reverse}
+.foAv{flex:0 0 36px;height:36px;border-radius:50%;border:2px solid;display:grid;place-items:center;font-size:1.2rem;background:var(--card)}
+.foB{max-width:78%;background:var(--card);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:6px 10px}
+.foMsg.mine .foB{border-radius:14px 4px 14px 14px;background:color-mix(in srgb,var(--pink) 14%,var(--card))}
+.foMsg.pin .foB{border-color:#c9a347;background:color-mix(in srgb,#ffd27a 18%,var(--card))}
+.foN{font-size:.85rem}.foT{white-space:pre-wrap;word-break:break-word}
+.foMsg.mine .foN{text-align:right}
+.foDay{text-align:center;font-size:.75rem;color:var(--muted);margin:10px 0 4px}
+.foBar{margin-top:8px}.foBar input{flex:1;min-width:0}
+@media (max-width:640px){.rkTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rkTabs button{padding:6px 11px;font-size:.88rem;white-space:nowrap}.foMem{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.foMem .pill{white-space:nowrap}#foList{height:62vh;padding:6px}.foB{max-width:84%}.foAv{flex-basis:30px;height:30px;font-size:1rem}}
 </style>
 </head>
 <body>
@@ -3013,7 +3032,7 @@ const hoursDone=()=>Object.keys(S.hours).length;
    ========================================================= */
 const TABS=[["home","🏯 Động phủ"],["rank","🏆 Thiên Bảng"],["plan","🗺️ Lộ trình tu luyện"],["lib","📜 Tàng Thư Các"],["read","📖 Reading"],["listen","🎧 Listening"],["speak","🗣️ Speaking"],["write","✍️ Writing"],["vocab","📚 Vocabulary"],["grammar","🧩 Grammar"],["comm","💬 Giao tiếp"],["mock","📝 Mock Test"],["wrong","👹 Tâm ma"]];
 function go(id){stopSpeak();{const gid=navGroup(id);const c=$("#tabs"),tb=c&&c.querySelector(`button[data-id="${gid}"]`);if(tb)c.scrollLeft=tb.offsetLeft-c.clientWidth/2+tb.offsetWidth/2;}if(id==="home"&&$("#homeTabs"))setTimeout(()=>tabGrid($("#homeTabs"),true),0);if(typeof breachMem!=="undefined"&&Object.keys(breachMem).length){breachMem={};try{["#lSel","#rSel","#wSel","#mSel"].forEach(q=>{const sel=$(q);const c=sel.selectedOptions[0];if(c&&+c.dataset.r>lvl()){const f=[...sel.options].find(x=>!(+x.dataset.r>lvl()));if(f)sel.value=f.value;}sel.dataset.prev=sel.value;});applyLocks();renderListen();renderRead();showPrompt();}catch(e){}}document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));{const gid=navGroup(id);document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===gid));const g=NAV.find(n=>n[0]===gid),st=$("#subtabs");if(g&&g[2]){S.lastSub=S.lastSub||{};S.lastSub[gid]=id;const pb=document.querySelector(`#tabs button[data-id="${gid}"]`);if(pb)st.style.setProperty("--subx",(pb.offsetLeft+pb.offsetWidth/2-8-($("#tabs").scrollLeft||0))+"px");st.innerHTML=`<span class="sublbl">${g[1]} ›</span>`+g[2].map(k=>`<button data-id="${k}" class="${k===id?"on":""}">${TABS.find(t=>t[0]===k)[1]}</button>`).join("");st.style.display="flex";st.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.id));}else st.style.display="none";}
-  setTimeout(()=>{try{colorPanels();markAll();}catch(e){}},30);if(id==="write")try{writeLocks();}catch(e){}if(id==="rank")try{renderRank();setTimeout(rankToMe,60);}catch(e){}if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="lib"){renderBookList();renderMissions();} if(id==="home")renderHome();if(id==="plan")renderPlan();
+  setTimeout(()=>{try{colorPanels();markAll();}catch(e){}},30);if(id==="write")try{writeLocks();}catch(e){}if(id==="rank")try{forumInit();if((S.rkTab||"rank")==="rank"){renderRank();setTimeout(rankToMe,60);}else rkTab(S.rkTab);}catch(e){console.error(e);}if(id==="wrong")renderWrongHead(); if(id==="grammar")guRender(); if(id==="lib"){renderBookList();renderMissions();} if(id==="home")renderHome();if(id==="plan")renderPlan();
   try{localStorage.setItem(KEY+"-tab",id);}catch(e){} window.scrollTo(0,0);}
 const NAV=[["home","🏯 Động phủ"],["rank","🏆 Thiên Bảng"],["plan","🗺️ Lộ trình"],["lib","📜 Tàng Thư Các"],["bq","🧘 Bế Quan",["vocab","grammar","comm"],"Luyện công nền tảng"],["tl","⚔️ Thí Luyện",["read","listen","speak","write","mock"],"Đột phá tu vi bằng 4 kỹ năng thi"],["wrong","👹 Tâm ma"]];
 function navGroup(id){const g=NAV.find(n=>n[2]&&n[2].includes(id));return g?g[0]:id;}
@@ -5069,6 +5088,192 @@ function placeFinish(){const P=S.place;const ov=ieltsRound((P.L+P.R+P.W)/3),r=ba
   const B=lvBox();B.innerHTML=`${sifuHead("🔓")}<h1 style="text-align:center;margin:4px 0">Kết quả test đầu vào</h1><p style="text-align:center">L ${P.L} · R ${P.R} · W ${P.W} → overall <b>${ov}</b></p>
    ${r>realm()?`<div class="msg" style="font-style:normal">Sức ngươi ngang <b>${REALMS[r].ic} ${REALMS[r].n} Kỳ</b>, nhưng chưa thi thật thì tu vi vẫn là <b>${realmName(realm())}</b>: cỏ với lúa trong tông môn này đứng chung một ruộng. Tuy vậy, sư phụ đặc cách cho ngươi <b>đọc tài liệu, làm bài, mở đề Cambridge tới ${REALMS[r].n} Kỳ mà không tốn linh thạch vượt cấp</b>.<br>Muốn lên cảnh giới thật: tích đủ giờ + vượt 🌩️ lôi kiếp, hoặc thi thật rồi nộp 🏅 chứng chỉ.</div>`:`<div class="msg" style="font-style:normal">Band này ứng với ${REALMS[r].ic} ${REALMS[r].n} Kỳ: cứ đi đúng lộ trình từ đầu là chuẩn nhất.</div>`}
    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" onclick="lvNext()">${S.onbGift?"✅ Xong":"Tiếp: lập lời thề giờ học →"}</button></div>`;hearts(25);}
+
+/* =========================================================
+   💬 DIỄN ĐÀN TU CHÂN + 👥 ĐẠO HỮU (bản offline: dữ liệu nằm trên máy này)
+   - Kênh chat tối đa 10 người: ngươi + 👑 Admin + đạo hữu đã kết bạn + NPC lấp chỗ trống
+   - NPC tự nói chuyện (sảng, hài, nghiêm túc, theo mùa lễ hội, theo giờ), đối đáp nhau, trả lời ngươi
+   - Đạo hữu: tìm tên → kết bạn → tường nhà: tặng 💎, nhắc học, viết lên tường
+   Sau này cắm máy chủ thì thay lớp lưu trữ foLoad/foSave + bạn bè bằng dữ liệu thật.
+   ========================================================= */
+const FKEY="ieltsForum-v1",FMAX=10,FR_MAX=FMAX-2;
+const ADMIN_NAME="admin";
+function isAdmin(){return String(PROF.cur||"").trim().toLowerCase()===ADMIN_NAME;}
+const NPCS=[
+ {id:"tong",n:"Tiêu Dạ Hàn",ic:"🕴️",tag:"bá đạo tổng tài",c:"#7c5cff",
+  say:["Nữ nhân, cô đã thành công thu hút sự chú ý của tôi.","Cả tu chân giới này, chỉ có band 9 mới xứng đứng cạnh ta.","Đừng hiểu lầm. Ta mua 10 cuốn Cambridge chỉ vì thích mùi giấy mới.","Ai cho phép ngươi học chăm hơn ta? Hửm?","Ta cho ngươi 3 giây để giải thích vì sao Reading của ta chỉ được 6.5.","Cười cái gì? Chưa thấy tổng tài nào luyện chính tả bao giờ à?","Trên đời này chỉ có hai thứ ta không mua được: band 8 Writing và… à thôi, một thứ thôi."],
+  serious:["Task 2 đừng viết dài. Viết đúng 4 đoạn, mỗi đoạn 1 ý chính. Đây là mệnh lệnh.","Từ vựng không phải học thuộc. Là chiếm hữu. Dùng nó 3 lần trong tuần là của ngươi."],
+  lonely:["Nhà ta có 99 phòng, nhưng không phòng nào có người nhắc ta học bài.","Tổng tài cũng biết cô đơn. Nhất là khi điểm Listening thấp hơn tiểu sư muội."],
+  noel:["Noel năm nay ta bao trọn cây thông lớn nhất kinh thành. Vẫn chưa ai rủ ta đi chơi.","Ông già Noel? Ta đã mua lại công ty của ông ta. Quà năm nay toàn đề Cambridge."],
+  tet:["Lì xì của ta năm nay là 1 buổi chữa Writing riêng. Ai nhận?","Tết đến, ta vẫn tu luyện. Kẻ mạnh không có ngày nghỉ… trừ mùng 1."],
+  night:["Khuya rồi còn online? Ngươi đang đợi ta à?","Ta thức khuya vì đang suy nghĩ về… phrasal verbs. Không phải về ngươi."]},
+ {id:"bao",n:"Lâm Tiểu Bảo",ic:"🐷",tag:"đệ tử lười",c:"#e2763a",
+  say:["Ai biết cách học IELTS khi nằm ngủ không, chỉ ta với 🥲","Hôm nay ta học được 3 từ: breakfast, lunch, dinner. Tiến bộ vượt bậc.","Sư phụ bảo học 2 tiếng, ta học 2 phút rồi nghỉ 1 tiếng 58 phút.","Ta vừa mơ thấy mình đạt band 8, tỉnh dậy thấy mình vẫn ở Luyện Khí tầng 1.","Tâm ma của ta nhiều tới mức chúng nó lập bang hội riêng rồi.","Có ai bán linh đan giúp ngồi vào bàn học không, ta trả gấp đôi.","Nghe Listening mà ta tưởng đang nghe nhạc ru ngủ. Ngủ thật."],
+  serious:["Thật ra mẹo của ta là đặt đồng hồ 25 phút học, 5 phút lướt điện thoại. Cái khó là quay lại sau 5 phút."],
+  lonely:["Ế cũng có cái lợi: không ai làm phiền giờ học. Nhưng ta cũng không học.","Crush ta đạt band 7 rồi. Ta vẫn đang học thì hiện tại đơn."],
+  noel:["Noel ước gì có người tặng quà. Ai tặng ta 1 cái deadline cũng được.","Cây thông nhà ta trang trí bằng flashcard. Vừa đẹp vừa… không học."],
+  tet:["Tết này ai hỏi điểm IELTS ta sẽ trả lời: đang trong quá trình tu luyện.","Ăn bánh chưng xong ta sẽ học. Còn 7 cái bánh nữa."],
+  night:["3 giờ sáng ta mới bắt đầu thấy có động lực. 3 giờ 5 phút ta ngủ.","Ai còn thức thì học hộ ta 1 bài Grammar với."]},
+ {id:"linh",n:"Tô Linh Nhi",ic:"🐰",tag:"tiểu sư muội",c:"#ff6fae",
+  say:["Các sư huynh sư tỷ ơi, 'however' với 'but' khác nhau sao ạ? 🥺","Muội vừa qua được bài Grammar đầu tiên! Muội giỏi không?","Hôm nay muội trảm được 10 tâm ma, tay mỏi quá trời.","Sư tỷ Băng Tâm đẹp quá, học giỏi nữa, muội ngưỡng mộ ghê.","Có ai học chung không ạ, muội học một mình buồn lắm.","Muội vừa nghe Cambridge Part 1 đúng 9/10! Hơi run nhưng vui ghê!"],
+  serious:["Muội ghi lỗi sai vào sổ, cuối tuần đọc lại. Thấy nhớ lâu hơn hẳn ạ."],
+  lonely:["Mọi người có người yêu hết rồi, chỉ muội có tâm ma thôi 🥲"],
+  noel:["Noel muội muốn đi xem đèn với mọi người! Ai đi không ạ? 🎄","Muội làm thiệp Noel tặng sư phụ, trong thiệp có 20 từ vựng chủ đề mùa đông!"],
+  tet:["Chúc mừng năm mới các sư huynh sư tỷ! Năm nay mình cùng lên band nha! 🧧","Muội được lì xì 2 cuốn Cambridge, vui mà cũng hơi sợ."],
+  night:["Muội đi ngủ đây, chúc mọi người ngủ ngon, mơ thấy band 8 nha 🌙"]},
+ {id:"tam",n:"Mộ Dung Băng Tâm",ic:"❄️",tag:"sư tỷ nghiêm túc",c:"#3aa0d8",
+  say:["Ai còn tán gẫu thì đi làm 1 passage Reading trước đã.","Hôm nay ta hoàn thành full test Cambridge 20 Test 2. Listening 36, Reading 34.","Đừng so mình với người khác. So với chính mình hôm qua."],
+  serious:["Mẹo Listening: đọc câu hỏi trước, gạch chân từ khóa, đoán loại từ cần điền (số, tên, danh từ…).","Reading TRUE/FALSE/NOT GIVEN: FALSE là bài nói NGƯỢC, NOT GIVEN là bài KHÔNG nói. Đừng suy diễn.","Speaking Part 2: 1 phút chuẩn bị, ghi 4 từ khóa theo Who/What/When/Why là đủ kể 2 phút.","Writing Task 1: overview là câu quan trọng nhất. Thiếu overview khó qua band 6.","Học từ vựng theo cụm: 'make a decision', 'pay attention'. Đừng học từ đơn lẻ.","Mỗi ngày 30 phút đều đặn tốt hơn 5 tiếng ngày chủ nhật."],
+  lonely:["Ta không ế. Ta chỉ đang bận… tối ưu hóa band điểm."],
+  noel:["Noel vui vẻ. Nhưng nhớ: Merry Christmas, không phải Marry Christmas. Đừng cưới ai vì sai chính tả.","Từ vựng mùa lễ: festive, decoration, exchange gifts, get-together. Ghi lại đi."],
+  tet:["Chúc mừng năm mới. Kế hoạch năm nay: mỗi tuần 1 full test. Ai theo ta?","Từ vựng Tết: Lunar New Year, lucky money, family reunion, ancestor worship."],
+  night:["Ngủ đủ 7 tiếng mới nhớ từ. Thức khuya học là tự lừa mình."]},
+ {id:"e",n:"Độc Hành Tạ Vô Tình",ic:"🥀",tag:"thánh ế",c:"#8f6a8f",
+  say:["Mười năm luyện kiếm, mười năm ế. Kiếm thì vẫn cùn.","Ta không cần ai. Ta chỉ cần band 7 và một người nhắn hỏi 'ăn cơm chưa'.","Người ta có đôi có cặp, ta có… cặp từ đồng nghĩa.","Tin nhắn duy nhất ta nhận hôm nay là sư phụ nhắc học. Cảm động thật.","Ai nói học IELTS để đi du học, ta học để có chuyện nói với crush. Crush có người yêu rồi."],
+  serious:["Ế cho ta nhiều thời gian. 400 giờ tu luyện rồi đó. Tự hào mà buồn."],
+  lonely:["Ta ổn. Ta hoàn toàn ổn. *nghe 'Someone like you' lần thứ 47*","Cô đơn là khi trong danh bạ chỉ có 'Mẹ' và 'Giáo viên IELTS'.","Lại một cuối tuần nữa hẹn hò với đề Cambridge."],
+  noel:["Noel là ngày dành cho các cặp đôi. Còn ta dành cho Cambridge 19 Test 3. 🥀","Ai rủ ta đi Noel, ta hứa sẽ không nói về IELTS quá… 3 tiếng.","Ông già Noel ơi, năm nay con không xin quà, xin một người nhắn tin chúc ngủ ngon thôi."],
+  tet:["Tết này họ hàng hỏi 'có người yêu chưa'. Ta sẽ trả lời: 'có band 6.5 rồi ạ'.","Lì xì thì có, người yêu thì chưa. Tết nào cũng vậy."],
+  night:["Đêm khuya, ánh trăng, một mình và 40 câu Listening.","Giờ này người ta nhắn tin yêu đương, ta nhắn với tâm ma."]},
+ {id:"lao",n:"Lão Quái Hoa Trường Sinh",ic:"🧓",tag:"lão quái hài",c:"#9a7b2f",
+  say:["Lão phu thi IELTS 37 lần. Lần nào cũng thiếu 0.5. Đạo trời thật trêu ngươi.","Hồi lão còn trẻ, Cambridge mới có cuốn 1. Giờ ra tới 21 rồi, lão vẫn chưa xong.","Bọn trẻ bây giờ học IELTS có app. Thời lão học bằng cách gào ra cửa sổ.","Lão vừa phát hiện 'unbelievable' có 5 âm tiết. Sống 300 năm mới biết.","Ai thấy kính lão đâu không? Lão đang đọc passage 3 thì nó biến mất."],
+  serious:["Kinh nghiệm 37 lần thi của lão: ngủ đủ, ăn sáng, đến sớm 30 phút. Phần còn lại là trời định."],
+  lonely:["Bạn đồng môn của lão đều phi thăng hết rồi. Còn lão ở lại… làm moderator."],
+  noel:["Noel à? Thời lão gọi là 'lễ ông già râu trắng'. Ủa, lão cũng râu trắng mà.","Lão hóa trang làm ông già Noel đi phát đề Cambridge cho bọn nhỏ. Không đứa nào cảm ơn."],
+  tet:["Năm mới lão chúc các ngươi: band cao như núi, tâm ma ít như tóc lão.","Lì xì lão phát năm nay: mỗi đứa 1 câu 'học đi'. Miễn phí, giá trị vô giá."],
+  night:["Già rồi khó ngủ, lão dậy nghe Listening. Nghe 5 phút lại ngủ. Thuốc ngủ tốt nhất."]},
+ {id:"kiem",n:"Kiếm Si Diệp Kiếm Minh",ic:"⚔️",tag:"cuồng luyện",c:"#d94848",
+  say:["Hôm nay ta luyện 6 tiếng. Ai dám so?","Vừa làm xong 3 full test liên tiếp. Tay vẫn chưa mỏi. Ai thách đấu?","Đứng thứ hạng gì trên Thiên Bảng thì cũng chỉ là con số. Nhưng ta phải đứng đầu.","Ngươi ngủ thì ta học. Ngươi ăn thì ta học. Ngươi học thì… ta vẫn học."],
+  serious:["Thất bại ở Listening thì nghe lại đúng đoạn sai 5 lần, chép chính tả. Không có đường tắt.","Muốn tiến bộ nhanh: làm đề, chữa kỹ từng câu sai, làm lại câu sai sau 3 ngày."],
+  lonely:["Kiếm là bạn đời của ta. Cuốn Cambridge là tri kỷ."],
+  noel:["Noel ta không nghỉ. Ta tặng bản thân 1 full test làm quà.","Mọi người đi chơi Noel thì ta vượt các ngươi trên Thiên Bảng. Hà hà."],
+  tet:["Mùng 1 ta khai bút bằng 1 bài Task 2 250 từ. Khai bút phải ra khai bút.","Tết là cơ hội ngàn năm để vượt hạng khi các ngươi mải ăn."],
+  night:["Đêm nay ta bế quan tới sáng. Đừng ai làm phiền."]},
+ {id:"dan",n:"Đan Ma Đường Thất Dạ",ic:"⚗️",tag:"luyện đan nổ lò",c:"#3aa66a",
+  say:["Lò đan nổ lần thứ 3 trong tuần. Ai có bình cứu hỏa không?","Ta vừa luyện thành 'Tụ Linh Đan'… à không, cháy rồi.","Ta đang nghiên cứu loại đan giúp nhớ 1000 từ/ngày. Tác dụng phụ: quên tên mình.","Hôm nay sư phụ cấm ta vào phòng luyện đan. Lý do: 'vì an toàn của tông môn'."],
+  serious:["Học từ vựng như luyện đan: đúng nhiệt độ, đủ thời gian, ôn đúng lúc (3 ngày, 7 ngày, 30 ngày)."],
+  lonely:["Người ta tặng hoa, ta tặng đan. Thế nên ta ế."],
+  noel:["Ta luyện được 'Giáng Sinh Đan': uống vào nhìn đâu cũng thấy đèn nháy. Hình như hơi quá liều.","Ai muốn 1 viên kẹo gừng Noel? Ta đảm bảo… 70% không nổ."],
+  tet:["Năm mới ta luyện 'Phát Tài Đan'. Lần này chắc chắn không nổ. Chắc vậy.","Lò đan đón Tết bằng một tiếng nổ lớn. Pháo hoa tự nhiên!"],
+  night:["Khuya rồi lò đan vẫn cháy. Ta không chắc đó là luyện đan hay cháy nhà."]}];
+/* các đoạn NPC tương tác với nhau ({me} = tên ngươi) */
+const NPC_SCRIPTS=[
+ [["tong","Nữ nhân, cô đã thành công thu hút sự chú ý của tôi."],["linh","Ơ… sư huynh nói ai ạ? 😳"],["tong","Nói cuốn Cambridge 19 trên tay muội. Đưa đây."],["tam","Tự đi mua. Tông môn không phải tiệm sách."]],
+ [["bao","Sư tỷ Băng Tâm ơi, cho đệ chép bài Task 2 với 🥺"],["tam","Không."],["bao","Một đoạn thôi?"],["tam","Không. Viết đi, ta chữa cho."],["bao","…thế thì còn tệ hơn 😭"]],
+ [["e","Hôm nay ai nhắn hỏi ta ăn cơm chưa thì ta tặng 100 linh thạch."],["lao","Ăn cơm chưa?"],["e","…Lão phu không tính."],["lao","Lão phu đòi 100 linh thạch."]],
+ [["kiem","Ai dám thách đấu ta 1 full Listening?"],["tong","Ta. Thua thì ngươi rửa bát cả tháng."],["kiem","Chấp!"],["bao","Hai người đấu đi, đệ ngồi ăn bỏng ngô 🍿"]],
+ [["dan","MỌI NGƯỜI ĐỪNG HOẢNG!!!"],["linh","Sao vậy sư huynh??"],["dan","Lò đan… lại nổ rồi."],["lao","Lần thứ mấy rồi?"],["dan","Lần thứ 4. Hôm nay mới thứ 3."]],
+ [["linh","{me} ơi, hôm nay huynh/tỷ học tới đâu rồi?"],["tam","Hỏi tức là đang ngầm nhắc đó. Vào học đi {me}."]],
+ [["lao","Ngày xưa lão thi IELTS phải cưỡi hạc tới phòng thi."],["bao","Thế bây giờ lão đi bằng gì ạ?"],["lao","Bằng niềm tin. Hạc bỏ đi rồi."]],
+ [["e","Mọi người có ai từng thích ai mà không dám nói không?"],["linh","Có ạ… muội thích Cambridge 21 mà không dám mở ra làm 😢"],["e","…Ta nói chuyện tình cảm mà."]],
+ [["tong","Tiểu Bảo, ngươi lại xếp dưới ta 50 hạng."],["bao","Đệ đang nhường huynh đó."],["tong","Nhường 3 năm liền?"],["bao","Đệ là người kiên nhẫn."]],
+ [["kiem","{me}, nghe nói ngươi đang tu luyện. Thiên Bảng có chỗ cho ngươi đó, leo lên đi!"],["lao","Leo từ từ thôi, kẻo trượt chân như lão."]],
+ [["dan","Ai muốn thử 'Thông Minh Đan' phiên bản mới không?"],["bao","Đệ! Đệ!"],["tam","Tiểu Bảo, lần trước ngươi uống xong nói tiếng Anh ngược 3 ngày."],["bao","Ừ nhỉ… thôi đệ học bằng tay vậy."]],
+ [["linh","Muội vừa lên Trúc Cơ rồi!!! 🎉"],["kiem","Chúc mừng. Giờ mới bắt đầu khổ."],["e","Chúc mừng muội. Ít ra muội có người chúc mừng."],["lao","Lão chúc mừng cả Vô Tình luôn cho đỡ tủi."]]];
+const NPC_SCRIPTS_FEST={
+ noel:[[["e","Noel năm nay ai rủ ta đi chơi không? Ta biết nói 'Merry Christmas' 5 giọng khác nhau."],["linh","Muội rủ! Cả tông môn đi xem đèn nha!"],["e","…Ta khóc đây. Cảm ơn muội 🥲"],["tong","Ta bao xe."]],
+  [["dan","Ta làm bánh gừng Noel cho cả tông môn!"],["bao","Bánh có nổ không huynh?"],["dan","Chỉ cái màu xanh thôi."],["tam","Không ai ăn cái màu xanh."]],
+  [["lao","Năm nay lão làm ông già Noel. Ai ngoan thì có quà."],["kiem","Quà là gì?"],["lao","Đề Cambridge 21."],["bao","Đệ xin làm đứa hư."]]],
+ tet:[[["linh","Chúc mừng năm mới!!! 🧧"],["lao","Lì xì đâu?"],["linh","Ơ… lão là người lớn mà, lão phải lì xì muội chứ!"],["lao","Lão già rồi, lão quên."]],
+  [["e","Tết năm nay họ hàng chắc lại hỏi chuyện người yêu."],["kiem","Ngươi cứ nói đang bận thi IELTS."],["e","Năm ngoái nói rồi. Năm kia cũng nói rồi."],["tam","Thì năm nay thi thật đi."]],
+  [["tong","Ta lì xì cả diễn đàn mỗi người 1 lời khen."],["bao","Huynh khen đệ đi!"],["tong","…Ngươi ăn khỏe."]]]};
+const NPC_REPLY=[
+ [/^(hi|hello|chào|xin chào|alo|hé lô)/i,["Chào {me}! Hôm nay học gì chưa?","{me} tới rồi kìa mọi người!","Ồ, {me}. Ta đang định nhắn hỏi ngươi đây.","Chào {me}, vào đúng lúc lò đan vừa nổ."]],
+ [/\?|sao|thế nào|làm sao|như nào|hỏi/i,["Câu hỏi hay đấy {me}. Nhưng ta nghĩ… ngươi nên hỏi sư phụ.","Để ta suy nghĩ… *3 tiếng sau* vẫn chưa nghĩ ra.","Hỏi sư tỷ Băng Tâm ấy, tỷ ấy cái gì cũng biết.","Ta cũng đang thắc mắc y hệt {me}."]],
+ [/học|bài|đề|listening|reading|writing|speaking|từ vựng|grammar/i,["Ghê vậy {me}! Ta mới học có 5 phút.","{me} chăm thế, làm ta thấy có lỗi ghê.","Học xong nhớ khoe điểm nha {me}.","Cố lên {me}, Thiên Bảng đang chờ ngươi."]],
+ [/ế|cô đơn|buồn|chán|mệt|nản/i,["Ôm {me} một cái 🤗 Học 1 bài cho đỡ buồn nha.","Ta hiểu mà {me}. Ta cũng ế. Chúng ta ế cùng nhau.","Buồn thì vào trảm tâm ma, chém xong thấy nhẹ người hẳn.","Mệt thì nghỉ 10 phút, rồi quay lại. Đừng bỏ cuộc nha {me}."]],
+ [/noel|giáng sinh|christmas/i,["Noel vui vẻ {me}! 🎄","Noel này {me} đi chơi với ai vậy?","Merry Christmas {me}! Nhớ là Merry nha, không phải Marry."]],
+ [/tết|năm mới|lì xì/i,["Chúc mừng năm mới {me}! 🧧","Lì xì đâu {me}?","Năm mới chúc {me} band cao như núi!"]],
+ [/haha|hihi|kk|lol|😂|🤣|=\)\)/i,["Cười gì đó {me}? Kể ta nghe với.","Haha, {me} vui ghê.","Cười nhiều vậy chắc vừa được điểm cao hả {me}?"]],
+ [/yêu|thích|crush|người yêu/i,["Ồ ồ ồ, có chuyện tình cảm à {me}? 👀","Nữ nhân/nam nhân, ngươi đã thành công thu hút sự chú ý của ta.","Yêu thì yêu, nhưng học vẫn phải học nha {me}."]],
+ [/.*/,["{me} nói chí phải!","Ừ ha, ta chưa nghĩ tới.","Hay đó {me}.","Rồi sao nữa {me}?","Ta đồng ý với {me}.","Ồ…","{me} nói vậy thì ta cũng chịu."]]];
+const NPC_ADMIN=["Chưởng môn giá đáo! Mọi người nghiêm túc lại!","Dạ thưa chưởng môn, đệ tử đang học ạ (vừa tắt game).","Chưởng môn vạn tuế!","Chưởng môn ơi, cho đệ xin ít linh thạch được không ạ 🥺","Admin xuất hiện, tâm ma tản hết rồi."];
+let foT=0,foBusy=0;
+function foLoad(){try{const d=JSON.parse(localStorage.getItem(FKEY));if(d&&Array.isArray(d.msgs))return d;}catch(e){}return {msgs:[],last:0,walls:{},rem:{}};}
+function foSave(d){d.msgs=d.msgs.slice(-250);try{localStorage.setItem(FKEY,JSON.stringify(d));}catch(e){}}
+function foMeName(){return PROF.cur||"Ngươi";}
+function foFriends(){S.friends=S.friends||[];return S.friends;}
+function foFest(){const f=(document.body.dataset.fest||"");if(f)return f;try{const b=festBonusDay();if(b)return b.f;}catch(e){}return "";}
+const NPC_GEN={say:["Hôm nay ta vừa trảm được 15 tâm ma, cảm giác nhẹ cả người.","Có ai thấy Listening Part 3 khó nhất không?","Ta mới lên một tầng tu vi, khao cả diễn đàn trà sữa (tưởng tượng).","Đề Cambridge mới khó thật sự.","Học xong một passage Reading, giờ đi ăn đã."],serious:["Mẹo nhỏ: chép lại câu sai vào sổ, cuối tuần đọc lại.","Đừng học dồn, mỗi ngày một ít mới nhớ lâu."],lonely:["Ai rảnh học chung không, ta học một mình buồn quá."],noel:["Noel vui vẻ cả tông môn! 🎄"],tet:["Chúc mừng năm mới cả tông môn! 🧧"],night:["Khuya rồi, ai còn thức học không?"]};
+/* người nói trong kênh: NPC lấp chỗ + đạo hữu là NPC (đạo hữu người thật thì tự nói khi họ đăng nhập trên máy này) */
+function foNpcs(){const fr=foFriends().slice(0,FR_MAX),frN=new Set(fr.map(f=>f.n));const free=NPCS.filter(p=>!frN.has(p.n)).slice(0,Math.max(0,FMAX-2-fr.length+(isAdmin()?1:0)));
+  const fp=fr.filter(f=>f.k==="npc").map(f=>NPCS.find(p=>p.n===f.n)||Object.assign({id:"npcf",n:f.n,ic:"🧙",c:"#6b7bd6",tag:"đạo hữu"},NPC_GEN));return [...free,...fp];}
+function foNpc(id){return NPCS.find(x=>x.id===id);}
+function foFill(t){return t.replace(/\{me\}/g,foMeName());}
+function foLine(np){const h=new Date().getHours(),f=foFest(),r=Math.random();
+  if(f&&np[f]&&r<.45)return pick(np[f]);if((h>=23||h<5)&&r<.35)return pick(np.night);if(r<.18)return pick(np.serious);if(r<.32)return pick(np.lonely);return pick(np.say);}
+function foPost(d,m){m.id=m.id||Date.now()+Math.random();m.t=m.t||Date.now();d.msgs.push(m);}
+/* NPC chen chuyện theo thời gian đã trôi (lúc mở diễn đàn) + nói ngẫu nhiên khi đang mở */
+function foCatchUp(){const d=foLoad(),now=Date.now(),np=foNpcs();if(!np.length){d.last=now;foSave(d);return;}
+  if(!d.msgs.length){foPost(d,{who:"admin",txt:"📌 Nội quy diễn đàn: kênh chat tối đa 10 người · tôn trọng đạo hữu · học trước, chém gió sau. Ai spam sẽ bị phạt chép 100 từ vựng.",t:now-36e5,pin:1});}
+  const gap=now-(d.last||now-3*36e5);let k=Math.min(8,Math.floor(gap/(12*6e4)));if(!d.last)k=5;
+  for(let i=0;i<k;i++){const t=now-gap+gap*(i+1)/(k+1);if(Math.random()<.35){const sc=foScript(np);if(sc){sc.forEach((x,j)=>foPost(d,{who:x[0],txt:foFill(x[1]),t:t+j*45e3}));continue;}}const p=pick(np);foPost(d,{who:p.id,name:p.n,txt:foFill(foLine(p)),t});}
+  d.msgs.sort((a,b)=>a.t-b.t);d.last=now;foSave(d);}
+function foScript(np){const ids=np.filter(x=>x.id!=="npcf").map(x=>x.id);const f=foFest();const pool=[...(f&&NPC_SCRIPTS_FEST[f]?NPC_SCRIPTS_FEST[f].concat(NPC_SCRIPTS_FEST[f]):[]),...NPC_SCRIPTS].filter(sc=>sc.every(x=>ids.includes(x[0])));return pool.length?pick(pool):null;}
+function foSay(lines,gap){let t=0;lines.forEach(x=>{t+=gap?gap():2500+Math.random()*4000;setTimeout(()=>{const d=foLoad();foPost(d,{who:x[0],name:x[2]||(foNpc(x[0])||{}).n,txt:foFill(x[1])});d.last=Date.now();foSave(d);foRender(1);},t);});}
+function foTick(){if(!$("#forumCard")||$("#forumCard").style.display==="none"||document.hidden||!$("#p-rank").classList.contains("on"))return;if(Math.random()>.33)return;const np=foNpcs();if(!np.length)return;
+  if(Math.random()<.3){const sc=foScript(np);if(sc){foSay(sc);return;}}const p=pick(np);foSay([[p.id,foLine(p),p.n]],()=>300);}
+function foSend(){const I=$("#foIn");const txt=(I.value||"").trim().slice(0,400);if(!txt)return;if(!PROF.list.length){profFirst();return;}I.value="";
+  const d=foLoad();foPost(d,{who:isAdmin()?"admin":"me",name:foMeName(),txt});d.last=Date.now();foSave(d);foRender(1);
+  const np=foNpcs();if(!np.length)return;const n=Math.random()<.35?2:1;const used=new Set();const out=[];
+  for(let i=0;i<n;i++){let p=pick(np);if(used.has(p.id))continue;used.add(p.id);let line;if(isAdmin()&&Math.random()<.6)line=pick(NPC_ADMIN);else{const R=NPC_REPLY.find(r=>r[0].test(txt));line=pick(R[1]);if(p.id==="tong"&&Math.random()<.3)line="Thú vị. {me}, ngươi đã thành công thu hút sự chú ý của ta.";if(p.id==="tam"&&/\?/.test(txt)&&Math.random()<.5)line=pick(p.serious);}out.push([p.id,line,p.n]);}
+  foSay(out);}
+function foWho(m){if(m.who==="npcf")return {n:m.name||"Tu sĩ",ic:"🧙",c:"#6b7bd6",tag:"đạo hữu"};if(m.who==="admin")return {n:"👑 Admin",ic:"👑",c:"#c9a347",tag:"chưởng môn"};if(m.who==="me"||m.who==="prof")return {n:m.name||"?",ic:m.name===foMeName()?"🧑‍🎓":"🧑",c:"var(--pink)",tag:m.name===foMeName()?"ngươi":"đạo hữu"};const p=foNpc(m.who);if(p)return p;const f=foFriends().find(x=>x.n===m.name);return {n:m.name||"Tu sĩ",ic:"🧙",c:"#6b7bd6",tag:f?"đạo hữu":"tu sĩ"};}
+function foMine(m){return (m.who==="me"&&m.name===foMeName())||(m.who==="admin"&&isAdmin()&&!m.pin);}
+function foRender(keepScroll){const C=$("#forumCard");if(!C||C.style.display==="none")return;const d=foLoad();const fr=foFriends().slice(0,FR_MAX),np=foNpcs(),frN0=new Set(fr.map(f=>f.n));
+  const mem=[{ic:"🧑‍🎓",n:foMeName()+(isAdmin()?" (Admin)":""),me:1},...(isAdmin()?[]:[{ic:"👑",n:"Admin"}]),...fr.map(f=>({ic:f.k==="prof"?"🧑":((NPCS.find(p=>p.n===f.n)||{}).ic||"🧙"),n:f.n+" 🤝"})),...np.filter(p=>!frN0.has(p.n)).map(p=>({ic:p.ic,n:p.n}))].slice(0,FMAX);
+  const ids=new Set(np.filter(p=>p.id!=="npcf").map(p=>p.id)),frN=new Set(fr.map(f=>f.n));
+  const L=d.msgs.filter(m=>m.who==="admin"||(m.who==="me"&&(m.name===foMeName()||frN.has(m.name)))||ids.has(m.who)||(m.who==="npcf"&&frN.has(m.name))).slice(-120);
+  let lastDay="";const rows=L.map(m=>{const w=foWho(m),mine=foMine(m);const dt=new Date(m.t),ds=dt.toLocaleDateString("vi-VN");const sep=ds!==lastDay?`<div class="foDay">${ds===new Date().toLocaleDateString("vi-VN")?"Hôm nay":ds}</div>`:"";lastDay=ds;
+    return sep+`<div class="foMsg ${mine?"mine":""} ${m.pin?"pin":""}"><span class="foAv" style="border-color:${w.c}">${w.ic}</span><div class="foB"><div class="foN"><b style="color:${w.c}">${esc(w.n)}</b> <span class="small muted">${w.tag?esc(w.tag)+" · ":""}${dt.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</span></div><div class="foT">${esc(m.txt)}</div></div></div>`;}).join("");
+  const box=$("#foList");const atBottom=!box||box.scrollHeight-box.scrollTop-box.clientHeight<80;
+  C.innerHTML=`<div class="row"><h2 style="margin:0">💬 Diễn đàn tu chân</h2><span class="small muted right">${mem.length}/${FMAX} người trong kênh</span></div>
+   <div class="foMem">${mem.map(x=>`<span class="pill" title="${esc(x.n)}">${x.ic} ${esc(x.n.length>14?x.n.slice(0,13)+"…":x.n)}</span>`).join("")}</div>
+   <div id="foList">${rows||`<p class="muted small">Chưa có ai nói gì…</p>`}</div>
+   <div class="row foBar"><input id="foIn" maxlength="400" placeholder="${isAdmin()?"👑 Chưởng môn phán…":"Nhắn gì đó cho cả tông môn…"}" autocomplete="off"><button class="btn" onclick="foSend()">Gửi</button></div>
+   <p class="small muted" style="margin:6px 0 0">${fr.length?`Kênh có ${fr.length} đạo hữu của ngươi.`:"Chưa kết bạn với ai: kênh chỉ có ngươi, 👑 Admin và các NPC. Qua tab 👥 Đạo hữu để kết bạn."} ⚠️ Bản offline: tin nhắn chỉ nằm trên máy này, đạo hữu chỉ là những người dùng chung máy hoặc NPC. Khi có máy chủ, mọi người sẽ chat với nhau thật.</p>`;
+  const nb=$("#foList");nb.scrollTop=keepScroll&&!atBottom?box.scrollTop:nb.scrollHeight;$("#foIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();foSend();}};}
+/* ---- 👥 Đạo hữu ---- */
+function frPool(){const me=foMeName();const P=PROF.list.filter(x=>x.n!==me).map(x=>({n:x.n,k:"prof",key:x.k}));let B=[];try{B=boardData().filter(x=>x.npc).map(x=>({n:x.n,k:"npc"}));}catch(e){}
+  const N=NPCS.map(x=>({n:x.n,k:"npc",id:x.id}));const seen=new Set();return [...P,...N,...B].filter(x=>!seen.has(x.n)&&seen.add(x.n));}
+function frInfo(f){if(f.k==="prof"){const x=PROF.list.find(p=>p.n===f.n);const d=x?profRead(x.k):{};const r=realmOfData(d);return {rm:REALM_ALL[r],xp:d.xp||0,p:profPower(d),key:x&&x.k};}try{const b=boardData().find(x=>x.n===f.n);if(b)return {rm:b.rm,p:b.p};}catch(e){}return {rm:REALM_ALL[Math.abs([...f.n].reduce((a,c)=>a+c.charCodeAt(0),0))%4],p:0};}
+function frRender(){const C=$("#friendCard");if(!C||C.style.display==="none")return;const F=foFriends();const q=(($("#frQ")||{}).value||"").trim().toLowerCase();
+  const res=q?frPool().filter(x=>x.n.toLowerCase().includes(q)).slice(0,12):[];
+  C.innerHTML=`<div class="row"><h2 style="margin:0">👥 Đạo hữu</h2><span class="small muted right">${F.length}/${FR_MAX} (kênh chat tối đa ${FMAX} người)</span></div>
+   <div class="row" style="margin-top:8px"><input id="frQ" placeholder="🔍 Tìm tên tu sĩ (người dùng chung máy hoặc NPC trên Thiên Bảng)…" value="${esc(q)}" style="flex:1"></div>
+   <div id="frRes">${q?(res.length?res.map(x=>{const on=F.some(f=>f.n===x.n);return `<div class="wrongitem" style="align-items:center"><span>${x.k==="prof"?"🧑 ":"🧙 "}<b>${esc(x.n)}</b> <span class="pill">${x.k==="prof"?"người thật":"NPC"}</span></span>${on?`<span class="small muted">✅ đã là đạo hữu</span>`:`<button class="btn sm" onclick='frAdd(${JSON.stringify(x.n)},"${x.k}")'>➕ Kết bạn</button>`}</div>`;}).join(""):`<p class="small muted">Không tìm thấy ai tên như vậy.</p>`):""}</div>
+   <h3 style="margin:12px 0 6px">Danh sách đạo hữu</h3>${F.length?F.map((f,i)=>{const I=frInfo(f);return `<div class="wrongitem" style="align-items:center"><span>${f.k==="prof"?"🧑":"🧙"} <b>${esc(f.n)}</b> <span class="small muted">${I.rm?I.rm.ic+" "+I.rm.n:""}</span></span><span class="row" style="gap:4px"><button class="btn sm" onclick="frWall(${i})">🏠 Tường nhà</button></span></div>`;}).join(""):`<p class="small muted">Chưa có đạo hữu nào. Tìm tên ở ô trên rồi bấm ➕ Kết bạn. Đạo hữu được vào chung kênh 💬 Diễn đàn với ngươi.</p>`}
+   <p class="small muted" style="margin-top:8px">⚠️ Bản offline: chỉ tìm được người dùng chung máy này (các hồ sơ đã xưng danh) và NPC. Khi có máy chủ + đăng nhập bằng mật khẩu, mọi người sẽ tìm và kết bạn với nhau thật.</p>`;
+  const Q=$("#frQ");Q.oninput=()=>{clearTimeout(Q._t);Q._t=setTimeout(()=>{frRender();const z=$("#frQ");z.focus();z.setSelectionRange(z.value.length,z.value.length);},250);};}
+function frAdd(n,k){const F=foFriends();if(F.some(f=>f.n===n))return;if(F.length>=FR_MAX){toast(`Kênh chat tối đa ${FMAX} người (ngươi + Admin + ${FR_MAX} đạo hữu). Hủy bớt bạn rồi kết thêm.`,4500);return;}
+  if(k==="npc"&&Math.random()<.2){toast(`🙅 ${n}: "Ta không kết giao với kẻ dưới ${REALM_ALL[Math.min(realm()+1,5)].n}." Thử lại sau đi.`,4000);return;}
+  F.push({n,k,t:Date.now()});save();toast(`🤝 Đã kết bạn với ${n}!`,3000);const np=foNpc((NPCS.find(x=>x.n===n)||{}).id);const d=foLoad();
+  foPost(d,{who:np?np.id:"npcf",name:n,txt:np?`Từ giờ ta và ${foMeName()} là đạo hữu. Ai bắt nạt ${foMeName()} là bắt nạt ta.`:`Xin chào cả nhà, ta là ${n}, đạo hữu mới của ${foMeName()}.`});foSave(d);frRender();}
+function frDel(i){const F=foFriends(),f=F[i];if(!f||!confirm(`Hủy kết bạn với ${f.n}?`))return;F.splice(i,1);save();closePopup();frRender();toast(`💔 Đã hủy kết bạn với ${f.n}.`);}
+function frWall(i){const f=foFriends()[i];if(!f)return;const I=frInfo(f),d=foLoad();d.walls=d.walls||{};const W=(d.walls[f.n]||[]).slice(-12).reverse();
+  swapPopup(`<div style="text-align:left"><h2 style="margin:0">🏠 Tường nhà ${esc(f.n)}</h2><div class="small muted">${I.rm?I.rm.ic+" "+I.rm.n+" Kỳ":""}${I.p?" · "+I.p.toLocaleString("vi-VN")+" lực":""} · ${f.k==="prof"?"người dùng chung máy":"NPC"}</div>
+   <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px"><span class="small">🎁 Tặng linh thạch (ngươi có ${S.xp.toLocaleString("vi-VN")} 💎):</span>${[50,200,1000].map(v=>`<button class="btn soft sm" onclick="frGift(${i},${v})">${v} 💎</button>`).join("")}</div>
+   <div class="row" style="margin-top:8px;gap:6px"><button class="btn sm" onclick="frNudge(${i})">🔔 Nhắc đi học</button><button class="btn ghost sm right" onclick="frDel(${i})">💔 Hủy kết bạn</button></div>
+   <div class="row" style="margin-top:10px"><input id="wallIn" maxlength="200" placeholder="Viết lên tường nhà ${esc(f.n)}…" style="flex:1"><button class="btn sm" onclick="frPostWall(${i})">Đăng</button></div>
+   <div style="max-height:36vh;overflow:auto;margin-top:8px">${W.length?W.map(w=>`<div class="wrongitem"><span><b>${esc(w.from)}</b>: ${esc(w.txt)}<br><span class="small muted">${new Date(w.t).toLocaleString("vi-VN")}</span></span></div>`).join(""):`<p class="small muted">Tường còn trống.</p>`}</div></div>`);}
+function frWallAdd(n,from,txt){const d=foLoad();d.walls=d.walls||{};(d.walls[n]=d.walls[n]||[]).push({from,txt,t:Date.now()});d.walls[n]=d.walls[n].slice(-40);foSave(d);}
+function frNotif(f,ic,txt){const I=frInfo(f);if(!I.key)return;try{const x=JSON.parse(localStorage.getItem(I.key))||{};x.notif=x.notif||[];x.notif.push({id:Date.now(),ic,txt,act:null,t:Date.now()});localStorage.setItem(I.key,JSON.stringify(x));}catch(e){}}
+function frGift(i,v){const f=foFriends()[i];if(!f)return;if(S.xp<v){toast("Không đủ linh thạch. Tự lo thân trước đã.");return;}S.xp-=v;
+  if(f.k==="prof"){const I=frInfo(f);try{const x=JSON.parse(localStorage.getItem(I.key))||{};x.xp=(x.xp||0)+v;localStorage.setItem(I.key,JSON.stringify(x));}catch(e){}frNotif(f,"🎁",`<b>${esc(foMeName())}</b> vừa tặng ngươi <b>${v} 💎</b> qua tường nhà.`);}
+  frWallAdd(f.n,foMeName(),`🎁 tặng ${v} 💎`);save();updateStats();toast(`🎁 Đã tặng ${v} 💎 cho ${f.n}.`,3000);
+  if(f.k==="npc"){const np=NPCS.find(x=>x.n===f.n);const th=pick([`Cảm ơn ${foMeName()}! ${v} linh thạch này ta sẽ dùng để… mua thêm đề Cambridge.`,`${foMeName()} hào phóng quá! Ta ghi nhớ ân tình này.`,`Ồ, ${v} 💎! ${foMeName()} là đạo hữu tốt nhất tông môn.`]);setTimeout(()=>{frWallAdd(f.n,f.n,th);const d=foLoad();foPost(d,{who:np?np.id:"npcf",name:f.n,txt:`Cả tông môn ơi, ${foMeName()} vừa tặng ta ${v} 💎! 🎉`});foSave(d);},1500);}
+  frWall(i);}
+function frNudge(i){const f=foFriends()[i];if(!f)return;const d=foLoad();d.rem=d.rem||{};const k=foMeName()+">"+f.n+":"+dayStr();if(d.rem[k]){toast("Hôm nay ngươi nhắc người này rồi. Nhắc nhiều thành phiền đó.");return;}d.rem[k]=1;foSave(d);
+  if(f.k==="prof")frNotif(f,"🔔",`<b>${esc(foMeName())}</b> nhắc ngươi: “Đi học bài đi, đừng để ta vượt mặt!”`);frWallAdd(f.n,foMeName(),"🔔 Nhắc đi học!");toast(`🔔 Đã nhắc ${f.n} đi học.`,3000);
+  if(f.k==="npc"){const np=NPCS.find(x=>x.n===f.n);setTimeout(()=>{const r=pick(["Biết rồi biết rồi, đang mở sách đây!","Ngươi nhắc thì ta học… 5 phút.","Hừ, ta học từ sáng rồi nhé!","Cảm ơn đã nhắc, suýt nữa ta ngủ quên."]);frWallAdd(f.n,f.n,r);const d=foLoad();foPost(d,{who:np?np.id:"npcf",name:f.n,txt:`${foMeName()} vừa nhắc ta học bài. ${r}`});foSave(d);},2000);}
+  frWall(i);}
+function frPostWall(i){const f=foFriends()[i];const v=($("#wallIn").value||"").trim().slice(0,200);if(!f||!v)return;frWallAdd(f.n,foMeName(),v);if(f.k==="prof")frNotif(f,"🏠",`<b>${esc(foMeName())}</b> viết lên tường nhà ngươi: “${esc(v)}”`);frWall(i);}
+/* ---- tab con trong Thiên Bảng ---- */
+function rkTab(k){S.rkTab=k;save();document.querySelectorAll("#rkTabs [data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===k));$("#rankCard").style.display=k==="rank"?"":"none";$("#forumCard").style.display=k==="forum"?"":"none";$("#friendCard").style.display=k==="friends"?"":"none";
+  if(k==="rank")renderRank();if(k==="forum"){foCatchUp();foRender();}if(k==="friends")frRender();}
+function forumInit(){if($("#rkTabs"))return;const P=$("#p-rank");if(!P)return;const T=h("div");T.id="rkTabs";T.className="rkTabs";T.innerHTML=`<button data-rt="rank" onclick="rkTab('rank')">🏆 Bảng xếp hạng</button><button data-rt="forum" onclick="rkTab('forum')">💬 Diễn đàn</button><button data-rt="friends" onclick="rkTab('friends')">👥 Đạo hữu</button>`;P.prepend(T);
+  const F=h("div","card");F.id="forumCard";F.style.display="none";const G=h("div","card");G.id="friendCard";G.style.display="none";P.append(F,G);rkTab(S.rkTab||"rank");clearInterval(foT);foT=setInterval(foTick,20000);
+  addEventListener("storage",e=>{if(e.key===FKEY)foRender(1);});}
 
 /* ---------- đếm nhiệm vụ ---------- */
 function weekId(){return Math.floor((Date.now()/864e5+3)/7);}
