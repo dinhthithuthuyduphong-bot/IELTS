@@ -369,6 +369,24 @@ section.page>.card:first-of-type{margin-top:44px}
 :root[data-theme=dark]{--cardG:rgba(20,12,58,.8);--hdrG:rgba(10,8,38,.78);--veil:rgba(30,28,90,.18);--veil2:rgba(28,24,84,.38);--cardBd:rgba(255,200,245,.7);--auraA:0 0 0 1px rgba(255,220,250,.25) inset,0 0 10px rgba(255,170,235,.65),0 0 34px rgba(220,140,255,.45),0 14px 44px rgba(8,0,30,.5);--auraB:0 0 0 1px rgba(255,230,250,.35) inset,0 0 16px rgba(255,185,240,.9),0 0 60px rgba(220,150,255,.6),0 14px 44px rgba(8,0,30,.5);--tabG:rgba(22,16,60,.6);--tabBd:rgba(220,180,255,.45)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cardG:rgba(20,12,58,.8);--hdrG:rgba(10,8,38,.78);--veil:rgba(30,28,90,.18);--veil2:rgba(28,24,84,.38);--cardBd:rgba(255,200,245,.7);--auraA:0 0 0 1px rgba(255,220,250,.25) inset,0 0 10px rgba(255,170,235,.65),0 0 34px rgba(220,140,255,.45),0 14px 44px rgba(8,0,30,.5);--auraB:0 0 0 1px rgba(255,230,250,.35) inset,0 0 16px rgba(255,185,240,.9),0 0 60px rgba(220,150,255,.6),0 14px 44px rgba(8,0,30,.5);--tabG:rgba(22,16,60,.6);--tabBd:rgba(220,180,255,.45)}}
 :root[data-theme=dark] section.page.multi .card[class*="acc"]{background:var(--cardG)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) section.page.multi .card[class*="acc"]{background:var(--cardG)}}:root[data-theme=dark] #scenery .scS{filter:brightness(.9) saturate(1.08)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .scS{filter:brightness(.9) saturate(1.08)}}:root[data-theme=dark] #scenery .scGl{opacity:.3}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #scenery .scGl{opacity:.3}}
 :root[data-theme=dark] .card .msg{background:linear-gradient(90deg,rgba(255,110,200,.42),rgba(190,100,230,.3) 60%,rgba(150,90,220,.2));box-shadow:0 0 18px rgba(255,120,210,.25)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card .msg{background:linear-gradient(90deg,rgba(255,110,200,.42),rgba(190,100,230,.3) 60%,rgba(150,90,220,.2));box-shadow:0 0 18px rgba(255,120,210,.25)}}
+
+/* ===== bố cục giống ảnh mẫu trên màn hình rộng ===== */
+@media (min-width:1400px){
+ body{font-size:16.5px}
+ .wrap{max-width:1180px}.brand,nav.tabs{max-width:1180px}nav.tabs.sub{max-width:1148px}
+ h1{font-size:1.85rem}h2{font-size:1.35rem}
+ nav.tabs{gap:14px;-webkit-mask-image:none;mask-image:none}
+ nav.tabs:not(.sub) button{padding:9px 20px;font-size:.98rem;position:relative}
+ nav.tabs:not(.sub) button+button::before{content:"";position:absolute;left:-9px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px var(--glowA)}
+ nav.tabs{overflow:visible}
+ .brand .logo{font-size:1.35rem}.brand .mini{font-size:.95rem;gap:16px}
+ #menuBtn,#hdrBtns button{min-width:40px;height:40px;border-radius:11px}
+}
+#menuBtn,#hdrBtns button{border:1px solid var(--tabBd);background:var(--tabG);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.slot{background:var(--tabG);border-color:var(--tabBd);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(20,0,60,.12)}
+.slot:hover{box-shadow:0 0 16px var(--glowA)}
+#taskDock{background:var(--cardG);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--cardBd);box-shadow:0 0 18px var(--glowA)}
+:root[data-theme=dark] .slot{background:linear-gradient(180deg,rgba(70,50,120,.55),rgba(30,20,70,.7));box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 8px 20px rgba(5,0,25,.45)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .slot{background:linear-gradient(180deg,rgba(70,50,120,.55),rgba(30,20,70,.7));box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 8px 20px rgba(5,0,25,.45)}}
 </style>
 </head>
 <body>
