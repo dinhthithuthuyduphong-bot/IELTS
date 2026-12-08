@@ -860,11 +860,11 @@
       });
     }
     if (fest === "tet") {
-      const NF = Math.round(22 * Math.min(1.3, W / 1000) + 8);
+      const NF = Math.round(13 * Math.min(1.3, W / 1000) + 6);
       for (let i = 0; i < NF; i++) {
         const lx = i % 5 === 4;
         const o = lx ? lixi() : flower(i % 3 === 2 ? 0xff9fb8 : 0xffd23f, i % 3 === 2 ? 0xd2547a : 0xe07b00);
-        const s = (lx ? 15 : 13) / pxU() * (0.8 + Math.random() * 0.5);
+        const s = (lx ? 13 : 11) / pxU() * (0.8 + Math.random() * 0.45);
         o.scale.setScalar(s);
         const st = { x: (Math.random() * 2 - 1) * hw, y: (Math.random() * 2 - 1) * hh, z: -25 + Math.random() * 40, v: 2.2 + Math.random() * 2.4, rx: Math.random() * 2, ry: Math.random() * 2, ph: Math.random() * 6 };
         o.position.set(st.x, st.y, st.z);
