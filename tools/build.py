@@ -56,6 +56,11 @@ def main():
             f = os.path.join(A, "fest", f"{n}{suf}.webp")
             if os.path.exists(f):
                 data += tag(key + n, "data:image/webp;base64," + _b64.b64encode(open(f, "rb").read()).decode())
+    # nền sơn thủy: núi hai bên (l=sáng, d=tối), B = ảnh nền mờ ở giữa
+    for n in ("lL", "lR", "lB", "dL", "dR", "dB"):
+        f = os.path.join(A, "scene", f"{n}.webp")
+        if os.path.exists(f):
+            data += tag("data-scene-" + n, "data:image/webp;base64," + _b64.b64encode(open(f, "rb").read()).decode())
     # 3D: three.js (MIT, assets/vendor) + hiệu ứng lễ hội src/fx3d.js
     three = os.path.join(A, "vendor", "three.min.js")
     fx = os.path.join(ROOT, "src", "fx3d.js")
