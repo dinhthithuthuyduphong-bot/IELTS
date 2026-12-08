@@ -49,6 +49,13 @@ def main():
             f = os.path.join(A, f"vo_{k}.mp3")
             if os.path.exists(f):
                 data += tag("data-vo-" + k, "data:audio/mpeg;base64," + base64.b64encode(open(f, "rb").read()).decode())
+    # ảnh động lễ hội (lân, Thần Tài, xe tuần lộc): *_sheet.webp = 9 khung 3x3 cho 3D, *.webp = ảnh động cho DOM
+    import base64 as _b64
+    for n in ("lion", "thantai", "sleigh"):
+        for suf, key in (("_sheet", "data-sheet-"), ("", "data-gif-")):
+            f = os.path.join(A, "fest", f"{n}{suf}.webp")
+            if os.path.exists(f):
+                data += tag(key + n, "data:image/webp;base64," + _b64.b64encode(open(f, "rb").read()).decode())
     # 3D: three.js (MIT, assets/vendor) + hiệu ứng lễ hội src/fx3d.js
     three = os.path.join(A, "vendor", "three.min.js")
     fx = os.path.join(ROOT, "src", "fx3d.js")

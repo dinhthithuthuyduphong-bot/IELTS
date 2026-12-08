@@ -687,7 +687,62 @@
     };
     return g;
   }
+  /* ---------- ảnh động người dùng gửi (lân, Thần Tài, xe tuần lộc): bảng 3x3 khung, mỗi khung 180ms ---------- */
+  const sprSrc = (n) => { try { const e = document.getElementById("data-sheet-" + n); return e ? JSON.parse(e.textContent) : ""; } catch (e) { return ""; } };
+  const sprImg = {};
+  function imgSprite(n, wU) {
+    const src = sprSrc(n);
+    if (!src) return null;
+    let I = sprImg[n];
+    if (!I) {
+      I = sprImg[n] = { img: new Image(), ok: false, tex: [] };
+      I.img.onload = () => { I.ok = true; I.tex.forEach((t) => { t.image = I.img; t.needsUpdate = true; }); };
+      I.img.src = src;
+    }
+    const tex = new T.Texture();
+    tex.anisotropy = 4;
+    if (I.ok || I.img.complete && I.img.naturalWidth) { I.ok = true; tex.image = I.img; tex.needsUpdate = true; }
+    I.tex.push(tex);
+    const PAD = 6, cw = () => I.img.naturalWidth / 3, ch = () => I.img.naturalHeight / 3;
+    const asp = { lion: 338 / 358, thantai: 368 / 353, sleigh: 361 / 415 }[n] || 1, hU = wU * asp;
+    const mat = new T.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.03, depthWrite: false, side: T.DoubleSide });
+    const pl = new T.Mesh(new T.PlaneGeometry(wU, hU), mat);
+    pl.position.y = hU / 2;
+    const g = new T.Group();
+    g.add(pl);
+    g.userData.w = wU; g.userData.h = hU; g.userData.pl = pl;
+    let last = -1;
+    const frame = (i) => {
+      if (i === last || !I.img.naturalWidth) return;
+      last = i;
+      const W3 = I.img.naturalWidth, H3 = I.img.naturalHeight, c = i % 3, r = Math.floor(i / 3);
+      tex.repeat.set((cw() - 2 * PAD) / W3, (ch() - 2 * PAD) / H3);
+      tex.offset.set((c * cw() + PAD) / W3, 1 - (r * ch() + ch() - PAD) / H3);
+    };
+    g.userData.tick = (t) => frame(Math.floor(Math.max(0, t) / 0.18) % 9);
+    frame(0);
+    return g;
+  }
+  function sleighImg() {
+    const g = imgSprite("sleigh", 20);
+    if (!g) return sleighTeam();
+    const pl = g.userData.pl, tk = g.userData.tick;
+    g.userData.tick = (t) => { tk(t); pl.position.y = Math.sin(t * 4) * 0.25; };
+    return g;
+  }
   function troupe() {
+    const ln0 = imgSprite("lion", 12), tt = imgSprite("thantai", 8.5);
+    if (ln0 && tt) {
+      const g = new T.Group();
+      g.add(ln0);
+      tt.position.set(-11.2, 0.6, 0.5);
+      g.add(tt);
+      const lk = ln0.userData.tick, tk = tt.userData.tick, tp = tt.userData.pl;
+      g.userData.tick = (t) => { lk(t); tk(t + 0.4); tp.position.y = tt.userData.h / 2 + Math.sin(t * 2.6) * 0.35; };
+      g.userData.w = 23.5;
+      g.userData.img = 1;
+      return g;
+    }
     const g = new T.Group();
     const ln = lionDance();
     ln.scale.setScalar(1.15);
@@ -789,17 +844,17 @@
         const shade = new T.Points(geo, new T.PointsMaterial({ size: 1.45, map: snowTex, transparent: true, depthWrite: false, color: 0x8fa6c8, opacity: 0.45 }));
         add(shade);
       }
-      const sl = sleighTeam();
-      fit(sl, Math.max(250, Math.min(0.32 * W, 400)));
-      sl.rotation.y = 0.3;
-      sl.rotation.x = 0.08;
+      const sl = sleighImg();
+      const im = !!sl.userData.pl;
+      fit(sl, Math.max(250, Math.min(0.32 * W, 400)) * (im ? 0.62 : 1));
+      if (!im) { sl.rotation.y = 0.3; sl.rotation.x = 0.08; }
       const y0 = wy(hdr() + 175) * zf(6);
       add(sl, (t) => {
         const P = 36, a = ((t + 35) % P) / 14;
         sl.visible = a <= 1;
         if (!sl.visible) return;
-        sl.position.set(hw + 30 - a * (2 * hw + 65), y0 + Math.sin(a * Math.PI) * 2.5 - a * 1.5, 6);
-        sl.rotation.z = Math.cos(a * Math.PI) * -0.07;
+        if (im) { sl.position.set(-hw - 22 + a * (2 * hw + 50), y0 + Math.sin(a * Math.PI) * 2.5 + a * 1.5, 6); sl.rotation.z = Math.cos(a * Math.PI) * 0.05; }
+        else { sl.position.set(hw + 30 - a * (2 * hw + 65), y0 + Math.sin(a * Math.PI) * 2.5 - a * 1.5, 6); sl.rotation.z = Math.cos(a * Math.PI) * -0.07; }
         sl.userData.tick(t);
       });
     }
@@ -834,7 +889,8 @@
         const P = 40, a = ((t + 37) % P) / 18;
         tr.visible = a <= 1;
         if (!tr.visible) return;
-        tr.position.set(-hw - 20 * s + a * (2 * hw + 32 * s), yb, 10);
+        if (tr.userData.img) tr.position.set(hw + 18 * s - a * (2 * hw + 36 * s), yb - 0.6 * s, 10);
+        else tr.position.set(-hw - 20 * s + a * (2 * hw + 32 * s), yb, 10);
         tr.userData.tick(t);
       });
     }
@@ -901,7 +957,7 @@
     if (dynMode) { FX3._last = 0; t0 = performance.now(); raf = requestAnimationFrame(loop); }
     else { items.forEach((f) => f(8, 0)); R.render(scene, cam); }
   };
-  FX3._m = { sleighTeam, troupe, lionHead, lionDance, ongDia, xmasTree, snowman, maiBranch, phao: () => phao(glowTex), cloud, flower, lixi, reindeer, santa };
+  FX3._m = { sleighTeam, sleighImg, troupe, lionHead, lionDance, ongDia, xmasTree, snowman, maiBranch, phao: () => phao(glowTex), cloud, flower, lixi, reindeer, santa };
   FX3.view = function (name, w, h, sc, ry) {
     return snapRender((S, cm) => {
       const o = FX3._m[name](); if (o.userData.tick) o.userData.tick(0.3); if (ry != null) o.rotation.y = ry; o.scale.setScalar(1);
