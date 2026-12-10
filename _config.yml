@@ -1,0 +1,6 @@
+exclude:
+  - Cambridge
+  - src
+  - tools
+  - "*.png"
+  - README.md

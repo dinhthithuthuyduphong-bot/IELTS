@@ -4541,7 +4541,10 @@ function ecoInit(){decayCheck();profBtn();renderRank();rankCheck();setTimeout(()
    ========================================================= */
 let CX_IDX=null,CX_ANS={},cxDir=null,cxFiles=null,cxPdfDoc=null,cxScale=1,cxCur=null,cxTimerT=null;
 function cxEmbedded(){try{const t=document.getElementById("data-cam-index");CX_IDX=t?JSON.parse(t.textContent):null;const a=document.getElementById("data-cam-answers");CX_ANS=a?JSON.parse(a.textContent):{};}catch(e){CX_IDX=null;}}
-async function cxRemote(){if(!/^https?:/.test(location.protocol))return;try{const r=await fetch("Cambridge/index.json",{cache:"no-cache"});if(r.ok){CX_IDX=await r.json();cxFill();}}catch(e){}try{const r=await fetch("Cambridge/answers.json",{cache:"no-cache"});if(r.ok)CX_ANS=Object.assign({},CX_ANS,await r.json());}catch(e){}}
+/* Đề Cambridge quá nặng cho GitHub Pages (>1GB) nên không đưa lên site; nếu site không có thư mục Cambridge/ thì lấy thẳng từ repo GitHub */
+const CX_RAW="https://raw.githubusercontent.com/dinhthithuthuyduphong-bot/IELTS/main/";let cxRaw=false;const cxBlobs={};
+async function cxGet(rel){if(!cxRaw){try{const r=await fetch(rel,{cache:"no-cache"});if(r.ok&&!/text\/html/.test(r.headers.get("content-type")||""))return r;}catch(e){}cxRaw=true;}return fetch(CX_RAW+rel.split("/").map(encodeURIComponent).join("/"));}
+async function cxRemote(){if(!/^https?:/.test(location.protocol))return;try{const r=await cxGet("Cambridge/index.json");if(r.ok){CX_IDX=await r.json();cxFill();}}catch(e){}try{const r=await cxGet("Cambridge/answers.json");if(r.ok)CX_ANS=Object.assign({},CX_ANS,await r.json());}catch(e){}}
 function cxBooks(){return CX_IDX&&CX_IDX.books?CX_IDX.books:[];}
 function cxBook(n){return cxBooks().find(b=>String(b.n)===String(n));}
 function cxFill(){const B=$("#cxBook");if(!B)return;const cur=B.value;const bs=cxBooks();
@@ -4556,7 +4559,7 @@ function cxInfo(){setTimeout(()=>{markAll();try{const R=cxRange(),k=$("#cxSkill"
 function cxKey(b,t,k){const own=(S.camKeys||{})[b+"-"+t+"-"+k];if(own)return own;const a=CX_ANS[b]&&CX_ANS[b][t]&&CX_ANS[b][t][k];return a&&a.length?a:null;}
 /* nguồn file: http (repo đang được serve) hoặc thư mục máy */
 function cxIsHttp(){return /^https?:/.test(location.protocol);}
-async function cxUrl(rel){if(cxIsHttp())return rel.split("/").map(encodeURIComponent).join("/");
+async function cxUrl(rel){if(cxIsHttp()){const enc=rel.split("/").map(encodeURIComponent).join("/");if(!cxRaw)return enc;if(cxBlobs[rel])return cxBlobs[rel];try{const r=await fetch(CX_RAW+enc);if(!r.ok)throw 0;const ext=(rel.split(".").pop()||"").toLowerCase();const ty={pdf:"application/pdf",mp3:"audio/mpeg",m4a:"audio/mp4",json:"application/json"}[ext]||"application/octet-stream";const u=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:ty}));const K=Object.keys(cxBlobs);if(K.length>24){URL.revokeObjectURL(cxBlobs[K[0]]);delete cxBlobs[K[0]];}return cxBlobs[rel]=u;}catch(e){return CX_RAW+enc;}}
   if(cxDir){try{let d=cxDir;const parts=rel.split("/");for(const p of parts.slice(0,-1))d=await d.getDirectoryHandle(p);const f=await (await d.getFileHandle(parts.at(-1))).getFile();return URL.createObjectURL(f);}catch(e){}}
   if(cxFiles&&cxFiles[rel])return URL.createObjectURL(cxFiles[rel]);return null;}
 async function cxPickDir(){if(window.showDirectoryPicker){try{const d=await showDirectoryPicker({id:"ielts",mode:"read"});cxDir=d.name==="Cambridge"?{getDirectoryHandle:async n=>n==="Cambridge"?d:Promise.reject(),getFileHandle:async()=>Promise.reject()}:d;try{await idbPut("cxDir",d);}catch(e){}closePopup();cxOpen();return;}catch(e){}}
