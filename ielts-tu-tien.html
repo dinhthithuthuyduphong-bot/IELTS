@@ -474,6 +474,10 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 .onDotS{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 5px rgba(34,197,94,.8);margin-right:4px;vertical-align:middle}.onPill{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;color:#16a34a;background:rgba(34,197,94,.12);border-radius:999px;padding:1px 8px;white-space:nowrap}.foMem .pill.isOff{opacity:.55}
 .goPulse{z-index:5}
 .wrongitem .wlSay{flex:0 0 auto;align-self:flex-start;margin-right:8px}
+.kgRow{display:grid;grid-template-columns:minmax(150px,1.1fr) 2fr 64px auto;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(200,120,150,.25)}
+.kgRow:last-child{border-bottom:0}.kgRow .kgN{font-weight:600;font-size:.92rem}.kgRow .kgC{font-size:.8rem;text-align:right;white-space:nowrap}
+.kgRow .kgX{grid-column:1/-1;font-size:.78rem;opacity:.75;margin-top:-2px}.kgRow.kgDone .kgN::after{content:" ✅"}
+@media(max-width:620px){.kgRow{grid-template-columns:1fr auto auto;gap:3px 8px;padding:6px 0}.kgRow .kgN{font-size:.88rem}.kgRow .kgC{order:2}.kgRow button{order:3;padding:4px 10px;font-size:.78rem}.kgRow .bar{grid-column:1/-1;order:4}.kgRow .kgX{order:5;margin-top:0}}
 </style>
 </head>
 <body>
@@ -501,7 +505,6 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
     <p class="msg" id="dramaMsg" style="margin:12px 0 0"></p>
   </div>
 
-  <div class="card" id="bagCard"></div>
   <div class="grid2">
     <div class="card">
       <h2>🎯 Giờ tu luyện tiếp theo</h2>
@@ -522,6 +525,8 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
     </div>
   </div>
 
+  <div class="card" id="kgCard"></div>
+
   <div class="grid2">
     <div class="card">
       <h2>🎲 Lười quá? Quay nhiệm vụ 10 phút</h2>
@@ -536,6 +541,7 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
     </div>
   </div>
 
+  <div class="card" id="bagCard"></div>
 
   <div class="card">
     <h2>📜 Môn quy (đọc 1 lần thôi)</h2>
@@ -3387,7 +3393,7 @@ function refreshRealmUI(){const run=f=>{try{f();}catch(e){console.error(e);}};
 /* =========================================================
    HOME
    ========================================================= */
-function renderHome(){updateStats();$("#dramaMsg").textContent=cheer();const nh=nextHour();const p=curPhase();
+function renderHome(){setTimeout(()=>{try{kgRender();}catch(e){console.error(e);}},0);updateStats();$("#dramaMsg").textContent=cheer();const nh=nextHour();const p=curPhase();
   let html="";
   if(!nh)html="<h3>🎉 Bạn đã qua cả 5 màn! Đăng ký thi thật thôi!</h3>";
   else if(nh.gate)html=`<div class="pill gold">${PHASES[p].name}</div><h3 style="margin:8px 0 4px">✅ Hậu kỳ đại viên mãn! Chỉ còn độ lôi kiếp nữa thôi.</h3><button class="btn" onclick="go('plan')">🌩️ Xem điều kiện độ kiếp</button>`;
@@ -6330,6 +6336,38 @@ function bagSlotView(sl){const r=realm(),lock=sl.r>r,b=S.bag||{},sid=S.sect&&ART
   {const st=S.streak.n>=30?2:S.streak.n>=7?1:0;const K={xp:["xp"],streak:["streak"],hours:["hours"],items:["items"],manual:["manual"],cave:["cave"],title:["title"],museum:["museum"],tien:["tien"],fly:["fly",{sid}],pet:["pet",b.pet!=null?{i:b.pet,st,col:PET[b.pet][4]}:{}],fx:["fx",b.fx!=null?{i:b.fx}:{}]}[sl.id];if(K){const x=ic3(K[0],K[1]);if(x)ic=x;}}
   if(lock)val=`🔒 Mở ở ${REALM_ALL[sl.r].n}`;
   return `<div class="slot ${lock?"lock":""} ${nw?"new":""}" data-slot="${sl.id}" style="--rar:${RARITY[sl.r]}"><div class="ic">${ic}</div><b>${sl.n}</b><span>${val}</span>${lock&&hint?`<i class="hint">${esc(hint)}</i>`:""}</div>`;}
+/* =========================================================
+   📚 HÀNH TRANG KIẾN THỨC: toàn bộ nội dung app + nút “Học tiếp” tới đúng bài chưa học
+   ========================================================= */
+function kgSel(id,isDone){const s=$(id),r=lvl();if(!s)return null;const os=[...s.options].filter(o=>o.value!=="");const v=o=>o.value!==""&&!isNaN(+o.value)?+o.value:o.value;
+  const open=os.filter(o=>!(+o.dataset.r>r));return {d:os.filter(o=>isDone(v(o),o)).length,open:open.length,tot:os.length,next:open.find(o=>!isDone(v(o),o))||null};}
+function kgCam(k){const B=cxBooks(),H=new Set((S.cxHist||[]).filter(x=>x.k===k).map(x=>x.b+"-"+x.t));let tot=0,d=0,next=null;
+  B.forEach(b=>Object.keys(b.tests).sort((x,y)=>x-y).forEach(t=>{if(!b.tests[t][k])return;tot++;if(H.has(b.n+"-"+t))d++;else if(!next)next={b:b.n,t};}));return {d,open:tot,tot,next};}
+function kgCamGo(k,n){go("mock");setTimeout(()=>{try{if(n){$("#cxBook").value=n.b;cxTests();$("#cxTest").value=n.t;}$("#cxSkill").value=k;cxParts();cxInfo();stepPulse([$("#cxGo")]);}catch(e){}},250);}
+function kgSelGo(tab,id,o,fn){go(tab);setTimeout(()=>{const s=$(id);if(s&&o){s.value=o.value;try{fn&&fn();}catch(e){}}if(s)stepPulse([s]);},250);}
+function kgRows(){const r=lvl(),R=[];
+  const gNext=GU.find(u=>u.r<=r&&!guPassedU(u)&&guOpen(u));
+  R.push({ic:"🧩",n:"Ngữ pháp · 52 bài",d:GU.filter(guPassedU).length,open:GU.filter(u=>u.r<=r).length,tot:GU.length,x:gNext&&"Bài tiếp: "+gNext.t,go:()=>{go("grammar");setTimeout(()=>{if(gNext)guOpenUnit(gNext.id);},250);}});
+  const D=vDecks().filter(d=>d.r>=0),dn=deckNext(null);
+  R.push({ic:"📚",n:"Từ vựng · bộ thẻ",d:D.filter(deckSeen).length,open:D.filter(d=>!d.lock).length,tot:D.length,x:dn&&"Bộ tiếp: "+dn.name,go:()=>{go("vocab");setTimeout(()=>{if(dn){$("#deckSel").value=dn.key;vocabStart();}stepPulse([$("#flash")]);},250);}});
+  const SC=(typeof SCENES!=="undefined"?SCENES:[]),scN=SC.find(x=>x.r<=r&&!(S.scDone&&S.scDone[x.id]!=null));
+  R.push({ic:"💬",n:"Giao tiếp · nhập vai",d:SC.filter(x=>S.scDone&&S.scDone[x.id]!=null).length,open:SC.filter(x=>x.r<=r).length,tot:SC.length,x:scN&&"Tình huống tiếp: "+scN.t,go:()=>{go("comm");setTimeout(()=>{try{cmSwitch("sc");}catch(e){}if(scN)scOpen(scN.id);},250);}});
+  const CM=(J("data-comm")||[]).reduce((a,x)=>a+(x.s||[]).length,0);
+  if(CM)R.push({ic:"⚡",n:"Phản xạ Việt → Anh · câu",d:Math.min(CM,S.commOk||0),open:CM,tot:CM,x:"Nói đúng càng nhiều câu càng tốt",go:()=>{go("comm");setTimeout(()=>{try{cmSwitch("cm");}catch(e){}},250);}});
+  const rd=kgSel("#rSel",i=>READS[i]&&S.best[READS[i].id]!=null);if(rd)R.push({ic:"📖",n:"Reading · bài luyện",...rd,x:rd.next&&"Bài tiếp: "+rd.next.textContent.replace(/ 🔒.*$/,""),go:()=>kgSelGo("read","#rSel",rd.next,renderRead)});
+  const ls=kgSel("#lSel",i=>LISTENS[i]&&S.best[LISTENS[i].id]!=null);if(ls)R.push({ic:"🎧",n:"Listening · bài luyện",...ls,x:ls.next&&"Bài tiếp: "+ls.next.textContent.replace(/ 🔒.*$/,""),go:()=>kgSelGo("listen","#lSel",ls.next,renderListen)});
+  const BM=(J("data-books-meta")||[]);let bt=0,bd=0,bo=0,bn=null;BM.forEach(b=>{const n=b.nch||0;bt+=n;if(b.realm<=r)bo+=n;for(let c=0;c<n;c++){if(S.chDone&&S.chDone[b.id+":"+c])bd++;else if(!bn&&b.realm<=r)bn={id:b.id,c,t:b.title};}});
+  if(bt)R.push({ic:"📜",n:"Truyện · chương",d:bd,open:bo,tot:bt,x:bn&&`Tiếp: ${bn.t} · chương ${bn.c+1}`,go:()=>{go("lib");setTimeout(()=>{if(bn)openBook(bn.id,bn.c);},250);}});
+  [["L","🎧","Cambridge Listening"],["R","📖","Cambridge Reading"],["W","✍️","Cambridge Writing"]].forEach(([k,ic,n])=>{const c=kgCam(k);if(c.tot)R.push({ic,n,...c,x:c.next&&`Đề tiếp: Cam ${c.next.b} · Test ${c.next.t}`,go:()=>kgCamGo(k,c.next)});});
+  const cu=kgSel("#cueSel",i=>CUES[i]&&!!(S.cueDone||{})[CUES[i].t]);if(cu)R.push({ic:"🎤",n:"Speaking Part 2",...cu,x:cu.next&&"Đề tiếp: "+cu.next.textContent.replace(/ 🔒.*$/,""),go:()=>kgSelGo("speak","#cueSel",cu.next,cueStart)});
+  const graded=new Set((S.aiScores||[]).filter(x=>x.k==="S").map(x=>x.title));const sq=kgSel("#spQ",(i,o)=>graded.has(String(o.value).slice(0,60)));if(sq)R.push({ic:"🗣️",n:"Speaking Part 1 & 3",...sq,x:sq.next&&"Câu tiếp: "+sq.next.textContent.replace(/ 🔒.*$/,"").slice(0,70),go:()=>kgSelGo("speak","#spQ",sq.next)});
+  const ess=new Set((S.essays||[]).map(e=>e.p));const wr=kgSel("#wSel",i=>PROMPTS[i]&&ess.has(PROMPTS[i][0]));if(wr)R.push({ic:"✍️",n:"Writing · đề luyện viết",...wr,x:wr.next&&"Đề tiếp: "+PROMPTS[+wr.next.value][0],go:()=>kgSelGo("write","#wSel",wr.next,showPrompt)});
+  return R;}
+let KG_GO=[];
+function kgRender(){const C=$("#kgCard");if(!C)return;const R=kgRows();KG_GO=R.map(x=>x.go);const pct=R.length?Math.round(R.reduce((a,x)=>a+(x.tot?x.d/x.tot:0),0)/R.length*100):0;
+  C.innerHTML=`<h2>📚 Hành trang kiến thức <span class="pill gold">đã đi qua ${pct}%</span></h2>
+   <p class="small muted" style="margin-top:0">Đây là <b>toàn bộ bài học</b> trong app. Bấm <b>▶ Học tiếp</b> ở dòng nào là tới đúng bài tiếp theo chưa học của phần đó. Cột số: <b>đã học / tổng</b> (phần 🔒 mở dần khi lên cảnh giới). Đi hết các dòng = học hết nội dung.</p>
+   ${R.map((x,i)=>{const done=x.open&&x.d>=x.open;return `<div class="kgRow${x.d>=x.tot&&x.tot?" kgDone":""}"><span class="kgN">${x.ic} ${esc(x.n)}</span><div class="bar" style="height:8px"><i style="width:${x.tot?Math.round(x.d/x.tot*100):0}%"></i></div><span class="kgC"><b>${x.d}</b>/${x.tot}${x.open<x.tot?` <span class="muted">· 🔓${x.open}</span>`:""}</span><button class="btn ${done?"ghost":"soft"} sm" onclick="KG_GO[${i}]()">${!x.open?"👀 Xem trước":done?"🔁 Ôn lại":"▶ Học tiếp"}</button>${!x.open?`<div class="kgX">🔒 Mở khi lên cảnh giới sau</div>`:x.x&&!done?`<div class="kgX">➜ ${esc(x.x)}</div>`:""}</div>`;}).join("")}`;}
 function renderBag(){const C=$("#bagCard");if(!C)return;S.bag=S.bag||{};const lv=artLv();if(S.bag.art&&lv>(S.bag.lv||0)){const add=lv-(S.bag.lv||0);S.bag.lv=lv;save();if(S.bag.seenLv!=null)toast(`✨ Pháp bảo bản mệnh vừa được khảm thêm ${add} ${ART[S.bag.art.s].unit}!`,3500);}S.bag.seenLv=lv;
   const opened=[...C.querySelectorAll("details.bagTier")].map(d=>d.open);const r=realm();C.innerHTML=`<div class="row"><h2 style="margin:0">🎒 Túi trữ vật</h2><span class="small muted right">Giá trị túi: <b>${bagValue(S).toLocaleString("vi-VN")}</b> · cộng vào sức mạnh Thiên Bảng</span></div><p class="small muted" style="margin:4px 0 10px">Bấm từng ô để xem công dụng. Tầng xám là đồ của cảnh giới cao hơn: nhìn thì được, dùng thì chưa.</p>`+
     REALM_ALL.map((R,ri)=>{const sl=BAG_SLOTS.filter(x=>x.r===ri);if(!sl.length)return "";const open=ri<=r;const col=colInTier(ri);return open?`<div class="bagTier open" style="--rar:${RARITY[ri]}"><div class="bagHd"><span>${R.ic} <b>${R.n}</b></span><span class="small">${ri===r?"⭐ cảnh giới hiện tại":"✅ đã mở"}</span></div><div class="bag">${sl.map(bagSlotView).join("")}${col}</div></div>`:`<details class="bagTier scroll" style="--rar:${RARITY[ri]}"><summary class="bagHd"><span>📜 ${R.ic} <b>${R.n}</b> <span class="small muted">(${sl.length} món · bấm mở cuộn)</span></span><span class="small">🔒 chưa đủ tư cách</span></summary><div class="bag">${sl.map(bagSlotView).join("")}</div></details>`;}).join("")+(typeof festBagHTML==="function"?festBagHTML():"");
@@ -6983,7 +7021,7 @@ function tourRect(els){const vh=innerHeight;let L=1e9,T=1e9,R=-1e9,B=-1e9;els.fo
 const HELP={
  wrong:{t:"👹 Cách học Tâm ma",time:"10–15 phút mỗi ngày, làm đầu hoặc cuối buổi",steps:["Tâm ma tự sinh ra từ câu sai ở mọi tab và từ ngươi bôi đen lưu lại. Không cần tự thêm.","Từ vựng mới: mở <b>📖 Từ điển tâm ma</b>, đọc nghĩa, loại từ, họ từ, cụm từ, bấm 🔊 đọc theo → bấm <b>✅ Đã thuộc</b>.","Vào <b>⚔️ Trảm liên hoàn</b>: mỗi lần hỏi một kiểu khác (nghĩa, loại từ, điền câu…). Đúng = chém 1 nhát, sai = tâm ma hồi máu.","Đổi gió bằng <b>🧩 Ghép cặp</b>, <b>⏱️ Boss 60 giây</b>, <b>⌨️ Gõ dịch Anh⇄Việt</b>, <b>✍️ Đặt câu</b> (khó nhất, nhớ lâu nhất).","<b>Luật trảm 4 lần</b> (dạng bài tự khó dần): ① lần đầu: chọn nghĩa / chọn từ → ngủ 3 ngày → ② tự gõ từ & gõ nghĩa → ngủ 7 ngày → ③ loại từ, họ từ, cụm từ, sắp xếp câu → ngủ 30 ngày → ④ tự đặt câu, trảm xong là chết hẳn (có thưởng 💎)."],tip:"Đừng để quá 30 con tồn đọng. Thấy số 👹 trên đầu trang tăng là biết phải vào trảm."},
  vocab:{t:"📚 Cách học Vocabulary",time:"20–30 phút, mỗi buổi 1 chủ đề",steps:["Chọn chủ đề ở ô chọn phía trên: ⭐ = nên học tiếp, ✓ = đã lướt hết, con số = thẻ đã lướt / tổng số thẻ.","Nhìn từ → <b>tự đoán nghĩa trong đầu</b> → bấm thẻ để lật.","Đọc IPA, họ từ, cụm từ hay đi kèm → bấm 🔊 và <b>đọc to câu ví dụ</b> 2 lần.","Nhớ thì 😎 Nhớ, quên thì 😵 Quên (từ quên tự thành tâm ma). Nhớ 3 lần = thuộc.","Cuối buổi bấm <b>🧠 Quiz 10 câu</b>: ≥ 80% mới Pass, dưới thì làm lại."],tip:"Bộ 📗 Từ đề thật Cambridge là từ hay gặp trong đề thi: lên Trúc Cơ thì ưu tiên bộ này."},
- grammar:{t:"🧩 Cách học Grammar",time:"30 phút mỗi bài",steps:["Học <b>đúng thứ tự</b> trên bản đồ bài, không nhảy cóc.","Đọc lý thuyết: công thức → cách dùng → dấu hiệu nhận biết.","Đọc kỹ phần <b>⚠️ Lỗi người Việt hay mắc</b> (quan trọng nhất).","Làm bài tập 5 dạng. Phải <b>≥ 80%</b> mới mở bài sau. Câu sai thành tâm ma.","Hết bài của cảnh giới → làm <b>🌩️ Đại khảo</b> (điều kiện độ kiếp)."],tip:"Sai 1 câu thì đọc lại đúng mục lý thuyết của câu đó trước khi làm lại."},
+ grammar:{t:"🧩 Cách học Grammar",time:"30 phút mỗi bài",steps:["Học <b>đúng thứ tự</b> trên bản đồ bài, không nhảy cóc.","Đọc lý thuyết: công thức → cách dùng → dấu hiệu nhận biết.","Đọc kỹ phần <b>⚠️ Lỗi người Việt hay mắc</b> (quan trọng nhất).","Làm bài tập: mỗi lượt 12 câu, đủ 5 dạng, rút từ ngân hàng 20–30 câu. Phải <b>≥ 80%</b> (10/12) mới mở bài sau. Bấm <b>🔄 Làm lại</b> là ra đề mới. Câu sai thành tâm ma.","Hết bài của cảnh giới → làm <b>🌩️ Đại khảo</b> (điều kiện độ kiếp)."],tip:"Sai 1 câu thì đọc lại đúng mục lý thuyết của câu đó trước khi làm lại."},
  comm:{t:"💬 Cách học Giao tiếp",time:"10–15 phút, nên làm hằng ngày",steps:["<b>🎭 Tình huống:</b> chọn 1 cảnh đời thường (quán cà phê, hỏi đường…).","App nói trước → ngươi <b>nói to</b> câu trả lời (hoặc gõ) → rồi mới xem gợi ý.","Nhại lại câu gợi ý cho tới khi nói trôi chảy.","<b>⚡ Câu lẻ phản xạ nhanh</b> (nút thứ 2 trên đầu trang): nhìn câu tiếng Việt, nói ra tiếng Anh trước khi hết giờ, rồi xem đáp án và nghe lại."],tip:"Mục tiêu là nói không cần dịch trong đầu. Nói sai cũng được, im lặng mới là thua."},
  listen:{t:"🎧 Cách học Listening",time:"30 phút mỗi bài",steps:["Nghe câu dài hay “đứng hình” thì luyện <b>🔓 Bộ giải mã câu dài</b> trước, vài câu mỗi ngày.","Chọn bài → <b>❓ Nghe & trả lời</b>: không xem chữ, nghe tối đa 2 lần.","<b>🔪 Tách cụm</b> những câu nghe sai để thấy từ nối và cụm từ.","<b>✍️ Chép chính tả</b> đoạn khó: nghe từng câu, gõ lại.","Cuối cùng mới mở <b>📜 Script</b> để soi chỗ hụt. Đề thật có audio ở 📗 Thí luyện Cambridge."],tip:"Đừng mở script sớm: nghe và đoán trước thì tai mới lên."},
  read:{t:"📖 Cách học Reading",time:"20–30 phút mỗi bài",steps:["Học các <b>🔑 từ khóa</b> đầu bài (2 phút).","Bấm <b>⏱ Bấm giờ 20'</b>, đọc câu hỏi trước → đọc lướt tìm chỗ chứa đáp án.","Gặp từ lạ: <b>đoán nghĩa từ câu xung quanh</b>, không tra ngay.","Nộp bài xong mới bôi đen từ lạ để tra & 👹 lưu vào Tâm ma.","TRUE/FALSE/NOT GIVEN: NOT GIVEN = bài <b>không hề nhắc tới</b>, FALSE = bài nói ngược lại."],tip:"Sai câu nào thì tìm lại đúng dòng trong bài chứa đáp án, hiểu vì sao sai."},
@@ -7007,7 +7045,7 @@ const HELP_TOUR={
  {tab:"vocab",el:"#myW, #myM, #p-vocab button[onclick='addMyWord()']",pulse:["#p-vocab button[onclick='addMyWord()']"],t:"📚 ⑥ ➕ Tự thêm từ",d:"Gặp từ hay ở ngoài (phim, sách)? Gõ từ + nghĩa vào đây để thả thẳng vào 👹 Tâm ma mà ôn."}],
  grammar:[{tab:"grammar",el:"#guMap",t:"🧩 Grammar ① Bản đồ bài học",d:"Bài học xếp theo cảnh giới và CEFR. Học <b>đúng thứ tự</b>: bài 🔒 chỉ mở khi bài trước đạt ≥ 80%."},
  {tab:"grammar",pre:()=>{const L=guUnits(Math.max(0,Math.min(realm(),REALMS.length-1)));const u=L.find(x=>!guPassedU(x)&&guOpen(x))||L[0]||GU[0];if(u)guOpenUnit(u.id);},el:"#guView .tpl",t:"🧩 ② Đọc lý thuyết",d:"Đọc lần lượt: công thức → cách dùng → dấu hiệu nhận biết → <b>⚠️ Lỗi người Việt hay mắc</b> (phần quan trọng nhất, đừng bỏ qua)."},
- {tab:"grammar",el:"#guView button[onclick^='guPractice']",pulse:["#guView button[onclick^='guPractice']"],t:"🧩 ③ ✏️ Làm bài tập",d:"10–12 câu, 5 dạng: trắc nghiệm, điền dạng đúng, tìm lỗi sai, viết lại câu, sắp xếp câu. <b>≥ 80%</b> mới mở bài sau. Câu sai tự thành tâm ma."},
+ {tab:"grammar",el:"#guView button[onclick^='guPractice']",pulse:["#guView button[onclick^='guPractice']"],t:"🧩 ③ ✏️ Làm bài tập",d:"12 câu rút ngẫu nhiên từ ngân hàng 20–30 câu, mỗi lần làm lại là đề mới. 5 dạng: trắc nghiệm, điền dạng đúng, tìm lỗi sai, viết lại câu, sắp xếp câu. <b>≥ 80%</b> mới mở bài sau. Câu sai tự thành tâm ma."},
  {tab:"grammar",el:"#p-grammar button[onclick='guReview()']",pulse:["#p-grammar button[onclick='guReview()']"],t:"🧩 ④ 🔁 Ôn tập trộn",d:"Mỗi tuần bấm 1 lần: trộn 12 câu từ các bài đã đạt để khỏi quên bài cũ. Hết bài của cảnh giới thì có <b>🌩️ Đại khảo</b>."},
  {tab:"grammar",el:"#genMode, #p-grammar button[onclick='genStart()']",pulse:["#p-grammar button[onclick='genStart()']"],t:"🧩 ⑤ 🎰 Luyện vô hạn",d:"Chủ điểm nào còn yếu thì chọn ở đây, máy ra 10 câu mới mỗi lần, không bao giờ hết đề."}],
  comm:[{tab:"comm",pre:()=>cmSwitch('sc'),el:"#cmTabC, #cmScene",pulse:["#cmTabC"],t:"💬 Giao tiếp ① 🎭 Tình huống nhập vai",d:"Chọn 1 cảnh đời thường (quán cà phê, hỏi đường…). App nói trước, ngươi <b>nói to</b> câu trả lời (hoặc gõ) rồi mới xem gợi ý, nhại lại cho trôi."},
@@ -7045,11 +7083,12 @@ const TOUR=[
  {tab:"home",el:"#hdrBtns",pulse:["#themeBtn","#bellBtn"],t:"🔔 Chuông · 🌙 Đổi giao diện",d:"Nút 🌙/☀️ bên cạnh để đổi giao diện tối / sáng. Chuông: ta réo khi ngươi lười, báo đạo hữu kế bên vừa học gì, và thỉnh thoảng phát quà khi ngươi chăm. Mỗi ngày tối đa 5 lần."},
  {tab:"home",pre:()=>{const c=$("#tabs"),b=c.querySelector('[data-id="bq"]');if(b)c.scrollLeft=Math.max(0,b.offsetLeft-12);},el:"#tabs, #menuBtn",pulse:['#tabs button[data-id="bq"]','#tabs button[data-id="tl"]',"#menuBtn"],t:"🗺️ Bản đồ tông môn",d:"3 nút đang nhấp nháy: <b>🧘 Bế Quan</b> = luyện nền (Từ vựng, Ngữ pháp, Giao tiếp). <b>⚔️ Thí Luyện</b> = 4 kỹ năng thi + đề Cambridge thật. <b>☰</b> góc trái = xem tất cả tab."},
  {tab:"home",get el(){return innerWidth<760?'#nextHour button[onclick="taskStart()"]':"#nextHour";},pulse:['#nextHour button[onclick="taskStart()"]'],t:"🎯 Mỗi ngày bắt đầu từ đây",d:"Ô này luôn đề xuất <b>giờ học tiếp theo</b> theo Lộ trình. Bấm <b>🚀 Đi học luôn</b>: checklist từng bước hiện ở góc màn hình, đi theo ngươi qua mọi tab, làm xong việc là tự tick. Đủ bước thì bấm ✅ Xong giờ này."},
+ {tab:"home",el:"#kgCard",t:"📚 Hành trang kiến thức",d:"Đây là <b>toàn bộ bài học</b> sư phụ đã chuẩn bị: 52 bài ngữ pháp, hơn 250 bộ từ, truyện, 75 đề Cambridge thật, đề Speaking/Writing… Mỗi dòng có thanh tiến độ <b>đã học/tổng</b>. Lỡ quên mình đang học tới đâu? Bấm <b>▶ Học tiếp</b> ở dòng đó là tới đúng bài tiếp theo. Mục tiêu: <b>đi hết mọi dòng</b>."},
  {tab:"plan",el:"#planMap",t:"🗺️ Lộ trình 950 giờ",d:"5 cảnh giới, mỗi ô = 1 giờ học thật. Đủ giờ + vượt <b>🌩️ lôi kiếp</b> mới lên cấp, mở bài khó hơn. Bảng <b>🎯 Target band</b> + 📈 biểu đồ cho biết ngươi đang ở band mấy."},
  {tab:"read",el:"#tourDemo",t:"✨ Thử tay: bôi đen để dịch",act:"sel",d:"Ở mọi tab (trừ Vocabulary), bôi đen chữ tiếng Anh là hiện nghĩa + từ điển. <b>Làm thử ngay:</b> ① bôi đen chữ <mark>reliable</mark> trong khung vàng → ② đọc nghĩa, loại từ trong bong bóng → ③ bấm <b>👹 Lưu vào Tâm ma</b>. Lưu xong mới đi tiếp được."},
  {tab:"wrong",el:"#p-wrong .card",t:"👹 Tâm ma: kho từ & câu sai",d:"Mọi câu ngươi làm sai, mọi từ ngươi lưu đều thành <b>tâm ma</b>. Ở đây đã có chữ <b>reliable</b> ngươi vừa lưu + <b>3 con sư phụ tặng sẵn</b>. Mỗi ngày dành 10 phút vào trảm: đúng thì chém, sai thì nó hồi máu."},
  {tab:"wrong",el:"#p-wrong .helpBtn",t:"❓ Không biết học sao? Bấm nút này",d:"Mỗi phần (Tâm ma, Vocabulary, Grammar, Giao tiếp, Listening, Reading, Speaking, Writing) đều có nút <b>❓ Cách học</b> ở góc trên. Bấm vào là có <b>lộ trình từng bước</b> + nút <b>🧭 Chỉ tận nơi</b> để ta trỏ cho từng nút bấm."},
- {tab:"home",el:null,t:"🎉 Xong vòng tham quan!",d:"1 ngày học chỉ cần: <b>① 🚀 Đi học luôn</b> theo checklist → <b>② 10 phút trảm tâm ma</b> → <b>③ cuối tuần 1 đề 📗 Cambridge</b>. Vào phần nào thấy lạ thì bấm <b>❓ Cách học</b>. Xem lại vòng này: ☰ → 🧭 Xem lại hướng dẫn tân thủ.",last:1}];
+ {tab:"home",el:null,t:"🎉 Xong vòng tham quan!",d:"1 ngày học chỉ cần: <b>① 🚀 Đi học luôn</b> theo checklist → <b>② 10 phút trảm tâm ma</b> → <b>③ cuối tuần 1 đề 📗 Cambridge</b>. Rảnh thêm thì mở <b>📚 Hành trang kiến thức</b> ở Động phủ, bấm ▶ Học tiếp dòng nào còn thấp. Vào phần nào thấy lạ thì bấm <b>❓ Cách học</b>. Xem lại vòng này: ☰ → 🧭 Xem lại hướng dẫn tân thủ.",last:1}];
 let TL=TOUR;
 let tourI=0;
 function tourStart(force){if(!force&&(S.tourDone||!S.sect||onbBusy()||!PROF.list.length))return;TL=TOUR;tourI=0;closePopup();tourShow();}
