@@ -212,6 +212,7 @@ details>summary{cursor:pointer;font-weight:600}
 .layers{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:10px 0 6px}
 .layers i{display:block;height:14px;border-radius:4px;background:var(--line)}
 .layers i.on{background:linear-gradient(90deg,var(--pink),var(--gold));box-shadow:0 0 6px var(--gold)}
+#guOverview .sk{grid-template-columns:136px 1fr 40px!important}.guSecBtn.on{outline:2px solid var(--accent,#e4508f)}
 .sk{display:grid;grid-template-columns:118px 1fr 40px;gap:8px;align-items:center;font-size:.85rem;margin:3px 0}
 #trBubble{position:fixed;z-index:220;display:none;pointer-events:none;background:var(--card);color:var(--ink);font-size:.98rem;line-height:1.5;padding:8px 12px;border-radius:12px;border:1.5px solid var(--pink);box-shadow:0 6px 24px rgba(0,0,0,.25)}
 #trBubble .trSave{pointer-events:auto}
@@ -806,7 +807,7 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 <section class="page" id="p-grammar">
   <div class="card">
     <h1>🧩 Grammar</h1>
-    <p style="margin-top:0">Lộ trình <b>52 bài theo khung CEFR</b> (bám theo <i>English Grammar in Use</i> & <i>Cambridge Grammar for IELTS</i>) (A1 → C1), chia theo cảnh giới. Mỗi bài gồm <b>lý thuyết đầy đủ</b> (công thức, cách dùng, dấu hiệu, lỗi người Việt hay mắc, ứng dụng IELTS) và <b>ngân hàng 20–28 câu bài tập 5 dạng</b> (mỗi lượt rút 12 câu mới): trắc nghiệm · điền dạng đúng · tìm lỗi sai · viết lại câu · sắp xếp câu.</p>
+    <p style="margin-top:0">Lộ trình <b>52 bài theo khung CEFR</b> (bám theo <i>English Grammar in Use</i> & <i>Cambridge Grammar for IELTS</i>) (A1 → C1), chia theo cảnh giới. Mỗi bài gồm <b>lý thuyết đầy đủ</b> (công thức, cách dùng, dấu hiệu, lỗi người Việt hay mắc, ứng dụng IELTS) và <b>ngân hàng 35–50 câu bài tập 5 dạng</b>, luyện riêng từng dạng: trắc nghiệm · điền dạng đúng · tìm lỗi sai · viết lại câu · sắp xếp câu. Qua bài bằng bài kiểm tra tổng hợp 12 câu trộn.</p>
     <p class="small muted">⚡ Tích tiểu thành đại: đạt ≥ 80% mới mở bài tiếp theo. Xong hết bài của cảnh giới → <b>Đại khảo 15 câu</b> (≥ 12 đạt) → điều kiện độ kiếp. Câu sai vào 👹 Tâm ma.</p>
     <div id="guOverview"></div>
     <div class="row" style="margin-top:8px"><button class="btn soft sm" onclick="guReview()">🔁 Ôn tập trộn 12 câu</button></div>
@@ -4961,7 +4962,7 @@ GU.push(
 # ✍️ Cách luyện
 - Mỗi bài viết: dán vào ✍️ Writing → 🔍 Soi lỗi → tự sửa theo checklist → làm bài tập này để luyện “mắt soi lỗi”.`,ex:[
 "e|[The number of people]A [who uses]B [public transport]C [has fallen.]D|B|who use|who thay cho “people” → số nhiều.",
-"e|[Researches]A [show that]B [reading]C [reduces stress.]D|A|Research|research không đếm được.",
+"e|[Research]A [show that]B [reading]C [reduces stress.]D|B|shows that|research không đếm được → động từ số ít: Research shows that…",
 "e|[Since 2015,]A [the city]B [built]C [three new bridges.]D|C|has built|Since → hiện tại hoàn thành.",
 "e|[Tourism has]A [a big impact]B [to]C [local culture.]D|C|on|impact on.",
 "e|[Many people]A [enjoy]B [to travel]C [abroad.]D|C|travelling|enjoy + V-ing.",
@@ -4982,6 +4983,44 @@ GU.push(
    🧩 GRAMMAR ENGINE: lý thuyết, bài tập 5 dạng, mở khóa tuần tự, đại khảo
    ========================================================= */
 const GU_PASS=80,GU_N=12;
+/* ➕ Mở rộng ngân hàng: từ các câu ĐÚNG đã có (đáp án trắc nghiệm, điền từ, câu đã sửa lỗi, câu viết lại) sinh thêm câu “Sắp xếp” và “Tìm lỗi sai”.
+   Chỉ nối vào CUỐI ngân hàng nên id câu cũ (gu-<bài>-<số>) giữ nguyên. */
+function guDerive(u){const out=[],seenO=new Set(),seenE=new Set();const clean=s=>s.replace(/\s+/g," ").trim();
+  const ok=s=>s&&!/___|\?\?|\(|\)|\/|~|\|/.test(s)&&/^[A-Z"'].*[.?!]$/.test(s);
+  const wc=s=>s.split(" ").length;
+  u.ex.forEach(x=>{const f=x.split("|");if(f[0]==="o")seenO.add(norm(f[2].split("~")[0]));if(f[0]==="e")seenE.add(norm(f[1]));});
+  const addO=(s,ex)=>{s=clean(s);if(/\s[.?!,]$|\s[.?!,]\s/.test(s))return;if(!ok(s)||wc(s)<5||wc(s)>16||seenO.has(norm(s)))return;seenO.add(norm(s));
+    let w=s.replace(/[.?!]$/,"").split(" ");if(w[0]!=="I"&&!/^[A-Z]{2}/.test(w[0])&&!(w[0][0]===w[0][0].toUpperCase()&&/^(Mr|Mrs|Ms|Dr|Hanoi|Vietnam|London|Tom|Anna|Linh|Nam|Mai|John|Mary|Minh|Lan)/.test(w[0])))w[0]=w[0][0].toLowerCase()+w[0].slice(1);
+    const ch=[];if(w.length<=9)ch.push(...w);else{for(let i=0;i<w.length;){const n=(w.length-i>9-ch.length)?2:1;ch.push(w.slice(i,i+n).join(" "));i+=n;}}
+    let sh=ch.slice();for(let k=0;k<6&&sh.join(" ")===ch.join(" ");k++)sh=shuffle(sh);
+    out.push(["o",sh.join(" / "),s,(ex||"Sắp xếp lại đúng trật tự câu.")].join("|"));};
+  const addE=(pre,bad,post,good,ex)=>{pre=clean(pre);post=clean(post);bad=clean(bad);if(!bad||bad.split(" ").length>4||/[()—]/.test(bad+good))return;const full=clean(pre+" "+bad+" "+post);if(!/[.?!]$/.test(full)||/___|\(|\//.test(full)||wc(full)<5||wc(full)>18)return;
+    const P=pre?pre.split(" "):[],Q=post?post.split(" "):[];const need=3;let a=Math.min(P.length,Math.max(0,need-Math.min(Q.length,need)));if(P.length&&a===0)a=1;let b=need-a;if(b>Q.length){b=Q.length;a=need-b;}if(a>P.length)return;
+    const split=(arr,n)=>{const r=[];let i=0;for(let k=0;k<n;k++){const len=Math.ceil((arr.length-i)/(n-k));r.push(arr.slice(i,i+len).join(" "));i+=len;}return r;};
+    const segs=[...split(P,a),bad,...split(Q,b)];if(segs.length!==4||segs.some(z=>!/[A-Za-z]/.test(z)))return;const L="ABCD"[a];const str=segs.map((z,i)=>`[${z}]${"ABCD"[i]}`).join(" ");if(seenE.has(norm(str)))return;seenE.add(norm(str));
+    out.push(["e",str,L,good,ex||""].join("|"));};
+  let nO=0,nE=0,nT=0;
+  u.ex.forEach(x=>{const f=x.split("|");
+    if(f[0]==="m"){const opts=f[2].split(";"),a=+f[3],good=opts[a];
+      if(/^Câu nào|^Chọn câu/.test(f[1])){addO(good,f[4]);return;}
+      const parts=f[1].split("___");if(parts.length!==2)return;addO(parts[0]+good+parts[1],f[4]);
+      const bads=opts.filter((o,i)=>i!==a&&!/^\(|—|-$/.test(o));if(bads.length&&parts[0].trim()+parts[1].trim()){const bad=bads[(f[1].length)%bads.length];addE(parts[0],bad,parts[1],good,f[4]);}}
+    else if(f[0]==="g"){const parts=f[1].replace(/\s*\([^)]*\)/,"").split("___");if(parts.length===2)addO(parts[0]+f[2].split("~")[0]+parts[1],f[3]);}
+    else if(f[0]==="e"){const segs=[...f[1].matchAll(/\[([^\]]+)\]([A-D])/g)];const fixed=clean(segs.map(m=>m[2]===f[2]?f[3]:m[1]).join(" ")),wrong=clean(segs.map(m=>m[1]).join(" "));addO(fixed,f[4]);
+      if(!/[()]/.test(f[3])&&ok(fixed)&&nT<6){nT++;out.push(["t","Câu sau có 1 lỗi sai. Viết lại cả câu cho đúng: “"+wrong+"”",fixed,f[4]||""].join("|"));}}
+    else if(f[0]==="t")addO(f[2].split("~")[0],f[3]);});
+  const o=out.filter(x=>x[0]==="o").slice(0,12),e=out.filter(x=>x[0]==="e").slice(0,8),t=out.filter(x=>x[0]==="t");return o.concat(e,t);}
+GU.forEach(u=>{if(!u._der){u._der=1;u.ex=u.ex.concat(guDerive(u));}});
+const GU_TYPES=[["m","🔘 Trắc nghiệm"],["g","✍️ Điền dạng đúng"],["e","🔎 Tìm lỗi sai"],["t","🔁 Viết lại câu"],["o","🧩 Sắp xếp câu"]];
+function guByType(u,k){const all=guParse(u);return all.filter(q=>(u.ex[+q.id.split("-").pop()]||"")[0]===k);}
+function guSection(id,k){const u=GU.find(x=>x.id===id);const qs=shuffle(guByType(u,k));if(!qs.length)return;const T=GU_TYPES.find(x=>x[0]===k)[1];$("#guRes").innerHTML="";
+  document.querySelectorAll("#guView .guSecBtn").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  $("#guQuiz").innerHTML=`<h3 style="margin:12px 0 4px">${T} · ${qs.length} câu</h3><div class="small muted">Làm hết các câu dạng này. Phần này để luyện kỹ từng dạng; muốn qua bài thì làm <b>📝 Kiểm tra tổng hợp</b>.</div><div id="guSecQ"></div>`;
+  renderQuiz($("#guSecQ"),qs,{custom:true,onDone:(ok,n)=>{const pct=Math.round(ok/n*100);S.guSec=S.guSec||{};const key=u.id+":"+k;S.guSec[key]=Math.max(S.guSec[key]||0,pct);save();
+    const nx=GU_TYPES.map(x=>x[0]).filter(x=>x!==k&&guByType(u,x).length&&(S.guSec[u.id+":"+x]==null));
+    $("#guRes").innerHTML=`<div class="msg" style="font-style:normal;margin-top:10px"><b>${T}: ${ok}/${n} (${pct}%)</b><div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="guSection('${u.id}','${k}')">🔄 Làm lại phần này</button>${nx.length?`<button class="btn sm" onclick="guSection('${u.id}','${nx[0]}')">➡️ Sang ${GU_TYPES.find(x=>x[0]===nx[0])[1]}</button>`:""}<button class="btn ${guPassedU(u)?"ghost":"ok"} sm" onclick="guPractice('${u.id}')">📝 Kiểm tra tổng hợp</button></div></div>`;guSecBtns(u);}});
+  $("#guQuiz").scrollIntoView({behavior:"smooth"});}
+function guSecBtns(u){const B=$("#guSecs");if(!B)return;const sc=S.guSec||{};B.innerHTML=GU_TYPES.map(([k,T])=>{const n=guByType(u,k).length;if(!n)return "";const b=sc[u.id+":"+k];return `<button class="btn soft sm guSecBtn" data-k="${k}" onclick="guSection('${u.id}','${k}')">${T} <span class="small">(${n})</span>${b!=null?` <span class="small">${b>=80?"✅":""}${b}%</span>`:""}</button>`;}).join("");}
 /* mỗi lượt làm bài: rút 12 câu cân bằng 5 dạng, ưu tiên câu chưa gặp gần đây → “Làm lại” luôn ra đề mới */
 function guPick(u,n){const all=guParse(u);if(all.length<=n)return shuffle(all);S.guSeen=S.guSeen||{};const seen=new Set(S.guSeen[u.id]||[]);
   const by={};all.forEach(q=>{const k=(u.ex[+q.id.split("-").pop()]||"m")[0];(by[k]=by[k]||[]).push(q);});
@@ -5006,18 +5045,19 @@ function guPassedU(u){return (S.gu[u.id]||0)>=GU_PASS;}
 function guPassed(r){return guUnits(r).filter(guPassedU).length;}
 function guOpen(u){if(u.r>lvl())return false;if(u.r<lvl()||guPassedU(u))return true;const list=guUnits(u.r);const i=list.indexOf(u);return i===0||guPassedU(list[i-1]);}
 function guRender(){const r=lvl();
-  $("#guOverview").innerHTML=REALMS.map((R,i)=>{const n=guUnits(i).length,d=guPassed(i);return `<div class="sk"><span>${R.ic} ${R.n}${i>r?" 🔒":""}</span><div class="bar" style="height:8px"><i style="width:${d/n*100}%"></i></div><span class="small">${d}/${n}</span></div>`;}).join("");
+  $("#guOverview").innerHTML=REALMS.map((R,i)=>{const n=guUnits(i).length,d=guPassed(i);return `<div class="sk"><span style="white-space:nowrap">${R.ic} ${R.n}${i>r?" 🔒":""}</span><div class="bar" style="height:8px"><i style="width:${d/n*100}%"></i></div><span class="small">${d}/${n}</span></div>`;}).join("");
   $("#guMap").innerHTML=REALMS.map((R,ri)=>{const list=guUnits(ri);const lock=ri>r;
     return `<details class="card" ${ri===Math.min(r,4)?"open":""} style="padding:12px 16px"><summary>${R.ic} ${R.n} Kỳ · CEFR ${list[0].cefr.split("–")[0]}${lock?" 🔒":""} <span class="pill ${guPassed(ri)===list.length?"ok":"gold"}">${guPassed(ri)}/${list.length} bài</span></summary>
      ${list.map((u,k)=>{const open=guOpen(u),best=S.gu[u.id];return `<div class="wrongitem"><div>${guPassedU(u)?"✅":open?"▶️":"🔒"} <b>Bài ${k+1}:</b> ${esc(u.t)} <span class="pill blue">${u.cefr}</span>${u.isNew&&!guPassedU(u)?' <span class="pill gold">🆕 mới</span>':""}${best!=null?` <span class="small muted">tốt nhất ${best}%</span>`:""}</div><button class="btn ${open?"":"ghost"} sm" onclick="guOpenUnit('${u.id}')" ${open?"":"disabled"}>${guPassedU(u)?"Ôn lại":"Học"}</button></div>`;}).join("")}
      <div class="row" style="margin-top:10px"><button class="btn sm" ${lock||guPassed(ri)<list.length?"disabled":""} onclick="guExam(${ri})">🌩️ Đại khảo ${R.n} (15 câu, ≥ 12 đạt)</button><span class="small muted">${guPassed(ri)<list.length?"Hoàn thành hết các bài để mở đại khảo":`Điểm tốt nhất: ${S.test["g"+(ri+1)]||0}/15`}</span></div></details>`;}).join("");}
 function guOpenUnit(id){const u=GU.find(x=>x.id===id);if(!u||!guOpen(u)){toast("🔒 Hoàn thành bài trước (≥ 80%) để mở bài này");return;}const list=guUnits(u.r);const k=list.indexOf(u);
   $("#guView").innerHTML=`<div class="card"><div class="row"><span class="pill">${REALMS[u.r].ic} ${REALMS[u.r].n} · Bài ${k+1}/${list.length}</span><span class="pill blue">CEFR ${u.cefr}</span>${guPassedU(u)?`<span class="pill ok">✅ Đã đạt ${S.gu[u.id]}%</span>`:""}</div>
-   <h2 style="margin:10px 0 4px">${esc(u.t)}</h2><div class="small muted">📘 Đọc kỹ lý thuyết → làm ${Math.min(GU_N,u.ex.length)} câu (rút ngẫu nhiên từ ngân hàng <b>${u.ex.length} câu</b>, đủ 5 dạng: trắc nghiệm, điền dạng đúng, tìm lỗi sai, viết lại câu, sắp xếp câu) → đạt ≥ ${GU_PASS}% để mở bài tiếp theo. Mỗi lần “Làm lại” là một đề MỚI.</div>
+   <h2 style="margin:10px 0 4px">${esc(u.t)}</h2><div class="small muted">📘 Đọc kỹ lý thuyết → luyện <b>từng dạng</b> bên dưới (ngân hàng <b>${u.ex.length} câu</b>, mỗi phần làm hết câu của dạng đó) → làm <b>📝 Kiểm tra tổng hợp</b> 12 câu trộn, đạt ≥ ${GU_PASS}% để mở bài tiếp theo (mỗi lần làm lại là đề mới).</div>
    <div class="tpl" style="white-space:normal;margin-top:10px">${guMd(u.th)}</div>
-   <div class="row" style="margin-top:10px"><button class="btn" onclick="guPractice('${u.id}')">✏️ Làm bài tập (${Math.min(GU_N,u.ex.length)} câu)</button>${u.gen?`<button class="btn soft sm" onclick="$('#genMode').value='${u.gen}';genStart();$('#genBox').scrollIntoView({behavior:'smooth'})">🎰 Luyện thêm vô hạn</button>`:""}</div>
-   <div id="guQuiz"></div><div id="guRes"></div></div>`;$("#guView").scrollIntoView({behavior:"smooth"});}
-function guPractice(id){const u=GU.find(x=>x.id===id);const qs=guPick(u,GU_N);$("#guRes").innerHTML="";
+   <h3 style="margin:14px 0 6px">✏️ Luyện theo từng dạng</h3><div id="guSecs" class="row" style="gap:6px"></div>
+   <div class="row" style="margin-top:10px"><button class="btn" onclick="guPractice('${u.id}')">📝 Kiểm tra tổng hợp (${Math.min(GU_N,u.ex.length)} câu trộn · ≥ ${GU_PASS}% để qua bài)</button>${u.gen?`<button class="btn soft sm" onclick="$('#genMode').value='${u.gen}';genStart();$('#genBox').scrollIntoView({behavior:'smooth'})">🎰 Luyện thêm vô hạn</button>`:""}</div>
+   <div id="guQuiz"></div><div id="guRes"></div></div>`;guSecBtns(u);$("#guView").scrollIntoView({behavior:"smooth"});}
+function guPractice(id){const u=GU.find(x=>x.id===id);const qs=guPick(u,GU_N);$("#guRes").innerHTML="";document.querySelectorAll("#guView .guSecBtn").forEach(b=>b.classList.remove("on"));
   renderQuiz($("#guQuiz"),qs,{custom:true,onDone:(ok,n)=>{const pct=Math.round(ok/n*100);const before=guPassedU(u);S.gu[u.id]=Math.max(S.gu[u.id]||0,pct);save();
     const list=guUnits(u.r),k=list.indexOf(u),next=list[k+1];
     $("#guRes").innerHTML=`<div class="msg" style="font-style:normal;margin-top:10px"><b>Kết quả: ${ok}/${n} (${pct}%)</b> · ${pct>=GU_PASS?"✅ ĐẠT!":"❌ Chưa đạt 80%. Đọc lại phần ⚠️ lỗi hay mắc rồi làm lại (câu hỏi được trộn mới)."} <div class="row" style="margin-top:8px"><button class="btn ${pct>=GU_PASS?"ghost":""} sm" onclick="guPractice('${u.id}')">🔄 Làm lại</button>${pct>=GU_PASS&&next?`<button class="btn ok sm" onclick="guOpenUnit('${next.id}')">✅ Pass · Bài tiếp: ${esc(next.t)}</button>`:""}${pct>=GU_PASS&&!next?`<button class="btn ok sm" onclick="guExam(${u.r})">✅ Pass · 🌩️ Vào Đại khảo</button>`:""}</div></div>`;
@@ -7078,7 +7118,7 @@ function tourRect(els){const vh=innerHeight;let L=1e9,T=1e9,R=-1e9,B=-1e9;els.fo
 const HELP={
  wrong:{t:"👹 Cách học Tâm ma",time:"10–15 phút mỗi ngày, làm đầu hoặc cuối buổi",steps:["Tâm ma tự sinh ra từ câu sai ở mọi tab và từ ngươi bôi đen lưu lại. Không cần tự thêm.","Từ vựng mới: mở <b>📖 Từ điển tâm ma</b>, đọc nghĩa, loại từ, họ từ, cụm từ, bấm 🔊 đọc theo → bấm <b>✅ Đã thuộc</b>.","Vào <b>⚔️ Trảm liên hoàn</b>: mỗi lần hỏi một kiểu khác (nghĩa, loại từ, điền câu…). Đúng = chém 1 nhát, sai = tâm ma hồi máu.","Đổi gió bằng <b>🧩 Ghép cặp</b>, <b>⏱️ Boss 60 giây</b>, <b>⌨️ Gõ dịch Anh⇄Việt</b>, <b>✍️ Đặt câu</b> (khó nhất, nhớ lâu nhất).","<b>Luật trảm 4 lần</b> (dạng bài tự khó dần): ① lần đầu: chọn nghĩa / chọn từ → ngủ 3 ngày → ② tự gõ từ & gõ nghĩa → ngủ 7 ngày → ③ loại từ, họ từ, cụm từ, sắp xếp câu → ngủ 30 ngày → ④ tự đặt câu, trảm xong là chết hẳn (có thưởng 💎)."],tip:"Đừng để quá 30 con tồn đọng. Thấy số 👹 trên đầu trang tăng là biết phải vào trảm."},
  vocab:{t:"📚 Cách học Vocabulary",time:"20–30 phút, mỗi buổi 1 chủ đề",steps:["Chọn chủ đề ở ô chọn phía trên: ⭐ = nên học tiếp, ✓ = đã lướt hết, con số = thẻ đã lướt / tổng số thẻ.","Nhìn từ → <b>tự đoán nghĩa trong đầu</b> → bấm thẻ để lật.","Đọc IPA, họ từ, cụm từ hay đi kèm → bấm 🔊 và <b>đọc to câu ví dụ</b> 2 lần.","Nhớ thì 😎 Nhớ, quên thì 😵 Quên (từ quên tự thành tâm ma). Nhớ 3 lần = thuộc.","Cuối buổi bấm <b>🧠 Quiz 10 câu</b>: ≥ 80% mới Pass, dưới thì làm lại."],tip:"Bộ 📗 Từ đề thật Cambridge là từ hay gặp trong đề thi: lên Trúc Cơ thì ưu tiên bộ này."},
- grammar:{t:"🧩 Cách học Grammar",time:"30 phút mỗi bài",steps:["Học <b>đúng thứ tự</b> trên bản đồ bài, không nhảy cóc.","Đọc lý thuyết: công thức → cách dùng → dấu hiệu nhận biết.","Đọc kỹ phần <b>⚠️ Lỗi người Việt hay mắc</b> (quan trọng nhất).","Làm bài tập: mỗi lượt 12 câu, đủ 5 dạng, rút từ ngân hàng 20–30 câu. Phải <b>≥ 80%</b> (10/12) mới mở bài sau. Bấm <b>🔄 Làm lại</b> là ra đề mới. Câu sai thành tâm ma.","Hết bài của cảnh giới → làm <b>🌩️ Đại khảo</b> (điều kiện độ kiếp)."],tip:"Sai 1 câu thì đọc lại đúng mục lý thuyết của câu đó trước khi làm lại."},
+ grammar:{t:"🧩 Cách học Grammar",time:"30 phút mỗi bài",steps:["Học <b>đúng thứ tự</b> trên bản đồ bài, không nhảy cóc.","Đọc lý thuyết: công thức → cách dùng → dấu hiệu nhận biết.","Đọc kỹ phần <b>⚠️ Lỗi người Việt hay mắc</b> (quan trọng nhất).","Luyện <b>từng dạng</b> (trắc nghiệm · điền dạng · tìm lỗi · viết lại · sắp xếp): mỗi phần làm hết câu của dạng đó trong ngân hàng 35–50 câu.","Làm <b>📝 Kiểm tra tổng hợp</b> 12 câu trộn: phải <b>≥ 80%</b> (10/12) mới mở bài sau. Làm lại là ra đề mới. Câu sai thành tâm ma.","Hết bài của cảnh giới → làm <b>🌩️ Đại khảo</b> (điều kiện độ kiếp)."],tip:"Sai 1 câu thì đọc lại đúng mục lý thuyết của câu đó trước khi làm lại."},
  comm:{t:"💬 Cách học Giao tiếp",time:"10–15 phút, nên làm hằng ngày",steps:["<b>🎭 Tình huống:</b> chọn 1 cảnh đời thường (quán cà phê, hỏi đường…).","App nói trước → ngươi <b>nói to</b> câu trả lời (hoặc gõ) → rồi mới xem gợi ý.","Nhại lại câu gợi ý cho tới khi nói trôi chảy.","<b>⚡ Câu lẻ phản xạ nhanh</b> (nút thứ 2 trên đầu trang): nhìn câu tiếng Việt, nói ra tiếng Anh trước khi hết giờ, rồi xem đáp án và nghe lại."],tip:"Mục tiêu là nói không cần dịch trong đầu. Nói sai cũng được, im lặng mới là thua."},
  listen:{t:"🎧 Cách học Listening",time:"30 phút mỗi bài",steps:["Nghe câu dài hay “đứng hình” thì luyện <b>🔓 Bộ giải mã câu dài</b> trước, vài câu mỗi ngày.","Chọn bài → <b>❓ Nghe & trả lời</b>: không xem chữ, nghe tối đa 2 lần.","<b>🔪 Tách cụm</b> những câu nghe sai để thấy từ nối và cụm từ.","<b>✍️ Chép chính tả</b> đoạn khó: nghe từng câu, gõ lại.","Cuối cùng mới mở <b>📜 Script</b> để soi chỗ hụt. Đề thật có audio ở 📗 Thí luyện Cambridge."],tip:"Đừng mở script sớm: nghe và đoán trước thì tai mới lên."},
  read:{t:"📖 Cách học Reading",time:"20–30 phút mỗi bài",steps:["Học các <b>🔑 từ khóa</b> đầu bài (2 phút).","Bấm <b>⏱ Bấm giờ 20'</b>, đọc câu hỏi trước → đọc lướt tìm chỗ chứa đáp án.","Gặp từ lạ: <b>đoán nghĩa từ câu xung quanh</b>, không tra ngay.","Nộp bài xong mới bôi đen từ lạ để tra & 👹 lưu vào Tâm ma.","TRUE/FALSE/NOT GIVEN: NOT GIVEN = bài <b>không hề nhắc tới</b>, FALSE = bài nói ngược lại."],tip:"Sai câu nào thì tìm lại đúng dòng trong bài chứa đáp án, hiểu vì sao sai."},
@@ -7102,7 +7142,7 @@ const HELP_TOUR={
  {tab:"vocab",el:"#myW, #myM, #p-vocab button[onclick='addMyWord()']",pulse:["#p-vocab button[onclick='addMyWord()']"],t:"📚 ⑥ ➕ Tự thêm từ",d:"Gặp từ hay ở ngoài (phim, sách)? Gõ từ + nghĩa vào đây để thả thẳng vào 👹 Tâm ma mà ôn."}],
  grammar:[{tab:"grammar",el:"#guMap",t:"🧩 Grammar ① Bản đồ bài học",d:"Bài học xếp theo cảnh giới và CEFR. Học <b>đúng thứ tự</b>: bài 🔒 chỉ mở khi bài trước đạt ≥ 80%."},
  {tab:"grammar",pre:()=>{const L=guUnits(Math.max(0,Math.min(realm(),REALMS.length-1)));const u=L.find(x=>!guPassedU(x)&&guOpen(x))||L[0]||GU[0];if(u)guOpenUnit(u.id);},el:"#guView .tpl",t:"🧩 ② Đọc lý thuyết",d:"Đọc lần lượt: công thức → cách dùng → dấu hiệu nhận biết → <b>⚠️ Lỗi người Việt hay mắc</b> (phần quan trọng nhất, đừng bỏ qua)."},
- {tab:"grammar",el:"#guView button[onclick^='guPractice']",pulse:["#guView button[onclick^='guPractice']"],t:"🧩 ③ ✏️ Làm bài tập",d:"12 câu rút ngẫu nhiên từ ngân hàng 20–30 câu, mỗi lần làm lại là đề mới. 5 dạng: trắc nghiệm, điền dạng đúng, tìm lỗi sai, viết lại câu, sắp xếp câu. <b>≥ 80%</b> mới mở bài sau. Câu sai tự thành tâm ma."},
+ {tab:"grammar",el:"#guSecs, #guView button[onclick^='guPractice']",pulse:["#guView .guSecBtn","#guView button[onclick^='guPractice']"],t:"🧩 ③ ✏️ Luyện từng dạng → 📝 Kiểm tra",d:"Phía trên có 5 nút: trắc nghiệm, điền dạng đúng, tìm lỗi sai, viết lại câu, sắp xếp câu; mỗi nút làm hết câu dạng đó. Sau đó bấm <b>📝 Kiểm tra tổng hợp</b> (12 câu trộn) đạt <b>≥ 80%</b> mới mở bài sau. Câu sai tự thành tâm ma."},
  {tab:"grammar",el:"#p-grammar button[onclick='guReview()']",pulse:["#p-grammar button[onclick='guReview()']"],t:"🧩 ④ 🔁 Ôn tập trộn",d:"Mỗi tuần bấm 1 lần: trộn 12 câu từ các bài đã đạt để khỏi quên bài cũ. Hết bài của cảnh giới thì có <b>🌩️ Đại khảo</b>."},
  {tab:"grammar",el:"#genMode, #p-grammar button[onclick='genStart()']",pulse:["#p-grammar button[onclick='genStart()']"],t:"🧩 ⑤ 🎰 Luyện vô hạn",d:"Chủ điểm nào còn yếu thì chọn ở đây, máy ra 10 câu mới mỗi lần, không bao giờ hết đề."}],
  comm:[{tab:"comm",pre:()=>cmSwitch('sc'),el:"#cmTabC, #cmScene",pulse:["#cmTabC"],t:"💬 Giao tiếp ① 🎭 Tình huống nhập vai",d:"Chọn 1 cảnh đời thường (quán cà phê, hỏi đường…). App nói trước, ngươi <b>nói to</b> câu trả lời (hoặc gõ) rồi mới xem gợi ý, nhại lại cho trôi."},

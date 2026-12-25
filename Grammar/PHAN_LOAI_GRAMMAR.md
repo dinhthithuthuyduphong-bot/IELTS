@@ -154,3 +154,12 @@ Lời giảng và bài tập trong app đều viết mới bằng tiếng Việt
 | 121–128 Prepositions (time, place) | `lk8`, `lk11` |
 | 129–136 Noun/adjective/verb + preposition | `ht2` |
 | 137–145 Phrasal verbs | `ht7` |
+
+
+## Cập nhật: luyện theo từng dạng
+- Mỗi bài trong app có 5 nút luyện riêng theo dạng: Trắc nghiệm · Điền dạng đúng · Tìm lỗi sai · Viết lại câu · Sắp xếp câu. Bấm nút nào thì làm hết câu của dạng đó.
+- Để qua bài: làm **Kiểm tra tổng hợp** 12 câu trộn, đạt ≥ 80%.
+- Ngân hàng hiện có 2.510 câu (mỗi bài 38–57 câu). Ngoài câu soạn tay, app sinh thêm câu từ chính các câu ĐÚNG đã có trong bài, không viết nội dung mới:
+  - **Sắp xếp câu:** xáo trật tự từ của đáp án đúng.
+  - **Tìm lỗi sai:** đặt một phương án sai của câu trắc nghiệm vào câu rồi chia câu thành 4 phần.
+  - **Viết lại câu cho đúng:** lấy câu sai trong bài tìm lỗi, yêu cầu viết lại cả câu.
