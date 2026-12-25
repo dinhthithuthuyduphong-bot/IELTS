@@ -474,6 +474,7 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 .onDotS{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 5px rgba(34,197,94,.8);margin-right:4px;vertical-align:middle}.onPill{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;color:#16a34a;background:rgba(34,197,94,.12);border-radius:999px;padding:1px 8px;white-space:nowrap}.foMem .pill.isOff{opacity:.55}
 .goPulse{z-index:5}
 .wrongitem .wlSay{flex:0 0 auto;align-self:flex-start;margin-right:8px}
+.csQ{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px dashed rgba(200,120,150,.22)}.csQ span{flex:1}.csQ .btn{padding:3px 8px}.csPart{margin:6px 0}.csPart>summary{cursor:pointer;padding:4px 0}
 .kgRow{display:grid;grid-template-columns:minmax(150px,1.1fr) 2fr 64px auto;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(200,120,150,.25)}
 .kgRow:last-child{border-bottom:0}.kgRow .kgN{font-weight:600;font-size:.92rem}.kgRow .kgC{font-size:.8rem;text-align:right;white-space:nowrap}
 .kgRow .kgX{grid-column:1/-1;font-size:.78rem;opacity:.75;margin-top:-2px}.kgRow.kgDone .kgN::after{content:" ✅"}
@@ -694,6 +695,12 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
     <div class="row" style="margin-top:8px"><select id="cueSel"></select><button class="btn" onclick="cueStart()">⏱ Bắt đầu (1' chuẩn bị + 2' nói)</button></div>
     <div id="cue"></div></div>
   </div>
+  <div class="card" id="csCard">
+    <h2>📕 Đề Speaking thật · Cambridge IELTS <span class="pill">66 đề</span></h2>
+    <p class="small muted" style="margin-top:0">Câu hỏi Part 1 – 2 – 3 <b>nguyên văn</b> từ các đề thi thật đã ra (bộ Cambridge IELTS 3–21 trong kho Thí luyện). Chọn đề → bấm 🔊 nghe câu hỏi → trả lời to theo A.R.E → bấm 🧑‍⚖️ để đưa câu đó đi chấm.</p>
+    <div class="row"><select id="csSel" onchange="csShow(1)" style="max-width:100%"></select></div>
+    <div id="csBox"></div>
+  </div>
   <div class="card">
     <h2>🧑‍⚖️ Giám khảo Speaking</h2>
     <p class="small muted" style="margin-top:0">Chọn câu hỏi → bấm 🎙️ và trả lời bằng giọng nói (Chrome tự chuyển thành chữ) → chấm sơ bộ trong app, hoặc copy đề chấm dán vào AI miễn phí (Claude / ChatGPT / Gemini). AI chỉ đọc được chữ nên <b>không chấm được phát âm</b>.</p>
@@ -783,6 +790,12 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
     <button class="btn ghost" onclick="runCheck()">🔍 Soi lỗi ngữ pháp</button><button class="btn" onclick="saveEssay()">💾 Lưu bài</button><div id="chkOut"></div>
     <div class="aiBox"><h3 style="margin:0 0 6px">🧑‍⚖️ Giám khảo chấm band</h3><div class="row"><button class="btn soft sm" onclick="aiLocal('W')">📊 Chấm sơ bộ (trong app)</button><button class="btn sm" onclick="aiCopy('W')">🤖 Copy đề chấm AI</button><button class="btn ghost sm" onclick="aiPasteUI('W')">📥 Dán kết quả AI</button></div><div id="aiW"></div></div>
     <div id="essays"></div>
+  </div>
+  <div class="card" id="wmCard">
+    <h2>📜 Bài mẫu Cambridge có giám khảo chấm <span class="pill">79 bài</span></h2>
+    <p class="small muted" style="margin-top:0">Lấy từ phần <i>Sample / Model answers</i> cuối các cuốn Cambridge IELTS: bài <b>thí sinh thật</b> kèm <b>band</b> và <b>nhận xét nguyên văn của giám khảo</b>, cùng bài mẫu do giám khảo viết. Học cách chấm: đọc nhận xét → tìm đúng chỗ được khen / bị trừ trong bài.</p>
+    <div class="row"><select id="wmBand" onchange="wmInit()"><option value="">Tất cả</option><option value="m">⭐ Bài giám khảo viết</option><option value="7">Band 7+</option><option value="6">Band 6 – 6.5</option><option value="5">Band 5.5 trở xuống</option></select><select id="wmSel" onchange="wmShow(1)" style="max-width:100%"></select></div>
+    <div id="wmBox"></div>
   </div>
   <button id="errFab" onclick="document.body.classList.toggle('errOpen')">🚫 Lỗi hay mắc</button>
   <aside id="errSide"><div class="card" style="margin:0"><h2 style="margin-top:0">🚫 Lỗi ngữ pháp người Việt hay mắc <span class="small muted">(app soi được)</span></h2><div id="errRef"></div></div></aside>
@@ -4791,8 +4804,10 @@ function kgRows(){const r=lvl(),R=[];
   if(bt)R.push({ic:"📜",n:"Truyện · chương",d:bd,open:bo,tot:bt,x:bn&&`Tiếp: ${bn.t} · chương ${bn.c+1}`,go:()=>{go("lib");setTimeout(()=>{if(bn)openBook(bn.id,bn.c);},250);}});
   [["L","🎧","Cambridge Listening"],["R","📖","Cambridge Reading"],["W","✍️","Cambridge Writing"]].forEach(([k,ic,n])=>{const c=kgCam(k);if(c.tot)R.push({ic,n,...c,x:c.next&&`Đề tiếp: Cam ${c.next.b} · Test ${c.next.t}`,go:()=>kgCamGo(k,c.next)});});
   const cu=kgSel("#cueSel",i=>CUES[i]&&!!(S.cueDone||{})[CUES[i].t]);if(cu)R.push({ic:"🎤",n:"Speaking Part 2",...cu,x:cu.next&&"Đề tiếp: "+cu.next.textContent.replace(/ 🔒.*$/,""),go:()=>kgSelGo("speak","#cueSel",cu.next,cueStart)});
+  const cs=kgSel("#csSel",i=>!!(S.csDone||{})[CSP[i]&&CSP[i].id]);if(cs)R.push({ic:"📕",n:"Speaking đề thật Cambridge",...cs,x:cs.next&&"Đề tiếp: "+cs.next.textContent,go:()=>kgSelGo("speak","#csSel",cs.next,csShow)});
   const graded=new Set((S.aiScores||[]).filter(x=>x.k==="S").map(x=>x.title));const sq=kgSel("#spQ",(i,o)=>graded.has(String(o.value).slice(0,60)));if(sq)R.push({ic:"🗣️",n:"Speaking Part 1 & 3",...sq,x:sq.next&&"Câu tiếp: "+sq.next.textContent.replace(/ 🔒.*$/,"").slice(0,70),go:()=>kgSelGo("speak","#spQ",sq.next)});
   const ess=new Set((S.essays||[]).map(e=>e.p));const wr=kgSel("#wSel",i=>PROMPTS[i]&&ess.has(PROMPTS[i][0]));if(wr)R.push({ic:"✍️",n:"Writing · đề luyện viết",...wr,x:wr.next&&"Đề tiếp: "+PROMPTS[+wr.next.value][0],go:()=>kgSelGo("write","#wSel",wr.next,showPrompt)});
+  if(WMOD.length){const sn=S.wmSeen||{},ni=WMOD.findIndex(x=>!sn[x.id]);R.push({ic:"📜",n:"Bài mẫu Writing có chấm",d:WMOD.filter(x=>sn[x.id]).length,open:WMOD.length,tot:WMOD.length,x:ni>=0&&"Bài tiếp: "+wmLabel(WMOD[ni]),go:()=>{go("write");setTimeout(()=>{const B=$("#wmBand");if(B)B.value="";wmInit();if(ni>=0){$("#wmSel").value=String(ni);wmShow(1);}stepPulse([$("#wmSel")]);},250);}});}
   return R;}
 let KG_GO=[];
 function kgRender(){const C=$("#kgCard");if(!C)return;const R=kgRows();KG_GO=R.map(x=>x.go);const pct=R.length?Math.round(R.reduce((a,x)=>a+(x.tot?x.d/x.tot:0),0)/R.length*100):0;
@@ -4987,6 +5002,46 @@ function aiHist(k){const L=(S.aiScores||[]).filter(x=>x.k===k).slice(0,8);if(!L.
 function spInit(){const s=$("#spQ");if(!s)return;const opts=[...P1.map(q=>["Part 1",q[0]]),...P3.map(q=>["Part 3",q[0]]),...CUES.map(c=>["Part 2",c.t])];s.innerHTML=opts.map(([p,q])=>`<option value="${esc(q)}" data-r="${p==="Part 1"?0:p==="Part 2"?1:2}">${p} · ${esc(q.slice(0,80))}</option>`).join("");}
 function spMic(){const b=$("#spMic");if(SR){SR.stop();SR=null;b.textContent="🎙️ Bắt đầu nói";S._spDur=(Date.now()-S._spT0)/6e4;$("#spDur").textContent=`Đã nói ${Math.round(S._spDur*60)} giây`;return;}
   S._spT0=Date.now();const ta=$("#spT"),base=ta.value?ta.value+" ":"";const dummy=h("div");srStart(dummy,t=>{ta.value=base+t;});if(SR){b.textContent="⏹ Dừng";}}
+/* 📕 Đề Speaking thật + 📜 Bài mẫu Writing có giám khảo chấm: số hoá từ bộ Cambridge IELTS (Cambridge University Press) có trong kho Thí luyện */
+const CSP=J("data-cam-speak")||[],WMOD=J("data-cam-wmodel")||[];
+function csInit(){const s=$("#csSel");if(!s)return;s.innerHTML=CSP.map((x,i)=>{const t=x.p2.t.replace(/^Describe /,"").replace(/\.$/,"");return `<option value="${i}">Cam ${x.b} · Test ${x.t} — ${esc(t.length>58?t.slice(0,56)+"…":t)}</option>`;}).join("");csMarks();csShow();}
+function csMarks(){markSel($("#csSel"),i=>!!(S.csDone||{})[CSP[i]&&CSP[i].id]);}
+function csMark(id){S.csDone=S.csDone||{};S.csDone[id]=1;save();csMarks();try{kgRender();}catch(e){}}
+function csQ(q){return `<div class="csQ"><span>${esc(q)}</span><button class="btn ghost sm" title="Nghe câu hỏi" onclick="csSay(this)">🔊</button><button class="btn ghost sm" title="Trả lời câu này với Giám khảo" onclick="csAns(this)">🧑‍⚖️</button></div>`;}
+function csTxt(b){return b.parentNode.querySelector("span").textContent;}
+function csSay(b){say(csTxt(b));}
+function csAns(b){S._dSaid="";S._dT0=0;spFrom(csTxt(b));}
+function csShow(user){const x=CSP[+$("#csSel").value||0],B=$("#csBox");if(!x||!B)return;const r=lvl();
+  B.innerHTML=`<div class="small muted" style="margin:6px 0">Nguồn: <b>Cambridge IELTS ${x.b}, Test ${x.t}</b> (Cambridge University Press) · đề thi thật đã ra.</div>
+   <details class="csPart" open><summary><b>Part 1</b> · ${esc(x.p1t||"Familiar topics")} <span class="small muted">(4–5 phút, mỗi câu nói 2–3 câu)</span></summary>${x.p1.map(csQ).join("")}</details>
+   <details class="csPart" ${r>=1?"open":""}><summary><b>Part 2</b> · Cue card <span class="small muted">(1' chuẩn bị + 2' nói)</span></summary><div class="tpl" style="margin-top:6px"><b>${esc(x.p2.t)}</b>\nYou should say:\n${x.p2.b.map(b=>"• "+esc(b)).join("\n")}</div><div class="row"><button class="btn sm" onclick="csCue()">⏱ Kể 2 phút</button><button class="btn ghost sm" onclick="say(CSP[+$('#csSel').value].p2.t)">🔊 Nghe đề</button><button class="btn ghost sm" id="csRec">⏺ Thu âm</button></div><div id="csBar"></div><div id="csRecO"></div></details>
+   <details class="csPart" ${r>=2?"open":""}><summary><b>Part 3</b> · Thảo luận <span class="small muted">(4–5 phút, trả lời dài + lý do + ví dụ)</span></summary>${x.p3.map(([t,qs])=>`${t&&t!=="Discussion"?`<div class="small" style="margin:8px 0 2px"><b>◆ ${esc(t)}</b></div>`:""}${qs.map(csQ).join("")}`).join("")}</details>
+   <div class="row" style="margin-top:8px"><button class="btn" onclick="csFull()">🎤 Thi thử cả đề (Part 1 → 2 → 3)</button>${(S.csDone||{})[x.id]?`<span class="pill">✅ đã luyện</span>`:""}</div>`;
+  $("#csRec").onclick=e=>recToggle(e.target,$("#csRecO"));}
+function csCue(){if(lvl()<1&&!breachMem.cue){toast("🔒 Part 2 mở ở Trúc Cơ Kỳ (hoặc ⚡ vượt cấp ở thẻ Part 2 phía trên). Giờ luyện Part 1 trước nhé!",4000);return;}const x=CSP[+$("#csSel").value||0];say(x.p2.t);
+  bar($("#csBar"),60,"📝 1 phút chuẩn bị (ghi từ khóa)",()=>{toast("Bắt đầu nói! 2 phút 🎤");bar($("#csBar"),120,"🎤 Nói liên tục 2 phút",()=>{$("#csBar").innerHTML="<b class='small'>⏰ Hết giờ! +1 lượt Speaking</b>";addXP(10);spkPlus();csMark(x.id);});});}
+function csFull(){if(lvl()<3&&!breachMem.full){toast("🔒 Thi thử cả đề mở ở Nguyên Anh Kỳ (hoặc ⚡ vượt cấp ở thẻ Full Speaking Test). Giờ luyện từng Part ở trên trước nhé!",4500);return;}const x=CSP[+$("#csSel").value||0];
+  fullQ=[...x.p1.slice(0,5).map(q=>({p:"Part 1",q,think:5,talk:30})),{p:"Part 2",q:x.p2.t+"\nYou should say:\n"+x.p2.b.map(b=>"• "+b).join("\n"),think:60,talk:120},...x.p3.flatMap(g=>g[1]).slice(0,5).map(q=>({p:"Part 3",q,think:5,talk:45}))];fullI=0;S._csFull=x.id;$("#fullBox").scrollIntoView({behavior:"smooth",block:"start"});fullStep();}
+{const _fs=fullStep;fullStep=function(){if(fullI>=fullQ.length&&S._csFull){csMark(S._csFull);S._csFull=null;}return _fs.apply(this,arguments);};const _fst=fullStart;fullStart=function(){S._csFull=null;return _fst.apply(this,arguments);};}
+function wmLabel(x){return `Cam ${x.b} · Test ${x.t}${x.gt?" (GT)":""} · Task ${x.task} · ${x.kind==="model"?"⭐ bài giám khảo viết":"Band "+x.band+" · thí sinh thật"}`;}
+function wmInit(){const s=$("#wmSel");if(!s)return;const f=($("#wmBand")||{}).value||"",cur=s.value;const ok=x=>!f||(f==="m"?x.kind==="model":x.kind==="sample"&&(f==="7"?+x.band>=7:f==="6"?+x.band>=6&&+x.band<7:+x.band<6));
+  s.innerHTML=WMOD.map((x,i)=>ok(x)?`<option value="${i}">${esc(wmLabel(x))}</option>`:"").join("");if([...s.options].some(o=>o.value===cur))s.value=cur;wmMarks();wmShow();}
+function wmMarks(){markSel($("#wmSel"),i=>!!(S.wmSeen||{})[WMOD[i]&&WMOD[i].id]);}
+function wmHtml(x){const wc=wordCount(x.essay.join(" "));return `<div class="small muted" style="margin:6px 0">Nguồn: <b>Cambridge IELTS ${x.b}, Test ${x.t}${x.gt?" (General Training)":""}, Writing Task ${x.task}</b> · phần Sample/Model answers cuối sách (Cambridge University Press).</div>
+   <div class="row"><span class="pill ${x.kind==="model"?"gold":""}">${x.kind==="model"?"⭐ Bài mẫu giám khảo viết (rất tốt)":"🎓 Band "+x.band+" · bài thí sinh thật"}</span><span class="small muted">${wc} từ</span></div>
+   ${x.prompt?`<div class="tpl" style="margin-top:6px"><b>Đề:</b> ${esc(x.prompt)}</div>`:""}
+   ${x.comment?`<details open><summary>🧑‍⚖️ Nhận xét của giám khảo <span class="small muted">(nguyên văn tiếng Anh)</span></summary><div class="tpl" style="margin-top:6px">${esc(x.comment)}</div></details>`:""}
+   <details open><summary>📄 Bài viết</summary><div class="tpl" style="margin-top:6px;white-space:pre-wrap">${esc(x.essay.join("\n\n"))}</div></details>
+   <p class="small muted">${x.kind==="sample"?"⚠️ Bài thí sinh <b>giữ nguyên lỗi gốc</b> để bạn thấy giám khảo trừ điểm ở đâu: đừng học theo lỗi! ":""}Bản số hoá bằng máy quét có thể sót vài chữ; nghi ngờ thì mở sách đối chiếu.</p>
+   <p class="small">💡 Cách học: đọc nhận xét → tìm trong bài đúng những chỗ giám khảo khen / chê theo 4 tiêu chí (Task · Coherence · Lexical · Grammar) → tự viết lại 1 đoạn tốt hơn.</p>`;}
+function wmShow(user){const s=$("#wmSel"),x=WMOD[+s.value],B=$("#wmBox");if(!B)return;if(!x||s.value===""){B.innerHTML=`<p class="muted small">Không có bài nào ở mức band này.</p>`;return;}
+  const hasT=!x.gt&&(()=>{try{const b=cxBook(String(x.b));return !!(b&&b.tests[x.t]&&b.tests[x.t].W);}catch(e){return false;}})();
+  B.innerHTML=wmHtml(x)+(hasT?`<button class="btn soft sm" onclick="wmOpenTest()">📗 Mở đề này trong Thí luyện (xem đề + tự viết)</button>`:"");
+  if(user){S.wmSeen=S.wmSeen||{};if(!S.wmSeen[x.id]){S.wmSeen[x.id]=1;save();wmMarks();}}}
+function wmOpenTest(){const x=WMOD[+$("#wmSel").value];if(!x)return;go("mock");setTimeout(()=>{try{$("#cxBook").value=String(x.b);cxTests();$("#cxTest").value=x.t;$("#cxSkill").value="W";cxParts();const P=$("#cxPart");if(P&&P.querySelector(`option[value="${x.task-1}"]`))P.value=String(x.task-1);cxInfo();stepPulse([$("#cxGo")]);}catch(e){}},250);}
+function wmFor(b,t,task){return WMOD.map((x,i)=>[x,i]).filter(([x])=>String(x.b)===String(b)&&String(x.t)===String(t)&&!x.gt&&(!task||x.task===task));}
+function wmPop(){const c=cxCur;if(!c)return;const task=/Task 1/.test(c.part)?1:/Task 2/.test(c.part)?2:0,L=wmFor(c.b,c.t,task);if(!L.length)return;S.wmSeen=S.wmSeen||{};L.forEach(([x])=>S.wmSeen[x.id]=1);save();
+  popup(`<div style="text-align:left;max-height:70vh;overflow:auto"><h3 style="margin-top:0">📜 Bài mẫu có chấm · Cam ${c.b} Test ${c.t}</h3>${!c.done?`<p class="msg small" style="font-style:normal">Mẹo: tự viết xong rồi hẵng đọc bài mẫu thì mới thấy mình thiếu gì.</p>`:""}${L.map(([x])=>`<h4 style="margin:12px 0 4px">Task ${x.task}</h4>`+wmHtml(x)).join("<hr>")}</div>`);}
 function spFrom(q){const s=$("#spQ");if(![...s.options].some(o=>o.value===q))s.insertAdjacentHTML("afterbegin",`<option value="${esc(q)}">${esc(q)}</option>`);s.value=q;$("#spT").value=S._dSaid||"";S._spDur=S._dT0?(Date.now()-S._dT0)/6e4:0;$("#spT").scrollIntoView({behavior:"smooth",block:"center"});toast("Đã đưa câu trả lời sang Giám khảo Speaking.");}
 
 /* =========================================================
@@ -5238,9 +5293,9 @@ const GO_RULES={
  mock:[[/lịch sử thí luyện|làm lại câu sai/i,"@hist"],[/listening/i,"@camL"],[/reading/i,"@camR"],[/writing/i,"@camW"],[/audioscript|đáp án|chữa|chép/i,"#cxHist,#cxGo"],[/.*/,"#cxGo"]],
  read:[[/từ khóa/i,"#rText"],[/.*/,"#rSel,button[onclick^='readTimer']"]],
  lib:[[/.*/,"@book"]],
- speak:[[/phao|cụm từ hay|cụm/i,"#phrSide"],[/part 2|🎤/i,"button[onclick^='cueStart'],#cueLock"],[/giám khảo|chấm/i,"button[onclick^=\"aiLocal('S')\"]"],[/part 3/i,"#drillSet,button[onclick^='drillNext']"],[/.*/,"#drillSet,button[onclick^='drillNext']"]],
+ speak:[[/phao|cụm từ hay|cụm/i,"#phrSide"],[/đề thật|cambridge/i,"#csSel"],[/part 2|🎤/i,"button[onclick^='cueStart'],#cueLock"],[/giám khảo|chấm/i,"button[onclick^=\"aiLocal('S')\"]"],[/part 3/i,"#drillSet,button[onclick^='drillNext']"],[/.*/,"#drillSet,button[onclick^='drillNext']"]],
  comm:[[/câu lẻ|phản xạ/i,"#cmTabS"],[/.*/,"#cmTabC"]],
- write:[[/ghép câu/i,"#builder"],[/soi lỗi/i,"button[onclick^='runCheck']"],[/lưu/i,"button[onclick^='saveEssay']"],[/giám khảo|chấm/i,"button[onclick^=\"aiLocal('W')\"]"],[/.*/,"#wSel,#essay"]]};
+ write:[[/ghép câu/i,"#builder"],[/bài mẫu có chấm|nhận xét giám khảo/i,"#wmSel"],[/soi lỗi/i,"button[onclick^='runCheck']"],[/lưu/i,"button[onclick^='saveEssay']"],[/giám khảo|chấm/i,"button[onclick^=\"aiLocal('W')\"]"],[/.*/,"#wSel,#essay"]]};
 function stepTarget(st){const pg=$("#p-"+st.tab);if(!pg)return [];const vis=e=>e.getClientRects().length;const t=String(st.t||"");const R=(GO_RULES[st.tab]||[]).find(r=>r[0].test(t));if(!R)return [];let q=R[1];
   const cam=sk=>{const k=$("#cxSkill");if(k){const o=[...k.options].find(x=>x.value===sk||x.textContent.includes(sk==="L"?"Listening":sk==="R"?"Reading":"Writing"));if(o&&k.value!==o.value){k.value=o.value;k.dispatchEvent(new Event("change"));}}return "#cxBook,#cxSkill,#cxGo";};
   if(q==="@camL")q=cam("L");else if(q==="@camR")q=cam("R");else if(q==="@camW")q=cam("W");
@@ -5310,7 +5365,7 @@ function cxWSRender(){const c=cxCur;S.cxDraft=S.cxDraft||{};const dr=S.cxDraft[c
    <div class="small muted" style="margin-top:6px">📝 Đề bài (app tự đọc từ sách, sửa lại nếu chữ bị sai):</div><textarea id="cxTask" placeholder="Đang đọc đề từ sách…" style="width:100%;min-height:70px">${esc(dr.task||"")}</textarea>
    ${cxWFull()?`<div class="row cxWT" style="margin-top:8px;gap:6px"><button class="btn sm" data-wt="1" onclick="cxWT(1)">📊 Task 1 · <span id="cxWc1">0</span>/150 từ</button><button class="btn ghost sm" data-wt="2" onclick="cxWT(2)">💬 Task 2 · <span id="cxWc2">0</span>/250 từ</button></div>`:""}
    <textarea id="cxEssay" style="width:100%;min-height:46vh;margin-top:6px" placeholder="Viết bài ở đây… (tự lưu nháp)">${esc(dr.t||"")}</textarea>
-   <div class="row"><span class="small">Số từ: <b id="cxWc">0</b></span><button class="btn ghost sm" onclick="cxWCheck()">🔍 Soi lỗi</button><button class="btn sm" onclick="cxWSave()">💾 Nộp & lưu bài</button></div><div id="cxChk"></div>
+   <div class="row"><span class="small">Số từ: <b id="cxWc">0</b></span><button class="btn ghost sm" onclick="cxWCheck()">🔍 Soi lỗi</button><button class="btn sm" onclick="cxWSave()">💾 Nộp & lưu bài</button></div><div id="cxChk"></div>${wmFor(c.b,c.t,/Task 1/.test(c.part)?1:/Task 2/.test(c.part)?2:0).length?`<button class="btn ghost sm" style="margin-top:6px" onclick="wmPop()">📜 Bài mẫu có giám khảo chấm của đề này</button>`:""}
    <div class="aiBox"><b>🧑‍⚖️ Giám khảo</b><div class="row" style="margin-top:4px"><button class="btn soft sm" onclick="aiLocal('CW')">📊 Chấm sơ bộ</button><button class="btn sm" onclick="aiCopy('CW')">🤖 Copy đề chấm AI</button><button class="btn ghost sm" onclick="aiPasteUI('CW')">📥 Dán kết quả</button></div><div id="aiCW"></div></div>`
   :`<div class="small muted">Câu hỏi ở trang bên trái. Đọc câu hỏi, bấm 🎙️ và trả lời to, như đang ngồi trước giám khảo.</div>
    <input id="cxSpQ" placeholder="(Tùy chọn) chép câu hỏi đang trả lời" value="${esc(dr.q||"")}" style="width:100%;margin-top:6px">
@@ -5349,7 +5404,7 @@ function markAll(){try{
   markSel($("#rSel"),i=>READS[i]&&S.best[READS[i].id]!=null);
   markSel($("#lSel"),i=>LISTENS[i]&&S.best[LISTENS[i].id]!=null);
   const ess=new Set((S.essays||[]).map(e=>e.p));markSel($("#wSel"),i=>PROMPTS[i]&&ess.has(PROMPTS[i][0]));
-  markSel($("#cueSel"),i=>CUES[i]&&!!(S.cueDone||{})[CUES[i].t]);
+  markSel($("#cueSel"),i=>CUES[i]&&!!(S.cueDone||{})[CUES[i].t]);try{csMarks();wmMarks();}catch(e){}
   const graded=new Set((S.aiScores||[]).filter(x=>x.k==="S").map(x=>x.title));markSel($("#spQ"),(i,o)=>graded.has(o.value.slice(0,60)));
   const M=cxDoneMap(),k=$("#cxSkill")&&$("#cxSkill").value,b=$("#cxBook")&&$("#cxBook").value;
   if(k){markSel($("#cxTest"),(i,o)=>{const L=M[b+"-"+o.value+"-"+k];return L?(L.some(x=>x.part&&/Full/.test(x.part)||x.T===40)?true:"half"):false;});
@@ -5456,8 +5511,8 @@ const HELP={
  comm:{t:"💬 Cách học Giao tiếp",time:"10–15 phút, nên làm hằng ngày",steps:["<b>🎭 Tình huống:</b> chọn 1 cảnh đời thường (quán cà phê, hỏi đường…).","App nói trước → ngươi <b>nói to</b> câu trả lời (hoặc gõ) → rồi mới xem gợi ý.","Nhại lại câu gợi ý cho tới khi nói trôi chảy.","<b>⚡ Câu lẻ phản xạ nhanh</b> (nút thứ 2 trên đầu trang): nhìn câu tiếng Việt, nói ra tiếng Anh trước khi hết giờ, rồi xem đáp án và nghe lại."],tip:"Mục tiêu là nói không cần dịch trong đầu. Nói sai cũng được, im lặng mới là thua."},
  listen:{t:"🎧 Cách học Listening",time:"30 phút mỗi bài",steps:["Nghe câu dài hay “đứng hình” thì luyện <b>🔓 Bộ giải mã câu dài</b> trước, vài câu mỗi ngày.","Chọn bài → <b>❓ Nghe & trả lời</b>: không xem chữ, nghe tối đa 2 lần.","<b>🔪 Tách cụm</b> những câu nghe sai để thấy từ nối và cụm từ.","<b>✍️ Chép chính tả</b> đoạn khó: nghe từng câu, gõ lại.","Cuối cùng mới mở <b>📜 Script</b> để soi chỗ hụt. Đề thật có audio ở 📗 Thí luyện Cambridge."],tip:"Đừng mở script sớm: nghe và đoán trước thì tai mới lên."},
  read:{t:"📖 Cách học Reading",time:"20–30 phút mỗi bài",steps:["Học các <b>🔑 từ khóa</b> đầu bài (2 phút).","Bấm <b>⏱ Bấm giờ 20'</b>, đọc câu hỏi trước → đọc lướt tìm chỗ chứa đáp án.","Gặp từ lạ: <b>đoán nghĩa từ câu xung quanh</b>, không tra ngay.","Nộp bài xong mới bôi đen từ lạ để tra & 👹 lưu vào Tâm ma.","TRUE/FALSE/NOT GIVEN: NOT GIVEN = bài <b>không hề nhắc tới</b>, FALSE = bài nói ngược lại."],tip:"Sai câu nào thì tìm lại đúng dòng trong bài chứa đáp án, hiểu vì sao sai."},
- speak:{t:"🗣️ Cách học Speaking",time:"20–30 phút",steps:["Thuộc khung <b>A.R.E.</b>: Trả lời · Lý do · Ví dụ (xem hướng dẫn trong trang).","<b>🎲 Câu hỏi mới</b> → app đọc câu hỏi → nghĩ 5 giây → <b>nói to</b> trước khi hết giờ.","Bấm 🎙️ để máy ghi lại, nghe lại xem có ấp úng không.","Xem bài mẫu và <b>nhại theo</b> từng câu.","Muốn biết band: <b>📊 Chấm sơ bộ</b> hoặc <b>🤖 Copy đề chấm AI</b> dán vào Claude/ChatGPT, rồi 📥 dán kết quả lại."],tip:"Bí ý thì nhìn <b>🛟 Cụm phao cứu sinh</b> ở cột phải."},
- write:{t:"✍️ Cách học Writing",time:"40–60 phút mỗi bài",steps:["Đọc <b>🚫 lỗi người Việt hay mắc</b> ở cột phải trước khi viết.","Khởi động bằng <b>🧩 Ghép câu</b> để luyện câu phức (although, which, if…).","Chọn đề đúng cảnh giới, đọc template / cụm từ dưới đề → bấm <b>⏱ Bấm giờ</b> và viết.","Viết xong bấm <b>🔍 Soi lỗi</b>: sửa lỗi ngữ pháp, đủ số từ, có overview / quan điểm, không lặp từ.","Sửa xong 💾 Lưu → gửi <b>🧑‍⚖️ Giám khảo</b> chấm band. Đọc bài mẫu band 7+ để học cách triển khai ý."],tip:"Viết ít mà sửa kỹ hơn viết nhiều mà không sửa."}};
+ speak:{t:"🗣️ Cách học Speaking",time:"20–30 phút",steps:["Thuộc khung <b>A.R.E.</b>: Trả lời · Lý do · Ví dụ (xem hướng dẫn trong trang).","<b>🎲 Câu hỏi mới</b> → app đọc câu hỏi → nghĩ 5 giây → <b>nói to</b> trước khi hết giờ.","Bấm 🎙️ để máy ghi lại, nghe lại xem có ấp úng không.","Xem bài mẫu và <b>nhại theo</b> từng câu.","Luyện bằng <b>📕 Đề Speaking thật Cambridge</b> (66 đề): mỗi ngày 1 đề, đủ Part 1 → 2 → 3.","Muốn biết band: <b>📊 Chấm sơ bộ</b> hoặc <b>🤖 Copy đề chấm AI</b> dán vào Claude/ChatGPT, rồi 📥 dán kết quả lại."],tip:"Bí ý thì nhìn <b>🛟 Cụm phao cứu sinh</b> ở cột phải."},
+ write:{t:"✍️ Cách học Writing",time:"40–60 phút mỗi bài",steps:["Đọc <b>🚫 lỗi người Việt hay mắc</b> ở cột phải trước khi viết.","Khởi động bằng <b>🧩 Ghép câu</b> để luyện câu phức (although, which, if…).","Chọn đề đúng cảnh giới, đọc template / cụm từ dưới đề → bấm <b>⏱ Bấm giờ</b> và viết.","Viết xong bấm <b>🔍 Soi lỗi</b>: sửa lỗi ngữ pháp, đủ số từ, có overview / quan điểm, không lặp từ.","Sửa xong 💾 Lưu → gửi <b>🧑‍⚖️ Giám khảo</b> chấm band. Đọc bài mẫu band 7+ để học cách triển khai ý.","Đọc <b>📜 Bài mẫu Cambridge có giám khảo chấm</b>: bài thí sinh thật + band + nhận xét của giám khảo → biết chính xác vì sao bị trừ điểm."],tip:"Viết ít mà sửa kỹ hơn viết nhiều mà không sửa."}};
 const HELP_TOUR={
  wrong:[{tab:"wrong",el:"#wFilter",t:"👹 Tâm ma ① Lọc theo loại",d:"Tâm ma chia theo nguồn: 📚 Từ vựng, 🧩 Ngữ pháp, 🎧 Nghe, 📖 Đọc… Bấm 1 nút để chỉ trảm loại đó. Dòng 💤 bên dưới cho biết bao nhiêu con đang ngủ đông."},
  {tab:"wrong",pre:()=>showWrongList(),el:'#p-wrong button[onclick="showWrongList()"], #wBody',pulse:['#p-wrong button[onclick="showWrongList()"]'],t:"👹 ② 📋 Danh sách: xem mặt kẻ thù",d:"Mỗi con có <b>❤️ máu</b> (2–4): sai càng nhiều, máu càng dày. Nhìn qua để biết hôm nay phải chém bao nhiêu con."},
@@ -5495,16 +5550,18 @@ const HELP_TOUR={
  speak:[{tab:"speak",el:"#p-speak > .card:first-child details.guide > summary",t:"🗣️ Speaking ① Thuộc khung A.R.E.",d:"Bấm mở hướng dẫn này đọc trước: mọi câu trả lời theo khung <b>Answer · Reason · Example</b> (Trả lời · Lý do · Ví dụ). Có khung thì không bị bí."},
  {tab:"speak",el:"#drillSet, #p-speak button[onclick='drillNext()']",pulse:["#p-speak button[onclick='drillNext()']"],t:"🗣️ ② ⚡ Part 1 / Part 3 có đếm giờ",d:"Bấm <b>🎲 Câu hỏi mới</b> → app đọc câu hỏi → nghĩ 5 giây → <b>nói to</b> trước khi hết giờ. Xong xem bài mẫu và nhại theo."},
  {tab:"speak",el:"#cueSel, #p-speak button[onclick='cueStart()'], #cueLock",pulse:["#p-speak button[onclick='cueStart()']"],t:"🗣️ ③ 🎤 Part 2: kể chuyện 2 phút",d:"Chọn đề → 1 phút ghi từ khóa → nói 2 phút theo kiểu “phim ngắn 5 cảnh”. Mở theo cảnh giới."},
- {tab:"speak",el:"#spQ, #spMic, #p-speak button[onclick=\"aiCopy('S')\"]",pulse:["#spMic","#p-speak button[onclick=\"aiLocal('S')\"]","#p-speak button[onclick=\"aiCopy('S')\"]"],t:"🗣️ ④ 🧑‍⚖️ Giám khảo chấm band",d:"Chọn câu hỏi → bấm <b>🎙️</b> nói → <b>📊 Chấm sơ bộ</b> ngay trong app, hoặc <b>🤖 Copy đề chấm AI</b> dán vào Claude/ChatGPT miễn phí rồi 📥 dán kết quả lại."},
- {tab:"speak",el:"#fullBox, #fullLock",t:"🗣️ ⑤ 🎤 Full Speaking Test",d:"Thi thử đủ Part 1 → 2 → 3 như phòng thi thật. Mở khi lên cảnh giới cao."},
- {tab:"speak",el:"#phrSide, #phrFab",pulse:["#phrFab"],t:"🗣️ ⑥ 🛟 Cụm phao cứu sinh",d:"Bí ý, bí từ thì mở kho cụm này (máy tính: cột bên phải · điện thoại: nút tròn góc dưới). Học thuộc vài cụm mỗi ngày."}],
+ {tab:"speak",el:"#csSel, #csBox",pulse:["#csSel"],t:"🗣️ ④ 📕 Đề Speaking thật Cambridge",d:"66 đề thi thật (Part 1 – 2 – 3 nguyên văn). Chọn đề → 🔊 nghe câu hỏi → nói to → bấm <b>🧑‍⚖️</b> cạnh câu hỏi để đưa đi chấm. Part 2 có nút <b>⏱ Kể 2 phút</b>."},
+ {tab:"speak",el:"#spQ, #spMic, #p-speak button[onclick=\"aiCopy('S')\"]",pulse:["#spMic","#p-speak button[onclick=\"aiLocal('S')\"]","#p-speak button[onclick=\"aiCopy('S')\"]"],t:"🗣️ ⑤ 🧑‍⚖️ Giám khảo chấm band",d:"Chọn câu hỏi → bấm <b>🎙️</b> nói → <b>📊 Chấm sơ bộ</b> ngay trong app, hoặc <b>🤖 Copy đề chấm AI</b> dán vào Claude/ChatGPT miễn phí rồi 📥 dán kết quả lại."},
+ {tab:"speak",el:"#fullBox, #fullLock",t:"🗣️ ⑥ 🎤 Full Speaking Test",d:"Thi thử đủ Part 1 → 2 → 3 như phòng thi thật. Mở khi lên cảnh giới cao."},
+ {tab:"speak",el:"#phrSide, #phrFab",pulse:["#phrFab"],t:"🗣️ ⑦ 🛟 Cụm phao cứu sinh",d:"Bí ý, bí từ thì mở kho cụm này (máy tính: cột bên phải · điện thoại: nút tròn góc dưới). Học thuộc vài cụm mỗi ngày."}],
  write:[{tab:"write",el:"#errSide, #errFab",pulse:["#errFab"],t:"✍️ Writing ① 🚫 Đọc lỗi hay mắc trước",d:"Trước khi viết, đọc danh sách lỗi ngữ pháp người Việt hay mắc (máy tính: cột phải · điện thoại: nút tròn góc dưới) để khỏi mắc lại."},
  {tab:"write",el:".card:has(#builder) h2, #builder",t:"✍️ ② 🧩 Ghép câu khởi động",d:"Ghép các mảnh thành câu phức (although, which, if…). Câu phức là thứ kéo band Grammar lên."},
  {tab:"write",el:"#wSel, #wPrompt, #wGuide",pulse:["#p-write button[onclick='wTimer()']"],t:"✍️ ③ Chọn đề & đọc gợi ý",d:"Chọn đề đúng cảnh giới. Dưới đề có template / cụm từ cho Task 1, Task 2. Đọc xong bấm <b>⏱ Bấm giờ</b> rồi viết."},
  {tab:"write",el:"#essay, #wc",t:"✍️ ④ Viết bài",d:"Viết thẳng vào ô này, số từ đếm tự động. Task 1 ≥ 150 từ, Task 2 ≥ 250 từ."},
  {tab:"write",el:"#p-write button[onclick='runCheck()'], #p-write button[onclick='saveEssay()'], #chkOut",pulse:["#p-write button[onclick='runCheck()']","#p-write button[onclick='saveEssay()']"],t:"✍️ ⑤ 🔍 Soi lỗi → sửa → 💾 Lưu",d:"Bấm <b>🔍 Soi lỗi</b>: báo lỗi ngữ pháp + kiểm tra đủ từ, có overview / quan điểm, lặp từ. Lỗi ngữ pháp tự thành tâm ma. Sửa hết rồi bấm 💾 Lưu."},
  {tab:"write",el:"#p-write button[onclick=\"aiLocal('W')\"], #p-write button[onclick=\"aiCopy('W')\"], #p-write button[onclick=\"aiPasteUI('W')\"]",pulse:["#p-write button[onclick=\"aiLocal('W')\"]","#p-write button[onclick=\"aiCopy('W')\"]","#p-write button[onclick=\"aiPasteUI('W')\"]"],t:"✍️ ⑥ 🧑‍⚖️ Giám khảo chấm band",d:"Chấm sơ bộ trong app, hoặc copy đề chấm sang Claude/ChatGPT rồi dán kết quả về: band + lỗi tự vào Tâm ma."},
- {tab:"write",el:"#p-write details.guide[data-r] > summary",t:"✍️ ⑦ ⭐ Bài mẫu band 7+",d:"Viết xong mới mở bài mẫu: so cách mở bài, triển khai ý, từ nối với bài của mình."}]};
+ {tab:"write",el:"#wmBand, #wmSel, #wmBox",pulse:["#wmSel"],t:"✍️ ⑦ 📜 Bài mẫu có giám khảo chấm",d:"79 bài từ sách Cambridge: bài thí sinh thật kèm <b>band + nhận xét của giám khảo</b>. Lọc theo band, đọc nhận xét rồi tìm đúng chỗ bị trừ điểm trong bài."},
+ {tab:"write",el:"#p-write details.guide[data-r] > summary",t:"✍️ ⑧ ⭐ Bài mẫu band 7+",d:"Viết xong mới mở bài mẫu: so cách mở bài, triển khai ý, từ nối với bài của mình."}]};
 function helpOpen(k){const H=HELP[k];if(!H)return;popup(`<h2 style="margin-top:0">${H.t}</h2><div class="msg small" style="font-style:normal">⏱ ${H.time}</div><ol class="helpSteps">${H.steps.map(x=>`<li>${x}</li>`).join("")}</ol><div class="small" style="margin:8px 0">💡 ${H.tip}</div><div class="row" style="justify-content:center"><button class="btn sm" onclick="closePopup();helpTour('${k}')">🧭 Chỉ tận nơi</button></div>`);}
 function helpTour(k){TL=HELP_TOUR[k];tourI=0;tourShow();}
 function helpInit(){Object.keys(HELP).forEach(k=>{const h1=document.querySelector("#p-"+k+" .card h1");if(!h1||h1.querySelector(".helpBtn"))return;const b=document.createElement("button");b.className="helpBtn";b.textContent="❓ Cách học";b.onclick=()=>helpOpen(k);h1.append(b);});}
@@ -5547,7 +5604,7 @@ setInterval(()=>{try{tmSeed();}catch(e){}try{if(!S.tourDone&&S.sect&&!onbBusy()&
    ========================================================= */
 function renderAll(){if(typeof renderRank==="function")try{renderBag();renderRank();}catch(e){}initDecks();vocabStart();initVTest();renderPlan();renderHome();renderBookList();renderWrongHead();renderEssays();applyLocks();updateStats();}
 $("#rate").value=S.rate;$("#rateV").textContent=(+S.rate).toFixed(2);
-["renderConn","renderDecoder","initListen","renderListen","renderPhrases","initCue","initReadTests","renderRead","setupPrompts","renderWriteStatic","renderBuilder","guInit","initVTest","renderErrRef","initMock","initGen","fillVoiceSel","realInit","initComm","scRender","applyLocks","camInit","helpInit","cxInit","ecoInit","writeLocks","spInit","colorPanels"].forEach(n=>{try{window[n]();}catch(e){console.error(n,e);setTimeout(()=>toast("⚠️ Lỗi khi tải phần “"+n+"”: "+e.message+". Hãy chụp màn hình gửi mình nhé!",8000),1500);}});
+["renderConn","renderDecoder","initListen","renderListen","renderPhrases","initCue","csInit","wmInit","initReadTests","renderRead","setupPrompts","renderWriteStatic","renderBuilder","guInit","initVTest","renderErrRef","initMock","initGen","fillVoiceSel","realInit","initComm","scRender","applyLocks","camInit","helpInit","cxInit","ecoInit","writeLocks","spInit","colorPanels"].forEach(n=>{try{window[n]();}catch(e){console.error(n,e);setTimeout(()=>toast("⚠️ Lỗi khi tải phần “"+n+"”: "+e.message+". Hãy chụp màn hình gửi mình nhé!",8000),1500);}});
 try{renderAll();}catch(e){console.error(e);setTimeout(()=>toast("⚠️ Lỗi khi hiển thị: "+e.message,8000),1500);}
 setTimeout(()=>{try{tmWake();}catch(e){}},2500);if(S.adminMsg){setTimeout(()=>toast(S.adminMsg,5000),800);delete S.adminMsg;save();}
 let startTab="home";try{startTab=localStorage.getItem(KEY+"-tab")||"home";}catch(e){}

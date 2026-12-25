@@ -35,6 +35,10 @@ def main():
     data = tag("data-vocab", vocab)
     if os.path.exists(os.path.join(A, "grammar_plus.json")):  # ngân hàng bài tập + bài ngữ pháp mới (tools/build_grammar_plus.py)
         data += tag("data-grammar-plus", json.load(open(os.path.join(A, "grammar_plus.json"), encoding="utf-8")))
+    T = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+    for tid, fn in (("data-cam-speak", "cam_speaking.json"), ("data-cam-wmodel", "cam_wmodel.json")):
+        if os.path.exists(os.path.join(T, fn)):
+            data += tag(tid, json.load(open(os.path.join(T, fn), encoding="utf-8")))
     data += tag("data-comm", json.load(open(os.path.join(A, "comm.json"), encoding="utf-8")))
     data += tag("data-story-coffee", json.load(open(os.path.join(A, "story_coffee.json"), encoding="utf-8")))
     data += tag("data-books-meta", meta)
