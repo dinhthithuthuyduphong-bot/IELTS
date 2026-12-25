@@ -5,15 +5,18 @@
 | | Trước | Sau |
 |---|---|---|
 | Số bộ (deck) | 256 | **268** |
-| Số mục từ | 5.504 | **5.721** |
-| Số từ khác nhau | 4.611 | **4.819** |
+| Số mục từ | 5.504 | **5.411** |
+| Số từ khác nhau | 4.611 | **4.726** |
+
+Số mục giảm vì đã bỏ dạng chia (came, took…) và các từ bị lặp ở nhiều bộ.
 
 | Nguồn | Bộ | Từ | Có IPA | Có câu ví dụ | Có collocation | Có word family |
 |---|---|---|---|---|---|---|
-| Bộ gốc của app (theo chủ đề / cảnh giới) | 137 | 3.007 | 2.988 | 2.134 | 353 | 228 |
-| 📗 Chủ đề IELTS (Nguyễn Huyền) | 25 | 632 | 32 | 23 | 68 | 68 |
-| 📘 Cambridge Vocabulary for IELTS | 50 | 1.056 | 997 | **1.056** (trước: 596) | 0 | 0 |
-| 📙 Check Your Vocabulary for IELTS | 44 | 782 | 721 | **782** (trước: 394) | 0 | 0 |
+| Bộ gốc của app (theo chủ đề) | 31 | 372 | 372 | 372 | 353 | 228 |
+| 📗 Từ đề thật Cambridge & truyện | 106 | 2.325 | 2.325 | **2.325** (trước: 1.762) | 1 | 1 |
+| 📗 Chủ đề IELTS (Nguyễn Huyền) | 25 | 632 | 73 | 23 | 68 | 68 |
+| 📘 Cambridge Vocabulary for IELTS | 50 | 1.056 | 1.042 | **1.056** (trước: 596) | 0 | 0 |
+| 📙 Check Your Vocabulary for IELTS | 44 | 782 | 764 | **782** (trước: 394) | 0 | 0 |
 | 🎓 AWL bổ sung (mới) | 11 | 218 | 218 | 218 | 218 | 164 |
 | 🏛️ Chủ đề bổ sung (mới) | 1 | 26 | 26 | 26 | 26 | 17 |
 
@@ -34,11 +37,17 @@ Hai bộ **Cambridge Vocabulary** và **Check Your Vocabulary** trước đây l
 - **20 dạng chia** được đưa về từ gốc: rose → rise, fell → fall, froze → freeze, unlead → unleaded…
 - Câu ví dụ cũ là các mẩu từ điển cổ, nhiều câu sai nghĩa (vd. *"to be promoted sergeant"*, *"close prisoner"*). Toàn bộ đã được thay bằng **câu ví dụ mới, hoàn chỉnh, gắn với chủ đề IELTS**.
 
+**Đợt 2: 106 bộ "Từ đề thật Cambridge & truyện"** cũng lấy nghĩa từ điển tự động và bị cùng lỗi (vd. *follow* = "cú đánh theo (bi-a)", *rat* = "kẻ phản đảng").
+
+- **2.191 từ** được viết lại nghĩa ngắn, đúng từ loại, có câu ví dụ mới; 134 từ dùng lại nội dung đã soát ở bộ khác.
+- **93 mục** là dạng chia hoặc từ quá cổ bị bỏ; **217 mục** trùng với bộ cùng cảnh giới hoặc thấp hơn cũng bỏ.
+- **Phiên âm** ở mọi bộ được chuẩn hóa: sửa dấu trọng âm đặt sai chỗ, âm đọc theo từ loại (*lead* v., *live* v., *refuse* v.), và các phiên âm bị gắn nhầm từ.
+
 Tiến độ học không bị ảnh hưởng: tiến độ lưu theo từ, và thứ tự các bộ không đổi.
 
 ## 3. Độ phủ AWL (Academic Word List, 570 từ gốc)
 
-- **Trước:** 410/570 từ gốc có mặt nguyên dạng.
+- **Trước:** khoảng 353/570 từ gốc có mặt nguyên dạng.
 - **Sau:** **570/570**, nhờ 11 bộ "🎓 AWL bổ sung" mới:
   - bộ 1–4 ở cảnh giới 🟡;
   - bộ 5–11 ở cảnh giới 👶.
@@ -66,9 +75,9 @@ Tiến độ học không bị ảnh hưởng: tiến độ lưu theo từ, và 
 - **Bộ Chủ đề IELTS (Nguyễn Huyền):**
   - Nhiều mục là cả cụm hoặc cả câu nên gần như không có IPA và câu ví dụ.
   - Nội dung đúng như tài liệu gốc, nên giữ nguyên.
-- **Bộ gốc của app:** khoảng 870 từ chưa có câu ví dụ.
+- **Bộ Từ đề thật Cambridge & truyện:** chưa có collocation và word family.
 - **Bộ Cambridge Vocabulary và Check Your Vocabulary:**
   - Chưa có collocation và word family.
-  - Khoảng 120 từ, chủ yếu là cụm từ, chưa có IPA.
-- **Câu ví dụ dùng dạng chia của từ:** khoảng 11 câu (vd. *rose*, *fell*, *took*).
+  - Khoảng 30 mục, chủ yếu là cụm từ, chưa có IPA.
+- **Câu ví dụ dùng dạng chia của từ:** 12 câu (vd. *rose*, *fell*, *took*).
   - Với các câu này, dạng bài điền chỗ trống (cloze) tự bỏ qua; các dạng khác vẫn hoạt động bình thường.
