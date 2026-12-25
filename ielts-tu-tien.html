@@ -32,7 +32,7 @@
 *{box-sizing:border-box}
 
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6;overflow-x:clip}
 h1,h2,h3{line-height:1.25;margin:.2em 0 .5em}
 h1{font-family:"Playfair Display",Georgia,serif;font-size:1.6rem}
 h2{font-size:1.25rem}
@@ -490,6 +490,8 @@ body:has(#p-vocab.on,#p-grammar.on,#p-listen.on,#p-read.on,#p-write.on,#p-speak.
 @media (max-width:820px) and (pointer:coarse){input[type=text],input[type=number],input:not([type]),select,textarea{font-size:16px!important}}
 @media (max-width:640px){.cxTop{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 6px;padding:5px 8px}#cxTitle{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cxTop>.right{display:contents}#cxAudio{grid-column:1;grid-row:2;display:flex;gap:6px;align-items:center;min-width:0}#cxAudio select{max-width:122px;padding-left:6px;padding-right:2px}#cxAudio audio{flex:1;min-width:0;width:100%;max-width:none}.cxTop>.right .btn:nth-child(3){grid-column:3;grid-row:1}.cxTop>.right .btn:nth-child(1){grid-column:2;grid-row:2;justify-self:end}.cxTop>.right .btn:nth-child(2){grid-column:3;grid-row:2;justify-self:start}}
 body:has(#popup[style*="flex"]) #toast{top:10px;bottom:auto}
+@media (max-width:640px){.invR{flex-wrap:wrap}.invR>div:nth-child(2){flex:1 1 calc(100% - 40px)!important}.invR>div:last-child{margin-left:auto;display:flex;gap:6px;align-items:center}}
+html{scroll-padding-top:calc(var(--hh,110px) - var(--brh,0px) + 10px)}
 </style>
 </head>
 <body>
@@ -763,12 +765,13 @@ body:has(#popup[style*="flex"]) #toast{top:10px;bottom:auto}
   <div class="card">
     <div class="row"><h1 style="margin:0">📜 Tàng Thư Các</h1><button class="btn ghost sm right" onclick="onbShow(1,true)">⚔️ Đổi môn phái</button></div>
     <p style="margin-top:0">Nơi cất giữ truyện ngôn tình tiếng Anh và giao <b>nhiệm vụ tông môn</b>. Đọc truyện, bôi đen để xem nghĩa, lưu từ → hoàn thành nhiệm vụ → nhận linh thạch, đan dược và 🗝️ Chìa khóa Tàng Kinh (mở phong ấn truyện cảnh giới cao).</p>
+    <div class="row"><button class="btn sm" onclick="libJump('book')">📚 Đọc truyện</button><button class="btn soft sm" onclick="libJump('mis')">📜 Nhiệm vụ</button><button class="btn soft sm" onclick="libJump('inv')">🎒 Bảo khố</button></div>
   </div>
   <div class="grid2">
-    <div class="card"><h2>📜 Nhiệm vụ tông môn</h2><div id="missions"></div></div>
-    <div class="card"><h2>🎒 Túi càn khôn & Bảo khố</h2><div id="inv"></div></div>
+    <div class="card foldable" data-fold="mis" data-open="1"><h2>📜 Nhiệm vụ tông môn</h2><div id="missions"></div></div>
+    <div class="card foldable" data-fold="inv"><h2>🎒 Túi càn khôn & Bảo khố</h2><div id="inv"></div></div>
   </div>
-  <div class="card"><h2>📚 Kệ sách</h2><p class="small" style="margin-top:0">Xếp theo cảnh giới: <b>truyện gốc viết riêng</b> (dễ) → <b>truyện tình kinh điển bản gốc</b> (public domain) có <b>audio người thật đọc từng chương</b> (LibriVox). Truyện cảnh giới cao bị phong ấn: đọc thử chương 1, hoặc dùng 🗝️ để mở từng chương.</p><div id="bookList" class="grid2"></div></div>
+  <div class="card foldable" data-fold="book" data-open="1"><h2>📚 Kệ sách</h2><p class="small" style="margin-top:0">Xếp theo cảnh giới: <b>truyện gốc viết riêng</b> (dễ) → <b>truyện tình kinh điển bản gốc</b> (public domain) có <b>audio người thật đọc từng chương</b> (LibriVox). Truyện cảnh giới cao bị phong ấn: đọc thử chương 1, hoặc dùng 🗝️ để mở từng chương.</p><div id="bookList" class="grid2"></div></div>
   <div id="reader"></div>
 </section>
 
@@ -5565,7 +5568,7 @@ function giveReward(r){Object.entries(r).forEach(([k,v])=>{if(k==="xp")addXP(v);
 function renderMissions(){dc();const s=sect();const row=(scope,m,idx)=>{const [k,n,t,r]=m;const have=scope==="d"?(S.dc[k]||0):k==="days"?Object.keys(S.wc.days).length:(S.wc[k]||0);const id=mId(scope,m);const got=S.claimed[id];const ok=have>=n;
     return `<div class="crit"><span>${got?"✅":ok?"🎁":"⬜"}</span><div style="flex:1">${t}<div class="bar" style="height:6px;margin-top:4px"><i style="width:${Math.min(1,have/n)*100}%"></i></div><span class="small muted">${Math.min(have,n)}/${n} · Thưởng: ${rewardTxt(r)}</span></div>${ok&&!got?`<button class="btn ok sm" onclick="claimM('${scope}',${idx})">Nhận</button>`:""}</div>`;};
   $("#missions").innerHTML=`<p class="small muted" style="margin-top:0">${s?s.n+" · ":""}Nhiệm vụ ngày làm mới lúc 0h, nhiệm vụ tuần làm mới mỗi thứ Hai.</p><div class="mBox mDay"><h3>☀️ Nhiệm vụ NGÀY <span class="pill">làm mới 0h mỗi ngày</span></h3>${MISSIONS_D.map((m,i)=>row("d",m,i)).join("")}</div><div class="mBox mWeek"><h3>🌙 Nhiệm vụ TUẦN <span class="pill">làm mới thứ Hai</span></h3>${MISSIONS_W.map((m,i)=>row("w",m,i)).join("")}</div><p class="small muted">🎁 Thưởng liền tay: cứ 10 câu Grammar đúng hoặc 10 câu Giao tiếp đúng → +10 💎. Trảm tâm ma Vocabulary có cơ hội 🍀 Phúc duyên rơi đồ.</p>`;
-  $("#inv").innerHTML=Object.entries(ITEMS).map(([k,it])=>`<div class="crit"><span>${it.n.split(" ")[0]}</span><div style="flex:1"><b>${it.n.slice(it.n.indexOf(" ")+1)}</b> × ${S.inv[k]||0}<br><span class="small muted">${it.d}${(k==="tld"||k==="ttd")&&buffOn(k)?` <b style="color:var(--ok)">(đang hiệu lực tới ${new Date(S.buff[k]).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})})</b>`:""}</span></div><div>${(k==="tld"||k==="ttd")&&S.inv[k]?`<button class="btn sm" onclick="useItem('${k}')">Dùng</button>`:""}${k==="htp"&&S.inv[k]?`<span class="pill">🛡️ tự kích hoạt</span> `:""}${k==="key"&&S.inv[k]?`<button class="btn sm" onclick="keyUse()">Dùng</button> `:""}${k==="lb"?`<button class="btn ghost sm" onclick="onbShow(1,true)">⚔️ Đổi môn</button>`:`<button class="btn ghost sm" onclick="buyItem('${k}')">Mua ${it.p}💎</button>`}</div></div>`).join("");}
+  $("#inv").innerHTML=Object.entries(ITEMS).map(([k,it])=>`<div class="crit invR"><span>${it.n.split(" ")[0]}</span><div style="flex:1"><b>${it.n.slice(it.n.indexOf(" ")+1)}</b> × ${S.inv[k]||0}<br><span class="small muted">${it.d}${(k==="tld"||k==="ttd")&&buffOn(k)?` <b style="color:var(--ok)">(đang hiệu lực tới ${new Date(S.buff[k]).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})})</b>`:""}</span></div><div>${(k==="tld"||k==="ttd")&&S.inv[k]?`<button class="btn sm" onclick="useItem('${k}')">Dùng</button>`:""}${k==="htp"&&S.inv[k]?`<span class="pill">🛡️ tự kích hoạt</span> `:""}${k==="key"&&S.inv[k]?`<button class="btn sm" onclick="keyUse()">Dùng</button> `:""}${k==="lb"?`<button class="btn ghost sm" onclick="onbShow(1,true)">⚔️ Đổi môn</button>`:`<button class="btn ghost sm" onclick="buyItem('${k}')">Mua ${it.p}💎</button>`}</div></div>`).join("");}
 function claimM(scope,i){const m=(scope==="d"?MISSIONS_D:MISSIONS_W)[i];if(!m)return;const id=mId(scope,m);if(S.claimed[id])return;S.claimed[id]=1;if(scope==="d"){dc();S.wc.dm=(S.wc.dm||0)+1;}giveReward(m[3]);hearts(15);toast("🎁 Nhận thưởng: "+rewardTxt(m[3]),3500);renderMissions();}
 function useItem(k){if(!S.inv[k])return;S.inv[k]--;S.buff[k]=Date.now()+(k==="tld"?60:30)*60000;save();toast(`${ITEMS[k].n} đã có hiệu lực!`);renderMissions();}
 function buyItem(k){const p=ITEMS[k].p;if(S.xp<p){toast(`Không đủ linh thạch (cần ${p} 💎)`);return;}if(!confirm(`Đổi ${p} 💎 lấy ${ITEMS[k].n}?`))return;S.xp-=p;S.inv[k]=(S.inv[k]||0)+1;save();updateStats();toast("Đã mua "+ITEMS[k].n);renderMissions();}
@@ -7277,7 +7280,8 @@ function srsNext(){if(srsQ.length){cur=srsQ[0];flipped=false;drawCard();$("#deck
   srsQ=null;cur=null;const m=srsDue().length;$("#flash").innerHTML=`<div style="font-size:2rem">✅</div><b>Ôn xong ${srsAll} từ đến hẹn!</b><div class="small muted" style="margin:6px 0">${m?`Còn ${m} từ nữa đến hẹn hôm nay.`:"Từ nào nhớ sẽ được hẹn xa dần: 3, 7, 14, 30 rồi 60 ngày. Từ quên thì mai gặp lại."}</div><div class="row" style="justify-content:center">${m?`<button class="btn sm" onclick="event.stopPropagation();srsStart()">🔁 Ôn tiếp</button>`:""}<button class="btn ${m?"ghost":""} sm" onclick="event.stopPropagation();vocabStart();srsBar()">📚 Học từ mới</button></div>`;$("#deckInfo").textContent="";srsBar();}
 function srsBar(){const b=$("#srsBar");if(!b)return;const n=srsDue().length,m=srsDue(1).length-n;b.innerHTML=srsQ?`<div class="msg small" style="font-style:normal;margin:0 0 8px">🔁 <b>Đang ôn từ đến hẹn.</b> <button class="btn ghost sm" onclick="vocabStart();srsBar()">Thoát, học từ mới</button></div>`:n?`<div class="msg small" style="font-style:normal;margin:0 0 8px">🔁 Hôm nay có <b>${n} từ</b> đến hẹn ôn. <button class="btn sm" onclick="srsStart()">Ôn ngay${n>20?" 20 từ":""}</button></div>`:m?`<div class="small muted" style="margin:0 0 8px">✅ Hôm nay không có từ nào đến hẹn. Mai ôn lại ${m} từ.</div>`:"";}
 /* thẻ gập được ở trang chủ (điện thoại: gập sẵn) */
-function foldApply(){const m=innerWidth<=760;document.querySelectorAll(".foldable").forEach(c=>{const v=(S.fold||{})[c.dataset.fold];c.classList.toggle("folded",m&&(v==null?true:!!v));});}
+function foldApply(){const m=innerWidth<=760;document.querySelectorAll(".foldable").forEach(c=>{const v=(S.fold||{})[c.dataset.fold];c.classList.toggle("folded",m&&(v==null?!c.dataset.open:!!v));});}
+function libJump(k){const c=document.querySelector(`#p-lib [data-fold="${k}"]`);if(c)c.scrollIntoView({behavior:"smooth",block:"start"});}
 function unfold(e){const c=e&&e.closest&&e.closest(".foldable.folded");if(c)c.classList.remove("folded");}
 document.addEventListener("click",e=>{const t=e.target.closest(".foldable>h2");if(!t||innerWidth>760||e.target.closest("button,a,input"))return;const c=t.parentElement,v=c.classList.toggle("folded");S.fold=S.fold||{};S.fold[c.dataset.fold]=v?1:0;save();});
 foldApply();addEventListener("resize",foldApply);{const sv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){unfold(this);return sv.apply(this,arguments);};}
