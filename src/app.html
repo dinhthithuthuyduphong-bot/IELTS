@@ -787,7 +787,7 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 <section class="page" id="p-grammar">
   <div class="card">
     <h1>🧩 Grammar</h1>
-    <p style="margin-top:0">Lộ trình <b>35 bài theo khung CEFR</b> (A1 → C1), chia theo cảnh giới. Mỗi bài gồm <b>lý thuyết đầy đủ</b> (công thức, cách dùng, dấu hiệu, lỗi người Việt hay mắc, ứng dụng IELTS) và <b>10–12 bài tập 5 dạng</b>: trắc nghiệm · điền dạng đúng · tìm lỗi sai · viết lại câu · sắp xếp câu.</p>
+    <p style="margin-top:0">Lộ trình <b>52 bài theo khung CEFR</b> (bám theo <i>English Grammar in Use</i> & <i>Cambridge Grammar for IELTS</i>) (A1 → C1), chia theo cảnh giới. Mỗi bài gồm <b>lý thuyết đầy đủ</b> (công thức, cách dùng, dấu hiệu, lỗi người Việt hay mắc, ứng dụng IELTS) và <b>ngân hàng 20–28 câu bài tập 5 dạng</b> (mỗi lượt rút 12 câu mới): trắc nghiệm · điền dạng đúng · tìm lỗi sai · viết lại câu · sắp xếp câu.</p>
     <p class="small muted">⚡ Tích tiểu thành đại: đạt ≥ 80% mới mở bài tiếp theo. Xong hết bài của cảnh giới → <b>Đại khảo 15 câu</b> (≥ 12 đạt) → điều kiện độ kiếp. Câu sai vào 👹 Tâm ma.</p>
     <div id="guOverview"></div>
     <div class="row" style="margin-top:8px"><button class="btn soft sm" onclick="guReview()">🔁 Ôn tập trộn 12 câu</button></div>
@@ -857,7 +857,7 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
    DATA
    ========================================================= */
 const PHASES=[
- {name:"Tập 1: Nữ phụ tỉnh giấc",from:3.5,to:4.5,goal:"Từ vựng: thuộc 150 từ trong app (bộ Luyện Khí + 📗 Từ đề thật Cambridge · cơ bản). Ngữ pháp: 8 bài Luyện Khí (to be, hiện tại/quá khứ đơn, mạo từ…). Nghe: Part 1 Cambridge (điền form, số, tên). Đọc: Passage 1 + truyện dễ. Nói: Part 1 theo A.R.E. Viết: câu đơn đúng ngữ pháp.",
+ {name:"Tập 1: Nữ phụ tỉnh giấc",from:3.5,to:4.5,goal:"Từ vựng: thuộc 150 từ trong app (bộ Luyện Khí + 📗 Từ đề thật Cambridge · cơ bản). Ngữ pháp: 11 bài Luyện Khí (to be, hiện tại/quá khứ đơn, câu hỏi, mạo từ, đại từ, giới từ…). Nghe: Part 1 Cambridge (điền form, số, tên). Đọc: Passage 1 + truyện dễ. Nói: Part 1 theo A.R.E. Viết: câu đơn đúng ngữ pháp.",
   res:"Không cần sách ngoài: mọi thứ đã có trong app. Đề luyện: 📗 Cambridge 1–5 (Thí luyện, chỉ Part 1 / Passage 1). Muốn nghe thêm cho vui: BBC Learning English “6 Minute English” (miễn phí).",
   skills:{V:[35,"25' flashcard 📚 Vocabulary Luyện Khí (Daily Routine, Family, Food…: đọc IPA, họ từ, cụm hay gặp) + 10' Quiz + 10' trảm tâm ma từ vựng. Mục tiêu: +10 từ/giờ"],
           G:[35,"20' học lý thuyết 1 bài Grammar Luyện Khí (công thức, lỗi hay mắc) + 25' bài tập tới khi ≥ 80% + 15' 🎰 luyện vô hạn hoặc tự viết 5 câu → 🔍 Soi lỗi"],
@@ -865,7 +865,7 @@ const PHASES=[
           R:[30,"30' đọc 1 chương “One Black Coffee, No Sugar” ở Tàng Thư Các (bôi đen xem nghĩa, lưu từ lạ vào Tâm ma) + 30' 📗 Thí luyện Cambridge 1–5 Reading Passage 1"],
           S:[35,"15' nghe 6 cụm phao cứu sinh + 25' Speaking Part 1 (10 câu, A.R.E) + 20' 💬 Giao tiếp phản xạ Việt→Anh"],
           W:[20,"10' ghép câu + 30' Writing “Sentences” (6–8 câu) + 🔍 Soi lỗi + 20' sửa hết lỗi & chép lại bản đúng"]}},
- {name:"Tập 2: Gặp gỡ định mệnh",from:4.5,to:5.5,goal:"Từ vựng: thuộc 400 từ (thêm bộ Trúc Cơ + 📗 Từ đề thật Cambridge · Trúc Cơ). Ngữ pháp: 8 bài Trúc Cơ (câu phức because/although/which/if, bị động, hiện tại hoàn thành). Nghe: Part 1–2. Đọc: Passage 1, dạng T/F/NG. Nói: Part 2 kể chuyện 2 phút. Viết: đoạn văn 120 từ + Task 1.",
+ {name:"Tập 2: Gặp gỡ định mệnh",from:4.5,to:5.5,goal:"Từ vựng: thuộc 400 từ (thêm bộ Trúc Cơ + 📗 Từ đề thật Cambridge · Trúc Cơ). Ngữ pháp: 13 bài Trúc Cơ (câu phức because/although/which/if, bị động, hiện tại hoàn thành, used to, tương lai, câu hỏi gián tiếp, so/such, mục đích). Nghe: Part 1–2. Đọc: Passage 1, dạng T/F/NG. Nói: Part 2 kể chuyện 2 phút. Viết: đoạn văn 120 từ + Task 1.",
   res:"Không cần sách ngoài. Đề luyện: 📗 Cambridge 6–10 (Thí luyện Listening Part 1–2, Reading Passage 1, Writing Task 1, Speaking Part 1–2). Chấm Writing/Speaking: 🧑‍⚖️ Giám khảo trong app (AI miễn phí).",
   skills:{V:[30,"20' flashcard 📚 Vocabulary Trúc Cơ hoặc 📗 Từ đề thật Cambridge · Trúc Cơ + 10' Quiz + 10' trảm tâm ma từ vựng + 10' 📖 Từ điển tâm ma (loại từ, họ từ, cụm từ). Mục tiêu: +10 từ/giờ"],
           G:[30,"20' lý thuyết 1 bài Grammar Trúc Cơ + 25' bài tập ≥ 80% + 15' viết 5 câu phức dùng cấu trúc vừa học → 🔍 Soi lỗi"],
@@ -873,7 +873,7 @@ const PHASES=[
           R:[35,"30' đọc The Contract Heiress / The Gift of the Magi ở Tàng Thư Các + 30' 📗 Thí luyện Cambridge 6–10 Reading Passage 1 → mở 📜 trang đáp án gốc, gạch chân paraphrase"],
           S:[35,"15' Speaking Part 1 + 25' Part 2 kể chuyện 5 cảnh (cue card trong app hoặc 📗 Cambridge 6–10 Speaking) → 🧑‍⚖️ chấm sơ bộ + 15' 💬 Giao tiếp tình huống"],
           W:[30,"40' viết “Paragraph” hoặc 📗 Cambridge 6–10 Writing Task 1 → 🔍 Soi lỗi → 🧑‍⚖️ chấm band → 20' viết lại bản sạch lỗi"]}},
- {name:"Tập 3: Ngược tâm",from:5.5,to:6.5,goal:"Từ vựng: thuộc 700 từ (thêm bộ Kim Đan + 📗 Từ đề thật Cambridge · Kim Đan). Ngữ pháp: 8 bài Kim Đan (đa dạng câu phức, không nối câu bằng dấu phẩy, chủ–vị hòa hợp). Nghe Part 1–3, đọc Passage 1–2. Task 2 đủ 250 từ / 40 phút. Speaking Part 3.",
+ {name:"Tập 3: Ngược tâm",from:5.5,to:6.5,goal:"Từ vựng: thuộc 700 từ (thêm bộ Kim Đan + 📗 Từ đề thật Cambridge · Kim Đan). Ngữ pháp: 13 bài Kim Đan (đa dạng câu phức, không nối câu bằng dấu phẩy, chủ–vị hòa hợp, thì hoàn thành tiếp diễn, mẫu động từ, từ hạn định, quy chiếu, have sth done). Nghe Part 1–3, đọc Passage 1–2. Task 2 đủ 250 từ / 40 phút. Speaking Part 3.",
   res:"Không cần sách ngoài. Đề luyện: 📗 Cambridge 12–15 (Thí luyện đủ 4 kỹ năng). Truyện thư giãn: Anne of Green Gables / The Enchanted April (Tàng Thư Các).",
   skills:{V:[30,"20' flashcard 📗 Từ đề thật Cambridge · Kim Đan + 10' Quiz + 10' 🏷️ Loại từ · Họ từ · Cụm từ trong Tâm ma + 20' viết 5 câu paraphrase với từ mới"],
           G:[20,"1 bài Grammar Kim Đan (lý thuyết + bài tập ≥ 80%) + 🔍 soi lỗi lại 1 bài viết cũ"],
@@ -882,7 +882,7 @@ const PHASES=[
           S:[45,"20' Part 2 + 20' Part 3 cùng chủ đề (📗 Cambridge 12–15 Speaking hoặc kho đề trong app), nói liền 2 phút → 🧑‍⚖️ Giám khảo Speaking chấm → 5' học 5 cụm từ bài mẫu"],
           W:[45,"40' 📗 Cambridge 12–15 Writing Task 2 (hoặc đề Task 2 trong app) → 🔍 Soi lỗi → 🧑‍⚖️ chấm band (Copy đề chấm AI) → 20' sửa theo nhận xét"],
           M:[10,"📗 Thí luyện Cambridge 12–15: 1 Listening + 1 Reading đúng giờ thật (40' + 60')"]}},
- {name:"Tập 4: Phản công",from:6.5,to:7.0,goal:"Từ vựng: thuộc 1000 từ (thêm 📗 Từ đề thật Cambridge · Nguyên Anh). Paraphrase để Reading lên 30/40. Ngữ pháp: 6 bài Nguyên Anh (bị động tường thuật, danh từ hóa, rút gọn mệnh đề). Listening đủ 4 Part. Phần lớn câu viết không lỗi.",
+ {name:"Tập 4: Phản công",from:6.5,to:7.0,goal:"Từ vựng: thuộc 1000 từ (thêm 📗 Từ đề thật Cambridge · Nguyên Anh). Paraphrase để Reading lên 30/40. Ngữ pháp: 8 bài Nguyên Anh (bị động tường thuật, danh từ hóa, rút gọn mệnh đề, modal hoàn thành, nhượng bộ). Listening đủ 4 Part. Phần lớn câu viết không lỗi.",
   res:"Không cần sách ngoài. Đề luyện: 📗 Cambridge 16–19 (Thí luyện full test). Chấm Writing/Speaking: 🧑‍⚖️ Giám khảo trong app; nếu có điều kiện, nhờ thêm 1 giáo viên chấm vài bài để đối chiếu.",
   skills:{V:[15,"20' flashcard 📗 Từ đề thật Cambridge · Nguyên Anh + 10' Quiz + 15' 🏷️ Loại từ · Họ từ · Cụm từ + 15' dọn tâm ma từ vựng"],
           G:[10,"1 bài Grammar Nguyên Anh + viết lại 5 câu của mình theo cấu trúc học thuật vừa học → 🔍 Soi lỗi"],
@@ -891,7 +891,7 @@ const PHASES=[
           S:[30,"Mock Speaking: 📗 Cambridge 16–19 Speaking Part 1→2→3 → 🧑‍⚖️ Giám khảo AI → luyện mở rộng ý Part 3 (vì sao, so sánh, tương lai)"],
           W:[30,"60' 📗 Cambridge 16–19 Writing Task 1 + Task 2 → 🔍 Soi lỗi → 🧑‍⚖️ chấm band → viết lại phiên bản tốt hơn"],
           M:[10,"📗 Thí luyện Cambridge 16–19 full test: Listening + Reading + Writing trong 1 buổi"]}},
- {name:"Tập 5: Happy Ending",from:7.0,to:7.5,goal:"Từ vựng: thuộc 1300 từ (thêm 📗 Từ đề thật Cambridge · Hóa Thần) + dọn sạch tâm ma từ vựng. Ngữ pháp: 5 bài Hóa Thần (mạo từ, giới từ, chủ ngữ phức). Ổn định: Listening 8.0, Reading 7.5–8.0, Writing 6.5–7.0, Speaking 7.0.",
+ {name:"Tập 5: Happy Ending",from:7.0,to:7.5,goal:"Từ vựng: thuộc 1300 từ (thêm 📗 Từ đề thật Cambridge · Hóa Thần) + dọn sạch tâm ma từ vựng. Ngữ pháp: 7 bài Hóa Thần (mạo từ, giới từ, chủ ngữ phức, thể hiện lập trường, phrasal verbs ↔ từ trang trọng). Ổn định: Listening 8.0, Reading 7.5–8.0, Writing 6.5–7.0, Speaking 7.0.",
   res:"Không cần sách ngoài. Đề luyện: 📗 Cambridge 20–21 + làm lại các đề cũ từng sai nhiều (xem 🗂️ Lịch sử thí luyện). Sau đó: đăng ký thi thật.",
   skills:{V:[10,"20' flashcard 📗 Từ đề thật Cambridge · Hóa Thần + 20' dọn sạch tâm ma từ vựng + 20' 🏷️ Loại từ · Họ từ · Cụm từ"],
           G:[5,"1 bài Grammar Hóa Thần + 🔁 ôn tập trộn + 🔍 soi lỗi toàn bộ bài viết cũ"],
@@ -2247,7 +2247,7 @@ GATES[1].splice(3,0,{t:"💬 Giao tiếp: phản xạ đúng ≥ 150 câu",f:()=
 /* =========================================================
    📚 VOCABULARY theo cảnh giới
    ========================================================= */
-function vDecks(){const r=lvl();const out=VDATA.map((d,i)=>({key:"d"+i,name:`${d.t}`,r:d.r,words:d.w,lock:d.r>r}));
+function vDecks(){const r=lvl();const out=VDATA.map((d,i)=>({key:"d"+i,name:`${d.t}`,r:d.r,words:d.w,lock:d.r>r,pr:d.src?1:/Từ đề thật/.test(d.t)?2:0}));
   out.push({key:"irr",name:"🔁 Irregular verbs (động từ bất quy tắc)",r:0,words:IRREG.map(v=>({w:v[0],pos:"v.",vi:v[3],fam:`V2: ${v[1]} · V3: ${v[2]}`,col:[],ex:"",ipa:""})),lock:false});
   if(S.myWords.length)out.push({key:"my",name:"⭐ Từ của tôi (đã chuyển sang Tâm ma)",r:-1,words:S.myWords.map(x=>{const e=x[3]||{};return {w:x[0],vi:x[1],pos:e.pos||"",fam:e.fam||"",col:e.col||[],ex:x[2]||"",ipa:e.ipa?"/"+e.ipa+"/":(IPA_OFF[String(x[0]).toLowerCase()]?"/"+IPA_OFF[String(x[0]).toLowerCase()]+"/":""),def:e.def||"",ctx:e.ctx||""};}),lock:false});return out;}
 function initDecks(){const sel=$("#deckSel");const keep=sel.value;sel.innerHTML="";const D=vDecks();const r=lvl();
@@ -3383,10 +3383,23 @@ GU.push(
 "t|Sửa toàn bộ lỗi: Although the price is high, but many people buys it.|Although the price is high, many people buy it.|Bỏ but; people → buy."]}
 );
 
+/* 📚 Ngân hàng bài tập mở rộng + bài mới (từ Murphy & Cambridge Grammar for IELTS, viết lại) → data-grammar-plus */
+(function(){const P=J("data-grammar-plus");if(!P)return;
+  Object.entries(P.add||{}).forEach(([id,ex])=>{const u=GU.find(x=>x.id===id);if(u)u.ex=u.ex.concat(ex);});
+  (P.units||[]).forEach(n=>{if(GU.some(x=>x.id===n.id))return;const u={id:n.id,r:n.r,cefr:n.cefr,t:n.t,th:n.th,ex:n.ex,isNew:1};if(n.gen)u.gen=n.gen;
+    const i=GU.findIndex(x=>x.id===n.after);if(i<0)GU.push(u);else GU.splice(i+1,0,u);});})();
 /* =========================================================
    🧩 GRAMMAR ENGINE: lý thuyết, bài tập 5 dạng, mở khóa tuần tự, đại khảo
    ========================================================= */
-const GU_PASS=80;
+const GU_PASS=80,GU_N=12;
+/* mỗi lượt làm bài: rút 12 câu cân bằng 5 dạng, ưu tiên câu chưa gặp gần đây → “Làm lại” luôn ra đề mới */
+function guPick(u,n){const all=guParse(u);if(all.length<=n)return shuffle(all);S.guSeen=S.guSeen||{};const seen=new Set(S.guSeen[u.id]||[]);
+  const by={};all.forEach(q=>{const k=(u.ex[+q.id.split("-").pop()]||"m")[0];(by[k]=by[k]||[]).push(q);});
+  Object.keys(by).forEach(k=>{by[k]=shuffle(by[k]).sort((a,b)=>seen.has(a.id)-seen.has(b.id));});
+  const want={m:4,g:2,e:2,t:2,o:2},out=[];Object.keys(want).forEach(k=>{out.push(...(by[k]||[]).splice(0,want[k]));});
+  const rest=shuffle(Object.values(by).flat()).sort((a,b)=>seen.has(a.id)-seen.has(b.id));while(out.length<n&&rest.length)out.push(rest.shift());
+  const ids=out.map(q=>q.id);let keep=(S.guSeen[u.id]||[]).filter(x=>!ids.includes(x)).concat(ids);if(keep.length>all.length-n)keep=keep.slice(-(all.length-n));S.guSeen[u.id]=keep;
+  return shuffle(out);}
 function guMd(t){const lines=t.split("\n");let out="",tbl=[];const fmt=x=>esc(x).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
   const flush=()=>{if(!tbl.length)return;out+=`<div class="tw"><table>${tbl.map((r,i)=>"<tr>"+r.map(c=>i?`<td>${fmt(c)}</td>`:`<th>${fmt(c)}</th>`).join("")+"</tr>").join("")}</table></div>`;tbl=[];};
   lines.forEach(l=>{if(l.startsWith("| ")){tbl.push(l.split("|").slice(1,-1).map(c=>c.trim()));if(!l.trim().endsWith("|"))tbl[tbl.length-1]=l.split("|").slice(1).map(c=>c.trim());return;}flush();
@@ -3401,20 +3414,20 @@ function guParse(u){return u.ex.map((s,i)=>{const f=s.split("|");const base={id:
 function guUnits(r){return GU.filter(u=>u.r===r);}
 function guPassedU(u){return (S.gu[u.id]||0)>=GU_PASS;}
 function guPassed(r){return guUnits(r).filter(guPassedU).length;}
-function guOpen(u){if(u.r>lvl())return false;if(u.r<lvl())return true;const list=guUnits(u.r);const i=list.indexOf(u);return i===0||guPassedU(list[i-1]);}
+function guOpen(u){if(u.r>lvl())return false;if(u.r<lvl()||guPassedU(u))return true;const list=guUnits(u.r);const i=list.indexOf(u);return i===0||guPassedU(list[i-1]);}
 function guRender(){const r=lvl();
   $("#guOverview").innerHTML=REALMS.map((R,i)=>{const n=guUnits(i).length,d=guPassed(i);return `<div class="sk"><span>${R.ic} ${R.n}${i>r?" 🔒":""}</span><div class="bar" style="height:8px"><i style="width:${d/n*100}%"></i></div><span class="small">${d}/${n}</span></div>`;}).join("");
   $("#guMap").innerHTML=REALMS.map((R,ri)=>{const list=guUnits(ri);const lock=ri>r;
     return `<details class="card" ${ri===Math.min(r,4)?"open":""} style="padding:12px 16px"><summary>${R.ic} ${R.n} Kỳ · CEFR ${list[0].cefr.split("–")[0]}${lock?" 🔒":""} <span class="pill ${guPassed(ri)===list.length?"ok":"gold"}">${guPassed(ri)}/${list.length} bài</span></summary>
-     ${list.map((u,k)=>{const open=guOpen(u),best=S.gu[u.id];return `<div class="wrongitem"><div>${guPassedU(u)?"✅":open?"▶️":"🔒"} <b>Bài ${k+1}:</b> ${esc(u.t)} <span class="pill blue">${u.cefr}</span>${best!=null?` <span class="small muted">tốt nhất ${best}%</span>`:""}</div><button class="btn ${open?"":"ghost"} sm" onclick="guOpenUnit('${u.id}')" ${open?"":"disabled"}>${guPassedU(u)?"Ôn lại":"Học"}</button></div>`;}).join("")}
+     ${list.map((u,k)=>{const open=guOpen(u),best=S.gu[u.id];return `<div class="wrongitem"><div>${guPassedU(u)?"✅":open?"▶️":"🔒"} <b>Bài ${k+1}:</b> ${esc(u.t)} <span class="pill blue">${u.cefr}</span>${u.isNew&&!guPassedU(u)?' <span class="pill gold">🆕 mới</span>':""}${best!=null?` <span class="small muted">tốt nhất ${best}%</span>`:""}</div><button class="btn ${open?"":"ghost"} sm" onclick="guOpenUnit('${u.id}')" ${open?"":"disabled"}>${guPassedU(u)?"Ôn lại":"Học"}</button></div>`;}).join("")}
      <div class="row" style="margin-top:10px"><button class="btn sm" ${lock||guPassed(ri)<list.length?"disabled":""} onclick="guExam(${ri})">🌩️ Đại khảo ${R.n} (15 câu, ≥ 12 đạt)</button><span class="small muted">${guPassed(ri)<list.length?"Hoàn thành hết các bài để mở đại khảo":`Điểm tốt nhất: ${S.test["g"+(ri+1)]||0}/15`}</span></div></details>`;}).join("");}
 function guOpenUnit(id){const u=GU.find(x=>x.id===id);if(!u||!guOpen(u)){toast("🔒 Hoàn thành bài trước (≥ 80%) để mở bài này");return;}const list=guUnits(u.r);const k=list.indexOf(u);
   $("#guView").innerHTML=`<div class="card"><div class="row"><span class="pill">${REALMS[u.r].ic} ${REALMS[u.r].n} · Bài ${k+1}/${list.length}</span><span class="pill blue">CEFR ${u.cefr}</span>${guPassedU(u)?`<span class="pill ok">✅ Đã đạt ${S.gu[u.id]}%</span>`:""}</div>
-   <h2 style="margin:10px 0 4px">${esc(u.t)}</h2><div class="small muted">📘 Đọc kỹ lý thuyết → làm ${u.ex.length} câu bài tập (5 dạng: trắc nghiệm, điền dạng đúng, tìm lỗi sai, viết lại câu, sắp xếp câu) → đạt ≥ ${GU_PASS}% để mở bài tiếp theo.</div>
+   <h2 style="margin:10px 0 4px">${esc(u.t)}</h2><div class="small muted">📘 Đọc kỹ lý thuyết → làm ${Math.min(GU_N,u.ex.length)} câu (rút ngẫu nhiên từ ngân hàng <b>${u.ex.length} câu</b>, đủ 5 dạng: trắc nghiệm, điền dạng đúng, tìm lỗi sai, viết lại câu, sắp xếp câu) → đạt ≥ ${GU_PASS}% để mở bài tiếp theo. Mỗi lần “Làm lại” là một đề MỚI.</div>
    <div class="tpl" style="white-space:normal;margin-top:10px">${guMd(u.th)}</div>
-   <div class="row" style="margin-top:10px"><button class="btn" onclick="guPractice('${u.id}')">✏️ Làm bài tập (${u.ex.length} câu)</button>${u.gen?`<button class="btn soft sm" onclick="$('#genMode').value='${u.gen}';genStart();$('#genBox').scrollIntoView({behavior:'smooth'})">🎰 Luyện thêm vô hạn</button>`:""}</div>
+   <div class="row" style="margin-top:10px"><button class="btn" onclick="guPractice('${u.id}')">✏️ Làm bài tập (${Math.min(GU_N,u.ex.length)} câu)</button>${u.gen?`<button class="btn soft sm" onclick="$('#genMode').value='${u.gen}';genStart();$('#genBox').scrollIntoView({behavior:'smooth'})">🎰 Luyện thêm vô hạn</button>`:""}</div>
    <div id="guQuiz"></div><div id="guRes"></div></div>`;$("#guView").scrollIntoView({behavior:"smooth"});}
-function guPractice(id){const u=GU.find(x=>x.id===id);const qs=shuffle(guParse(u));$("#guRes").innerHTML="";
+function guPractice(id){const u=GU.find(x=>x.id===id);const qs=guPick(u,GU_N);$("#guRes").innerHTML="";
   renderQuiz($("#guQuiz"),qs,{custom:true,onDone:(ok,n)=>{const pct=Math.round(ok/n*100);const before=guPassedU(u);S.gu[u.id]=Math.max(S.gu[u.id]||0,pct);save();
     const list=guUnits(u.r),k=list.indexOf(u),next=list[k+1];
     $("#guRes").innerHTML=`<div class="msg" style="font-style:normal;margin-top:10px"><b>Kết quả: ${ok}/${n} (${pct}%)</b> · ${pct>=GU_PASS?"✅ ĐẠT!":"❌ Chưa đạt 80%. Đọc lại phần ⚠️ lỗi hay mắc rồi làm lại (câu hỏi được trộn mới)."} <div class="row" style="margin-top:8px"><button class="btn ${pct>=GU_PASS?"ghost":""} sm" onclick="guPractice('${u.id}')">🔄 Làm lại</button>${pct>=GU_PASS&&next?`<button class="btn ok sm" onclick="guOpenUnit('${next.id}')">✅ Pass · Bài tiếp: ${esc(next.t)}</button>`:""}${pct>=GU_PASS&&!next?`<button class="btn ok sm" onclick="guExam(${u.r})">✅ Pass · 🌩️ Vào Đại khảo</button>`:""}</div></div>`;
@@ -5235,7 +5248,7 @@ function autoScroll(sel){setTimeout(()=>{const e=typeof sel==="function"?sel():$
   Object.entries(M).forEach(([f,t])=>{const o=window[f];if(typeof o!=="function")return;window[f]=function(){const r=o.apply(this,arguments);try{const ev=window.event;if(ev&&(ev.type==="click"||ev.type==="change")&&!($("#tour")&&$("#tour").style.display==="block"))autoScroll(typeof t==="function"?t(arguments[0]):t);}catch(e){}return r;};});})();
 /* 📚 Theo dõi chủ đề đã lướt flashcard */
 function deckSeen(d){if(!d||!d.words.length)return false;const SV=(S.vseen||{})[d.key]||{};return d.words.every(w=>SV[w.w]);}
-function deckNext(after){const D=vDecks().filter(d=>!d.lock&&d.words.length&&d.r>=0);const r=Math.min(lvl(),4);const order=[...D.filter(d=>d.r===r),...D.filter(d=>d.r<r),...D.filter(d=>d.r>r)];return order.find(d=>!deckSeen(d)&&d.key!==after)||null;}
+function deckNext(after){const D=vDecks().filter(d=>!d.lock&&d.words.length&&d.r>=0);const r=Math.min(lvl(),4);const P=L=>L.map((d,i)=>[d,i]).sort((a,b)=>((a[0].pr||0)-(b[0].pr||0))||a[1]-b[1]).map(x=>x[0]);const order=[...P(D.filter(d=>d.r===r)),...P(D.filter(d=>d.r<r)),...P(D.filter(d=>d.r>r))];return order.find(d=>!deckSeen(d)&&d.key!==after)||null;}
 function deckDone(D){const nx=deckNext(D.key);initDecks();if(nx){$("#deckSel").value=nx.key;vocabStart();deckChips();toast(`✅ Đã lướt hết “${D.name}”. Chuyển sang chủ đề chưa lướt: “${nx.name}”.`,5000);}else toast("🎉 Đã lướt hết mọi chủ đề đang mở! Giờ ôn lại cho thuộc (✦ 3/5) đi.",5000);}
 function deckChips(){const sel=$("#deckSel");if(!sel)return;const nx=deckNext(null),cur=sel.value;const M={};vDecks().forEach(d=>M[d.key]=d);
   [...sel.options].forEach(o=>{const d=M[o.value];if(!d)return;const seen=deckSeen(d),SV=(S.vseen||{})[d.key]||{},n=d.words.filter(w=>SV[w.w]).length;o.textContent=`${!d.lock&&nx&&nx.key===d.key&&d.key!==cur?"⭐ ":""}${seen?"✓ ":""}${d.name} · ${n}/${d.words.length}${d.lock?" 🔒":seen?" (đã lướt)":""}`;o.style.color=seen?"#9a8a92":"";});}
@@ -5309,7 +5322,7 @@ function markAll(){try{
 setTimeout(markAll,800);
 
 /* 🎯 Bảng target band cá nhân hóa */
-const BAND_META=[{b:4.5,L:13,R:13,V:150,G:8,rm:0},{b:5.5,L:18,R:19,V:400,G:16,rm:1},{b:6.5,L:26,R:27,V:700,G:24,rm:2},{b:7.0,L:30,R:30,V:1000,G:30,rm:3},{b:7.5,L:32,R:33,V:1300,G:35,rm:4}];
+const BAND_META=[{b:4.5,L:13,R:13,V:150,G:11,rm:0},{b:5.5,L:18,R:19,V:400,G:24,rm:1},{b:6.5,L:26,R:27,V:700,G:37,rm:2},{b:7.0,L:30,R:30,V:1000,G:45,rm:3},{b:7.5,L:32,R:33,V:1300,G:52,rm:4}];
 function estSkill(k){const L=(S.cxHist||[]).filter(x=>x.k===k&&x.sc!=null&&x.tot!==0&&!x.redo).slice(0,6);if(L.length){const sc=L.reduce((a,x)=>a+x.sc,0),tot=L.reduce((a,x)=>a+(x.tot||x.T||40),0);return {v:Math.round(sc/Math.max(1,tot)*40),n:L.length,part:L.some(x=>(x.tot||x.T||40)<40)};}const c=camEst(k);return c?{v:c,n:1}:null;}
 function lastBand(k){const L=(S.aiScores||[]).filter(x=>(x.k===k||x.k==="C"+k)&&x.overall!=null);const ai=L.find(x=>x.src==="ai");const x=ai||L[0];return x?{v:x.overall,src:x.src}:null;}
 function myBandRow(){const eL=estSkill("L"),eR=estSkill("R"),V=learned(),G=GU.filter(guPassedU).length,W=lastBand("W"),Sp=lastBand("S");
@@ -5319,7 +5332,7 @@ function myBandRow(){const eL=estSkill("L"),eR=estSkill("R"),V=learned(),G=GU.fi
 function renderBandTable(){const T=$("#bandTable");if(!T)return;const me=myBandRow(),r=realm();const ok=(c)=>c?` <b style="color:var(--ok)">✅</b>`:"";
   T.innerHTML=`<tr><th>Band</th><th>Cảnh giới</th><th>🎧 Listening<br><span class="small">(đúng /40)</span></th><th>📖 Reading<br><span class="small">(đúng /40)</span></th><th>📚 Vốn từ</th><th>🧩 Ngữ pháp</th><th>✍️ Writing</th><th>🗣️ Speaking</th></tr>`+
    BAND_TABLE.map((row,i)=>{const m=BAND_META[i];const reached=BAND_META.filter(x=>me.overall!=null&&x.b<=me.overall+.01).map(x=>x.b);const cur=me.overall!=null?m.b===Math.max(...(reached.length?reached:[-1])):i===Math.min(r,4);
-    return `<tr class="${cur?"bandCur":""}"><td><b>${row[0]}</b></td><td class="small">${REALMS[m.rm].ic} hết ${REALMS[m.rm].n}</td><td>${row[1]}${ok(me.eL&&me.eL.v>=m.L)}</td><td>${row[2]}${ok(me.eR&&me.eR.v>=m.R)}</td><td>${row[3]}<div class="small muted">trong app: thuộc ${m.V} từ</div>${ok(me.V>=m.V)}</td><td>${row[4]}<div class="small muted">qua ${m.G}/35 bài Grammar</div>${ok(me.G>=m.G)}</td><td>${row[5]}${ok(me.W&&me.W.v>=m.b)}</td><td>${row[6]}${ok(me.Sp&&me.Sp.v>=m.b)}</td></tr>`;}).join("")+
+    return `<tr class="${cur?"bandCur":""}"><td><b>${row[0]}</b></td><td class="small">${REALMS[m.rm].ic} hết ${REALMS[m.rm].n}</td><td>${row[1]}${ok(me.eL&&me.eL.v>=m.L)}</td><td>${row[2]}${ok(me.eR&&me.eR.v>=m.R)}</td><td>${row[3]}<div class="small muted">trong app: thuộc ${m.V} từ</div>${ok(me.V>=m.V)}</td><td>${row[4]}<div class="small muted">qua ${m.G}/${GU.length} bài Grammar</div>${ok(me.G>=m.G)}</td><td>${row[5]}${ok(me.W&&me.W.v>=m.b)}</td><td>${row[6]}${ok(me.Sp&&me.Sp.v>=m.b)}</td></tr>`;}).join("")+
    `<tr class="bandMe"><td><b>📍 Ngươi</b>${me.overall!=null?`<div><b>≈ ${me.overall}</b></div>`:""}</td><td class="small">${REALMS[Math.min(r,4)]?REALMS[Math.min(r,4)].ic+" "+REALMS[Math.min(r,4)].n:"☁️"}</td>
     <td>${me.eL?`<b>${me.eL.v}/40</b> ≈ ${bandL(me.eL.v)}${me.eL.part?`<div class="small muted">⚠️ quy từ Part lẻ, thi full thường thấp hơn</div>`:""}`:`<span class="small muted">chưa có, làm 📗 Thí luyện Listening</span>`}</td>
     <td>${me.eR?`<b>${me.eR.v}/40</b> ≈ ${bandR(me.eR.v)}${me.eR.part?`<div class="small muted">⚠️ quy từ Passage lẻ, thi full thường thấp hơn</div>`:""}`:`<span class="small muted">chưa có, làm 📗 Thí luyện Reading</span>`}</td>

@@ -30,7 +30,11 @@ def main():
     vocab = json.load(open(os.path.join(A, "vocab.json"), encoding="utf-8"))
     if os.path.exists(os.path.join(A, "vocab_cam.json")):
         vocab += json.load(open(os.path.join(A, "vocab_cam.json"), encoding="utf-8"))
+    if os.path.exists(os.path.join(A, "vocab_plus.json")):  # bộ mới từ thư mục Vocabulary/ (luôn nối CUỐI để giữ khóa d<i> của bộ cũ)
+        vocab += json.load(open(os.path.join(A, "vocab_plus.json"), encoding="utf-8"))
     data = tag("data-vocab", vocab)
+    if os.path.exists(os.path.join(A, "grammar_plus.json")):  # ngân hàng bài tập + bài ngữ pháp mới (tools/build_grammar_plus.py)
+        data += tag("data-grammar-plus", json.load(open(os.path.join(A, "grammar_plus.json"), encoding="utf-8")))
     data += tag("data-comm", json.load(open(os.path.join(A, "comm.json"), encoding="utf-8")))
     data += tag("data-story-coffee", json.load(open(os.path.join(A, "story_coffee.json"), encoding="utf-8")))
     data += tag("data-books-meta", meta)

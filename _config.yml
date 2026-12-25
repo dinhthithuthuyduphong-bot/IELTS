@@ -4,3 +4,5 @@ exclude:
   - tools
   - "*.png"
   - README.md
+  - Vocabulary
+  - Grammar

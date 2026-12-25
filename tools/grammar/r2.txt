@@ -1,0 +1,417 @@
+// ===================== 🟡 KIM ĐAN (B2) =====================
+@unit kd1
+m|Câu nào là câu hoàn chỉnh?|Because many people live in cities.;Many people live in cities because jobs are easier to find.;Which is why many people live in cities.;For example, people in cities.|1|Có mệnh đề chính đầy đủ S + V.
+m|Câu nào mắc lỗi comma splice?|Prices are rising; however, wages are not.;Prices are rising, wages are not.;Prices are rising, but wages are not.;Although prices are rising, wages are not.|1|Hai mệnh đề độc lập nối bằng dấu phẩy → comma splice.
+m|Cách sửa đúng cho: "Technology is useful, it can also be harmful."|Technology is useful, however it can also be harmful.;Technology is useful, it can also harmful.;Technology is useful, but it can also be harmful.;Technology useful, but it can also be harmful.|2|Thêm liên từ but sau dấu phẩy.
+m|Câu nào là câu chạy (run-on)?|Online learning is flexible it saves time.;Online learning is flexible and saves time.;Online learning is flexible. It saves time.;Because it saves time, online learning is popular.|0|Hai mệnh đề dính liền không dấu câu, không liên từ.
+m|Chọn câu đúng ngữ pháp:|For example, young people who spend hours online.;Young people, for example, often spend hours online.;Such as young people spend hours online.;For example young people which spend hours online.|1|Có chủ ngữ + động từ chính.
+m|"___ the government invests in renewable energy, pollution will continue to rise."|Unless;However;Therefore;Moreover|0|Mệnh đề phụ + mệnh đề chính: Unless.
+g|Many people prefer cars. ___ (however/but), public transport is cheaper. (viết hoa chữ đầu)|However|Đầu câu mới, sau đó có dấu phẩy → However.
+g|The city is polluted, ___ (so/therefore) many residents wear masks. (sau dấu phẩy)|so|Sau dấu phẩy nối 2 mệnh đề → liên từ so (therefore không nối được bằng dấu phẩy).
+g|Crime has fallen ___ (because/because of) the police have increased patrols.|because|because + mệnh đề.
+e|[Many students]A [work part-time,]B [this]C [helps them gain experience.]D|B|work part-time, which|Comma splice → dùng which (thay cho cả mệnh đề trước) hoặc dấu chấm.
+e|[Although]A [it is expensive.]B [Many people]C [buy organic food.]D|B|it is expensive,|Mệnh đề Although không đứng một mình → nối bằng dấu phẩy.
+e|[Some people think]A [that money]B [the most important]C [thing in life.]D|C|is the most important|Thiếu động từ is.
+e|[Air pollution is a serious problem]A [it causes]B [many diseases]C [in big cities.]D|A|a serious problem because/as/since|Câu chạy → thêm liên từ hoặc dấu chấm.
+t|Sửa câu chạy, dùng because: Many people move to cities they want better jobs.|Many people move to cities because they want better jobs.|Thêm liên từ because.
+t|Sửa câu thiếu (fragment), nối vào câu trước: Children should play sports. Which helps them stay healthy.|Children should play sports, which helps them stay healthy.|Mệnh đề which nối bằng dấu phẩy.
+t|Sửa comma splice, dùng dấu chấm phẩy + however: Cars are convenient, they cause pollution.|Cars are convenient; however, they cause pollution.|; however,
+o|although / expensive / is / it / worth / is / university / it|Although university is expensive, it is worth it.|Although + mệnh đề phụ, mệnh đề chính.
+o|traffic / is / heavy; / as / a / result, / air / quality / is / poor|Traffic is heavy; as a result, air quality is poor.|Mệnh đề; as a result, mệnh đề.
+@unit kd2
+m|The number of students ___ increased.|have;has;are;were|1|The number of + N số nhiều → động từ số ít.
+m|A number of students ___ absent today.|is;are;was;has|1|A number of = nhiều → động từ số nhiều.
+m|The quality of the products ___ improved.|have;has;are;were|1|Chủ ngữ chính là quality (số ít).
+m|Neither the teacher nor the students ___ happy with the decision.|was;were;is;has|1|Neither…nor: chia theo chủ ngữ gần nhất (students).
+m|Mathematics ___ my favourite subject.|are;is;were;have been|1|Môn học tận cùng -s vẫn là số ít.
+m|Câu nào đúng?|The police is investigating the case.;The police are investigating the case.;The polices are investigating the case.;The police has investigating the case.|1|police luôn số nhiều.
+m|Each of the cities ___ its own problems.|have;has;are having;were|1|Each of + N số nhiều → số ít.
+g|Ten kilometres ___ (be) too far to walk.|is|Khoảng cách/tiền/thời gian xem là một khối → số ít.
+g|The people in my neighbourhood ___ (be) very friendly.|are|people → số nhiều.
+g|One of my friends ___ (live) in Canada.|lives|One of + N số nhiều → động từ số ít.
+g|Not only the manager but also the employees ___ (want) a change.|want|Chia theo chủ ngữ gần nhất (employees).
+e|[The cost of]A [living in big cities]B [are]C [very high.]D|C|is|Chủ ngữ chính là cost.
+e|[Everybody]A [in the class]B [have]C [finished the test.]D|C|has|Everybody → số ít.
+e|[The news]A [about the floods]B [were]C [shocking.]D|C|was|news không đếm được → số ít.
+e|[There]A [is]B [many reasons]C [for this trend.]D|B|are|There + be chia theo danh từ sau (reasons).
+t|Sửa lỗi: The information in these reports are not accurate.|The information in these reports is not accurate.|information → số ít.
+t|Sửa lỗi: Watching films in English help me improve my listening.|Watching films in English helps me improve my listening.|V-ing làm chủ ngữ → số ít.
+o|of / proportion / the / elderly / people / has / risen|The proportion of elderly people has risen.|Chủ ngữ chính: proportion.
+o|my / either / brother / or / sisters / my / are / coming|Either my brother or my sisters are coming.|Either…or: chia theo chủ ngữ gần nhất.
+@unit kd3
+m|My father, ___ is a doctor, works very long hours.|that;who;which;whom|1|Mệnh đề không xác định về người → who (không dùng that).
+m|Hanoi, ___ is the capital of Vietnam, has a long history.|that;which;where;who|1|Không xác định, vật → which.
+m|He passed the exam, ___ surprised everyone.|that;which;what;who|1|which thay cho cả mệnh đề trước.
+m|The students ___ in the library are preparing for exams.|studied;studying;who studying;which study|1|Rút gọn chủ động: who are studying → studying.
+m|The bridge ___ in 1900 is still in use.|building;built;was built;which built|1|Rút gọn bị động: which was built → built.
+m|Câu nào đúng?|My sister, that lives in Paris, is a designer.;My sister, who lives in Paris, is a designer.;My sister who lives in Paris, is a designer.;My sister, who live in Paris, is a designer.|1|Mệnh đề không xác định: dấu phẩy 2 bên + who.
+m|There are 30 students in my class, most of ___ are girls.|who;whom;which;them|1|most of whom (sau giới từ → whom).
+g|The museum, ___ (which/where) we visited yesterday, was fascinating.|which|visited cần tân ngữ → which.
+g|The town ___ (which/where) I grew up has changed a lot.|where|grew up đủ nghĩa → where.
+g|Products ___ (make) in Vietnam are exported worldwide.|made|Rút gọn bị động → V3.
+g|Anyone ___ (want) to join should register today.|wanting|Rút gọn chủ động → V-ing.
+e|[Ho Chi Minh City,]A [that]B [is the largest city in Vietnam,]C [is very busy.]D|B|which|Không xác định → không dùng that.
+e|[I lent him]A [my laptop,]B [what]C [was a mistake.]D|C|which|Thay cho cả mệnh đề → which.
+e|[The man]A [stood]B [at the door]C [is my uncle.]D|B|standing|Rút gọn chủ động → V-ing.
+e|[She has two brothers,]A [both of]B [who]C [are engineers.]D|C|whom|Sau giới từ → whom.
+t|Nối bằng mệnh đề không xác định: Da Lat is popular with tourists. It is cool all year round.|Da Lat, which is cool all year round, is popular with tourists.|Thêm thông tin phụ, giữa 2 dấu phẩy.
+t|Rút gọn mệnh đề quan hệ: The houses which were destroyed by the storm will be rebuilt.|The houses destroyed by the storm will be rebuilt.|Bị động → V3.
+o|which / delayed / was / the / flight / annoyed / passengers / the|The flight was delayed, which annoyed the passengers.|which thay cho cả mệnh đề.
+o|people / the / living / city / in / centre / the / pay / more / rent|The people living in the city centre pay more rent.|Rút gọn chủ động.
+@unit kd4
+m|If I had studied harder, I ___ the exam.|would pass;would have passed;will pass;passed|1|Loại 3: would have + V3.
+m|If she ___ the bus, she wouldn't have been late.|didn't miss;hadn't missed;wouldn't miss;hasn't missed|1|Loại 3: If + had V3.
+m|I wish I ___ a car. Taking the bus is tiring.|have;had;would have;will have|1|wish + quá khứ đơn (trái hiện tại).
+m|I wish I ___ so much at the party last night.|didn't eat;hadn't eaten;wouldn't eat;don't eat|1|wish về quá khứ → had V3.
+m|If I had taken that job, I ___ rich now.|would be;would have been;will be;am|0|Hỗn hợp: quá khứ → kết quả hiện tại.
+m|Câu nào đúng?|If I would have known, I would have helped.;If I had known, I would have helped.;If I knew, I would have helped.;If I had known, I will help.|1|Không dùng would trong mệnh đề if.
+m|I wish you ___ making that noise. It's annoying.|would stop;stopped;had stopped;will stop|0|wish + would: muốn người khác thay đổi hành vi.
+g|If we ___ (leave) earlier, we would have caught the train.|had left|Loại 3: had + V3.
+g|If it hadn't rained, we ___ (go) to the beach. (3 từ)|would have gone|Loại 3: would have + V3.
+g|I wish I ___ (can) speak French.|could|wish + could.
+g|If only I ___ (listen) to my parents' advice back then!|had listened|If only về quá khứ → had V3.
+e|[If]A [I would have]B [more time,]C [I would learn Spanish.]D|B|had|Loại 2: If + quá khứ.
+e|[If he]A [had saved]B [money, he]C [could buy a house last year.]D|D|could have bought|Loại 3: could have + V3.
+e|[I wish]A [I]B [have]C [more free time.]D|C|had|wish + quá khứ.
+e|[If she]A [hadn't broken]B [her leg, she]C [would win the race yesterday.]D|D|would have won|Loại 3: would have + V3.
+t|Viết lại, câu loại 3: I didn't know about the party, so I didn't go.|If I had known about the party, I would have gone.|Trái quá khứ → loại 3.
+t|Viết lại, dùng wish: I'm sorry I didn't study medicine.|I wish I had studied medicine.|Hối tiếc quá khứ → wish + had V3.
+t|Viết lại, câu hỗn hợp: I didn't sleep well last night, so I'm tired now.|If I had slept well last night, I wouldn't be tired now.~If I had slept well last night, I would not be tired now.|Quá khứ → hiện tại.
+o|had / if / known / I / would / I / told / you / have|If I had known, I would have told you.|Loại 3.
+o|wish / I / lived / I / closer / work / to|I wish I lived closer to work.|wish + quá khứ đơn.
+@unit kd5
+m|The number of cars in 2020 was ___ that in 2000.|twice as high as;twice higher than;two times as higher as;double than|0|Gấp đôi: twice as + adj + as.
+m|Coal consumption was ___ lower than gas consumption.|significantly;more;most;very|0|Bổ nghĩa so sánh hơn: significantly/considerably/slightly + adj-er.
+m|Spending on food was the ___ of the five categories.|higher;highest;most high;more higher|1|So sánh nhất trong nhóm → the highest.
+m|The figure for Japan was ___ the figure for Korea.|similar to;similar with;same as;the same with|0|similar to / the same as.
+m|Câu nào đúng?|The more you practise, the better you become.;More you practise, better you become.;The more you practise, the more better you become.;The most you practise, the best you become.|0|The + so sánh hơn…, the + so sánh hơn…
+m|Car sales rose ___ in 2019 than in 2018.|more sharp;more sharply;most sharply;sharplier|1|Trạng từ dài → more + adv.
+m|Rice production in Vietnam was ___ in Thailand.|higher than that;higher than those;more high than that;higher that|0|that thay cho production (số ít) để tránh lặp.
+g|Prices in 2022 were ___ (much/very) higher than in 2021.|much|much/far/a lot + so sánh hơn (không dùng very).
+g|Women spent ___ (slight) more time on housework than men.|slightly|Trạng từ bổ nghĩa so sánh: slightly more.
+g|The figure for Canada was three times ___ (large) than that for Spain. (so sánh hơn)|larger|three times + adj-er + than (hoặc three times as large as).
+g|Exports of tea were the ___ (low) of all products.|lowest|So sánh nhất.
+e|[The proportion of]A [young people]B [was more higher]C [than that of the elderly.]D|C|was higher|Không dùng more + -er.
+e|[Spending on rent]A [was]B [double as much as]C [spending on food.]D|C|twice as much as / double|twice as much as hoặc double + N.
+e|[The number of]A [visitors to Hue]B [was much smaller]C [than Da Nang.]D|D|than that of Da Nang / than that to Da Nang|So sánh tương đương: number với number → dùng that of.
+e|[Sales of laptops]A [were]B [the same with]C [sales of tablets.]D|C|the same as|the same as.
+t|Viết lại, dùng not as … as: Gas was cheaper than oil.|Gas was not as expensive as oil.~Gas wasn't as expensive as oil.~Oil was not as cheap as gas.|not as … as.
+t|Viết lại, dùng twice as … as: Country A produced 200 tonnes; Country B produced 100 tonnes.|Country A produced twice as much as Country B.~Country A produced twice as many tonnes as Country B.|twice as much as.
+o|the / older / people / the / get / less / sleep / they / need|The older people get, the less sleep they need.|The + comparative…, the + comparative…
+o|considerably / than / were / higher / figures / the / expected|The figures were considerably higher than expected.|considerably + so sánh hơn.
+@unit kd6
+m|___ unemployment is a serious problem in many countries.|The;A;An;(không cần)|3|Danh từ trừu tượng nói chung → không mạo từ.
+m|___ elderly need more healthcare services.|An;The;A;(không cần)|1|The + adj = nhóm người (the elderly, the poor).
+m|___ internet has changed the way we work.|An;The;A;(không cần)|1|the internet (duy nhất).
+m|Children should learn about ___ environment.|an;the;a;(không cần)|1|the environment (môi trường tự nhiên nói chung).
+m|She plays ___ important role in the project.|a;an;the;(không cần)|1|play an important role.
+m|Câu nào đúng?|The technology is developing rapidly.;Technology is developing rapidly.;A technology is developing rapidly.;Technologies is developing rapidly.|1|Nói chung → không mạo từ.
+m|The government should spend more on ___ public transport.|a;the;an;(không cần)|3|public transport nói chung (không đếm được) → không mạo từ.
+g|___ (a/the) number of tourists visiting Vietnam has risen. (viết hoa)|The|The number of = con số.
+m|I'd like to study ___ economics at university.|a;an;the;(không cần)|3|Môn học → không mạo từ.
+g|He was ___ (a/the) first person to arrive.|the|the first.
+g|___ (a/the/–) Mekong River flows through six countries. (viết hoa)|The|Tên sông → the.
+e|[The]A [crime]B [has increased]C [in many cities.]D|A|(bỏ The): Crime|Nói chung → không mạo từ.
+e|[Many people]A [cannot afford]B [the healthcare]C [in this country.]D|C|healthcare|Nói chung → không mạo từ.
+e|[The rich]A [should pay]B [more taxes than]C [a poor.]D|D|the poor|the + adj = nhóm người.
+e|[She is]A [a]B [honest]C [person.]D|B|an|honest: h câm → an.
+t|Sửa lỗi mạo từ: The education is the key to success.|Education is the key to success.|Nói chung → bỏ The.
+t|Sửa lỗi mạo từ: Government should protect the environment.|The government should protect the environment.|Chính phủ (của một nước cụ thể) → the government.
+o|the / unemployed / help / need / from / state / the|The unemployed need help from the state.|the + adj = nhóm người.
+o|role / an / plays / education / important / society / in|Education plays an important role in society.|play an important role in.
+@unit kd7
+m|She likes swimming, cycling and ___.|to run;running;run;runs|1|Song song: V-ing, V-ing, V-ing.
+m|The course is cheap, flexible and ___.|it is useful;useful;usefulness;usefully|1|Song song: adj, adj, adj.
+m|We can reduce pollution by using public transport and ___ less energy.|consume;to consume;consuming;consumed|2|by + V-ing … and V-ing.
+m|Cụm danh từ nào đúng và trang trọng nhất?|the increase of fast quickly;the rapid increase in obesity rates;the increase rapid of obesity;obesity rates increase rapid|1|det + adj + N + in + N.
+m|Câu nào song song?|He is not only intelligent but also works hard.;He is not only intelligent but also hard-working.;He not only is intelligent but also hard-working.;He is not only intelligence but also hard-working.|1|not only adj … but also adj.
+m|The ___ of the project depends on funding.|succeed;success;successful;successfully|1|Sau the + … of → danh từ.
+g|I prefer reading books to ___ (watch) TV.|watching|prefer V-ing to V-ing.
+g|The new policy is both effective and ___ (afford).|affordable|both adj and adj.
+g|There has been a significant ___ (reduce) in crime.|reduction|a significant + N.
+e|[Learning a language]A [requires]B [patience, practice,]C [and to be motivated.]D|D|and motivation|Song song: N, N, and N.
+e|[She]A [enjoys]B [reading, painting]C [and to cook.]D|D|and cooking|Song song V-ing.
+e|[The government]A [should]B [build hospitals and]C [improving schools.]D|D|improve schools|should + V … and V.
+e|[The]A [develop]B [of technology]C [has changed our lives.]D|B|development|The + N + of.
+t|Viết lại với cấu trúc song song: The job is interesting, it pays well, and you can travel.|The job is interesting, well-paid, and involves travel.~The job is interesting, well paid and involves travel.|Đồng dạng các vế.
+t|Chuyển thành cụm danh từ: Obesity rates increased rapidly. → The ___|The rapid increase in obesity rates|adv + V → adj + N + in.
+o|neither / cheap / nor / is / convenient / it|It is neither cheap nor convenient.|neither adj nor adj.
+o|a / in / sharp / there / was / decline / sales|There was a sharp decline in sales.|a + adj + N + in.
+@unit kd8
+m|She said, "I am tired." → She said that she ___ tired.|is;was;has been;will be|1|Lùi thì: am → was.
+m|He said, "I will call you." → He said he ___ call me.|will;would;can;shall|1|will → would.
+m|"Where do you live?" she asked. → She asked me where ___.|do I live;I lived;did I live;I live|1|Câu hỏi tường thuật: S + V (lùi thì), không đảo.
+m|"Don't touch it!" → He told me ___ it.|not touch;to not touch;not to touch;don't touch|2|Mệnh lệnh phủ định → told sb not to V.
+m|"Are you hungry?" → She asked me ___ hungry.|if I was;was I;if was I;am I|0|Yes/No → asked if/whether + S + V.
+m|Câu nào đúng?|He said me that he was busy.;He told me that he was busy.;He told that he was busy.;He said to me he is busy yesterday.|1|tell + sb; say (to sb).
+m|"You should see a doctor," my friend said. → My friend ___ me to see a doctor.|suggested;advised;said;told that|1|advise sb to V.
+g|"I have finished the report," he said. → He said he ___ (finish) the report.|had finished|have finished → had finished.
+g|"We are leaving tomorrow." → They said they were leaving the ___ day. (1 từ: following/next)|next~following|tomorrow → the next/following day.
+g|"Can you help me?" → She asked if I ___ (can) help her.|could|can → could.
+g|She ___ (deny) taking the money. ("I didn't take it!")|denied|deny + V-ing.
+e|[He asked me]A [where]B [was the station]C [.]D|C|the station was|Câu hỏi tường thuật không đảo.
+e|[She]A [said me]B [that she]C [had lost her phone.]D|B|told me / said to me|say không đi trực tiếp với tân ngữ.
+e|[The teacher told]A [us]B [don't]C [talk during the test.]D|C|not to|told sb not to V.
+e|[He suggested]A [us]B [to go]C [to the cinema.]D|C|(that) we go / going|suggest + V-ing hoặc suggest that S + V.
+t|Chuyển sang câu tường thuật: "I can't swim," Nam said.|Nam said that he couldn't swim.~Nam said he couldn't swim.~Nam said that he could not swim.|can't → couldn't.
+t|Chuyển sang câu tường thuật: "Did you see the film?" he asked me.|He asked me if I had seen the film.~He asked me whether I had seen the film.|Past simple → past perfect.
+t|Chuyển sang câu tường thuật, dùng promised: "I'll be on time," she said.|She promised to be on time.|promise + to V.
+o|me / she / asked / was / where / I / from|She asked me where I was from.|Câu hỏi tường thuật.
+o|apologised / for / he / late / being|He apologised for being late.|apologise for + V-ing.
+
+@new kd9 after=kd2 r=2 cefr=B2 t=Thì hoàn thành tiếp diễn, tương lai tiếp diễn & tương lai hoàn thành
+# 📐 Bốn thì “nâng cấp”
+| Thì | Công thức | Dùng khi | Ví dụ |
+| Hiện tại hoàn thành tiếp diễn | have/has been + V-ing | hành động kéo dài từ quá khứ tới nay (nhấn mạnh quá trình); để lại dấu vết | I**'ve been waiting** for an hour. / Her eyes are red — she**'s been crying**. |
+| Quá khứ hoàn thành tiếp diễn | had been + V-ing | quá trình kéo dài TRƯỚC một mốc quá khứ | They **had been arguing** for hours when I arrived. |
+| Tương lai tiếp diễn | will be + V-ing | đang diễn ra tại một thời điểm tương lai | This time tomorrow I**'ll be flying** to Seoul. |
+| Tương lai hoàn thành | will have + V3 | sẽ XONG trước một mốc tương lai (by…) | By 2030, the city **will have built** two new metro lines. |
+# ⚖️ Hoàn thành đơn vs hoàn thành tiếp diễn
+| Present perfect (KẾT QUẢ / số lượng) | Present perfect continuous (QUÁ TRÌNH / bao lâu) |
+| I**'ve written** three emails. | I**'ve been writing** emails all morning. |
+| She **has painted** the room. (đã xong) | She **has been painting** the room. (có thể chưa xong) |
+# 🎯 Quy tắc vàng
+- Có **số lượng** (how many, three times) → hoàn thành đơn. Có **how long, all day, for hours** → thường dùng tiếp diễn.
+- Động từ trạng thái (know, own, believe) **không** dùng tiếp diễn: I**'ve known** her for years.
+- **by + mốc tương lai** gần như luôn đi với tương lai hoàn thành.
+# ⚠️ Lỗi người Việt hay mắc
+✗ I am learning English for five years.
+✓ I **have been learning** English for five years.
+✗ By next year, I will finish my degree.
+✓ By next year, I **will have finished** my degree.
+✗ I have been knowing him since childhood.
+✓ I **have known** him since childhood.
+# ✍️ Dùng trong IELTS
+- Speaking Part 1: “How long have you been learning English?” → “I**'ve been learning** it for about six years.”
+- Writing Task 1 (dự báo): “By 2050, the proportion of elderly people **will have doubled**.”
+@ex
+m|I'm exhausted. I ___ all day.|have worked;have been working;am working;had worked|1|Quá trình kéo dài tới nay, để lại dấu vết (mệt) → hoàn thành tiếp diễn.
+m|She ___ three novels so far.|has been writing;has written;is writing;had been writing|1|Số lượng (three novels) → hoàn thành đơn.
+m|By the end of this year, we ___ the new bridge.|will complete;will have completed;are completing;complete|1|by + mốc tương lai → tương lai hoàn thành.
+m|Don't call me at 8 tonight. I ___ dinner with my family.|will have;will be having;have had;will have had|1|Đang diễn ra tại thời điểm tương lai → tương lai tiếp diễn.
+m|When I arrived, she was angry because she ___ for over an hour.|has been waiting;had been waiting;was waiting;waited|1|Quá trình kéo dài trước một mốc quá khứ → past perfect continuous.
+m|Câu nào đúng?|I have been knowing him for ten years.;I have known him for ten years.;I am knowing him for ten years.;I know him for ten years.|1|know là động từ trạng thái → hoàn thành đơn.
+m|How long ___ English?|do you learn;have you been learning;are you learning;did you learn|1|How long + tới nay → hoàn thành tiếp diễn.
+m|By 2040, global temperatures ___ by 1.5°C.|will rise;will have risen;have risen;are rising|1|by + năm tương lai → will have V3.
+g|It ___ (rain) since this morning. The streets are flooded.|has been raining|since + quá trình → hoàn thành tiếp diễn.
+g|This time next week, I ___ (lie) on a beach in Phu Quoc.|will be lying|Thời điểm tương lai cụ thể → will be + V-ing.
+g|By the time you get home, I ___ (cook) dinner.|will have cooked|Xong trước mốc tương lai.
+g|He was tired because he ___ (drive) for six hours.|had been driving|Quá trình trước mốc quá khứ.
+e|[I]A [am living]B [in Hanoi]C [since 2018.]D|B|have been living / have lived|since → hoàn thành.
+e|[By next June,]A [she]B [will graduate]C [from university.]D|C|will have graduated|by + mốc tương lai → will have V3.
+e|[We]A [have been visiting]B [Hue]C [three times.]D|B|have visited|Số lần → hoàn thành đơn.
+e|[They had]A [been]B [work]C [for hours before they took a break.]D|C|working|had been + V-ing.
+t|Viết lại, dùng hoàn thành tiếp diễn: I started waiting for the bus 30 minutes ago and I'm still waiting.|I have been waiting for the bus for 30 minutes.~I've been waiting for the bus for 30 minutes.|Quá trình kéo dài tới nay.
+t|Viết lại, dùng tương lai hoàn thành: The project will be finished before Friday.|We will have finished the project by Friday.~They will have finished the project by Friday.|by Friday + will have V3.
+t|Viết lại, dùng tương lai tiếp diễn: At 10 a.m. tomorrow, my exam will be in progress.|At 10 a.m. tomorrow, I will be taking my exam.~At 10 a.m. tomorrow, I will be doing my exam.~At 10 a.m. tomorrow, I'll be taking my exam.|will be + V-ing.
+o|been / long / have / how / you / here / living|How long have you been living here?|How long + have + S + been + V-ing?
+o|will / by / 2030 / have / the / population / doubled|By 2030, the population will have doubled.~The population will have doubled by 2030.|Tương lai hoàn thành.
+o|be / I / will / working / tomorrow / at / 9|I will be working at 9 tomorrow.~At 9 tomorrow, I will be working.|Tương lai tiếp diễn.
+
+@new kd10 after=kd4 r=2 cefr=B2 t=Mẫu động từ nâng cao: V + O + to V, make/let, V-ing/to V đổi nghĩa
+# 📐 Động từ + tân ngữ + to V
+| Động từ | Ví dụ |
+| want, would like, expect, ask, tell, advise, encourage, allow, force, persuade, remind, warn, enable | Parents should **encourage** children **to read**. Technology **enables** us **to work** remotely. |
+# 🧲 Make / let / help / have
+| Cấu trúc | Ví dụ |
+| **make + O + V** (bắt buộc) | My boss **made** me **work** late. |
+| **let + O + V** (cho phép) | My parents **let** me **go** out. |
+| **help + O + (to) V** | This app **helps** me **(to) learn** vocabulary. |
+| Bị động: **be made to V** | I **was made to work** late. |
+| **allow + O + to V / be allowed to V** | Students are not **allowed to use** phones. |
+# 🔀 V-ing hay to V làm ĐỔI NGHĨA
+| Động từ | + to V | + V-ing |
+| remember / forget | nhớ/quên **phải làm** (chưa làm) | nhớ/quên **đã làm** |
+| stop | dừng lại **để làm** việc khác | **thôi** làm việc đó |
+| try | **cố gắng** làm | **thử** làm (xem có hiệu quả) |
+| regret | lấy làm tiếc **phải báo** (regret to inform) | **hối hận đã** làm |
+| need | cần **làm** (chủ động) | cần **được làm** (bị động): The car needs **washing**. |
+| mean | **định** làm | **có nghĩa là** |
+# ➕ Cấu trúc hay gặp khác
+- **prefer V-ing to V-ing** / **would rather + V (than V)**: I'd rather **stay** home **than go** out.
+- **It's worth / no use / no point + V-ing**: It's not **worth arguing**.
+- **have difficulty / spend time + V-ing**: Many students **have difficulty finding** accommodation.
+# ⚠️ Lỗi người Việt hay mắc
+✗ My mother made me to clean my room.
+✓ My mother made me **clean** my room.
+✗ The internet allows people communicate easily.
+✓ The internet allows people **to communicate** easily.
+✗ I stopped to smoke last year. (= dừng lại để hút!)
+✓ I stopped **smoking** last year.
+✗ I have difficulty to understand native speakers.
+✓ I have difficulty **understanding** native speakers.
+# ✍️ Dùng trong IELTS
+- Writing Task 2: **enable/allow/encourage/force + O + to V** là bộ động từ mạnh để nói về tác động: “Social media **enables** people **to stay** in touch, but it may also **encourage** them **to compare** themselves with others.”
+@ex
+m|The teacher made us ___ the essay again.|to write;write;writing;wrote|1|make + O + V nguyên mẫu.
+m|Smartphones allow people ___ information instantly.|access;to access;accessing;accessed|1|allow + O + to V.
+m|Please remember ___ the lights when you leave.|turning off;to turn off;turn off;turned off|1|Nhớ phải làm (chưa làm) → to V.
+m|I remember ___ this film when I was a child.|to watch;watching;watch;to watching|1|Nhớ đã làm → V-ing.
+m|He stopped ___ a coffee on the way to work.|buying;to buy;buy;bought|1|Dừng lại ĐỂ mua → to V.
+m|My phone isn't working. Have you tried ___ it?|to restart;restarting;restart;restarted|1|try V-ing = thử (xem có hiệu quả không).
+m|Câu nào đúng?|I'd rather to stay at home.;I'd rather staying at home.;I'd rather stay at home.;I'd rather stayed at home tonight.|2|would rather + V nguyên mẫu.
+m|The roof needs ___.|repair;to repair;repairing;repaired|2|need + V-ing = cần được (bị động).
+g|My parents let me ___ (choose) my own university.|choose|let + O + V nguyên mẫu.
+g|The doctor advised him ___ (stop) smoking.|to stop|advise + O + to V.
+g|It's no use ___ (complain). The decision is final.|complaining|It's no use + V-ing.
+g|I regret ___ (not/study) harder at school.|not studying|regret + V-ing = hối hận đã làm.
+e|[The government]A [should encourage]B [people]C [use public transport.]D|D|to use public transport|encourage + O + to V.
+e|[My boss]A [made]B [me]C [to stay late.]D|D|stay late|make + O + V.
+e|[She]A [stopped]B [to eat]C [meat two years ago for health reasons.]D|C|eating|Thôi làm → V-ing.
+e|[Many students]A [have]B [difficulty]C [to find part-time jobs.]D|D|finding part-time jobs|have difficulty + V-ing.
+t|Viết lại, dùng made: The teacher forced the students to apologise.|The teacher made the students apologise.|make + O + V.
+t|Viết lại, dùng worth: It's a good idea to visit Hoi An. (It's …)|It's worth visiting Hoi An.~It is worth visiting Hoi An.|It's worth + V-ing.
+t|Viết lại, dùng would rather: I prefer walking to taking the bus.|I would rather walk than take the bus.~I'd rather walk than take the bus.|would rather V than V.
+o|enables / to / technology / work / us / from / home|Technology enables us to work from home.|enable + O + to V.
+o|forget / to / don't / your / bring / passport|Don't forget to bring your passport.|forget to V = quên phải làm.
+o|spend / many / hours / teenagers / social / media / using|Many teenagers spend hours using social media.|spend time + V-ing.
+
+@new kd11 after=kd6 r=2 cefr=B2 t=Từ hạn định: all/most/both/either/neither/each/every/none
+# 📐 Bảng tra nhanh
+| Từ | Đi với | Động từ | Ví dụ |
+| **every / each** + N số ít | Every student **has** a laptop. Each country **is** different. |
+| **each of / one of / none of + the/my… + N số nhiều** | thường số ít (none of: số ít hoặc số nhiều) | **Each of** the students **has** a laptop. |
+| **all / most / some / many + N** (chung chung) | theo danh từ | **Most people** like music. |
+| **all of / most of / some of + the/my/these… + N** (cụ thể) | theo danh từ | **Most of the people** I met were friendly. |
+| **both (of) + N số nhiều** (2 cái) | số nhiều | **Both** options **are** expensive. |
+| **either / neither + N số ít** (2 cái) | số ít | **Neither** answer **is** correct. |
+| **either of / neither of + the… + N số nhiều** | số ít (trang trọng) | **Neither of** my parents **speaks** English. |
+| **no + N** / **none of + the… + N** | | There are **no** buses. **None of** the buses **go** there. |
+| **the whole + N số ít** / **all (of) the + N** | | **the whole** day = **all** day |
+# 🎯 Quy tắc vàng
+- **most people** (nói chung) ≠ **most of the people** (trong một nhóm cụ thể). KHÔNG nói “most of people”.
+- Có “of” → phải có **the/my/these…** hoặc đại từ: most **of them**, all **of us**.
+- **both … and / either … or / neither … nor** nối 2 thành phần.
+- **every** + số ít; nói chung về nhóm lớn. **each** nhấn mạnh từng cá thể, dùng được khi chỉ có 2.
+# ⚠️ Lỗi người Việt hay mắc
+✗ Most of people use smartphones.
+✓ **Most people** use smartphones.
+✗ Every students has a uniform.
+✓ Every **student** has a uniform.
+✗ All of students passed.
+✓ All **the** students passed. / All **of the** students passed.
+✗ Both of my brothers is doctors.
+✓ Both of my brothers **are** doctors.
+# ✍️ Dùng trong IELTS
+- Writing Task 1: “**Both** countries saw a rise, but **neither** reached 50%.” “**Each of** the five age groups…”
+- Writing Task 2: tránh khái quát quá mức: viết “**many / most** people” thay vì “all people” (hedging).
+@ex
+m|___ people enjoy listening to music.|Most of;Most;The most;Most of the|1|Nói chung → Most + N (không có of).
+m|___ of the students in my class have passed.|Most;Every;Each;No|0|Most of the + N số nhiều.
+m|___ student must wear a uniform.|All;Every;Both;Most|1|Every + N số ít.
+m|I have two sisters. ___ of them are teachers.|Every;Both;Each;Either|1|Hai người, động từ số nhiều → Both.
+m|"Tea or coffee?" – "___. I'll just have water."|Either;Neither;Both;None|1|Không chọn cả hai → Neither.
+m|___ of my friends lives near me. They all live in other cities.|None;No;Neither;Nothing|0|Nhóm > 2 người, không ai → None of.
+m|Câu nào đúng?|Each of the participants were given a gift.;Each of the participants was given a gift.;Each participants was given a gift.;Every of the participants was given a gift.|1|Each of + N số nhiều → động từ số ít.
+m|I spent ___ weekend studying for my exam.|the whole;whole the;all of;the all|0|the whole + N số ít.
+g|___ (both/either) of the hotels were fully booked. (viết hoa chữ đầu)|Both|Động từ số nhiều were → Both.
+g|You can take ___ (either/both) bus. They both go to the city centre.|either|either + N số ít = cái nào cũng được.
+g|___ (every/all) the children were excited. (viết hoa chữ đầu)|All|All the + N số nhiều.
+g|There were ___ (no/none) tickets left.|no|no + N.
+e|[Most of]A [young people]B [use]C [social media every day.]D|A|Most|Nói chung → Most (không of).
+e|[Every]A [countries]B [has]C [its own culture.]D|B|country|Every + N số ít.
+e|[Neither of]A [the answers]B [are]C [correct.]D|C|is|Neither of + N số nhiều → số ít (văn trang trọng).
+e|[All of]A [students]B [must register]C [before Friday.]D|B|the students|all of + the + N.
+t|Viết lại, dùng neither: Tom doesn't eat meat and Anna doesn't eat meat.|Neither Tom nor Anna eats meat.|Neither … nor; chia theo chủ ngữ gần nhất (Anna) → eats.
+t|Viết lại, dùng both … and: The city is noisy. It is also polluted.|The city is both noisy and polluted.|both adj and adj.
+t|Viết lại, dùng each of: Every one of the rooms has a balcony.|Each of the rooms has a balcony.|Each of + the + N số nhiều + V số ít.
+o|of / none / the / food / was / wasted|None of the food was wasted.|none of + the + N không đếm được → số ít.
+o|both / grew / exports / imports / and|Both exports and imports grew.|both … and.
+o|of / us / each / a / received / certificate|Each of us received a certificate.|each of + đại từ.
+
+@new kd12 after=kd7 r=2 cefr=B2 t=Quy chiếu & tránh lặp: it/this/these/one/that of/do so
+# 📐 Bộ công cụ tránh lặp từ
+| Công cụ | Thay cho | Ví dụ |
+| **it / they / them** | danh từ đã nhắc | Many people own a car because **it** is convenient. |
+| **this / these + N** | cả ý vừa nói (nên kèm danh từ tóm tắt) | Prices rose by 20%. **This increase** affected the poor. |
+| **one / ones** | danh từ đếm được cùng loại | I don't like this phone. I prefer the black **one**. |
+| **that of / those of** | danh từ trong so sánh | The population of Hanoi is larger than **that of** Hue. |
+| **do so / do the same** | cụm động từ | Some students study abroad, but not everyone can afford to **do so**. |
+| **such + N** | loại vừa nói | **Such policies** are expensive. |
+| **the former / the latter** | cái thứ nhất / thứ hai | Cars and bikes are popular; **the latter** are cheaper. |
+| **so / not** (sau think, hope, expect) | cả mệnh đề | Will prices fall? I hope **so**. / I'm afraid **not**. |
+# 🎯 Quy tắc vàng
+- **this** đứng một mình dễ mơ hồ. Viết **this trend / this problem / this approach** → rõ ràng, ăn điểm Cohesion.
+- **that of** (số ít) / **those of** (số nhiều) phải khớp với danh từ được thay.
+- **one/ones** không dùng cho danh từ không đếm được: ✗ a hot one water.
+# ⚠️ Lỗi người Việt hay mắc
+✗ The salary of doctors is higher than teachers.
+✓ The salary of doctors is higher than **that of** teachers.
+✗ Many people want to buy a house but they cannot afford to buy a house.
+✓ Many people want to buy a house but cannot afford **to do so** / **one**.
+✗ Unemployment rose sharply. This made many people poor. (mơ hồ)
+✓ Unemployment rose sharply. **This rise** pushed many families into poverty.
+# ✍️ Dùng trong IELTS
+- Coherence & Cohesion chiếm 25% điểm Writing. Lặp lại danh từ liên tục là dấu hiệu band 5; dùng **referencing** linh hoạt là tiêu chí band 7.
+- Task 1: “The figure for men was 40%, while **that for** women was 55%.”
+@ex
+m|The climate in Da Lat is cooler than ___ Ho Chi Minh City.|it of;that of;those of;one of|1|that of thay cho the climate (số ít).
+m|The prices in Japan are higher than ___ in Vietnam.|that;those;it;them|1|those thay cho prices (số nhiều).
+m|My old laptop was slow, so I bought a new ___.|it;one;ones;that|1|one thay cho laptop (đếm được số ít).
+m|Some people prefer to rent a flat, while others would rather buy ___.|it;one;them;so|1|one = a flat (bất kỳ).
+m|Governments should reduce plastic waste, and many have already ___.|done so;done it so;made so;did so|0|done so thay cho cụm động từ.
+m|Many young people move to cities. ___ creates pressure on housing.|This trend;These;It's;That one|0|this + danh từ tóm tắt rõ ràng nhất.
+m|"Will it rain tomorrow?" – "I hope ___."|not;so not;no;don't|0|I hope not = hy vọng không mưa.
+m|Doctors and nurses are both important, but ___ are often paid much less.|the latter;the later;latter;the last ones|0|the latter = cái thứ hai (nurses).
+g|The number of cars in 2020 was double ___ (that/those) in 2000.|that|that thay cho the number (số ít).
+g|Red apples are sweeter than green ___ (one).|ones|Số nhiều → ones.
+g|Some students cheat in exams, but most do not ___ (do) so. (dùng hiện tại đơn, 1 từ)|do|do so.
+g|"Is the shop open?" – "I'm afraid ___." (1 từ)|not|I'm afraid not.
+e|[The income of]A [doctors]B [is higher than]C [teachers.]D|D|that of teachers|So sánh income với income → that of.
+e|[The houses]A [in the city are more expensive]B [than that]C [in the countryside.]D|C|than those|houses số nhiều → those.
+e|[I lost my umbrella,]A [so I need]B [to buy]C [a new umbrella.]D|D|a new one|Tránh lặp → one.
+e|[Recycling is important,]A [and everyone]B [should do]C [it so.]D|D|so|do so (không có it).
+t|Tránh lặp từ, dùng that of: The population of China is larger than the population of India was in 2000.|The population of China is larger than that of India was in 2000.|that of thay cho the population.
+t|Tránh lặp từ, dùng do so: Many people want to travel abroad, but few can afford to travel abroad.|Many people want to travel abroad, but few can afford to do so.|do so thay cụm động từ.
+t|Tránh lặp từ, dùng the latter: Students can study online or in class; studying in class is more interactive.|Students can study online or in class; the latter is more interactive.|the latter = cái thứ hai.
+o|this / to / led / unemployment / problem / has / higher|This problem has led to higher unemployment.|this + N tóm tắt.
+o|than / that / higher / was / the / rate / men / women / for / for|The rate for women was higher than that for men.~The rate for men was higher than that for women.|that for thay cho the rate.
+o|I / think / so / don't|I don't think so.|think so / don't think so.
+
+@new kd13 after=kd8 r=2 cefr=B2 t=Bị động nâng cao: have something done, need -ing, being done
+# 📐 Các dạng bị động “khó”
+| Cấu trúc | Nghĩa | Ví dụ |
+| **have/get + O + V3** | nhờ / thuê ai làm | I **had my hair cut** yesterday. We need to **get the roof repaired**. |
+| **have/get + O + V3** (sự cố) | bị (ai đó làm gì) | She **had her bag stolen** on the bus. |
+| **need + V-ing** = need to be V3 | cần được làm | The windows **need cleaning**. |
+| **being + V3** (sau giới từ / động từ + V-ing) | bị/được (dạng V-ing) | I hate **being interrupted**. He's afraid of **being criticised**. |
+| **to be + V3** (sau động từ + to V) | | Children want **to be listened to**. |
+| bị động tiếp diễn / hoàn thành / modal | | is being built · has been built · should be built |
+| bị động 2 tân ngữ | | I **was given** a prize. / A prize **was given** to me. |
+# 🎯 Quy tắc vàng
+- **have something done**: người nói KHÔNG tự làm. So sánh: I repaired my car (tự sửa) / I **had my car repaired** (thuê sửa).
+- Động từ + V-ing / giới từ → bị động là **being + V3**. Động từ + to V → **to be + V3**.
+- Nội động từ (happen, occur, arrive, rise, die) **không** có bị động: ✗ The accident was happened.
+# ⚠️ Lỗi người Việt hay mắc
+✗ I cut my hair yesterday. (nếu đi tiệm)
+✓ I **had my hair cut** yesterday.
+✗ The problem was occurred in 2010.
+✓ The problem **occurred** in 2010.
+✗ Nobody likes criticising in public. (ý: bị phê bình)
+✓ Nobody likes **being criticised** in public.
+# ✍️ Dùng trong IELTS
+- Writing Task 1 (process): bị động là bắt buộc: “The leaves **are picked**, then they **are left** to dry before **being packed**.”
+- Speaking: “I usually **get my phone fixed** at a small shop near my house.”
+@ex
+m|I ___ my eyes tested last week.|had;made;did;let|0|have + O + V3: nhờ người làm.
+m|She had her phone ___ while she was on the train.|steal;stolen;stealing;stole|1|have + O + V3 (sự cố: bị trộm).
+m|The car is dirty. It needs ___.|wash;washing;to wash;washed|1|need + V-ing = cần được rửa.
+m|I don't like ___ what to do.|telling;being told;be told;to tell|1|like + V-ing → bị động: being told.
+m|The meeting ___ next Monday.|will hold;will be held;is holding;held|1|Bị động tương lai.
+m|Câu nào đúng?|The accident was happened at night.;The accident happened at night.;The accident was happen at night.;The accident has happened at night yesterday.|1|happen là nội động từ, không bị động.
+m|The new airport ___ at the moment.|is building;is being built;has built;builds|1|Đang được xây → is being built.
+m|After ___, the tea leaves are dried in the sun.|picking;being picked;picked;to pick|1|After + bị động V-ing → being picked.
+g|We're going to have our house ___ (paint) next month.|painted|have + O + V3.
+g|My bike needs ___ (repair).|repairing|need + V-ing.
+g|She hates ___ (be) laughed at.|being|hate + V-ing → being + V3.
+g|I was ___ (give) a scholarship to study abroad.|given|Bị động 2 tân ngữ: was given.
+e|[I]A [repaired]B [my laptop]C [at a shop yesterday.]D|B|had … repaired: I had my laptop repaired|Thuê người sửa → have + O + V3.
+e|[The price]A [of petrol]B [has been risen]C [sharply.]D|C|has risen|rise là nội động từ.
+e|[He]A [is afraid of]B [punishing]C [by his teacher.]D|C|being punished|Ý bị động → being + V3.
+e|[I don't]A [want]B [to be treat]C [differently.]D|C|to be treated|to be + V3.
+t|Viết lại, dùng have something done: A mechanic serviced my car last week.|I had my car serviced last week.|have + O + V3.
+t|Viết lại, dùng need + V-ing: Someone needs to cut the grass.|The grass needs cutting.|need + V-ing.
+t|Viết lại thành bị động: Someone has stolen my wallet.|My wallet has been stolen.|has been + V3.
+o|cut / I / my / had / hair / yesterday|I had my hair cut yesterday.|have + O + V3.
+o|being / ignored / hate / I|I hate being ignored.|hate + being + V3.
+o|should / built / more / hospitals / be|More hospitals should be built.|Modal + be + V3.

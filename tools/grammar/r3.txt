@@ -1,0 +1,225 @@
+// ===================== 👶 NGUYÊN ANH (B2+) =====================
+@unit na1
+m|It ___ that the new policy will reduce traffic.|is expected;expects;is expecting;has expected|0|It is expected that… (bị động khách quan).
+m|The painting is believed ___ by Van Gogh.|to paint;to have been painted;painting;to be painting|1|Hành động trong quá khứ + bị động → to have been V3.
+m|He is said ___ one of the richest men in Asia.|being;to be;be;to have|1|is said + to V (cùng thời điểm hiện tại).
+m|It ___ that thousands of people died in the earthquake.|is reported;reports;is reporting;reported it|0|It is reported that…
+m|The suspect is thought ___ the country last week.|to leave;to have left;leaving;to be left|1|Hành động xảy ra trước → to have V3.
+m|Câu nào đúng?|It is believed that coffee is good for health.;It believes that coffee is good for health.;Coffee is believed that it is good for health.;It is believed coffee to be good for health.|0|It is believed that + mệnh đề.
+m|There ___ to be over 5,000 species of frogs.|are thought;is thought;thinks;thought|0|There are thought to be + N số nhiều.
+g|It ___ (generally/accept) that exercise improves mental health. (dạng bị động, 3 từ)|is generally accepted|It is generally accepted that…
+g|The building is known ___ (be) over 200 years old. (2 từ)|to be|be known to V.
+g|The company is reported ___ (make) a loss last year. (3 từ: to have + V3)|to have made|Quá khứ → to have V3.
+g|It has been ___ (suggest) that social media harms teenagers.|suggested|It has been suggested that…
+e|[It is]A [widely believe]B [that education]C [reduces poverty.]D|B|widely believed|is + V3.
+e|[Shakespeare]A [is thought]B [to write]C [37 plays.]D|C|to have written|Hành động quá khứ → to have V3.
+e|[People]A [are said that]B [they are]C [very friendly here.]D|B|are said to be very friendly|S + be said + to V (không dùng that).
+t|Viết lại, bắt đầu bằng "It is": People think that the economy will grow.|It is thought that the economy will grow.|It is thought that…
+t|Viết lại, bắt đầu bằng "The economy": People think that the economy is growing.|The economy is thought to be growing.|Đang diễn ra → to be + V-ing.
+t|Viết lại, bắt đầu bằng "The fire": People believe that the fire started in the kitchen.|The fire is believed to have started in the kitchen.|Quá khứ → to have V3.
+o|is / that / it / argued / often / money / cannot / buy / happiness|It is often argued that money cannot buy happiness.|It is often argued that…
+o|to / be / is / she / considered / the / best / candidate|She is considered to be the best candidate.|be considered (to be) + N.
+@unit na2
+m|Chọn câu danh từ hóa trang trọng nhất:|Prices rose quickly, which worried people.;The rapid rise in prices caused widespread concern.;Prices went up fast and people were worried.;People worried because prices were rising quickly.|1|adj + N + in + N → học thuật.
+m|"Pollution increases" → danh từ hóa:|pollution increasing;an increase in pollution;increase of pollute;increasingly pollution|1|increase (v) → an increase in.
+m|"The government decided to ban cars" → The government's ___ to ban cars|decide;decision;decisive;deciding|1|decide → decision.
+m|"People are aware that…" → There is growing public ___ that…|aware;awareness;awarely;awaring|1|aware → awareness.
+m|Cụm nào đúng?|the reduce of costs;the reduction in costs;the reducing of cost;the reduction on costs|1|reduction in + N.
+m|"Students fail because they lack motivation." → Students fail due to ___ motivation.|lacking;a lack of;lack;the lacks of|1|due to + N: a lack of.
+g|There has been a dramatic ___ (grow) in online shopping.|growth|grow → growth.
+g|The ___ (introduce) of new laws reduced crime.|introduction|introduce → introduction.
+g|The ___ (fail) of the project was unexpected.|failure|fail → failure.
+g|A ___ (rely) on fossil fuels is dangerous.|reliance|rely → reliance (on).
+e|[The]A [develop]B [of tourism]C [has created jobs.]D|B|development|N sau The.
+e|[There was]A [a significant]B [decrease of]C [unemployment.]D|C|decrease in|decrease/increase/rise/fall in.
+e|[The]A [disappear]B [of forests]C [threatens wildlife.]D|B|disappearance|disappear → disappearance.
+e|[Due to]A [the government]B [invested]C [in education, literacy improved.]D|C|the government's investment|due to + cụm danh từ.
+t|Danh từ hóa: Because the population grew rapidly, housing became scarce. → The rapid ___|The rapid growth of the population made housing scarce.~The rapid growth in population led to a housing shortage.~The rapid growth of the population led to housing shortages.|grew rapidly → the rapid growth of/in.
+t|Danh từ hóa, bắt đầu bằng "Excessive": People consume too much energy, and this harms the environment.|Excessive energy consumption harms the environment.~Excessive consumption of energy harms the environment.|consume too much → excessive consumption.
+o|in / a / there / sharp / was / fall / sales|There was a sharp fall in sales.|a + adj + N + in.
+o|the / of / expansion / cities / has / led / to / deforestation|The expansion of cities has led to deforestation.|expansion of + N.
+@unit na3
+m|___ the letter, she started to cry.|Read;Reading;Having read;To read|2|Hành động xong trước → Having + V3.
+m|___ in 1890, the bridge is still in use.|Building;Built;Having built;To build|1|Bị động → V3.
+m|___ hard, he passed all his exams.|Studied;Having studied;Being studied;To have studied|1|Hoàn tất trước, chủ động → Having V3.
+m|The man ___ next to me on the bus was very rude.|sat;sitting;who sitting;to sit|1|Rút gọn chủ động → V-ing.
+m|___ by the noise, the baby woke up.|Disturbing;Disturbed;Having disturbing;To disturb|1|Bị động → V3.
+m|Câu nào đúng (không lỗi chủ ngữ treo)?|Walking along the beach, the sun was beautiful.;Walking along the beach, we saw a beautiful sunset.;Walking along the beach, a sunset appeared.;Walked along the beach, we saw a sunset.|1|Chủ ngữ của phân từ phải là chủ ngữ câu chính (we).
+m|___ no money, he couldn't buy food.|Had;Having;Being;Has|1|Having (= because he had).
+g|___ (not/know) what to do, I called my mother. (viết hoa chữ đầu)|Not knowing|Phủ định: Not + V-ing.
+g|___ (finish) her homework, she went out. (viết hoa, 2 từ)|Having finished|Xong trước → Having V3.
+g|Products ___ (sell) online are often cheaper.|sold|Bị động → V3.
+g|___ (feel) tired, I went to bed early. (viết hoa)|Feeling|Lý do, chủ động → V-ing.
+e|[Opening the door,]A [a cat]B [ran]C [into the room.]D|B|I saw a cat run / a cat ran in as I opened the door|Chủ ngữ treo: cat không mở cửa.
+e|[Wrote]A [in simple English,]B [the book]C [is easy to read.]D|A|Written|Bị động → V3.
+e|[Having]A [eat]B [lunch, we]C [went back to work.]D|B|eaten|Having + V3.
+e|[Being]A [a teenager,]B [my parents]C [were strict with me.]D|C|I had strict parents / my parents were strict with me when I was a teenager|Chủ ngữ treo: cha mẹ không phải teenager.
+t|Rút gọn bằng mệnh đề phân từ: Because she felt ill, she stayed at home.|Feeling ill, she stayed at home.|Lý do → V-ing.
+t|Rút gọn bằng mệnh đề phân từ: After he had finished the report, he sent it to his boss.|Having finished the report, he sent it to his boss.|Xong trước → Having V3.
+o|located / in / the / centre / hotel / the / is / popular|Located in the centre, the hotel is popular.|Bị động → V3.
+o|not / wanting / to / be / late / she / took / a / taxi|Not wanting to be late, she took a taxi.|Not + V-ing.
+@unit na4
+m|Never ___ such a beautiful place.|I have seen;have I seen;I saw;saw I|1|Never đầu câu → đảo trợ động từ.
+m|Not only ___ English, but she also speaks French.|she speaks;does she speak;she does speak;speaks she|1|Not only đầu câu → đảo.
+m|Rarely ___ late for work.|he is;is he;he was being;does he is|1|Rarely → đảo to be.
+m|Only after the meeting ___ the truth.|I learned;did I learn;I did learn;learned I|1|Only after… → đảo ở mệnh đề chính.
+m|No sooner ___ home than it started to rain.|I had arrived;had I arrived;did I arrive;I arrived|1|No sooner had S V3 than…
+m|Câu nào đúng?|Hardly I had sat down when the phone rang.;Hardly had I sat down when the phone rang.;Hardly had I sat down than the phone rang.;Hardly did I sat down when the phone rang.|1|Hardly had … when.
+m|___ I known about the problem, I would have helped.|If;Had;Have;Did|1|Đảo ngữ loại 3: Had + S + V3.
+m|Under no circumstances ___ the door unlocked.|you should leave;should you leave;you leave;leave you|1|Under no circumstances → đảo.
+g|Seldom ___ (do) we see such talent. (1 từ)|do|Seldom → do + S + V.
+g|Not until I left home ___ (do) I realise how much I loved it. (1 từ)|did|Not until … → did + S + V.
+g|___ (should) you need help, call me. (viết hoa)|Should|Đảo ngữ loại 1: Should + S + V.
+g|Little ___ (do) she know what was about to happen. (1 từ, quá khứ)|did|Little did she know.
+e|[Never]A [I have]B [felt]C [so happy.]D|B|have I|Never → đảo.
+e|[Not only]A [the city is]B [crowded, but it is]C [also polluted.]D|B|is the city|Not only → đảo.
+e|[Only by working hard]A [you can]B [succeed]C [in life.]D|B|can you|Only by… → đảo.
+e|[No sooner]A [had he left]B [when]C [it started to snow.]D|C|than|No sooner … than.
+t|Viết lại, bắt đầu bằng "Never": I have never heard such nonsense.|Never have I heard such nonsense.|Never + have + S + V3.
+t|Viết lại, bắt đầu bằng "Had": If we had left earlier, we would have caught the train.|Had we left earlier, we would have caught the train.|Đảo ngữ loại 3.
+t|Viết lại, bắt đầu bằng "Not only": The policy is unfair and it is also expensive.|Not only is the policy unfair, but it is also expensive.~Not only is the policy unfair but it is also expensive.|Not only + be + S…
+o|rarely / such / we / do / see / talent|Rarely do we see such talent.|Rarely + do + S + V.
+o|only / then / did / I / understand|Only then did I understand.|Only then + did + S + V.
+@unit na5
+m|___ I need is a long holiday.|That;What;Which;It|1|What = the thing that.
+m|It was my brother ___ broke the window.|which;who;whom;what|1|Câu chẻ nhấn người → who/that.
+m|It was in 2010 ___ I first visited Japan.|when;that;which;where|1|It was + thời gian + that.
+m|What surprised me ___ his rudeness.|were;was;is being;has|1|What-clause làm chủ ngữ → động từ số ít.
+m|All I want ___ some peace and quiet.|are;is;be;were|1|All (= the only thing) I want is…
+m|Câu nào đúng?|It is the government that should solve this problem.;It is the government who should solves this problem.;It is the government which it should solve this problem.;The government it is that should solve this problem.|0|It is + N + that + V.
+m|The reason ___ I left was the low salary.|which;why;what;because|1|The reason why…
+g|___ (what) worries me most is the cost. (viết hoa)|What|What-clause.
+g|It was not until midnight ___ he came home.|that|It was not until… that.
+g|The place ___ (where) we met was a small café.|where|The place where…
+g|What we need ___ (be) more funding.|is|What-clause → is.
+e|[What]A [I like most about]B [Hanoi]C [are the food.]D|D|is the food|What-clause → số ít.
+e|[It was]A [Lan]B [which]C [won the prize.]D|C|who/that|Người → who/that.
+e|[The thing]A [what]B [annoys me]C [is the noise.]D|B|that/which|The thing that… (không dùng what sau danh từ).
+e|[It is]A [the lack of funding]B [what]C [causes the problem.]D|C|that|It is … that.
+t|Viết lại thành câu chẻ với It: Pollution causes most health problems in cities.|It is pollution that causes most health problems in cities.|It is + N + that…
+t|Viết lại thành câu chẻ với What: I need more time.|What I need is more time.|What + S + V + is…
+t|Viết lại thành câu chẻ với It, nhấn mạnh thời gian: I realised my mistake only when I got home.|It was only when I got home that I realised my mistake.|It was only when … that…
+o|what / is / matters / health / your|What matters is your health.|What-clause làm chủ ngữ.
+o|was / it / that / Tom / told / me|It was Tom that told me.~It was Tom who told me.|Câu chẻ nhấn người.
+@unit na6
+m|Chọn câu "rào đón" (hedged) phù hợp văn học thuật:|Social media destroys young people's lives.;Social media may have a negative effect on some young people.;Social media is always bad.;Everyone agrees that social media is harmful.|1|may + some → thận trọng.
+m|She isn't answering. She ___ be in a meeting.|must;might;can't;should|1|Có thể (không chắc) → might.
+m|He ___ be at home. I can see his car outside.|might;must;can't;shouldn't|1|Suy luận chắc chắn → must.
+m|That ___ be true! It's impossible.|mustn't;can't;may;could|1|Chắc chắn không → can't.
+m|It ___ that the policy has failed.|seems;is seeming;seem;seemed to be|0|It seems that… (hedging).
+m|Câu nào thận trọng nhất?|This will solve the problem.;This is likely to solve the problem.;This solves the problem.;This definitely solves the problem.|1|be likely to → hedging.
+m|The results ___ that the drug is effective.|prove;suggest;make;are proving|1|suggest (gợi ý) → hedging hơn prove.
+g|Unemployment ___ (tend) to rise during recessions.|tends|tend to V → hedging.
+g|Prices are ___ (likely/likelihood) to fall next year.|likely|be likely to V → hedging.
+g|This ___ (could/must) be one reason for the decline. (thận trọng)|could|could = có thể.
+g|There ___ (appear) to be a link between diet and cancer.|appears|There appears to be…
+e|[Studies]A [prove]B [that coffee]C [might reduce stress.]D|B|suggest|prove + might mâu thuẫn; dùng suggest.
+e|[All]A [teenagers]B [are]C [addicted to their phones.]D|A|Many|Khái quát quá mức → Many/Most.
+e|[He]A [must]B [be]C [at work — he never works on Sundays.]D|B|can't|Không thể → can't.
+e|[It]A [seems]B [as the economy]C [is recovering.]D|C|that the economy / as if the economy|It seems that…
+t|Rào đón câu sau, dùng may: Online learning is less effective than classroom learning.|Online learning may be less effective than classroom learning.|may → thận trọng.
+t|Rào đón câu sau, dùng tend to: Older people use social media less.|Older people tend to use social media less.|tend to V.
+o|likely / it / is / that / prices / will / rise|It is likely that prices will rise.|It is likely that…
+o|appears / there / to / be / a / link|There appears to be a link.|There appears to be…
+
+@new na7 after=na6 r=3 cefr=B2+ t=Modal hoàn thành: should have, could have, must have, might have
+# 📐 Modal + have + V3 (nói về QUÁ KHỨ)
+| Cấu trúc | Nghĩa | Ví dụ |
+| **should(n't) have + V3** | lẽ ra nên (không nên) làm, nhưng đã không (đã) làm: trách, hối tiếc | You **should have told** me earlier. |
+| **could have + V3** | lẽ ra đã có thể (nhưng không xảy ra) | The accident **could have been** avoided. |
+| **must have + V3** | chắc hẳn đã (suy luận chắc chắn) | The streets are wet. It **must have rained**. |
+| **can't / couldn't have + V3** | chắc chắn đã không thể | She **can't have seen** me. She wasn't wearing her glasses. |
+| **might / may have + V3** | có lẽ đã (không chắc) | He **might have missed** the bus. |
+| **needn't have + V3** | lẽ ra không cần làm (nhưng đã làm) | You **needn't have bought** milk. We have plenty. |
+| **would have + V3** | đã sẽ (nhưng thực tế không) | I **would have come**, but I was ill. |
+# 🎯 Quy tắc vàng
+- Sau modal luôn là **have** (không bao giờ là has/had): ✗ should has done.
+- Nói nhanh: should've, could've, must've → KHÔNG viết “should of”.
+- **didn't need to V** (không cần và đã không làm) ≠ **needn't have V3** (không cần nhưng đã làm).
+# ⚠️ Lỗi người Việt hay mắc
+✗ You should told me.
+✓ You should **have told** me.
+✗ He must be tired yesterday.
+✓ He must **have been** tired yesterday.
+✗ I should of studied harder.
+✓ I should **have** studied harder.
+# ✍️ Dùng trong IELTS
+- Speaking Part 2 (kể chuyện / quyết định sai lầm): “Looking back, I **should have chosen** a different major.”
+- Writing Task 2: “Many of these environmental disasters **could have been prevented** if governments had acted sooner.”
+@ex
+m|I failed the test. I ___ harder.|should study;should have studied;must have studied;could study|1|Hối tiếc quá khứ → should have V3.
+m|The ground is wet. It ___ last night.|should have rained;must have rained;can't have rained;needn't have rained|1|Suy luận chắc chắn về quá khứ → must have V3.
+m|She ___ the email. She hasn't replied yet. (không chắc)|must have read;might not have read;should have read;needn't have read|1|Không chắc → might not have V3.
+m|He ___ stolen the money. He was with me all day.|must have;can't have;should have;might have|1|Chắc chắn không → can't have V3.
+m|You ___ a taxi. I could have picked you up.|needn't have taken;mustn't have taken;can't have taken;wouldn't take|0|Không cần nhưng đã làm → needn't have V3.
+m|Câu nào đúng?|You should has called me.;You should have called me.;You should had called me.;You should called me.|1|should + have + V3.
+m|The fire ___ much worse if the firefighters hadn't arrived quickly.|could be;could have been;must have been;should have been|1|Lẽ ra đã có thể → could have V3.
+m|I ___ to your party, but I had to work.|would come;would have come;must have come;should come|1|Đã sẽ (nhưng không) → would have V3.
+g|You ___ (should/tell) me you were coming! I would have cooked dinner. (3 từ)|should have told|Trách nhẹ → should have V3.
+g|They ___ (must/forget) about the meeting — nobody came. (3 từ)|must have forgotten|Suy luận chắc chắn.
+g|She ___ (can't/see) you. She was in Paris. (3 từ)|can't have seen~cannot have seen~couldn't have seen|Chắc chắn không.
+g|The crisis could ___ (prevent) if the government had acted sooner. (3 từ)|have been prevented|could have been + V3 (bị động).
+e|[You]A [shouldn't]B [have eat]C [so much cake.]D|C|have eaten|have + V3.
+e|[He]A [must]B [be]C [very tired after the trip yesterday.]D|C|have been|Quá khứ → must have been.
+e|[I]A [should of]B [listened]C [to my teacher.]D|B|should have|Không có “should of”.
+e|[She]A [might]B [has]C [missed the train.]D|C|have|Sau modal → have.
+t|Viết lại, dùng should have: It was a mistake not to bring an umbrella.|I should have brought an umbrella.~We should have brought an umbrella.|Hối tiếc → should have V3.
+t|Viết lại, dùng must have: I'm sure he left early.|He must have left early.|Chắc chắn → must have V3.
+t|Viết lại, dùng might have: Perhaps she forgot my number.|She might have forgotten my number.~She may have forgotten my number.|Có lẽ → might have V3.
+o|have / should / we / booked / earlier|We should have booked earlier.|should have V3.
+o|been / could / avoided / the / have / accident|The accident could have been avoided.|could have been V3.
+o|can't / have / he / it / done|He can't have done it.|can't have V3.
+
+@new na8 after=na4 r=3 cefr=B2+ t=Đối lập & nhượng bộ nâng cao; as / like / as if
+# 📐 Đối lập & nhượng bộ
+| Từ nối | Theo sau | Ví dụ |
+| **although / even though / though** | mệnh đề | **Even though** it was expensive, they bought it. |
+| **despite / in spite of** | N / V-ing / the fact that + mệnh đề | **Despite the fact that** it rained, we went out. |
+| **while / whereas** | mệnh đề (so sánh 2 đối tượng) | Men prefer action films, **whereas** women prefer dramas. |
+| **however / nevertheless / nonetheless** | đầu câu, có dấu phẩy | Cars are convenient. **Nevertheless**, they pollute the air. |
+| **on the other hand / in contrast / by contrast** | đầu câu | **In contrast**, rural areas saw a decline. |
+| **adj/adv + as/though + S + V** | (trang trọng) | **Rich as he is**, he isn't happy. |
+| **no matter how/what… / however + adj** | mệnh đề | **However hard** I try, I can't remember it. |
+# 🪞 As / like / as if
+| Từ | Dùng | Ví dụ |
+| **like + N/đại từ** | giống như | She sings **like** an angel. |
+| **as + mệnh đề** | như (theo cách) | Do **as** I say. |
+| **as + N** | với vai trò / tư cách | He works **as** a teacher. |
+| **as if / as though + mệnh đề** | như thể | He talks **as if** he **knew** everything. (giả định) |
+# 🎯 Quy tắc vàng
+- **despite / in spite of** KHÔNG đi trực tiếp với mệnh đề. Cần **the fact that**.
+- **whereas / while** nối 2 vế đối chiếu; rất hợp cho Writing Task 1.
+- **like** ≠ **as**: He works **like** a slave (giống nô lệ). He works **as** a manager (làm nghề quản lý).
+# ⚠️ Lỗi người Việt hay mắc
+✗ In spite of it was late, he kept working.
+✓ In spite of **the fact that** it was late, … / **Although** it was late, …
+✗ Although he is rich, but he is not happy.
+✓ Although he is rich, he is not happy.
+✗ She works like a nurse at Bach Mai Hospital.
+✓ She works **as** a nurse at Bach Mai Hospital.
+# ✍️ Dùng trong IELTS
+- Writing Task 1: “Coal consumption fell, **whereas** gas consumption rose steadily.”
+- Writing Task 2 (thừa nhận phản biện): “**Admittedly**, technology has drawbacks. **Nevertheless**, its benefits outweigh them.”
+@ex
+m|___ the fact that he was injured, he finished the race.|Although;Despite;However;Even though|1|Despite the fact that + mệnh đề.
+m|Exports rose, ___ imports fell.|despite;whereas;however;in spite|1|Đối chiếu 2 vế → whereas.
+m|The plan is risky. ___, it may be our only option.|Although;Nevertheless;Despite;Whereas|1|Đầu câu + dấu phẩy → Nevertheless.
+m|___ hard she tries, she can't lose weight.|However;Although;Despite;Whatever|0|However + adj + S + V.
+m|He behaves ___ he owned the company.|like;as if;as;even if|1|Như thể (giả định) → as if.
+m|She works ___ a tour guide in Hoi An.|like;as;as if;such as|1|Nghề nghiệp, vai trò → as.
+m|Câu nào đúng?|In spite of it rained, we played football.;In spite of the rain, we played football.;In spite the rain, we played football.;In spite of rain it, we played football.|1|In spite of + N.
+m|___ as it may seem, the story is true.|Strange;Strangely;Although strange;However strange it|0|adj + as + S + V (nhượng bộ trang trọng).
+g|___ (even/even though) the test was difficult, everyone passed. (viết hoa, 2 từ)|Even though|Even though + mệnh đề.
+g|Nobody sings ___ (like/as) her.|like|like + đại từ.
+g|___ (no matter/whatever) what you say, I won't change my mind. (viết hoa, 2 từ)|No matter|No matter what…
+g|In ___ (contrast), the number of cyclists decreased.|contrast|In contrast, …
+e|[Despite]A [he was tired,]B [he]C [kept working.]D|A|Although / Despite the fact that|Despite + mệnh đề → sai.
+e|[She looks]A [as]B [her mother.]C [They're so similar.]D|B|like|like + N.
+e|[Although]A [the weather was bad,]B [but we]C [enjoyed the trip.]D|C|we|Bỏ but.
+e|[He talks]A [like if]B [he]C [knows everything.]D|B|as if|as if + mệnh đề.
+t|Viết lại, dùng despite: Although she was nervous, she gave a great speech.|Despite being nervous, she gave a great speech.~Despite her nervousness, she gave a great speech.~Despite feeling nervous, she gave a great speech.|Despite + V-ing / N.
+t|Viết lại, dùng whereas: The north is cold. The south is warm.|The north is cold, whereas the south is warm.~Whereas the north is cold, the south is warm.|whereas nối 2 vế đối chiếu.
+t|Viết lại, dùng however + adj: Although the problem is difficult, we must solve it.|However difficult the problem is, we must solve it.|However + adj + S + V.
+o|as / works / she / a / volunteer|She works as a volunteer.|as + nghề/vai trò.
+o|tired / though / was / I / I / finished / the / work|Tired though I was, I finished the work.~Though I was tired, I finished the work.|adj + though + S + V.
+o|as / if / looks / it / rain / it's / going / to|It looks as if it's going to rain.|as if + mệnh đề.

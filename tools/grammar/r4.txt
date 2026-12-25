@@ -1,0 +1,208 @@
+// ===================== 🔥 HÓA THẦN (C1) =====================
+@unit ht1
+m|Chọn từ nối phù hợp: "Public transport is cheap. ___, it reduces congestion."|However;Furthermore;Nevertheless;Otherwise|1|Thêm ý cùng chiều → Furthermore.
+m|"Many people work from home. ___, office rents have fallen."|Consequently;Nevertheless;In contrast;For instance|0|Kết quả → Consequently.
+m|"Some argue that zoos protect animals. ___, others believe they are cruel."|Therefore;Conversely;Moreover;Similarly|1|Quan điểm ngược lại → Conversely / On the other hand.
+m|"Exercise improves mood. ___, a 2020 study found that runners reported less anxiety."|However;For example;Therefore;In conclusion|1|Đưa ví dụ minh chứng → For example.
+m|Câu nào dùng từ nối SAI?|Prices rose; as a result, demand fell.;Prices rose, therefore demand fell.;Prices rose. As a result, demand fell.;Because prices rose, demand fell.|1|therefore là trạng từ, không nối 2 mệnh đề bằng dấu phẩy.
+m|"___ the benefits of tourism, it can damage local culture."|Despite;Although;However;Whereas|0|Despite + N.
+m|Câu chủ đề (topic sentence) nào tốt nhất cho đoạn về tác hại của mạng xã hội?|Social media.;Some people use social media.;One major drawback of social media is its impact on mental health.;In my opinion I think social media is bad and good.|2|Câu chủ đề nêu rõ ý chính của đoạn.
+g|___ (in/addition), many jobs will be created. (viết hoa chữ đầu, 2 từ)|In addition|Thêm ý.
+g|The policy was unpopular; ___ (never), it was effective. (1 từ)|nevertheless|Đối lập mạnh, trang trọng.
+g|Online courses are flexible. ___ (similar), e-books are convenient. (viết hoa chữ đầu)|Similarly|Tương đồng → Similarly.
+g|___ (to/sum/up), the advantages outweigh the disadvantages. (viết hoa chữ đầu, 3 từ)|To sum up|Kết luận.
+e|[Although]A [cars are convenient.]B [However,]C [they pollute the air.]D|C|(bỏ However)|Although và However không dùng cùng nhau.
+e|[On the other hand,]A [cycling is healthy.]B [On the other hand,]C [it saves money.]D|C|Moreover / In addition|Ý cùng chiều → dùng từ nối thêm ý.
+e|[Many students]A [study abroad.]B [Because]C [they want better opportunities.]D|C|This is because|Because không mở đầu câu độc lập thiếu mệnh đề chính.
+e|[Unemployment is rising.]A [Besides,]B [the government has done]C [nothing to stop this.]D|B|Moreover / Furthermore|Văn trang trọng tránh Besides.
+t|Nối 2 câu, dùng whereas: Older people prefer newspapers. Younger people prefer online news.|Older people prefer newspapers, whereas younger people prefer online news.~Whereas older people prefer newspapers, younger people prefer online news.|whereas = trong khi đó.
+t|Nối 2 câu, dùng as a result: Factories closed. Thousands of people lost their jobs.|Factories closed; as a result, thousands of people lost their jobs.~Factories closed. As a result, thousands of people lost their jobs.|; as a result,
+o|outweigh / benefits / the / drawbacks / the|The benefits outweigh the drawbacks.|outweigh = vượt trội hơn.
+o|is / this / because / they / cheaper / are|This is because they are cheaper.|This is because + mệnh đề.
+@unit ht2
+m|Many young people are addicted ___ social media.|on;to;with;for|1|addicted to.
+m|The government is responsible ___ public safety.|of;for;to;with|1|responsible for.
+m|There has been a sharp rise ___ house prices.|of;in;on;at|1|a rise in.
+m|She insisted ___ paying the bill.|to;on;for;in|1|insist on + V-ing.
+m|Air pollution has a negative impact ___ health.|to;on;for;at|1|impact/effect/influence on.
+m|Câu nào đúng?|I'm not familiar with this software.;I'm not familiar to this software.;I'm not familiar about this software.;I'm not familiar for this software.|0|familiar with.
+m|Children should be protected ___ harmful content.|against;from;of;to|1|protect … from.
+g|She is very good ___ solving problems.|at|good at.
+g|The decline ___ birth rates is worrying.|in|decline in.
+g|He apologised ___ being late.|for|apologise for.
+g|This depends ___ the weather.|on|depend on.
+e|[Students]A [should focus]B [in]C [their studies.]D|C|on|focus on.
+e|[She]A [is married]B [with]C [a doctor.]D|C|to|married to.
+e|[The reason]A [of]B [this trend]C [is unclear.]D|B|for|the reason for.
+e|[We]A [discussed about]B [the problem]C [for hours.]D|B|discussed|discuss không cần giới từ.
+t|Sửa lỗi giới từ: The solution of this problem is to invest in education.|The solution to this problem is to invest in education.|solution to.
+t|Sửa lỗi giới từ: Many people are worried for climate change.|Many people are worried about climate change.|worried about.
+o|on / relies / the / economy / tourism|The economy relies on tourism.|rely on.
+o|contributes / to / pollution / traffic|Traffic contributes to pollution.|contribute to.
+@unit ht3
+m|It is essential that every student ___ the rules.|follows;follow;followed;will follow|1|It is essential that + S + V nguyên mẫu (giả định).
+m|The doctor recommended that he ___ smoking.|stops;stop;stopped;to stop|1|recommend that + S + V nguyên mẫu.
+m|It's high time we ___ action on climate change.|take;took;will take;taking|1|It's (high) time + S + quá khứ đơn.
+m|I'd rather you ___ smoke in here.|don't;didn't;won't;not|1|would rather + S + quá khứ (hiện tại).
+m|The committee demanded that the report ___ immediately.|is published;be published;was published;publishes|1|Giả định bị động: be + V3.
+m|Câu nào đúng?|I suggest that he goes to the doctor.;I suggest that he go to the doctor.;I suggest him to go to the doctor.;I suggest that he to go to the doctor.|1|suggest that + S + V nguyên mẫu (giả định; goes được chấp nhận trong tiếng Anh–Anh thân mật, nhưng go chuẩn hơn).
+m|___ it not been for your help, I would have failed.|If;Had;Has;Were|1|Had it not been for… = Nếu không nhờ…
+g|It is vital that the government ___ (invest) in renewable energy.|invest|Giả định: V nguyên mẫu.
+g|It's time you ___ (go) to bed.|went|It's time + quá khứ.
+g|She insisted that he ___ (be) present at the meeting.|be|Giả định với be.
+g|___ (be) it not for the internet, remote work would be impossible. (viết hoa)|Were|Were it not for…
+e|[It is crucial]A [that each student]B [submits]C [the form on time.]D|C|submit|Giả định → V nguyên mẫu.
+e|[It's]A [about time]B [we leave]C [for the airport.]D|C|left|It's time + quá khứ.
+e|[The manager]A [proposed]B [that the meeting]C [is postponed.]D|D|be postponed|Giả định bị động.
+e|[I'd rather]A [you]B [don't]C [tell anyone.]D|C|didn't|would rather + S + quá khứ.
+t|Viết lại, bắt đầu bằng "It is essential that": Every citizen must vote.|It is essential that every citizen vote.~It is essential that every citizen votes.|Giả định → V nguyên mẫu.
+t|Viết lại, bắt đầu bằng "It's high time": We should change our habits now. (thay đổi muộn rồi)|It's high time we changed our habits.|It's high time + quá khứ.
+o|recommended / that / she / rest / doctor / the|The doctor recommended that she rest.|recommend that + S + V nguyên mẫu.
+o|time / it's / left / we|It's time we left.|It's time + quá khứ.
+@unit ht4
+m|There is ___ evidence to support this claim.|few;little;a few;many|1|evidence không đếm được, nghĩa tiêu cực → little.
+m|___ of the two candidates was suitable.|None;Neither;No;Either of|1|Hai người, không ai → Neither.
+m|A large ___ of research has been done on this topic.|number;amount;many;several|1|research không đếm được → amount.
+m|___ few people attended the meeting, so it was cancelled.|Very;A;Quite a;Many|0|Very few = rất ít (tiêu cực).
+m|Quite ___ students failed the test — about 15 of 30.|few;a few;little;a little|1|quite a few = khá nhiều.
+m|Câu nào đúng?|A great deal of people attended.;A great many people attended.;A great deal people attended.;A great much people attended.|1|a great many + N số nhiều; a great deal of + N không đếm được.
+m|___ alternative energy source has its advantages.|All;Each;Both;Most|1|Each + N số ít.
+g|There were ___ (fewer/less) cars on the road in 2020.|fewer|fewer + N đếm được.
+g|We need ___ (fewer/less) bureaucracy.|less|less + N không đếm được.
+g|A ___ (number/amount) of studies have shown this.|number|a number of + N số nhiều.
+g|Only a ___ (few/little) countries have achieved this goal.|few|a few + N đếm được.
+e|[Less]A [people]B [are buying]C [newspapers nowadays.]D|A|Fewer|people đếm được → Fewer.
+e|[A large amount of]A [students]B [prefer]C [online classes.]D|A|A large number of|students đếm được.
+e|[Much]A [research]B [have]C [been done.]D|C|has|research không đếm được → số ít.
+e|[Every]A [one of the employees]B [were]C [given a bonus.]D|C|was|Every one of → số ít.
+t|Sửa lỗi lượng từ: There is less traffic accidents than before.|There are fewer traffic accidents than before.|accidents đếm được → fewer; are.
+t|Sửa lỗi lượng từ: A large number of money was spent on the project.|A large amount of money was spent on the project.|money không đếm được → amount.
+o|great / a / of / deal / money / spent / was|A great deal of money was spent.|a great deal of + N không đếm được.
+o|very / few / people / know / this|Very few people know this.|very few = rất ít.
+@unit ht5
+m|Câu nào KHÔNG có lỗi?|The informations are useful.;The information is useful.;An information is useful.;The informations is useful.|1|information không đếm được.
+m|Câu nào KHÔNG có lỗi?|Nowadays, people is busier.;Nowadays, people are busier.;Nowaday, people are busier.;Nowadays, the people is busier.|1|people số nhiều; nowadays có -s.
+m|Câu nào KHÔNG có lỗi?|It is depend on the situation.;It depends on the situation.;It is depends on the situation.;It depend on the situation.|1|Không thêm is trước động từ thường.
+m|Câu nào KHÔNG có lỗi?|In my opinion, I think that cars are useful.;In my opinion, cars are useful.;In my opinion, I am agree that cars are useful.;My opinion is cars useful.|1|Tránh lặp “In my opinion, I think”.
+m|Câu nào KHÔNG có lỗi?|Many advantages can be gained from travelling.;Many advantages can gain from travelling.;Many advantages can be gain from travelling.;There are many advantage of travelling.|0|Bị động: can be + V3.
+m|Câu nào KHÔNG có lỗi?|The government should take measures to tackle this issue.;The government should take measure for tackling this issue.;The government should takes measures to tackle this issue.;Government should take measures tackle this issue.|0|take measures to V; the government.
+g|Young people nowadays ___ (spend) too much time online.|spend|Chủ ngữ số nhiều.
+g|This problem can ___ (solve) by improving education. (2 từ)|be solved|Bị động.
+g|There ___ (be) a dramatic increase in obesity over the past decade. (3 từ)|has been|over the past decade → present perfect.
+e|[Although]A [technology has benefits,]B [but]C [it also has drawbacks.]D|C|(bỏ but)|Although không đi với but.
+e|[People]A [should]B [aware of]C [the dangers of smoking.]D|C|be aware of|Thiếu be.
+e|[The number of]A [students]B [have]C [increased.]D|C|has|The number of → số ít.
+e|[Children]A [who]B [plays]C [video games may become violent.]D|C|play|Children → play.
+t|Sửa toàn bộ lỗi: Nowadays, the technology is develop very fast.|Nowadays, technology is developing very fast.~Nowadays, technology develops very fast.|Bỏ the; is developing.
+t|Sửa toàn bộ lỗi: Every countries have their own culture.|Every country has its own culture.|Every + N số ít; has; its.
+o|be / should / banned / advertising / junk / food|Junk food advertising should be banned.|Bị động với modal.
+o|measures / take / to / should / authorities / the / crime / reduce|The authorities should take measures to reduce crime.|take measures to V.
+
+@new ht6 after=ht1 r=4 cefr=C1 t=Thể hiện lập trường (stance): mức độ chắc chắn & thái độ người viết
+# 📐 Bộ công cụ thể hiện lập trường
+| Chức năng | Ngôn ngữ | Ví dụ |
+| Rất chắc chắn | clearly, undoubtedly, there is no doubt that, it is evident that | **Undoubtedly**, education is the key to reducing poverty. |
+| Khá chắc | arguably, it seems clear that, in all likelihood | Social media is **arguably** the most influential invention of this century. |
+| Thận trọng | may/might, it could be argued that, to some extent, tend to | **To some extent**, I agree with this view. |
+| Thái độ (cảm xúc / đánh giá) | unfortunately, surprisingly, interestingly, worryingly | **Worryingly**, obesity rates among children have doubled. |
+| Thừa nhận ý ngược | admittedly, it is true that…, granted | **Admittedly**, nuclear power carries risks. |
+| Phủ nhận nhẹ | it is not necessarily true that…, this is not to say that… | **This is not to say that** technology is harmful. |
+| Trích dẫn quan điểm khác | some argue / it is often claimed / critics maintain that… | **Critics maintain that** zoos are unethical. |
+# 🎯 Quy tắc vàng
+- Đề “To what extent do you agree?” → lập trường phải **rõ ngay ở mở bài** và **nhất quán** tới kết bài. Đó là tiêu chí Task Response.
+- Trạng từ thái độ đặt **đầu câu + dấu phẩy**: Unfortunately, …
+- Mẫu “Phản biện → bác bỏ”: **Admittedly**, X. **However**, Y (ý của mình mạnh hơn).
+- Tránh cảm tính: “I hate…, it's terrible” → dùng “This is **deeply concerning** because…”.
+# ⚠️ Lỗi người Việt hay mắc
+✗ In my opinion, I think that I agree with this.
+✓ I **firmly believe** that… / I **largely agree** that…
+✗ Admittedly that technology has drawbacks.
+✓ **Admittedly,** technology has drawbacks. / **It is true that** technology has drawbacks.
+✗ Undoubtly, …
+✓ **Undoubtedly**, …
+# ✍️ Dùng trong IELTS
+- Writing Task 2 band 7+: “**While it is true that** online learning offers flexibility, I **would argue that** face-to-face teaching remains essential.”
+- Speaking Part 3: “Well, **it could be argued that**… but **personally**, I'd say…”
+@ex
+m|Câu mở bài nào thể hiện lập trường RÕ nhất?|There are many opinions about this topic.;This essay will discuss both sides.;I firmly believe that the benefits of tourism outweigh its drawbacks.;Tourism is a thing that many people do.|2|Nêu rõ quan điểm ngay mở bài.
+m|___, some ancient buildings have been damaged by tourists.|Undoubtedly that;Unfortunately;Unfortunate;It is unfortunate|1|Trạng từ thái độ đầu câu + dấu phẩy.
+m|___, cars are convenient. However, their environmental cost is enormous.|Admittedly;Admitted;Admit that;Admission|0|Thừa nhận ý ngược → Admittedly.
+m|Chọn cách nói thận trọng nhất:|Video games cause violence.;Video games always cause violence.;It could be argued that some video games may encourage aggressive behaviour.;Video games are definitely violent.|2|it could be argued + may + some.
+m|"___ is no doubt that the internet has transformed education."|It;There;This;What|1|There is no doubt that…
+m|"This is not to say ___ technology is harmful."|which;that;what;if|1|This is not to say that…
+m|Câu nào đúng?|Arguably, it is the best solution.;Arguable, it is the best solution.;Arguably that it is the best solution.;It is arguably that the best solution.|0|Arguably + mệnh đề.
+m|"___ maintain that zoos are cruel."|Critics;Critical;Criticism;Critic's|0|Critics (những người chỉ trích) + maintain.
+g|___ (surprise), the number of smokers has increased. (viết hoa chữ đầu)|Surprisingly|Trạng từ thái độ.
+g|It is ___ (evidence) that more needs to be done.|evident|It is evident that…
+g|I agree with this statement to some ___ (extend).|extent|to some extent.
+g|___ (doubt), education is vital. (viết hoa chữ đầu, nghĩa: không nghi ngờ gì)|Undoubtedly|Undoubtedly = chắc chắn.
+e|[In my opinion,]A [I think]B [that]C [this policy is unfair.]D|B|(bỏ I think)|Lặp ý.
+e|[Admittedly that]A [online shopping is convenient,]B [but it]C [harms local businesses.]D|A|Admittedly,|Admittedly là trạng từ, không đi với that.
+e|[Undoubtly,]A [the government]B [must act]C [quickly.]D|A|Undoubtedly|Chính tả.
+e|[It is true]A [that]B [cars are useful. Therefore,]C [they cause pollution.]D|C|However,|Thừa nhận → bác bỏ: However.
+t|Viết lại thành câu thể hiện lập trường mạnh, dùng "firmly believe": I think governments should fund the arts.|I firmly believe that governments should fund the arts.|firmly believe → lập trường rõ.
+t|Viết lại, dùng "Admittedly … However": Technology has some drawbacks. Its benefits are greater.|Admittedly, technology has some drawbacks. However, its benefits are greater.|Thừa nhận → bác bỏ.
+t|Viết lại thận trọng, dùng "It could be argued that": Advertising makes people buy things they don't need.|It could be argued that advertising makes people buy things they don't need.|Hedging.
+o|largely / I / agree / this / with / view|I largely agree with this view.|largely agree = phần lớn đồng ý.
+o|is / it / evident / that / action / needed / is|It is evident that action is needed.|It is evident that…
+o|true / it / that / is / risks / carries / nuclear power|It is true that nuclear power carries risks.|It is true that… (thừa nhận ý ngược).
+
+@new ht7 after=ht2 r=4 cefr=C1 t=Phrasal verbs thông dụng & từ trang trọng thay thế
+# 📐 Phrasal verb là gì?
+- **Động từ + tiểu từ** (up, down, out, off…) → nghĩa mới: give up (từ bỏ), look into (điều tra).
+- **Speaking**: phrasal verbs giúp nói tự nhiên → điểm Lexical Resource.
+- **Writing Task 2**: nên dùng **từ đơn trang trọng** tương đương.
+# 🔁 Bảng phrasal verb ↔ từ trang trọng
+| Phrasal verb (Speaking) | Từ trang trọng (Writing) | Nghĩa |
+| cut down on | reduce | cắt giảm |
+| go up / go down | increase / decrease | tăng / giảm |
+| find out | discover | phát hiện |
+| look into | investigate | điều tra |
+| get rid of | eliminate / remove | loại bỏ |
+| put off | postpone | trì hoãn |
+| come up with | devise / propose | nghĩ ra |
+| deal with | tackle / address | giải quyết |
+| set up | establish | thành lập |
+| carry out | conduct | tiến hành |
+| bring about | cause | gây ra |
+| look up to | admire / respect | ngưỡng mộ |
+| take up | start (a hobby) / occupy | bắt đầu / chiếm |
+| give up | quit / abandon | từ bỏ |
+| turn down | reject / decline | từ chối |
+| keep up with | keep pace with | theo kịp |
+# 🧩 Vị trí tân ngữ
+- Phrasal verb **tách được**: turn **the music** down = turn down **the music**. Đại từ BẮT BUỘC ở giữa: turn **it** down (✗ turn down it).
+- Phrasal verb **không tách**: look after **the kids**, deal with **it** (✗ deal it with).
+# ⚠️ Lỗi người Việt hay mắc
+✗ I'm looking forward to see you.
+✓ I'm looking forward to **seeing** you.
+✗ Please turn off it.
+✓ Please turn **it** off.
+✗ Governments should get rid of poverty. (Writing, kém trang trọng)
+✓ Governments should **eliminate** poverty.
+# ✍️ Dùng trong IELTS
+- Speaking Part 1: “I **took up** yoga last year to help me **wind down** after work.”
+- Writing Task 2: “Researchers have **conducted** numerous studies…” (thay vì carried out).
+@ex
+m|We need to ___ sugar. It's bad for our health.|cut down on;cut off;cut up;cut in|0|cut down on = reduce.
+m|The meeting has been ___ until next week.|put on;put off;put up;put out|1|put off = postpone.
+m|I ___ my old toys because I didn't need them.|got rid of;got on with;got over;got up|0|get rid of = remove.
+m|Từ trang trọng thay cho "carry out research":|make research;conduct research;do on research;bring research|1|carry out = conduct.
+m|She ___ the job offer because the salary was too low.|turned down;turned up;turned on;turned over|0|turn down = reject.
+m|Câu nào đúng?|Please turn off it.;Please turn it off.;Please turn of it.;Please off turn it.|1|Đại từ đứng giữa phrasal verb tách được.
+m|The police are ___ the robbery.|looking after;looking into;looking up;looking for to|1|look into = investigate.
+m|Từ trang trọng thay cho "deal with the problem":|tackle the problem;handle with the problem;solve with the problem;deal the problem|0|deal with = tackle/address.
+g|I ___ (take) up swimming last summer. (quá khứ)|took|take up = bắt đầu một sở thích.
+g|My grandfather finally gave ___ smoking.|up|give up = quit.
+g|We need to come up ___ a better solution.|with|come up with = devise.
+g|It's hard to keep up ___ the latest technology.|with|keep up with = theo kịp.
+e|[The company]A [was set]B [on]C [in 1995.]D|C|up|set up = establish.
+e|[Children]A [often]B [look up]C [their parents.]D|C|look up to|look up to = admire.
+e|[I'll]A [look]B [it after]C [for you.]D|C|after it|look after không tách: look after it.
+e|[Researchers]A [have]B [carried on]C [many studies on this topic.]D|C|carried out (conducted)|carry out = tiến hành; carry on = tiếp tục.
+t|Viết lại trang trọng (thay phrasal verb): The number of tourists went up a lot.|The number of tourists increased significantly.~The number of tourists increased considerably.~The number of tourists rose significantly.|go up → increase/rise.
+t|Viết lại trang trọng: Scientists found out that the drug was dangerous.|Scientists discovered that the drug was dangerous.|find out → discover.
+t|Viết lại trang trọng: The new law brought about many changes.|The new law caused many changes.~The new law resulted in many changes.|bring about → cause / result in.
+o|off / it / turn / please|Please turn it off.~Turn it off, please.|Đại từ đứng giữa.
+o|investigated / the / authorities / the / complaint|The authorities investigated the complaint.|investigate = look into.
+o|postponed / the / was / event|The event was postponed.|postpone = put off.

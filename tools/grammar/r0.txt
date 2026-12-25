@@ -1,0 +1,308 @@
+// ===================== 🌱 LUYỆN KHÍ (A1–A2) =====================
+@unit lk1
+m|My brother and I ___ in the same class.|am;is;are;be|2|My brother and I = we → are.
+m|___ any milk in the fridge?|Is there;Are there;Has it;Have there|0|milk không đếm được → Is there.
+m|Câu nào đúng?|The weather very hot today.;The weather is very hot today.;The weather are very hot today.;The weather hot is today.|1|Chủ ngữ + to be + tính từ.
+m|There ___ a lot of traffic in the morning.|is;are;have;has|0|traffic không đếm được → There is.
+m|My keys ___ on the table.|is;are;am;be|1|keys số nhiều → are.
+g|Where ___ (be) the nearest bus stop?|is|the nearest bus stop: số ít → is.
+g|There ___ (be) two bedrooms in our flat.|are|two bedrooms: số nhiều → There are.
+g|I ___ (be) not very good at maths.|am|I → am.
+e|[Everyone]A [in my family]B [are]C [very friendly.]D|C|is|Everyone luôn đi với động từ số ít.
+e|[There]A [has]B [a small garden]C [behind my house.]D|B|is|“Có” = There is, không dùng has.
+e|[My mother]A [is work]B [in a hospital]C [near here.]D|B|works|Đã có động từ thường thì bỏ is: My mother works…
+t|Đặt câu hỏi Yes/No: There are many museums in Hanoi.|Are there many museums in Hanoi?|Đảo are lên trước there.
+t|Viết lại, dùng There is/are: My town has two cinemas.|There are two cinemas in my town.|has (sở hữu) → There are (tồn tại).
+o|not / is / my / far / school / from / home|My school is not far from home.~My school isn't far from home.|S + is not + tính từ.
+o|any / are / there / near / restaurants / here|Are there any restaurants near here?|Câu hỏi: Are there any + N số nhiều?
+@unit lk2
+m|Water ___ at 100 degrees Celsius.|boil;boils;is boiling;boiled|1|Sự thật hiển nhiên → hiện tại đơn, chủ ngữ số ít → boils.
+m|My sister ___ coffee. She prefers tea.|don't drink;doesn't drink;isn't drink;not drinks|1|He/She → doesn't + V nguyên mẫu.
+m|How often ___ to the gym?|do you go;are you go;you go;does you go|0|Câu hỏi hiện tại đơn: do + you + V.
+m|Câu nào đúng?|She don't like spicy food.;She doesn't likes spicy food.;She doesn't like spicy food.;She not like spicy food.|2|doesn't + V nguyên mẫu (không thêm -s).
+m|I ___ to work by bus every day.|goes;going;go;am go|2|I + V nguyên mẫu.
+g|My father ___ (watch) the news every evening.|watches|Động từ tận cùng -ch → thêm -es.
+g|The library ___ (open) at 8 a.m. on weekdays.|opens|Lịch trình cố định → hiện tại đơn.
+g|She ___ (study) English three times a week.|studies|Phụ âm + y → ies.
+g|___ your brother live in Ho Chi Minh City? (viết hoa chữ đầu)|Does|your brother = he → Does.
+e|[He]A [usually]B [go]C [jogging in the park.]D|C|goes|He → goes.
+e|[Does]A [she]B [works]C [at a bank?]D|C|work|Sau does dùng V nguyên mẫu.
+e|[I]A [always am]B [late]C [on Mondays.]D|B|am always|Trạng từ tần suất đứng SAU to be.
+t|Viết lại thành câu phủ định: Tom plays the guitar.|Tom does not play the guitar.~Tom doesn't play the guitar.|does not + V nguyên mẫu.
+t|Đặt câu hỏi cho phần in hoa: She gets up at SIX O'CLOCK.|What time does she get up?~When does she get up?|Hỏi giờ → What time + does + S + V?
+o|rarely / eat / I / fast food|I rarely eat fast food.|Trạng từ tần suất đứng trước động từ thường.
+o|does / what / do / your / mother|What does your mother do?|Hỏi nghề nghiệp: What does + S + do?
+@unit lk3
+m|Listen! Someone ___ at the door.|knocks;is knocking;knock;knocked|1|Listen! → đang xảy ra → hiện tại tiếp diễn.
+m|I ___ what you mean.|am understanding;understand;understands;am understand|1|understand là động từ trạng thái → không dùng -ing.
+m|This week I ___ in my aunt's house because my flat is being repaired.|stay;am staying;stays;stayed|1|Tình huống tạm thời → hiện tại tiếp diễn.
+m|Câu nào đúng?|She is having a new car.;She has a new car.;She having a new car.;She is have a new car.|1|have = sở hữu → không dùng -ing.
+m|More and more people ___ online these days.|shop;are shopping;shops;is shopping|1|Xu hướng đang thay đổi → hiện tại tiếp diễn.
+g|Be quiet! The baby ___ (sleep).|is sleeping|Đang xảy ra lúc nói.
+g|This soup ___ (taste) delicious.|tastes|taste (có vị) là động từ trạng thái.
+g|Look! It ___ (start) to rain.|is starting|Look! → hiện tại tiếp diễn.
+g|I ___ (not/know) the answer.|don't know~do not know|know là động từ trạng thái.
+e|[I]A [am wanting]B [to buy]C [a new phone.]D|B|want|want là động từ trạng thái.
+e|[What]A [do you do]B [now? –]C [I'm cooking.]D|B|are you doing|Hỏi việc đang làm lúc này → What are you doing?
+e|[She]A [is study]B [for her exams]C [at the moment.]D|B|is studying|be + V-ing.
+t|Viết câu hỏi: they / watch TV / now?|Are they watching TV now?|Are + S + V-ing?
+t|Viết lại thành câu phủ định: He is working today.|He is not working today.~He isn't working today.|is not + V-ing.
+o|getting / prices / higher / are / housing|Housing prices are getting higher.|Xu hướng: are getting + so sánh hơn.
+o|belongs / this / to / laptop / me|This laptop belongs to me.|belong to: động từ trạng thái, chia hiện tại đơn.
+@unit lk4
+m|We ___ to Da Lat last summer.|go;went;gone;have gone|1|last summer → quá khứ đơn: went.
+m|___ you see the football match yesterday?|Do;Did;Was;Were|1|Câu hỏi quá khứ: Did + S + V.
+m|I ___ at home last night because I was tired.|stay;stayed;was stay;staied|1|Quá khứ đơn có quy tắc: stayed.
+m|Câu nào đúng?|She didn't went to school.;She didn't go to school.;She not went to school.;She doesn't went to school.|1|didn't + V nguyên mẫu.
+m|The film ___ very boring.|is being;were;was;did|2|Quá khứ của is → was.
+g|My grandfather ___ (teach) me how to fish when I was a child.|taught|teach → taught.
+g|They ___ (buy) a new house two years ago.|bought|buy → bought.
+g|We ___ (plan) the trip carefully.|planned|Gấp đôi phụ âm cuối: plan → planned.
+g|I ___ (not/feel) well yesterday.|didn't feel~did not feel|didn't + V nguyên mẫu.
+e|[When]A [did you]B [arrived]C [in London?]D|C|arrive|Sau did dùng V nguyên mẫu.
+e|[Two years ago,]A [I]B [lose]C [my wallet on the bus.]D|C|lost|Two years ago → quá khứ: lost.
+e|[The weather]A [were]B [terrible]C [last weekend.]D|B|was|The weather: số ít → was.
+t|Đặt câu hỏi cho phần in hoa: She left the party AT MIDNIGHT.|When did she leave the party?~What time did she leave the party?|When + did + S + V nguyên mẫu?
+t|Viết lại thành câu phủ định: They enjoyed the concert.|They did not enjoy the concert.~They didn't enjoy the concert.|didn't + V nguyên mẫu.
+o|ago / met / we / years / three|We met three years ago.|… ago đặt cuối câu.
+o|did / where / go / you / holiday / on|Where did you go on holiday?|Wh- + did + S + V?
+@unit lk5
+m|She is ___ honest person.|a;an;the;(không cần)|1|honest: h câm → âm đầu nguyên âm → an.
+m|I play ___ piano every evening.|a;an;the;(không cần)|2|Chơi nhạc cụ → the.
+m|___ Moon goes around the Earth.|A;An;The;(không cần)|2|Vật duy nhất → the.
+m|My father is ___ engineer.|a;an;the;(không cần)|1|Nghề nghiệp + âm nguyên âm → an.
+m|I usually have ___ breakfast at 7.|a;the;an;(không cần)|3|Bữa ăn nói chung → không mạo từ.
+m|Câu nào đúng?|I bought a book. A book is interesting.;I bought a book. The book is interesting.;I bought the book. A book is interesting.;I bought book. The book is interesting.|1|Lần đầu nhắc → a; lần sau → the.
+g|There are many ___ (child) in the park.|children|child → children (bất quy tắc).
+g|Two ___ (woman) are waiting outside.|women|woman → women.
+g|We need some ___ (knife) to cut the cake.|knives|knife → knives.
+e|[She]A [goes to]B [the work]C [by bike.]D|C|work|go to work: không mạo từ.
+e|[He]A [is]B [a]C [university student, and his sister is a artist.]D|D|an artist|artist bắt đầu bằng nguyên âm → an.
+e|[I]A [saw]B [three mouses]C [in the kitchen.]D|C|three mice|mouse → mice.
+t|Điền a/an/the rồi viết lại cả câu: I have ___ umbrella. ___ umbrella is red.|I have an umbrella. The umbrella is red.|Lần đầu: an (nguyên âm); lần sau: the.
+t|Chuyển sang số nhiều: This box is heavy.|These boxes are heavy.|This → These; box → boxes; is → are.
+o|is / best / she / the / in / student / class / the|She is the best student in the class.|So sánh nhất luôn có the.
+o|a / university / at / studies / she|She studies at a university.|university phát âm /ju:/ (phụ âm) → a.
+@unit lk6
+m|There isn't ___ sugar left.|many;some;much;a few|2|Phủ định + không đếm được → much.
+m|I have ___ friends in this city, so I'm never lonely.|a few;a little;few;much|0|a few + đếm được số nhiều, nghĩa tích cực (có vài).
+m|Would you like ___ tea?|any;some;many;a few|1|Lời mời → dùng some.
+m|How ___ people came to the meeting?|much;many;lot;little|1|people đếm được → How many.
+m|He has ___ money, so he can't buy lunch.|little;few;a few;many|0|little + không đếm được, nghĩa tiêu cực (gần như không).
+m|Câu nào đúng?|I need an advice.;I need some advices.;I need some advice.;I need many advice.|2|advice không đếm được: some advice.
+g|There are ___ (a lot) cars in the city centre. (điền cụm 3 từ)|a lot of|a lot of + N số nhiều/không đếm được.
+g|We don't have ___ (some/any) bread.|any|Phủ định → any.
+g|How ___ (much/many) water do you drink a day?|much|water không đếm được → much.
+e|[There are]A [too much]B [students]C [in this class.]D|B|too many|students đếm được → too many.
+e|[She gave]A [me]B [many useful]C [informations.]D|D|information|information không đếm được, không thêm -s (dùng much/a lot of).
+e|[I don't have]A [some]B [time]C [today.]D|B|any|Phủ định → any.
+t|Viết lại, dùng a lot of: There is much pollution in big cities.|There is a lot of pollution in big cities.|Câu khẳng định thường dùng a lot of thay much.
+t|Viết lại, dùng a few: I have some close friends, not many.|I have a few close friends.|a few + N đếm được số nhiều.
+o|furniture / much / there / isn't / room / the / in|There isn't much furniture in the room.|furniture không đếm được → much.
+o|any / have / questions / you / do|Do you have any questions?|Câu hỏi → any.
+@unit lk7
+m|This exam is ___ than the last one.|difficult;more difficult;most difficult;difficulter|1|Tính từ dài → more + adj + than.
+m|She speaks English very ___.|good;well;better;goodly|1|Bổ nghĩa cho động từ → trạng từ well.
+m|Today is the ___ day of the year.|hotter;hottest;most hot;more hot|1|So sánh nhất tính từ ngắn: hot → the hottest (gấp đôi t).
+m|My new flat is ___ my old one.|as big as;as bigger as;big as;as big than|0|So sánh bằng: as + adj + as.
+m|He drives very ___.|careful;carefully;more careful;care|1|Bổ nghĩa cho drive → trạng từ carefully.
+m|Câu nào đúng?|This is the more expensive phone in the shop.;This is the most expensive phone in the shop.;This is most expensive phone in the shop.;This is the expensivest phone in the shop.|1|the most + tính từ dài.
+g|Ha Noi is ___ (cold) than Ho Chi Minh City in winter.|colder|Tính từ ngắn + -er.
+g|This is the ___ (bad) film I have ever seen.|worst|bad → worse → worst.
+g|She sings ___ (beautiful).|beautifully|Trạng từ = tính từ + -ly.
+g|My brother is ___ (old) than me.|older|old → older.
+e|[Life]A [in the city]B [is more busier]C [than in the countryside.]D|C|is busier|Không dùng more + -er cùng lúc.
+e|[He]A [works]B [very hardly]C [every day.]D|C|very hard|hard vừa là tính từ vừa là trạng từ; hardly = hầu như không.
+e|[This book]A [is]B [more interesting]C [that one.]D|D|than that one|So sánh hơn dùng than.
+t|Viết lại, dùng not as … as: My car is cheaper than your car.|My car is not as expensive as your car.~My car isn't as expensive as your car.~Your car is not as cheap as my car.~Your car isn't as cheap as my car.|A cheaper than B = A not as expensive as B.
+t|Viết lại, dùng the most: No other building in this city is as tall as this one.|This is the tallest building in this city.|Tính từ ngắn → the tallest.
+o|the / most / city / is / this / beautiful / in / Vietnam|This is the most beautiful city in Vietnam.|the most + adj + N + in + nơi chốn.
+o|quickly / very / runs / she|She runs very quickly.|S + V + trạng từ.
+@unit lk8
+m|I was born ___ 2005.|on;in;at;by|1|Năm → in.
+m|The meeting starts ___ 9 o'clock.|in;on;at;for|2|Giờ → at.
+m|We have a party ___ Saturday evening.|in;at;on;by|2|Ngày cụ thể (kể cả buổi của ngày đó) → on.
+m|Look at those black clouds! It ___ rain.|will;is going to;goes;rains|1|Có dấu hiệu rõ ràng → be going to.
+m|"The phone is ringing." – "OK, I ___ answer it."|am going to;will;answer;am answering|1|Quyết định ngay lúc nói → will.
+m|Câu nào đúng?|See you in Monday.;See you on Monday.;See you at Monday.;See you Monday on.|1|Thứ → on.
+g|I think it ___ (be) sunny tomorrow.|will be|Dự đoán theo ý kiến (I think) → will.
+g|We ___ (visit) our grandparents next weekend. We have already bought the tickets. (dùng going to)|are going to visit|Kế hoạch đã định → be going to.
+g|My birthday is ___ May 15th.|on|Ngày tháng cụ thể → on.
+e|[I]A [will to]B [call you]C [tonight.]D|B|will|will + V nguyên mẫu (không có to).
+e|[She]A [goes]B [to bed]C [in midnight.]D|D|at midnight|at midnight / at night / at noon.
+e|[We]A [are going]B [travel]C [to Japan next year.]D|C|to travel|be going to + V.
+t|Viết lại, dùng going to: My plan is to study medicine.|I am going to study medicine.~I'm going to study medicine.|Kế hoạch → be going to.
+t|Viết lại thành câu phủ định: It will rain tomorrow.|It will not rain tomorrow.~It won't rain tomorrow.|will not = won't.
+o|at / weekend / the / relax / I / will|I will relax at the weekend.|at the weekend (Anh–Anh).
+o|in / the / I / study / morning / usually|I usually study in the morning.|in the morning / afternoon / evening.
+
+@new lk9 after=lk4 r=0 cefr=A1–A2 t=Câu hỏi: Yes/No, Wh- & câu hỏi chủ ngữ
+# 📐 Công thức
+| Loại câu hỏi | Cấu trúc | Ví dụ |
+| Yes/No với to be | Be + S + …? | Are you a student? |
+| Yes/No với động từ thường | Do/Does/Did + S + V nguyên mẫu? | Does she like music? |
+| Yes/No với modal | Can/Will/Should + S + V? | Can you swim? |
+| Wh- (hỏi tân ngữ, nơi chốn…) | Wh- + trợ động từ + S + V? | Where do you live? |
+| Hỏi CHỦ NGỮ | Who/What + V (không có do/does/did) | Who broke the window? |
+# 🧭 Từ để hỏi hay gặp
+| Từ | Hỏi về | Ví dụ |
+| What / Which | cái gì / cái nào (lựa chọn giới hạn) | Which bus goes to the airport? |
+| Who / Whose | ai / của ai | Whose bag is this? |
+| Where / When / What time | nơi / lúc | When does the shop close? |
+| Why / How | tại sao / thế nào | How do you get to work? |
+| How often / How long / How much / How many | tần suất / bao lâu / bao nhiêu | How long have you lived here? |
+# 🎯 Quy tắc vàng
+- Câu hỏi = **đảo trợ động từ** lên trước chủ ngữ. Không có trợ động từ thì mượn **do/does/did**.
+- Đã mượn do/does/did → động từ chính về **nguyên mẫu**.
+- Khi Who/What **là chủ ngữ** (người làm hành động) → KHÔNG dùng do/does/did: Who called you? (Ai gọi bạn?)
+- Giới từ thường đứng **cuối** câu hỏi: Who are you talking **to**? What are you looking **at**?
+# ⚠️ Lỗi người Việt hay mắc
+✗ You like coffee?
+✓ **Do** you like coffee?
+✗ Where you live?
+✓ Where **do** you live?
+✗ What does she wants?
+✓ What does she **want**?
+✗ Who did call you last night?
+✓ Who **called** you last night?
+# ✍️ Dùng trong IELTS
+- Speaking: nghe đúng loại câu hỏi để trả lời đúng ý. “**How often** do you…?” → trả lời về tần suất; “**Why**…?” → phải có lý do (because…).
+- Listening: câu hỏi Wh- cho biết loại thông tin cần điền (When → thời gian, How much → giá tiền).
+@ex
+m|___ you live with your family?|Are;Do;Does;Is|1|Động từ thường live, chủ ngữ you → Do.
+m|Where ___ your parents work?|does;do;are;is|1|your parents = they → do.
+m|Who ___ the Mona Lisa?|did paint;painted;does paint;paint|1|Who là chủ ngữ → không dùng did: Who painted…?
+m|___ is this phone? – It's Lan's.|Who;Whose;Which;Whom|1|Hỏi sở hữu → Whose.
+m|___ do you go to the cinema? – About twice a month.|How long;How often;How much;When|1|Hỏi tần suất → How often.
+m|Câu nào đúng?|What time the train leaves?;What time does the train leave?;What time does the train leaves?;What time do the train leave?|1|Wh- + does + S + V nguyên mẫu.
+m|What ___ yesterday? – A car accident.|did happen;happened;was happen;happen|1|What là chủ ngữ → What happened?
+m|___ colour do you prefer, blue or green?|What;Which;Who;How|1|Lựa chọn giới hạn → Which.
+g|___ (how/long) does it take to get to the airport? (viết hoa chữ đầu, 2 từ)|How long|Hỏi khoảng thời gian → How long.
+g|Why ___ (be) you late this morning?|were|this morning đã qua, you → were.
+g|What ___ (do) your brother do? – He's a nurse.|does|your brother = he → does.
+g|___ (can) you speak Japanese? (viết hoa chữ đầu)|Can|Modal đảo lên đầu câu.
+e|[Where]A [you]B [bought]C [that jacket?]D|B|did you buy|Câu hỏi quá khứ: Where did you buy…?
+e|[How much]A [does]B [this shirt]C [costs?]D|D|cost|Sau does dùng V nguyên mẫu.
+e|[Who]A [did]B [tell]C [you the news?]D|B|(bỏ did): Who told|Who là chủ ngữ → Who told you the news?
+e|[What]A [are]B [you]C [talking?]D|D|talking about|talk about → giới từ đặt cuối câu hỏi.
+t|Đặt câu hỏi cho phần in hoa: She goes to school BY BUS.|How does she go to school?~How does she get to school?|Hỏi phương tiện → How.
+t|Đặt câu hỏi cho phần in hoa: TOM broke the vase.|Who broke the vase?|Hỏi chủ ngữ → Who + V2, không dùng did.
+t|Đặt câu hỏi cho phần in hoa: They moved here IN 2020.|When did they move here?|Hỏi thời gian → When + did + S + V.
+t|Đặt câu hỏi cho phần in hoa: I'm waiting for MY FRIEND.|Who are you waiting for?|Giới từ for đặt cuối câu.
+o|do / why / English / learn / you|Why do you learn English?|Wh- + do + S + V?
+o|did / last / what / do / you / weekend|What did you do last weekend?|Wh- + did + S + V nguyên mẫu?
+o|sister / how / is / your / old|How old is your sister?|How old + be + S?
+
+@new lk10 after=lk5 r=0 cefr=A2 t=Đại từ & sở hữu: me/my/mine, 's, myself
+# 📐 Bảng đại từ
+| Chủ ngữ | Tân ngữ | Tính từ sở hữu (+N) | Đại từ sở hữu (đứng một mình) | Phản thân |
+| I | me | my | mine | myself |
+| you | you | your | yours | yourself / yourselves |
+| he | him | his | his | himself |
+| she | her | her | hers | herself |
+| it | it | its | – | itself |
+| we | us | our | ours | ourselves |
+| they | them | their | theirs | themselves |
+# 🎯 Quy tắc vàng
+- Sau động từ và giới từ → dùng **tân ngữ**: between you and **me**, give **them**, with **him**.
+- **my/your/their + danh từ**; **mine/yours/theirs** đứng một mình: This is **my** bag. → This bag is **mine**.
+- **its** (của nó) ≠ **it's** (= it is).
+- Sở hữu của người/động vật: **Lan's** phone, my **parents'** house (số nhiều có -s → chỉ thêm '), the **children's** toys.
+- Sở hữu của vật/ý tưởng thường dùng **of**: the end **of** the film, the cost **of** living.
+- **Phản thân** khi chủ ngữ và tân ngữ là một: She taught **herself** to code. **by myself** = một mình.
+- **a friend of mine** = một người bạn của tôi (không nói a friend of me).
+# ⚠️ Lỗi người Việt hay mắc
+✗ My mother and me went shopping.
+✓ My mother and **I** went shopping.
+✗ The company increased it's profits.
+✓ The company increased **its** profits.
+✗ This is the car of my father.
+✓ This is **my father's** car.
+✗ Children should learn to protect theirselves.
+✓ Children should learn to protect **themselves**.
+# ✍️ Dùng trong IELTS
+- Writing: **its / their** dùng sai rất dễ mất điểm Grammatical Accuracy. Kiểm tra: danh từ số ít → its; số nhiều → their.
+- Speaking: “a friend **of mine**”, “I live **by myself**” nghe rất tự nhiên.
+@ex
+m|Can you help ___ with this box?|I;me;my;mine|1|Sau động từ help → tân ngữ me.
+m|This isn't my umbrella. ___ is black.|My;Mine;Me;I|1|Đứng một mình (thay my umbrella) → Mine.
+m|The dog is wagging ___ tail.|it's;its;their;his|1|Của nó → its (không có dấu ').
+m|Câu nào đúng?|This is my parents' house.;This is my parent's' house.;This is my parentses house.;This is the house of my parents's.|0|parents số nhiều có -s → parents'.
+m|She lives ___. She doesn't share her flat.|by herself;by her;by hers;by she|0|by oneself = một mình.
+m|He is an old friend ___.|of me;of mine;of my;of I|1|a friend of mine.
+m|Many companies try to reduce ___ costs.|its;their;theirs;they|1|companies số nhiều → their.
+m|The ___ room is on the left.|childrens';children's;childs';children|1|children số nhiều bất quy tắc → children's.
+g|The cat hurt ___ (it) when it jumped off the roof.|itself|Phản thân của it → itself.
+g|Is this pen ___ (you)?|yours|Đứng một mình → yours.
+g|My brother and ___ (I) are twins.|I|Chủ ngữ → I.
+g|Please tell ___ (they) the truth.|them|Sau động từ → tân ngữ them.
+e|[Me and my friends]A [often]B [play]C [football after school.]D|A|My friends and I|Chủ ngữ phải là I (lịch sự: đặt I sau).
+e|[The government]A [should]B [improve]C [it's public transport.]D|D|its public transport|it's = it is; sở hữu → its.
+e|[We]A [enjoyed]B [ourself]C [at the party.]D|C|ourselves|we → ourselves.
+e|[This]A [is]B [the bike]C [of my brother.]D|C|my brother's bike|Sở hữu của người → 's.
+t|Viết lại, dùng đại từ sở hữu: This is our classroom.|This classroom is ours.|our + N → ours.
+t|Viết lại, dùng 's: The room of my sister is very tidy.|My sister's room is very tidy.|Sở hữu của người → 's.
+t|Viết lại, dùng by + phản thân: He made the cake alone.|He made the cake by himself.|alone = by himself.
+o|of / a / she / is / mine / colleague|She is a colleague of mine.|a + N + of mine.
+o|the / of / film / end / the / surprising / was|The end of the film was surprising.|Sở hữu của vật → of.
+o|taught / to / I / play / myself / the guitar|I taught myself to play the guitar.|teach oneself to V = tự học.
+
+@new lk11 after=lk8 r=0 cefr=A2 t=Giới từ nơi chốn & chuyển động (in/on/at/to/into…)
+# 📐 Nơi chốn
+| Giới từ | Dùng khi | Ví dụ |
+| **in** | bên trong không gian; thành phố, quốc gia | in the room, in a car, in Hanoi, in Vietnam |
+| **on** | trên bề mặt; tầng; đường (street) | on the wall, on the second floor, on Le Loi Street |
+| **at** | một điểm, địa chỉ cụ thể; sự kiện | at the bus stop, at 25 Tran Phu Street, at a party, at home, at work, at school |
+| next to / beside | bên cạnh | next to the bank |
+| between … and … | ở giữa hai vật | between the cinema and the park |
+| opposite | đối diện | opposite the hospital |
+| in front of / behind | phía trước / phía sau | in front of the house |
+| above / below | cao hơn / thấp hơn (không chạm) | above the door |
+# 🚶 Chuyển động
+| Giới từ | Nghĩa | Ví dụ |
+| **to** | đến (đích) | go to school, fly to Paris |
+| **into / out of** | vào trong / ra khỏi | walk into the room, get out of the taxi |
+| **across** | băng qua (bề mặt) | walk across the road |
+| **through** | xuyên qua (không gian 3 chiều) | drive through the tunnel |
+| **along** | dọc theo | run along the river |
+| **past** | đi ngang qua | go past the church |
+| **up / down** | lên / xuống | climb up the hill |
+# 🎯 Quy tắc vàng
+- Không dùng **to** trước **home**: go home, get home. (Nhưng: at home.)
+- **arrive in** + thành phố/quốc gia; **arrive at** + địa điểm nhỏ (station, airport). KHÔNG arrive to.
+- Phương tiện: **in** a car/taxi; **on** a bus/train/plane/bike; **by** car/bus/train (không có mạo từ).
+# ⚠️ Lỗi người Việt hay mắc
+✗ I arrived to Da Nang at 9 p.m.
+✓ I arrived **in** Da Nang at 9 p.m.
+✗ Let's go to home.
+✓ Let's go **home**.
+✗ The supermarket is in the opposite of my house.
+✓ The supermarket is **opposite** my house.
+✗ She got off the taxi.
+✓ She got **out of** the taxi.
+# ✍️ Dùng trong IELTS
+- Listening Part 2 (bản đồ): next to, opposite, between, at the end of, on the corner of… là chìa khóa.
+- Writing Task 1 (map): “A car park was built **next to** the library, **opposite** the main entrance.”
+@ex
+m|Our flat is ___ the fifth floor.|in;on;at;to|1|Tầng → on.
+m|I'll meet you ___ the train station.|in;on;at;to|2|Một điểm cụ thể → at.
+m|She lives ___ Da Nang.|at;on;in;to|2|Thành phố → in.
+m|We walked ___ the bridge to the other side of the river.|through;across;into;along|1|Băng qua bề mặt → across.
+m|The train went ___ a long tunnel.|across;through;over;along|1|Xuyên qua không gian kín → through.
+m|What time did you get ___ last night?|to home;home;at home;in home|1|get home: không dùng giới từ.
+m|Câu nào đúng?|I go to school on foot.;I go to school by foot.;I go to school with foot.;I go to school in foot.|0|on foot = đi bộ.
+m|The bank is ___ the post office and the bakery.|among;between;opposite;next|1|Giữa hai vật → between … and …
+g|She jumped ___ the swimming pool. (chuyển động vào trong)|into|Chuyển động vào trong → into.
+g|We arrived ___ the airport two hours early.|at|arrive at + địa điểm nhỏ.
+g|There is a beautiful painting ___ the wall.|on|Trên bề mặt tường → on.
+g|I usually go to work ___ bus.|by|by + phương tiện (không mạo từ).
+e|[We]A [arrived]B [to]C [London on Monday.]D|C|in|arrive in + thành phố.
+e|[He]A [is]B [in the opposite of]C [the cinema.]D|C|opposite|opposite không đi với in/of.
+e|[She]A [got off]B [the car]C [and ran inside.]D|B|got out of|Xe hơi/taxi → get out of; bus/train → get off.
+e|[My office]A [is]B [in]C [42 Nguyen Hue Street.]D|C|at|Địa chỉ có số nhà → at.
+t|Viết lại, dùng opposite: The park is on the other side of the road from my house.|The park is opposite my house.|opposite = đối diện.
+t|Viết lại, dùng by: I usually take the train to work.|I usually go to work by train.|take the train = go by train.
+t|Điền giới từ rồi viết lại cả câu: The cat ran ___ the stairs and hid under the bed. (đi lên)|The cat ran up the stairs and hid under the bed.|Đi lên cầu thang → up.
+o|the / along / we / beach / walked|We walked along the beach.|along = dọc theo.
+o|next / is / to / the / library / the / museum|The library is next to the museum.~The museum is next to the library.|next to = bên cạnh.
+o|out / she / of / walked / room / the|She walked out of the room.|out of = ra khỏi.

@@ -1,0 +1,412 @@
+// ===================== 🪨 TRÚC CƠ (B1) =====================
+@unit tc1
+m|I ___ my keys. I can't find them anywhere.|lost;have lost;had lost;was losing|1|Kết quả còn ở hiện tại → present perfect.
+m|She ___ in Hue since 2019.|lives;lived;has lived;is living|2|since + mốc → present perfect.
+m|___ you ever ___ sushi?|Did / eat;Have / eaten;Have / ate;Do / eat|1|ever (từng bao giờ) → Have you ever + V3?
+m|We ___ to Phu Quoc last year.|have been;went;have gone;go|1|last year (thời điểm xác định) → past simple.
+m|The number of tourists ___ dramatically over the last decade.|increased;has increased;increases;had increased|1|over the last decade (tới nay) → present perfect.
+m|Câu nào đúng?|I have finished my homework yesterday.;I finished my homework yesterday.;I have finish my homework yesterday.;I had finish my homework yesterday.|1|yesterday → past simple.
+m|He has worked here ___ three years.|since;for;ago;during|1|for + khoảng thời gian.
+g|I ___ (not/see) him since last summer.|haven't seen~have not seen|since → present perfect phủ định.
+g|They ___ (just/arrive). Their bags are still in the hall.|have just arrived|just đứng giữa have và V3.
+g|When ___ you start learning English? (trợ động từ)|did|When (hỏi thời điểm xác định) → past simple: did.
+g|This is the first time I ___ (visit) this museum.|have visited|This is the first time + present perfect.
+e|[I]A [have met]B [her]C [two years ago.]D|B|met|ago → past simple.
+e|[She]A [has lived]B [in Can Tho]C [since five years.]D|D|for five years|Khoảng thời gian → for.
+e|[Did you]A [ever]B [been]C [to Singapore?]D|A|Have you|ever + kinh nghiệm → Have you ever been…?
+t|Viết lại, dùng for: I started working here three years ago.|I have worked here for three years.~I have been working here for three years.|started … ago → have V3 for …
+t|Viết lại, dùng never: This is the first time I have ridden a horse.|I have never ridden a horse before.|the first time = never … before.
+t|Viết lại, dùng since: The last time I saw Mai was in March.|I haven't seen Mai since March.~I have not seen Mai since March.|The last time … was … = haven't V3 since …
+o|already / have / I / the / report / finished|I have already finished the report.|already đứng giữa have và V3.
+o|yet / you / have / decided|Have you decided yet?|yet ở cuối câu hỏi/phủ định.
+@unit tc2
+m|While I ___ dinner, the lights went out.|cooked;was cooking;had cooked;am cooking|1|Hành động đang diễn ra bị cắt ngang → past continuous.
+m|When we arrived at the cinema, the film ___.|already started;had already started;has already started;was already start|1|Xảy ra TRƯỚC một hành động quá khứ khác → past perfect.
+m|At 8 p.m. yesterday, I ___ TV.|watched;was watching;have watched;had watched|1|Thời điểm cụ thể trong quá khứ → past continuous.
+m|She told me she ___ the book before.|read;has read;had read;was reading|2|Trước thời điểm kể (told) → past perfect.
+m|I ___ my phone while I was running.|was dropping;dropped;had dropping;drop|1|Hành động ngắn cắt ngang → past simple.
+m|Câu nào đúng?|When I got home, my mother cooked, so I helped her.;When I got home, my mother was cooking, so I helped her.;When I got home, my mother has cooked.;When I got home, my mother cooking.|1|Đang nấu khi tôi về → past continuous.
+g|They ___ (play) football when it started to rain.|were playing|Đang diễn ra → past continuous.
+g|By the time the police arrived, the thief ___ (escape).|had escaped|By the time + quá khứ → past perfect.
+g|I didn't recognise him because he ___ (grow) a beard.|had grown|Xảy ra trước → past perfect.
+g|What ___ you doing at 10 last night? (be)|were|Thời điểm quá khứ → past continuous: were + V-ing.
+e|[When the teacher]A [came in,]B [the students]C [talked loudly.]D|D|were talking|Đang nói thì giáo viên vào → past continuous.
+e|[After]A [she has finished]B [her work,]C [she went home.]D|B|had finished|Trước went → past perfect.
+e|[I]A [was knowing]B [the answer]C [but I forgot it.]D|B|knew|know là động từ trạng thái.
+t|Nối 2 câu, dùng while: I was walking home. I saw an accident.|While I was walking home, I saw an accident.~I saw an accident while I was walking home.|while + past continuous.
+t|Nối 2 câu, dùng before + past perfect: The guests left. Then we arrived.|The guests had left before we arrived.~Before we arrived, the guests had left.|Việc xảy ra trước → had V3.
+o|sleeping / was / phone / when / rang / I / the|I was sleeping when the phone rang.|Past continuous + when + past simple.
+o|never / had / she / plane / a / before / been / on|She had never been on a plane before.|had never + V3 + before.
+@unit tc3
+m|You ___ wear a seatbelt. It's the law.|must;might;could;would|0|Luật bắt buộc → must.
+m|You ___ bring food. Lunch is provided.|mustn't;don't have to;can't;shouldn't|1|Không cần thiết → don't have to.
+m|You ___ smoke in the hospital.|don't have to;mustn't;needn't;may not to|1|Cấm → mustn't.
+m|___ I open the window? It's hot in here.|Must;May;Should to;Would|1|Xin phép → May/Can I…?
+m|She ___ speak three languages when she was ten.|can;could;must;should|1|Khả năng trong quá khứ → could.
+m|Câu nào đúng?|You should to see a doctor.;You should see a doctor.;You should seeing a doctor.;You should saw a doctor.|1|Modal + V nguyên mẫu (không to).
+m|The government ___ invest more in public transport.|ought;should;must to;have|1|Lời khuyên / đề xuất → should.
+g|We ___ (have to) wear a uniform at my old school. (dạng quá khứ, 2 từ)|had to|Quá khứ của must/have to → had to.
+g|You ___ (not/should) stay up so late.|shouldn't~should not|Lời khuyên phủ định.
+g|I ___ (be able to) swim when I was five, but I can now. (phủ định quá khứ)|couldn't~could not~wasn't able to~was not able to|Không có khả năng trong quá khứ.
+g|That ___ (can't/must) be Lan. She's in Paris this week.|can't~cannot|Chắc chắn KHÔNG thể → can't.
+e|[Students]A [must to]B [hand in]C [their essays on Friday.]D|B|must|must + V nguyên mẫu.
+e|[She]A [cans]B [play]C [the violin very well.]D|B|can|Modal không thêm -s.
+e|[You]A [don't have to]B [touch]C [the wires — they're dangerous!]D|B|mustn't|Cấm (nguy hiểm) → mustn't.
+t|Viết lại, dùng should: It's a good idea to drink more water.|You should drink more water.|Lời khuyên → should.
+t|Viết lại, dùng don't have to: It isn't necessary for you to pay now.|You don't have to pay now.~You do not have to pay now.|Không cần thiết → don't have to.
+t|Viết lại, dùng can't: It's impossible that he is the thief.|He can't be the thief.~He cannot be the thief.|Chắc chắn không → can't be.
+o|you / me / could / help / please|Could you help me, please?~Could you please help me?|Yêu cầu lịch sự: Could you + V?
+o|allowed / are / not / we / to / phones / use|We are not allowed to use phones.~We aren't allowed to use phones.|be (not) allowed to + V.
+@unit tc4
+m|English ___ all over the world.|speaks;is spoken;is speaking;spoke|1|Bị động hiện tại đơn: is + V3.
+m|This bridge ___ in 1995.|built;was built;is built;has built|1|Quá khứ: was + V3.
+m|The results ___ next week.|will announce;will be announced;are announcing;announced|1|Bị động tương lai: will be + V3.
+m|My car ___ at the moment, so I'm taking the bus.|is repaired;is being repaired;repairs;has repaired|1|Bị động tiếp diễn: is being + V3.
+m|Over 2,000 trees ___ in the city since 2020.|planted;have been planted;were planting;are planted|1|since → bị động hoàn thành: have been + V3.
+m|Câu nào đúng?|The letter was wrote by my sister.;The letter was written by my sister.;The letter written by my sister.;The letter is wrote by my sister.|1|write → written (V3).
+g|Rice ___ (grow) in many Asian countries.|is grown|Sự thật chung → is + V3.
+g|The thief ___ (catch) by the police yesterday.|was caught|Quá khứ: was + V3.
+g|The new hospital ___ (open) next month.|will be opened~is going to be opened|Tương lai bị động.
+g|Plastic bags should ___ (ban) in supermarkets.|be banned|Modal + be + V3.
+e|[The museum]A [was visit]B [by thousands of people]C [last year.]D|B|was visited|was + V3.
+e|[A new law]A [has introduced]B [to reduce]C [air pollution.]D|B|has been introduced|Luật không tự giới thiệu → bị động.
+e|[The problem]A [can solve]B [if we]C [work together.]D|B|can be solved|Modal + be + V3.
+t|Chuyển sang bị động: People produce a lot of waste every day.|A lot of waste is produced every day.|Bỏ “people” (tác nhân chung chung).
+t|Chuyển sang bị động: Someone stole my bike last night.|My bike was stolen last night.|Quá khứ: was + V3.
+t|Chuyển sang bị động: They are building a new school.|A new school is being built.|Tiếp diễn: is being + V3.
+o|be / must / homework / handed / the / in / Friday / by|The homework must be handed in by Friday.|Modal + be + V3.
+o|was / Romeo and Juliet / by / written / Shakespeare|Romeo and Juliet was written by Shakespeare.|by + tác nhân quan trọng.
+@unit tc5
+m|If you heat ice, it ___.|melts;will melt;would melt;melted|0|Loại 0 (sự thật): If + hiện tại, hiện tại.
+m|If it rains tomorrow, we ___ the picnic.|cancel;will cancel;would cancel;cancelled|1|Loại 1: If + hiện tại, will + V.
+m|If I ___ rich, I would travel around the world.|am;was;were;will be|2|Loại 2: If + were (trang trọng, mọi ngôi).
+m|What would you do if you ___ a million dollars?|win;won;will win;would win|1|Loại 2: If + quá khứ đơn.
+m|Unless you hurry, you ___ the bus.|miss;will miss;would miss;missed|1|Unless = if not; loại 1.
+m|Câu nào đúng?|If I will see him, I will tell him.;If I see him, I will tell him.;If I saw him, I will tell him.;If I see him, I would tell him.|1|Mệnh đề if không dùng will.
+m|If governments ___ more in education, the economy would grow faster.|invest;invested;will invest;would invest|1|Giả định hiện tại → loại 2.
+g|If I ___ (be) you, I would apologise.|were|If I were you: lời khuyên.
+g|If you ___ (not/study), you will fail the exam.|don't study~do not study|Loại 1: If + hiện tại.
+g|She ___ (buy) a car if she had enough money.|would buy|Loại 2: would + V.
+g|If you mix red and blue, you ___ (get) purple.|get|Loại 0: sự thật.
+e|[If]A [I will have]B [time,]C [I'll call you.]D|B|have|Mệnh đề if: hiện tại đơn.
+e|[If he]A [studied]B [harder, he]C [will pass.]D|D|would pass|Loại 2: would + V.
+e|[Unless]A [you don't]B [leave now,]C [you'll be late.]D|B|you leave|Unless đã mang nghĩa phủ định.
+t|Viết lại, dùng unless: If you don't practise, you won't improve.|Unless you practise, you won't improve.~Unless you practise, you will not improve.|Unless = if not.
+t|Viết lại thành câu loại 2: I don't have a car, so I can't drive to work.|If I had a car, I could drive to work.~If I had a car, I would drive to work.|Trái hiện tại → If + quá khứ, could/would.
+o|were / if / I / you / would / I / accept / offer / the|If I were you, I would accept the offer.|Loại 2: lời khuyên.
+o|will / if / rains / it / stay / we / home / at|If it rains, we will stay at home.~We will stay at home if it rains.|Loại 1.
+@unit tc6
+m|The woman ___ lives next door is a doctor.|which;who;whose;where|1|Người, làm chủ ngữ → who.
+m|This is the restaurant ___ we had our first date.|which;who;where;whose|2|Nơi chốn → where.
+m|I have a friend ___ father is a famous singer.|who;whose;which;that's|1|Sở hữu → whose.
+m|The book ___ I bought yesterday is excellent.|who;whom;which;where|2|Vật, làm tân ngữ → which/that.
+m|Students ___ study regularly usually do well.|which;who;whose;whom|1|Người → who.
+m|Câu nào đúng?|The man who he called me was rude.;The man who called me was rude.;The man which called me was rude.;The man whose called me was rude.|1|Không lặp đại từ sau who.
+g|Do you remember the day ___ we first met? (dùng when)|when|Thời gian → when.
+g|The laptop ___ I'm using belongs to my brother. (vật)|which~that|Vật → which/that.
+g|That's the boy ___ bike was stolen.|whose|Sở hữu → whose.
+g|A dictionary is a book ___ explains the meaning of words.|which~that|Vật, làm chủ ngữ → which/that.
+e|[The house]A [where]B [we bought it]C [is very old.]D|C|we bought|Mệnh đề quan hệ không lặp lại tân ngữ (it).
+e|[People]A [which]B [exercise regularly]C [live longer.]D|B|who|Người → who.
+e|[This is]A [the city]B [which]C [I was born.]D|C|where (hoặc in which)|Nơi chốn + mệnh đề đủ thành phần → where.
+t|Nối 2 câu bằng who: I met a girl. She speaks five languages.|I met a girl who speaks five languages.|who thay cho She.
+t|Nối 2 câu bằng whose: I know a man. His son is a pilot.|I know a man whose son is a pilot.|whose thay cho His.
+t|Nối 2 câu bằng where: This is the hotel. We stayed there last year.|This is the hotel where we stayed last year.|where thay cho there.
+o|who / the / people / recycle / help / environment / the|The people who recycle help the environment.|N + who + V.
+o|the / I / is / phone / this / bought / that|This is the phone that I bought.|N + that + S + V.
+@unit tc7
+m|I enjoy ___ to music in my free time.|listen;to listen;listening;listened|2|enjoy + V-ing.
+m|She decided ___ abroad.|study;to study;studying;studied|1|decide + to V.
+m|Would you mind ___ the door?|close;to close;closing;closed|2|mind + V-ing.
+m|___ too much sugar is bad for your health.|Eat;Eating;To eating;Eaten|1|V-ing làm chủ ngữ.
+m|He is interested ___ photography.|to learn;in learning;learning;for learning|1|Sau giới từ → V-ing.
+m|Câu nào đúng?|I hope seeing you soon.;I hope to see you soon.;I hope see you soon.;I hope to seeing you soon.|1|hope + to V.
+m|We agreed ___ the meeting until Friday.|postpone;postponing;to postpone;postponed|2|agree + to V.
+g|I'm looking forward to ___ (meet) you.|meeting|look forward to + V-ing (to là giới từ).
+g|She avoided ___ (answer) the question.|answering|avoid + V-ing.
+g|They promised ___ (help) us.|to help|promise + to V.
+g|It's important ___ (protect) endangered animals.|to protect|It's + adj + to V.
+e|[I]A [suggest]B [to take]C [a taxi.]D|C|taking|suggest + V-ing.
+e|[She]A [is good at]B [draw]C [portraits.]D|C|drawing|Sau giới từ at → V-ing.
+e|[He]A [refused]B [paying]C [the fine.]D|C|to pay|refuse + to V.
+t|Viết lại, dùng V-ing làm chủ ngữ: It is fun to learn a new language.|Learning a new language is fun.|V-ing làm chủ ngữ.
+t|Viết lại, dùng hope: I want to pass the exam and I think it's possible.|I hope to pass the exam.|hope + to V.
+o|gave / smoking / up / my / father|My father gave up smoking.|give up + V-ing.
+o|learn / want / to / I / drive / to|I want to learn to drive.|want to V; learn to V.
+@unit tc8
+m|___ it was raining, we went for a walk.|Because;Although;Despite;So|1|Đối lập (mệnh đề) → Although.
+m|___ the heavy traffic, we arrived on time.|Although;Despite;Because;However|1|Despite + danh từ.
+m|He was tired, ___ he went to bed early.|because;so;although;but|1|Kết quả → so.
+m|The plan is expensive. ___, it will create many jobs.|Although;Despite;However;Because|2|Đầu câu, có dấu phẩy, nối 2 câu → However.
+m|I stayed at home ___ I had a cold.|so;because;although;despite|1|Lý do → because.
+m|Câu nào đúng?|Although he is rich, but he is unhappy.;Although he is rich, he is unhappy.;Despite he is rich, he is unhappy.;Although rich he is, he is unhappy.|1|Although không đi cùng but.
+m|___ of the bad weather, the match was cancelled.|Because;Despite;Although;Since|0|Because of + danh từ.
+g|___ (despite/although) being ill, she went to work. (viết hoa chữ đầu)|Despite|Despite + V-ing.
+g|The museum was closed, ___ (so/because) we went to the park.|so|Kết quả → so.
+g|___ (although/however) the test was hard, most students passed. (viết hoa)|Although|Mệnh đề + mệnh đề → Although.
+g|He failed the exam ___ (because/because of) his laziness. (2 từ)|because of|Danh từ → because of.
+e|[Despite]A [it was cold,]B [we went]C [swimming.]D|A|Although|Mệnh đề (it was cold) → Although.
+e|[Because]A [the rain,]B [the flight]C [was delayed.]D|A|Because of|Danh từ → Because of.
+e|[The city is crowded,]A [however]B [it is]C [very exciting.]D|B|; however,|However cần dấu chấm phẩy/chấm trước và dấu phẩy sau.
+t|Viết lại, dùng despite: Although the weather was bad, we enjoyed the trip.|Despite the bad weather, we enjoyed the trip.~We enjoyed the trip despite the bad weather.|Despite + cụm danh từ.
+t|Viết lại, dùng because of: We cancelled the trip because it rained heavily.|We cancelled the trip because of the heavy rain.|because of + danh từ.
+o|so / was / late / I / missed / bus / I / the|I was late, so I missed the bus.~I missed the bus, so I was late.|so → kết quả.
+o|although / tired / was / he / kept / working / he|Although he was tired, he kept working.~He kept working although he was tired.|Although + mệnh đề.
+
+@new tc10 after=tc2 r=1 cefr=B1 t=Used to, would & be/get used to
+# 📐 Ba cấu trúc dễ nhầm
+| Cấu trúc | Nghĩa | Ví dụ |
+| **used to + V** | thói quen / trạng thái trong QUÁ KHỨ, nay không còn | I **used to live** in Hue. (Giờ không sống ở đó nữa) |
+| **would + V** | thói quen lặp lại trong quá khứ (chỉ hành động, không dùng cho trạng thái) | Every summer we **would go** to the beach. |
+| **be used to + V-ing / N** | ĐÃ QUEN với | I **am used to getting** up early. |
+| **get used to + V-ing / N** | DẦN QUEN với | She is **getting used to** the cold weather. |
+# 🧩 Phủ định & câu hỏi của used to
+| Khẳng định | Phủ định | Câu hỏi |
+| She used to smoke. | She **didn't use to** smoke. | **Did** she **use to** smoke? |
+# 🎯 Quy tắc vàng
+- **used to** chỉ dùng cho QUÁ KHỨ. Hiện tại → dùng **usually** + hiện tại đơn.
+- Sau **did/didn't** → **use to** (không có -d).
+- **be/get used to** + **V-ing** (to là giới từ!). Có thể dùng ở mọi thì: I'll soon **get used to** it.
+- **would** không dùng cho trạng thái: ✗ I would have long hair. → ✓ I **used to have** long hair.
+# ⚠️ Lỗi người Việt hay mắc
+✗ I use to play football every weekend. (ý hiện tại)
+✓ I **usually play** football every weekend.
+✗ I am used to get up early.
+✓ I am used to **getting** up early.
+✗ Did you used to live here?
+✓ Did you **use to** live here?
+# ✍️ Dùng trong IELTS
+- Speaking Part 1–2: kể về tuổi thơ: “When I was a kid, I **used to** spend hours drawing, and my grandma **would** tell me stories every night.”
+- Writing Task 1 (map/so sánh quá khứ): “The area **used to be** farmland.”
+@ex
+m|When I was a child, I ___ afraid of the dark.|use to be;used to be;would be;am used to being|1|Trạng thái trong quá khứ → used to (would không dùng cho trạng thái).
+m|I've lived in London for years, so I ___ driving on the left.|used to;am used to;use to;would|1|Đã quen → be used to + V-ing.
+m|___ you use to play any sports at school?|Do;Did;Were;Had|1|Câu hỏi: Did + S + use to + V?
+m|Every Sunday, my grandfather ___ take us fishing.|would;is used to;gets used to;was used|0|Hành động lặp lại trong quá khứ → would (hoặc used to).
+m|It took me months to ___ the new timetable.|used to;get used to;use to;be use to|1|Dần quen → get used to.
+m|Câu nào đúng?|She didn't used to like coffee.;She didn't use to like coffee.;She not used to like coffee.;She didn't use to liking coffee.|1|didn't + use to + V.
+m|There ___ be a cinema here, but now it's a car park.|use to;used to;would;is used to|1|Trạng thái quá khứ → used to.
+m|Đồng nghĩa với “I am used to working at night”?|I usually worked at night in the past.;Working at night is normal for me now.;I want to work at night.;I worked at night once.|1|be used to = đã quen (bây giờ).
+g|I ___ (use to) have long hair, but now it's short.|used to|Quá khứ, nay không còn.
+g|He isn't used to ___ (wear) a suit.|wearing|be used to + V-ing.
+g|You'll soon get used to ___ (live) in a big city.|living|get used to + V-ing.
+g|We ___ (not/use to) have a computer at home.|didn't use to~did not use to|didn't + use to.
+e|[I]A [use to]B [go]C [swimming every morning when I was young.]D|B|used to|Khẳng định quá khứ → used to.
+e|[She]A [is used to]B [work]C [long hours.]D|C|working|be used to + V-ing.
+e|[Did]A [they]B [used to]C [live in the countryside?]D|C|use to|Sau did → use to.
+e|[When I was little, I]A [would]B [have]C [a dog called Max.]D|B|used to|Trạng thái (have = sở hữu) → used to, không dùng would.
+t|Viết lại, dùng used to: I don't play the piano any more, but I did when I was young.|I used to play the piano when I was young.|Thói quen cũ → used to.
+t|Viết lại, dùng be used to: Getting up early is normal for me.|I am used to getting up early.~I'm used to getting up early.|be used to + V-ing.
+t|Viết lại, dùng didn't use to: In the past, she wasn't interested in politics.|She didn't use to be interested in politics.|didn't use to + V.
+o|used / the / to / I'm / noise|I'm used to the noise.|be used to + N.
+o|to / town / used / a / this / be / fishing village|This town used to be a fishing village.|Trạng thái quá khứ.
+o|getting / she / is / used / her / to / new / job|She is getting used to her new job.|get used to + N.
+
+@new tc9 after=tc10 r=1 cefr=B1 t=Tương lai: will, be going to, hiện tại tiếp diễn & mệnh đề thời gian
+# 📐 Chọn dạng tương lai
+| Dạng | Dùng khi | Ví dụ |
+| **will + V** | quyết định ngay lúc nói; dự đoán theo ý kiến; lời hứa, đề nghị | I'm thirsty. – I**'ll get** you some water. / I think prices **will rise**. |
+| **be going to + V** | kế hoạch đã định trước; dự đoán có dấu hiệu rõ ràng | We**'re going to** buy a flat. / Look at the sky! It**'s going to** rain. |
+| **Hiện tại tiếp diễn** | lịch hẹn đã sắp xếp (có thời gian, địa điểm) | I**'m meeting** my tutor at 3 p.m. tomorrow. |
+| **Hiện tại đơn** | lịch trình, thời gian biểu | The train **leaves** at 6:15. |
+# ⏳ Mệnh đề thời gian
+- Sau **when, as soon as, before, after, until, once, by the time** → dùng **HIỆN TẠI** (không dùng will), dù nói về tương lai.
+- I'll call you **when** I **arrive**. (✗ when I will arrive)
+- Nhấn mạnh việc xong trước: **as soon as** I **have finished** → hiện tại hoàn thành.
+# 🎯 Quy tắc vàng
+- Có bằng chứng ở hiện tại → **going to**. Chỉ là ý kiến (I think, probably) → **will**.
+- **Shall I / Shall we…?** để đề nghị/gợi ý: Shall I open the window?
+# ⚠️ Lỗi người Việt hay mắc
+✗ I will tell you when I will know the result.
+✓ I will tell you when I **know** the result.
+✗ I'm tired. I go to bed.
+✓ I'm tired. I**'m going to** / I**'ll** go to bed.
+✗ Tomorrow I will meet my dentist at 9. (đã đặt lịch, nghe không tự nhiên)
+✓ Tomorrow I**'m seeing** my dentist at 9.
+# ✍️ Dùng trong IELTS
+- Speaking Part 1: “What are your plans for the future?” → “I**'m going to** apply for a master's course.”
+- Writing Task 1 (dự báo): “The figure **is expected to** / **is predicted to** reach 50% by 2030.” “It is likely that prices **will** continue to rise.”
+@ex
+m|"I don't have a pen." – "No problem. I ___ you mine."|lend;will lend;am going to lend;am lending|1|Đề nghị / quyết định ngay → will.
+m|We ___ married next June. We've already booked the venue.|will get;are getting;get;would get|1|Đã sắp xếp → hiện tại tiếp diễn (hoặc going to).
+m|Look out! That ladder ___ fall.|will;is going to;falls;shall|1|Dấu hiệu rõ ràng → going to.
+m|The bus to Da Lat ___ at 7 a.m. every day.|is leaving;will leave;leaves;is going to leave|2|Lịch trình cố định → hiện tại đơn.
+m|I'll phone you as soon as I ___ home.|will get;get;got;am getting|1|Mệnh đề thời gian → hiện tại đơn.
+m|Câu nào đúng?|When I will finish university, I will travel.;When I finish university, I will travel.;When I finish university, I travel.;When I finished university, I will travel.|1|when + hiện tại, will + V.
+m|___ I carry your bag for you?|Will;Shall;Am;Do|1|Đề nghị giúp → Shall I…?
+m|I think more people ___ electric cars in the future.|are driving;will drive;drive;are going to driving|1|Dự đoán theo ý kiến → will.
+g|She has bought the paint. She ___ (paint) her room this weekend. (dùng going to)|is going to paint|Kế hoạch → going to.
+g|Don't worry. I ___ (not/tell) anyone your secret.|won't tell~will not tell|Lời hứa → will.
+g|We won't start the meeting until everyone ___ (arrive).|arrives~has arrived|until + hiện tại.
+g|I ___ (meet) Linh for lunch tomorrow at 12. (hiện tại tiếp diễn)|am meeting|Lịch hẹn đã sắp xếp.
+e|[I'll]A [send]B [you the photos]C [after I will get home.]D|D|after I get home|Mệnh đề thời gian → hiện tại.
+e|[It's]A [very cloudy.]B [I think]C [it is raining soon.]D|D|it is going to rain|Dự đoán có dấu hiệu → going to.
+e|[The film]A [is starting]B [at 8 p.m.]C [according to the timetable.]D|B|starts|Thời gian biểu → hiện tại đơn.
+e|[Wait here]A [until]B [I will come]C [back.]D|C|I come|until + hiện tại.
+t|Viết lại, dùng as soon as: I'll finish my homework and then I'll go out.|I'll go out as soon as I finish my homework.~I'll go out as soon as I have finished my homework.~As soon as I finish my homework, I'll go out.|as soon as + hiện tại.
+t|Viết lại, dùng going to (kế hoạch): My plan is to learn Korean next year.|I am going to learn Korean next year.~I'm going to learn Korean next year.|Kế hoạch → going to.
+t|Viết lại, dùng hiện tại tiếp diễn: I have an appointment with the doctor on Friday.|I am seeing the doctor on Friday.~I'm seeing the doctor on Friday.|Lịch hẹn → hiện tại tiếp diễn.
+o|before / I'll / you / leave / call / I|I'll call you before I leave.~Before I leave, I'll call you.|before + hiện tại.
+o|going / to / are / we / a / buy / house / new|We are going to buy a new house.|be going to + V.
+o|is / to / expected / the / rise / population|The population is expected to rise.|be expected to + V (dự báo, Task 1).
+
+@new tc11 after=tc3 r=1 cefr=B1 t=Câu hỏi gián tiếp, câu hỏi đuôi & trợ động từ
+# 📐 Câu hỏi gián tiếp (lịch sự hơn)
+| Câu hỏi trực tiếp | Câu hỏi gián tiếp |
+| Where **is** the station? | Could you tell me where the station **is**? |
+| What time **does** the shop **open**? | Do you know what time the shop **opens**? |
+| **Is** the museum open today? | I wonder **if / whether** the museum **is** open today. |
+# 🎯 Quy tắc câu hỏi gián tiếp
+- Sau phần mở đầu (Could you tell me / Do you know / I'd like to know / I wonder…) → **trật tự câu khẳng định**: S + V.
+- **Bỏ do/does/did**, chia động từ lại cho đúng thì.
+- Câu hỏi Yes/No → dùng **if / whether**.
+# 🏷️ Câu hỏi đuôi (question tags)
+| Câu chính | Đuôi | Ví dụ |
+| khẳng định | phủ định | You **are** a student, **aren't you**? |
+| phủ định | khẳng định | She **doesn't** eat meat, **does she**? |
+| có động từ thường | do/does/did | They **live** here, **don't they**? |
+| I am | aren't I | I'm late, **aren't I**? |
+| Let's… | shall we | Let's go, **shall we**? |
+# 💬 Trả lời ngắn & đồng tình
+- So + trợ động từ + S (đồng ý khẳng định): I like jazz. – **So do I**.
+- Neither + trợ động từ + S (đồng ý phủ định): I can't swim. – **Neither can I**.
+# ⚠️ Lỗi người Việt hay mắc
+✗ Can you tell me where is the bank?
+✓ Can you tell me where **the bank is**?
+✗ Do you know what time does the film start?
+✓ Do you know what time **the film starts**?
+✗ She is a nurse, isn't it?
+✓ She is a nurse, **isn't she**?
+✗ I like tea. – Me too do I.
+✓ I like tea. – **So do I.** / **Me too.**
+# ✍️ Dùng trong IELTS
+- Speaking: khi không hiểu câu hỏi: “Could you tell me what **you mean** by…?” / “I'm not sure **whether** I understand the question.”
+- Listening Part 1: người gọi điện thường hỏi gián tiếp: “I'd like to know **how much it costs**.”
+@ex
+m|Could you tell me where ___?|is the post office;the post office is;does the post office;the post office does be|1|Câu hỏi gián tiếp → S + V.
+m|Do you know what time ___?|does the bank close;the bank closes;the bank close;closes the bank|1|Bỏ does, chia closes.
+m|I wonder ___ she will come to the party.|that;if;what;does|1|Câu Yes/No → if/whether.
+m|You haven't seen my keys, ___?|have you;haven't you;did you;do you|0|Câu phủ định → đuôi khẳng định.
+m|He works in a bank, ___?|isn't he;doesn't he;didn't he;does he|1|Động từ thường hiện tại → doesn't he.
+m|I'm right, ___?|amn't I;aren't I;isn't I;am I not it|1|I am → aren't I.
+m|"I don't like horror films." – "___."|So do I;Neither do I;So am I;Neither I do|1|Đồng ý với câu phủ định → Neither do I.
+m|Let's take a break, ___?|will we;shall we;don't we;let we|1|Let's → shall we.
+g|Can you tell me how much this jacket ___ (cost)?|costs|Câu gián tiếp: S + V (chia số ít).
+g|They went to Nha Trang last month, ___ they? (1 từ)|didn't|Quá khứ khẳng định → didn't.
+g|"I can play chess." – "So ___ I." (1 từ)|can|So + trợ động từ (can) + S.
+g|I'd like to know ___ (if/that) the course includes accommodation.|if|Yes/No → if/whether.
+e|[Do you know]A [where]B [does she live]C [now?]D|C|she lives|Câu gián tiếp: không đảo, bỏ does.
+e|[She can't]A [drive,]B [can't]C [she?]D|C|can|Phủ định → đuôi khẳng định: can she?
+e|[Could you tell me]A [what]B [is your name]C [, please?]D|C|your name is|Câu gián tiếp → S + V.
+e|[Your parents]A [live]B [in Hanoi,]C [aren't they?]D|D|don't they|Động từ thường → don't they.
+t|Chuyển sang câu hỏi gián tiếp, bắt đầu bằng "Could you tell me": Where is the library?|Could you tell me where the library is?|S + V.
+t|Chuyển sang câu hỏi gián tiếp, bắt đầu bằng "Do you know": Did Tom pass the test?|Do you know if Tom passed the test?~Do you know whether Tom passed the test?|Yes/No → if; did pass → passed.
+t|Thêm câu hỏi đuôi: It was a great film|It was a great film, wasn't it?|was → wasn't it.
+o|me / could / tell / you / starts / when / the / concert|Could you tell me when the concert starts?|Câu gián tiếp → S + V.
+o|whether / I'm / not / sure / it's / true|I'm not sure whether it's true.|whether + S + V.
+o|neither / I / can|Neither can I.|Đồng ý phủ định.
+
+@new tc12 after=tc7 r=1 cefr=B1 t=So/such, too/enough, tính từ -ed/-ing, quite/rather
+# 📐 So & such
+| Cấu trúc | Ví dụ |
+| **so + tính từ/trạng từ** (+ that…) | The film was **so boring that** I fell asleep. |
+| **such + (a/an) + (tính từ) + danh từ** (+ that…) | It was **such a boring film that** I fell asleep. |
+| so much/many/little/few + N | There were **so many** people. |
+# 📏 Too & enough
+| Cấu trúc | Nghĩa | Ví dụ |
+| **too + adj/adv (+ for sb) + to V** | quá … đến nỗi không thể | The box is **too heavy** (for me) **to lift**. |
+| **adj/adv + enough + to V** | đủ … để | She is **old enough to vote**. |
+| **enough + N + to V** | đủ (danh từ) | We don't have **enough money to buy** it. |
+# 😴 Tính từ -ed / -ing
+- **-ing**: tính chất của vật/người GÂY RA cảm xúc: The lesson was **boring**.
+- **-ed**: cảm xúc của người NHẬN: I was **bored**.
+- Cặp hay gặp: interesting/interested, exciting/excited, tiring/tired, confusing/confused, surprising/surprised, disappointing/disappointed, embarrassing/embarrassed.
+# 🎚️ Mức độ: quite, rather, fairly, extremely
+- **fairly** < **quite** < **rather** < **very** < **extremely**. rather thường mang sắc thái tiêu cực/bất ngờ.
+- Với tính từ “tuyệt đối” (amazing, terrible, exhausted, freezing) → dùng **absolutely / really**, không dùng very: absolutely **exhausted**.
+# ⚠️ Lỗi người Việt hay mắc
+✗ I am very boring in class. (= Tôi là người rất nhàm chán!)
+✓ I am very **bored** in class.
+✗ It was so a nice day.
+✓ It was **such** a nice day. / The day was **so** nice.
+✗ He is enough tall to play basketball.
+✓ He is **tall enough** to play basketball.
+✗ The coffee is too hot that I can't drink it.
+✓ The coffee is **too hot to drink**. / The coffee is **so hot that** I can't drink it.
+# ✍️ Dùng trong IELTS
+- Speaking: dùng đúng -ed/-ing ăn điểm ngay: “I was really **fascinated** by the museum — it was **absolutely amazing**.”
+- Writing Task 2: “Many cities are **too crowded to** provide adequate housing.”
+@ex
+m|I was ___ to hear that I had won the prize.|surprising;surprised;surprise;surprisingly|1|Cảm xúc của người → -ed.
+m|The instructions were very ___. I didn't understand them.|confused;confusing;confuse;confusion|1|Tính chất của vật gây bối rối → -ing.
+m|It was ___ hot day that we stayed indoors.|so;such;such a;so a|2|such + a + adj + N.
+m|He spoke ___ quickly that nobody understood him.|such;so;too;enough|1|so + trạng từ + that.
+m|This bag is ___ heavy for me to carry.|so;such;too;enough|2|too + adj + for sb + to V.
+m|Is the room ___ for six people?|enough big;big enough;too big enough;so big|1|adj + enough.
+m|Câu nào đúng?|I'm very interesting in history.;I'm very interested in history.;I'm very interest in history.;I'm very interests in history.|1|Người cảm thấy hứng thú → interested in.
+m|After the marathon, I was absolutely ___.|tired;exhausted;tiring;exhausting|1|absolutely + tính từ tuyệt đối (exhausted).
+g|The journey was long and ___ (tire).|tiring|Tính chất của chuyến đi → -ing.
+g|She was ___ (disappoint) with her exam results.|disappointed|Cảm xúc của người → -ed.
+g|We don't have ___ (enough/too) time to finish the project.|enough|enough + danh từ.
+g|There were ___ (so/such) many people that we couldn't get in.|so|so many + N số nhiều.
+e|[It was]A [so]B [an interesting book]C [that I read it twice.]D|B|such|such + a/an + adj + N.
+e|[He is]A [enough old]B [to drive]C [a car.]D|B|old enough|adj + enough.
+e|[I felt]A [very embarrassing]B [when I]C [forgot her name.]D|B|very embarrassed|Cảm xúc của người → -ed.
+e|[The tea is]A [too hot]B [that]C [I can't drink it.]D|B|so hot|so … that; hoặc too hot to drink.
+t|Viết lại, dùng too … to: The water is very cold. We can't swim in it.|The water is too cold for us to swim in.~The water is too cold to swim in.|too + adj + (for sb) + to V.
+t|Viết lại, dùng such: The weather was so bad that we stayed at home.|It was such bad weather that we stayed at home.|such + (adj) + N không đếm được (không có a).
+t|Viết lại, dùng enough: She is very young. She can't watch this film.|She isn't old enough to watch this film.~She is not old enough to watch this film.|not + adj + enough + to V.
+o|was / such / it / a / that / day / lovely / we / out / went|It was such a lovely day that we went out.|such a + adj + N + that.
+o|excited / about / trip / the / were / children / the|The children were excited about the trip.|Cảm xúc → -ed.
+o|enough / to / money / we / have / don't / it / buy|We don't have enough money to buy it.|enough + N + to V.
+
+@new tc13 after=tc8 r=1 cefr=B1 t=Mục đích & điều kiện ngắn: to, so that, in case, unless, as long as
+# 🎯 Chỉ mục đích
+| Cấu trúc | Ví dụ |
+| **to + V / in order to + V** | I study hard **to pass** the exam. |
+| **so as not to / in order not to + V** (phủ định) | Leave early **so as not to miss** the bus. |
+| **so that + S + can/could/will/would + V** | Speak louder **so that** everyone **can hear** you. |
+| **for + N / V-ing** (công dụng của vật) | This knife is **for cutting** bread. We went out **for dinner**. |
+# 🛡️ Điều kiện & đề phòng
+| Từ | Nghĩa | Ví dụ |
+| **unless** | trừ khi (= if … not) | You won't improve **unless** you practise. |
+| **as long as / provided (that)** | miễn là, với điều kiện | You can borrow my car **as long as** you drive carefully. |
+| **in case** | phòng khi | Take an umbrella **in case** it rains. |
+| **even if** | ngay cả khi | I'll go **even if** it rains. |
+# 🎯 Quy tắc vàng
+- KHÔNG dùng **for + V** để chỉ mục đích của người: ✗ I came here **for study**. → ✓ I came here **to study**.
+- **in case** ≠ **if**: in case = làm TRƯỚC để phòng; if = chỉ làm khi điều kiện xảy ra.
+- Sau in case / unless / as long as nói về tương lai → dùng **hiện tại** (không dùng will).
+# ⚠️ Lỗi người Việt hay mắc
+✗ Many people move to cities for find jobs.
+✓ Many people move to cities **to find** jobs.
+✗ I'll take a jacket in case it will be cold.
+✓ I'll take a jacket in case it **is** cold.
+✗ Unless you don't hurry, you'll be late.
+✓ **Unless** you hurry, you'll be late.
+# ✍️ Dùng trong IELTS
+- Writing Task 2 (giải pháp): “Governments should invest in public transport **so that** fewer people **need** to drive.” “Strict laws are necessary **in order to** reduce crime.”
+- Task 2 (điều kiện): “Tourism can benefit local communities **as long as** it **is** managed responsibly.”
+@ex
+m|She went to the library ___ some books.|for borrow;to borrow;for borrowing;borrow|1|Mục đích của người → to V.
+m|Write it down ___ you forget.|so that;in case;unless;as long as|1|Phòng khi quên → in case.
+m|You can stay out late ___ you call me.|unless;in case;as long as;so that|2|Miễn là → as long as.
+m|I'm saving money ___ I can buy a new laptop.|to;so that;in case;for|1|so that + S + can + V.
+m|He whispered ___ wake the baby.|so as not to;not to so as;in order to not;for not|0|Mục đích phủ định → so as not to.
+m|We won't go to the beach ___ the weather improves.|if;unless;in case;so that|1|Trừ khi → unless.
+m|Câu nào đúng?|Take some water in case you will get thirsty.;Take some water in case you get thirsty.;Take some water in case of you get thirsty.;Take some water if case you get thirsty.|1|in case + hiện tại.
+m|This tool is used ___ wood.|to cutting;for cutting;for cut;cutting for|1|Công dụng của vật → for + V-ing.
+g|Many students work part-time ___ (in order) pay their fees. (điền cụm 3 từ)|in order to|in order to + V.
+g|I'll lend you the money ___ (as long as/unless) you pay me back next week. (3 từ)|as long as|Miễn là.
+g|Turn off the lights ___ (so/so that) we can save energy. (2 từ)|so that|so that + mệnh đề.
+g|I'll go to the party even ___ (if/when) I'm tired.|if|even if = ngay cả khi.
+e|[She]A [moved to Hanoi]B [for find]C [a better job.]D|C|to find|Mục đích → to V.
+e|[Unless]A [you don't]B [study,]C [you'll fail.]D|B|you|Unless đã là phủ định → Unless you study.
+e|[Bring]A [a map]B [in case]C [we will get lost.]D|D|we get lost|in case + hiện tại.
+e|[He]A [left early]B [so that]C [catching the train.]D|C|to catch (hoặc so that he could catch)|so that + mệnh đề; hoặc to + V.
+t|Viết lại, dùng to: I went to the bank because I wanted to get some cash.|I went to the bank to get some cash.|Mục đích → to V.
+t|Viết lại, dùng unless: If you don't book now, you won't get a ticket.|Unless you book now, you won't get a ticket.~Unless you book now, you will not get a ticket.|Unless = if not.
+t|Viết lại, dùng so that: Governments should build more parks. Then children can play outdoors.|Governments should build more parks so that children can play outdoors.|so that + S + can + V.
+o|in / case / take / umbrella / an / rains / it|Take an umbrella in case it rains.|in case + hiện tại.
+o|so / as / not / to / quietly / spoke / she / disturb / anyone|She spoke quietly so as not to disturb anyone.|so as not to + V.
+o|as / long / as / you / can / come / you / are / on time|You can come as long as you are on time.~As long as you are on time, you can come.|as long as + mệnh đề.
