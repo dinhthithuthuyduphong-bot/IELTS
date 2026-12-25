@@ -483,6 +483,10 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 @media (max-width:640px){header.top{top:calc(-1*var(--brh,0px))}.brand{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 12px 2px}.brand .logo{font-size:1.02rem;white-space:nowrap}.brand .lgB{display:none}.brand .mini{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;justify-content:flex-start;overflow:hidden;white-space:nowrap;gap:12px;font-size:.8rem}.brand .mini>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}.brand .mini>span{flex:0 0 auto}.brand .mini>span:first-child{flex:0 1 auto}#toast div{font-size:.84rem;padding:7px 12px;font-weight:500}}
 .vBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:0 auto 10px}.vBtns .btn{justify-content:center;padding:13px;font-size:1.05rem}
 #todayCard .tdL{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0}#todayCard .row{margin-top:10px}
+html{overflow-x:clip}
+.foldable>h2{cursor:pointer}@media (max-width:760px){.foldable>h2::after{content:"▾";float:right;font-size:.8em;opacity:.55}.foldable.folded>h2::after{content:"▸"}}.foldable.folded>*:not(h2){display:none!important}.foldable.folded>h2{margin:0!important}
+.guides>summary{font-weight:700}.guides>details{margin-top:8px}
+body:has(#p-vocab.on,#p-grammar.on,#p-listen.on,#p-read.on,#p-write.on,#p-speak.on,#p-comm.on,#p-mock.on,#p-wrong.on) .sleigh{display:none}
 </style>
 </head>
 <body>
@@ -516,7 +520,7 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
       <h2>🎯 Giờ tu luyện tiếp theo</h2>
       <div id="nextHour"></div>
     </div>
-    <div class="card">
+    <div class="card foldable" data-fold="focus">
       <h2>⏱ Bế quan (đồng hồ tập trung)</h2>
       <p class="small muted" style="margin-top:0">Dễ nản? Chỉ cần bấm <b>“5 phút thôi”</b>. Bắt đầu là phần khó nhất. Cứ đủ 60 phút tập trung, app sẽ tự tick 1 ô giờ cho bạn.</p>
       <div class="focusclock" id="fClock">00:00</div>
@@ -531,25 +535,25 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
     </div>
   </div>
 
-  <div class="card" id="kgCard"></div>
+  <div class="card foldable" data-fold="kg" id="kgCard"></div>
 
   <div class="grid2">
-    <div class="card">
+    <div class="card foldable" data-fold="gacha">
       <h2>🎲 Lười quá? Quay nhiệm vụ 10 phút</h2>
       <p class="small muted" style="margin-top:0">Không cần quyết định học gì. Để app chọn giúp bạn.</p>
       <button class="btn" onclick="gacha()">🎰 Quay!</button>
       <div id="gachaOut" style="margin-top:10px"></div>
     </div>
-    <div class="card">
+    <div class="card foldable" data-fold="eta">
       <h2>📅 Bao giờ mình đạt 7.5?</h2>
       <div class="row">Mỗi ngày học <input type="number" id="hpd" min="0.5" max="12" step="0.5" value="2" style="width:80px"> giờ</div>
       <div id="eta" style="margin-top:8px"></div>
     </div>
   </div>
 
-  <div class="card" id="bagCard"></div>
+  <div class="card foldable" data-fold="bag" id="bagCard"></div>
 
-  <div class="card">
+  <div class="card foldable" data-fold="rule">
     <h2>📜 Môn quy (đọc 1 lần thôi)</h2>
     <ol style="margin:0;padding-left:20px">
       <li><b>1 giờ học = 1 ô ✦ tu luyện.</b> Mỗi cảnh giới có 9 tầng (sơ kỳ 1–3, trung kỳ 4–6, hậu kỳ 7–9). Học đều các kỹ năng thì tầng tăng.</li>
@@ -557,12 +561,13 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
       <li><b>Độ lôi kiếp:</b> hậu kỳ đại viên mãn rồi phải vượt bài test cả Listening, Reading, Writing, Speaking, Vocabulary, Grammar mới lên cảnh giới mới. Task khó (Section 3–4, Part 2–3, Task 2…) chỉ mở khi đột phá.</li>
       <li><b>Quy tắc 5 phút:</b> không muốn học thì cam kết bế quan đúng 5 phút. 80% trường hợp bạn sẽ học tiếp.</li>
       <li><b>Không bỏ 2 ngày liên tiếp.</b> Bỏ 1 ngày là chuyện thường, bỏ 2 ngày là linh lực bắt đầu tiêu tán.</li>
-      <li><b>Câu sai = tâm ma.</b> Vào 👹 Tâm ma để trảm: trả lời đúng 2 lần liên tiếp là diệt.</li>
-      <li><b>Giải trí cũng là tu luyện:</b> đọc truyện ngôn tình tiếng Anh ở 📖 Reading, bôi đen là hiện nghĩa.</li>
+      <li><b>Câu sai = tâm ma.</b> Vào 👹 Tâm ma để trảm: đủ 4 lần (cách nhau 3, 7, 30 ngày) là diệt hẳn.</li>
+      <li><b>Ôn đúng hẹn:</b> từ đã học được hẹn ôn lại sau 1, 3, 7, 14, 30 rồi 60 ngày. Mở app thấy nút 🔁 Ôn hôm nay thì ôn trước, học mới sau.</li>
+      <li><b>Giải trí cũng là tu luyện:</b> đọc truyện ngôn tình tiếng Anh ở 📜 Tàng Thư Các, bôi đen là hiện nghĩa.</li>
     </ol>
   </div>
 
-  <div class="card">
+  <div class="card foldable" data-fold="backup">
     <h2>💾 Sao lưu tiến độ</h2>
     <p class="small muted" style="margin-top:0">Tiến độ được lưu trong trình duyệt của máy này. Muốn chuyển sang máy khác thì xuất file rồi nhập lại.</p>
     <button class="btn soft" onclick="exportData()">⬇️ Xuất dữ liệu</button>
@@ -613,6 +618,8 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 <section class="page" id="p-listen">
   <div class="card">
     <h1>🎧 Listening</h1>
+    <p class="small muted" style="margin-top:0">Bước 1 giải mã câu dài, Bước 2 làm bài nghe. Đề thật có audio nằm ở 📝 Mock Test.</p>
+    <details class="guide guides"><summary>📘 Hướng dẫn · ⚙️ Giọng đọc & tốc độ · 📖 Bảng từ nối</summary>
     <details class="guide"><summary>📘 Hướng dẫn: vì sao nghe câu ghép bị “đứng hình”? (bấm để mở / đóng)</summary>
     <p style="margin-top:0">Bạn không hiểu khi người ta nói câu ghép vì <b>não đang dịch từng từ</b>. Người bản xứ nói theo <b>cụm (chunk)</b>, và các cụm được nối bằng <b>từ nối</b>. Bí kíp: <span class="hl">nghe được TỪ NỐI → đoán được cụm sau nói về gì</span>.</p>
     </details>
@@ -621,7 +628,7 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
     <div class="small muted" id="voiceInfo"></div>
     <label class="row small" style="margin-top:6px"><input type="checkbox" id="accMix" onchange="S.accentMix=this.checked;save();accentPick();toast(this.checked?'🌍 Mỗi bài nghe sẽ đổi giọng Anh / Mỹ / Úc… (tùy giọng máy có)':'Đã tắt xoay vòng giọng')"> 🌍 Xoay vòng giọng Anh / Mỹ / Úc / Ireland… mỗi bài (luyện quen nhiều giọng như thi thật)</label>
     </details>
-    <details class="guide"><summary>🔧 Tiếng bị ồm, rè, giống robot? Đọc cái này</summary><div class="small">App không có file ghi âm. Bài nghe được <b>máy bạn tự đọc</b> bằng giọng có sẵn trong máy. Một số máy (nhất là Mac) có các giọng “vui” như <i>Albert, Bad News, Bells…</i> nghe ồm & rè. App giờ tự né các giọng đó và ưu tiên giọng tự nhiên (⭐). Muốn hay hơn nữa:
+    <details class="guide"><summary>🔧 Tiếng bị ồm, rè, giống robot? Đọc cái này</summary><div class="small">Bài nghe tự soạn ở tab này được <b>máy bạn tự đọc</b> bằng giọng có sẵn trong máy. Một số máy (nhất là Mac) có các giọng “vui” như <i>Albert, Bad News, Bells…</i> nghe ồm & rè. App giờ tự né các giọng đó và ưu tiên giọng tự nhiên (⭐). Muốn hay hơn nữa:
     <ul style="padding-left:18px;margin:4px 0"><li><b>Windows:</b> mở bằng <b>Microsoft Edge</b> rồi chọn giọng có chữ <b>“Online (Natural)”</b> (Aria, Jenny, Guy, Sonia…). Nghe gần như người thật.</li>
     <li><b>Chrome (máy tính):</b> chọn <b>Google US English</b> hoặc <b>Google UK English Female</b> (cần mạng).</li>
     <li><b>iPhone/iPad/Mac:</b> Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → English → tải giọng có chữ <b>Enhanced/Premium/Nâng cao</b> (vd Ava, Zoe, Evan), rồi mở lại trang.</li>
@@ -633,8 +640,9 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 <li><a href="https://ielts.idp.com/srilanka/prepare/listening/free-practice-tests" target="_blank" rel="noopener">IDP: đề Listening miễn phí có audio</a> (nội dung tùy trang quốc gia)</li>
 <li><a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" target="_blank" rel="noopener">BBC Learning English: 6 Minute English</a> (podcast 6 phút, có transcript & quiz)</li>
 <li><a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener">British Council LearnEnglish</a> (bài nghe theo trình độ)</li></ul>
-<p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, dùng Phòng nghe ở tab Listening để chép chính tả câu sai. Sách Cambridge IELTS có bản quyền nên app không chép vào được, bạn mua sách/bản điện tử chính hãng nhé.</p></details>
+<p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, mở transcript và chép chính tả lại những câu đã nghe sai.</p></details>
     <details class="guide"><summary>📖 Bảng từ nối “cứu mạng” (học thuộc trước!)</summary><div class="tw"><table id="connTable"></table></div></details>
+    </details>
   </div>
   <div class="card" style="display:none">
     <h2>🎙️ Ưu tiên 1: Nghe NGƯỜI THẬT</h2>
@@ -811,8 +819,11 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 <section class="page" id="p-grammar">
   <div class="card">
     <h1>🧩 Grammar</h1>
+    <p class="small muted" style="margin-top:0">52 bài, mỗi bài 5 dạng. Đạt ≥ 80% tất cả các dạng thì mở bài tiếp theo.</p>
+    <details class="guide"><summary>📘 Cách học và cách qua bài</summary>
     <p style="margin-top:0">Lộ trình <b>52 bài theo khung CEFR</b> (bám theo <i>English Grammar in Use</i> & <i>Cambridge Grammar for IELTS</i>) (A1 → C1), chia theo cảnh giới. Mỗi bài gồm <b>lý thuyết đầy đủ</b> (công thức, cách dùng, dấu hiệu, lỗi người Việt hay mắc, ứng dụng IELTS) và <b>ngân hàng bài tập 5 dạng</b> (trắc nghiệm · điền dạng đúng · tìm lỗi sai · viết lại câu · sắp xếp câu). Qua bài = làm hết mọi câu, đạt ≥ 80% ở tất cả các dạng.</p>
     <p class="small muted">⚡ Tích tiểu thành đại: đạt ≥ 80% mới mở bài tiếp theo. Xong hết bài của cảnh giới → <b>Đại khảo 15 câu</b> (≥ 12 đạt) → điều kiện độ kiếp. Câu sai vào 👹 Tâm ma.</p>
+    </details>
     <div id="guOverview"></div>
     <div class="row" style="margin-top:8px"><button class="btn soft sm" onclick="guReview()">🔁 Ôn tập trộn 12 câu</button></div>
   </div>
@@ -839,7 +850,7 @@ body[data-fest=noel] #scenery .sifuVis,body[data-fest=tet] #scenery .sifuVis{dis
 <li><a href="https://ielts.idp.com/srilanka/prepare/listening/free-practice-tests" target="_blank" rel="noopener">IDP: đề Listening miễn phí có audio</a> (nội dung tùy trang quốc gia)</li>
 <li><a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" target="_blank" rel="noopener">BBC Learning English: 6 Minute English</a> (podcast 6 phút, có transcript & quiz)</li>
 <li><a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener">British Council LearnEnglish</a> (bài nghe theo trình độ)</li></ul>
-<p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, dùng Phòng nghe ở tab Listening để chép chính tả câu sai. Sách Cambridge IELTS có bản quyền nên app không chép vào được, bạn mua sách/bản điện tử chính hãng nhé.</p></details>
+<p class="small muted" style="margin:0">Mẹo: nghe đề thật xong, mở transcript và chép chính tả lại những câu đã nghe sai.</p></details>
   </div>
   <div class="card" id="camCard" style="border:2px solid var(--gold)">
     <h2 style="margin-top:0">📗 Thí luyện với Cambridge IELTS (đề thật)</h2>
@@ -6178,7 +6189,7 @@ function boardData(){const real=(PROF.list.length?PROF.list:[{n:"Bạn",k:KEY}])
   for(let i=0;i<3;i++){const x=npc[npc.length-1-i];x.p=Math.min(x.p,Math.max(0,Math.round(lo*0.85-20*i)));}
   const all=[...real,...npc].sort((a,b)=>b.p-a.p||(b.real||0)-(a.real||0));all.forEach((x,i)=>{x.rank=i+1;x.rm=REALM_ALL[x.real?x.rr:realmByHours(Math.round(x.p/130))];});return all;}
 function rankCheck(silent){if(!PROF.list.length)return;const all=boardData(),me=all.find(x=>x.me);if(!me)return;const old=S.lastRank;S.lastRank=me.rank;save();if(silent||!old||old===me.rank)return;
-  if(me.rank<old){const passed=all.slice(me.rank,old).filter(x=>x.npc).slice(0,3).map(x=>x.n);toast(`🏆 Thăng hạng Thiên Bảng: #${old} → <b>#${me.rank}</b>/100${passed.length?`, vừa vượt ${esc(passed[0])}`:""}!`,4500);hearts(20);}
+  if(me.rank<old){const passed=all.slice(me.rank,old).filter(x=>x.npc).slice(0,3).map(x=>x.n);toast(`🏆 Thiên Bảng: #${old} → <b>#${me.rank}</b>`,3500);hearts(20);}
   else toast(`📉 Tụt từ #${old} xuống #${me.rank} trên Thiên Bảng. Đám NPC đang tu luyện trong lúc ngươi lướt điện thoại đấy.`,4500);}
 function renderRank(){const C=$("#rankCard");if(!C)return;const all=boardData(),me=all.find(x=>x.me)||all[0];const show=all.map((_,i)=>i).filter(i=>i>2);const top=[0,1,2].map(i=>{const x=all[i];return `<div class="wrongitem" style="padding:6px 10px;background:linear-gradient(90deg,var(--gold-bg),transparent);border-radius:10px"><span><b>#${x.rank}</b> ${["🥇","🥈","🥉"][i]} ${x.fx||""}${esc(x.n)}${x.real?" <span class='pill'>đạo hữu</span>":""}</span><span class="small">${x.rm.ic} ${x.rm.n} · ${x.p.toLocaleString("vi-VN")} lực</span></div>`;}).join("");
   let last=2,rows="";[...show].sort((a,b)=>a-b).forEach(i=>{const x=all[i];rows+=`<div class="wrongitem" ${x.me?'id="rkMe"':""} style="${x.me?"background:var(--rose);border-radius:10px;":x.real?"background:var(--gold-bg);border-radius:10px;":""}padding:6px 10px"><span><b>#${x.rank}</b> ${i<3?["🥇","🥈","🥉"][i]:""} ${x.fx||""}${esc(x.n)}${x.real?" <span class='pill'>đạo hữu</span>":""}</span><span class="small">${x.rm.ic} ${x.rm.n} · ${x.p.toLocaleString("vi-VN")} lực</span></div>`;last=i;});
@@ -6443,7 +6454,7 @@ function kgRender(){const C=$("#kgCard");if(!C)return;const R=kgRows();KG_GO=R.m
    <p class="small muted" style="margin-top:0">Đây là <b>toàn bộ bài học</b> trong app. Bấm <b>▶ Học tiếp</b> ở dòng nào là tới đúng bài tiếp theo chưa học của phần đó. Cột số: <b>đã học / tổng</b> (phần 🔒 mở dần khi lên cảnh giới). Đi hết các dòng = học hết nội dung.</p>
    ${R.map((x,i)=>{const done=x.open&&x.d>=x.open;return `<div class="kgRow${x.d>=x.tot&&x.tot?" kgDone":""}"><span class="kgN">${x.ic} ${esc(x.n)}</span><div class="bar" style="height:8px"><i style="width:${fr(x)?Math.max(1,fr(x)*100):0}%"></i></div><span class="kgC"><b>${x.d}</b>/${x.tot}${x.open<x.tot?` <span class="muted">· 🔓${x.open}</span>`:""}</span><button class="btn ${done?"ghost":"soft"} sm" onclick="KG_GO[${i}]()">${!x.open?"👀 Xem trước":done?"🔁 Ôn lại":"▶ Học tiếp"}</button>${!x.open?`<div class="kgX">🔒 Mở khi lên cảnh giới sau</div>`:x.x&&!done?`<div class="kgX">➜ ${esc(x.x)}</div>`:""}</div>`;}).join("")}`;}
 function renderBag(){const C=$("#bagCard");if(!C)return;S.bag=S.bag||{};const lv=artLv();if(S.bag.art&&lv>(S.bag.lv||0)){const add=lv-(S.bag.lv||0);S.bag.lv=lv;save();if(S.bag.seenLv!=null)toast(`✨ Pháp bảo bản mệnh vừa được khảm thêm ${add} ${ART[S.bag.art.s].unit}!`,3500);}S.bag.seenLv=lv;
-  const opened=[...C.querySelectorAll("details.bagTier")].map(d=>d.open);const r=realm();C.innerHTML=`<div class="row"><h2 style="margin:0">🎒 Túi trữ vật</h2><span class="small muted right">Giá trị túi: <b>${bagValue(S).toLocaleString("vi-VN")}</b> · cộng vào sức mạnh Thiên Bảng</span></div><p class="small muted" style="margin:4px 0 10px">Bấm từng ô để xem công dụng. Tầng xám là đồ của cảnh giới cao hơn: nhìn thì được, dùng thì chưa.</p>`+
+  const opened=[...C.querySelectorAll("details.bagTier")].map(d=>d.open);const r=realm();C.innerHTML=`<h2 style="margin:0">🎒 Túi trữ vật</h2><div class="small muted">Giá trị túi: <b>${bagValue(S).toLocaleString("vi-VN")}</b> · cộng vào sức mạnh Thiên Bảng</div><p class="small muted" style="margin:4px 0 10px">Bấm từng ô để xem công dụng. Tầng xám là đồ của cảnh giới cao hơn: nhìn thì được, dùng thì chưa.</p>`+
     REALM_ALL.map((R,ri)=>{const sl=BAG_SLOTS.filter(x=>x.r===ri);if(!sl.length)return "";const open=ri<=r;const col=colInTier(ri);return open?`<div class="bagTier open" style="--rar:${RARITY[ri]}"><div class="bagHd"><span>${R.ic} <b>${R.n}</b></span><span class="small">${ri===r?"⭐ cảnh giới hiện tại":"✅ đã mở"}</span></div><div class="bag">${sl.map(bagSlotView).join("")}${col}</div></div>`:`<details class="bagTier scroll" style="--rar:${RARITY[ri]}"><summary class="bagHd"><span>📜 ${R.ic} <b>${R.n}</b> <span class="small muted">(${sl.length} món · bấm mở cuộn)</span></span><span class="small">🔒 chưa đủ tư cách</span></summary><div class="bag">${sl.map(bagSlotView).join("")}</div></details>`;}).join("")+(typeof festBagHTML==="function"?festBagHTML():"");
   C.querySelectorAll("details.bagTier").forEach((d,i)=>{if(opened[i])d.open=true;});C.querySelectorAll("[data-slot]").forEach(el=>el.onclick=()=>bagOpen(el.dataset.slot));}
 const ART_DESC={kiem:"Kiếm tu lấy kiếm làm mạng. Thanh kiếm bản mệnh lớn lên cùng ngươi: mỗi tầng tu vi khảm thêm 1 món (ngọc ở chuôi, phù văn trên lưỡi, tua kiếm, kiếm quang…).",dan:"Đan tu sống nhờ linh thảo. Đan lô bản mệnh trồng 1 cây linh thảo cấp 1; mỗi tầng tu vi mọc thêm 1 cây, đủ 9 cây thì luyện ra viên đan đầu tiên.",phap:"Pháp tu tụ linh khí vào pháp trượng. Mỗi tầng tu vi, quanh viên ngọc đầu trượng hiện thêm 1 vòng phù văn.",am:"Âm tu lấy âm nhập đạo. Mỗi tầng tu vi, pháp khí âm luật thêm 1 dây đàn; đủ 7 dây thì nốt nhạc bắt đầu bay quanh.",the:"Thể tu luyện thân như thép. Mỗi tầng tu vi, hộ thủ được khảm thêm 1 đinh linh văn.",phu:"Phù tu vẽ phù như viết chữ. Mỗi tầng tu vi, cây phù bút vẽ thêm 1 lá phù bay quanh."};
@@ -6697,7 +6708,7 @@ function bgmToggle(){const m=!bgmMuted();try{localStorage.setItem("ieltsMute",m?
 function bgmFest(){const n=festNow(),m=n.getMonth(),d=n.getDate();if(m===11&&d>=23&&d<=25)return "noel";try{const [ld,lm,,leap]=lunarOf(n);if(!leap&&((lm===12&&ld>=23)||(lm===1&&ld<=5)))return "tet";}catch(e){}return null;}
 function festGif(n){try{const t=document.getElementById("data-gif-"+n);return t?JSON.parse(t.textContent):"";}catch(e){return "";}}
 function bgmSrc(fk){try{const t=document.getElementById(fk?"data-bgm-"+fk:"data-bgm");return t?JSON.parse(t.textContent):"";}catch(e){return "";}}
-function bgmArm(kind){if(BGM.armed)return;BGM.armed=1;if(kind==="back"&&(S.bgmTip||0)<2)setTimeout(()=>{if(BGM.armed)try{S.bgmTip=(S.bgmTip||0)+1;save();toast("🔔 Chạm vào bất kỳ đâu để nghe sư phụ chào đạo hữu",4000);}catch(e){}},900);const kick=()=>{removeEventListener("pointerdown",kick,true);removeEventListener("keydown",kick,true);BGM.armed=0;bgmStart(kind);};addEventListener("pointerdown",kick,true);addEventListener("keydown",kick,true);}
+function bgmArm(kind){if(BGM.armed)return;BGM.armed=1;if(kind==="back"&&(S.bgmTip||0)<2)setTimeout(()=>{if(BGM.armed)try{S.bgmTip=(S.bgmTip||0)+1;save();toast("🔔 Chạm màn hình để bật tiếng sư phụ",4000);}catch(e){}},900);const kick=()=>{removeEventListener("pointerdown",kick,true);removeEventListener("keydown",kick,true);BGM.armed=0;bgmStart(kind);};addEventListener("pointerdown",kick,true);addEventListener("keydown",kick,true);}
 /* kind: "new" = vừa hiện bảng Xưng danh, "back" = đã xưng danh, mở app là phát; false = chỉ nhạc. Trình duyệt chặn tự phát thì chờ lần chạm/gõ đầu tiên */
 function bgmStart(kind){if(bgmMuted())return;if(BGM.on){if(kind)bgmVoice(kind);return;}try{const fk=bgmFest();if(BGM.el&&BGM.fk!==fk){try{BGM.el.pause();}catch(e){}BGM.el=null;}if(!BGM.el){const src=(fk&&bgmSrc(fk))||bgmSrc();if(!src)return;BGM.fk=fk&&bgmSrc(fk)?fk:null;BGM.el=new Audio(src);BGM.el.loop=true;BGM.el.volume=0;BGM.el.dataset.bgm="1";}
   BGM.on=true;clearInterval(BGM.duck);BGM.duck=setInterval(bgmDuck,250);const ok=()=>{if(kind)bgmVoice(kind);};const pr=BGM.el.play();if(pr&&pr.then)pr.then(ok,()=>{BGM.on=false;clearInterval(BGM.duck);bgmArm(kind);});else ok();}catch(e){}}
@@ -7215,7 +7226,7 @@ function tourHH(){const h=$("header.top")||$("header");return h&&getComputedStyl
 function tourScroll(els,check){const vh0=innerHeight;let t0=1e9,b0=-1e9,fx=0;els.forEach(e=>{if(!e.isConnected)return;const q=e.getBoundingClientRect();if(!q.width&&!q.height)return;t0=Math.min(t0,q.top);b0=Math.max(b0,q.bottom);if(getComputedStyle(e).position==="fixed"||e.closest("header"))fx=1;});if(fx||t0>1e8)return false;const hh=tourHH();
   if(check){if(t0>=hh-2&&t0<vh0-60)return false;}
   const dy=(b0-t0)<(vh0-hh)*0.5?(t0+b0)/2-(hh+vh0)/2:t0-hh-12;if(Math.abs(dy)<3)return false;scrollBy({top:dy,behavior:"instant"});if(check)requestAnimationFrame(tourSync);return true;}
-function tourShow(re){const st=TL[tourI];const gen=++tourGen;tourEls=[];tourCap=0;clearInterval(tourSyncT);let o=$("#tour");if(!o){o=h("div");o.id="tour";document.body.append(o);}if(st.tab&&!re)go(st.tab);clearInterval(tourPoll);document.querySelectorAll(".tPulse").forEach(x=>x.classList.remove("tPulse"));if(st.pre&&!re)try{st.pre();}catch(e){}o.classList.toggle("pass",st.act==="sel");tourDemoCard(st.act==="sel");
+function tourShow(re){const st=TL[tourI];const gen=++tourGen;tourEls=[];tourCap=0;clearInterval(tourSyncT);let o=$("#tour");if(!o){o=h("div");o.id="tour";document.body.append(o);}if(st.tab&&!re)go(st.tab);clearInterval(tourPoll);document.querySelectorAll(".tPulse").forEach(x=>x.classList.remove("tPulse"));if(st.pre&&!re)try{st.pre();}catch(e){}if(st.el)try{document.querySelectorAll(st.el).forEach(unfold);}catch(e){}o.classList.toggle("pass",st.act==="sel");tourDemoCard(st.act==="sel");
   setTimeout(()=>{if(gen!==tourGen)return;const els=st.el?[...document.querySelectorAll(st.el)].filter(x=>{if(!x.getClientRects().length)return false;const q=x.getBoundingClientRect();return q.right>2&&q.left<innerWidth-2&&q.width>0;}):[];const el=els[0]||null;if(el)tourScroll(els);(st.pulse||[]).forEach(q=>document.querySelectorAll(q).forEach(x=>x.classList.add("tPulse")));setTimeout(()=>{if(gen!==tourGen)return;const r=el?tourRect(els):null;const vw=innerWidth,vh=innerHeight;tourEls=el?els:[];
     const hole=r&&r.width?`<div class="tHole" style="left:${Math.max(4,r.left-6)}px;top:${Math.max(4,r.top-6)}px;width:${Math.min(vw-8,r.width+12)}px;height:${Math.min(vh-8,r.height+12)}px"></div>`:`<div class="tDim"></div>`;
     const below=r&&r.bottom<vh*0.55;const tall=r&&r.height>vh*0.45;const top=!r?vh/2-120:tall?(r.top>vh*0.3?10:vh-240):below?Math.min(vh-230,r.bottom+14):Math.max(10,r.top-14-220);
@@ -7250,7 +7261,7 @@ setInterval(()=>{if(document.hidden)return;const id=((document.querySelector("se
   const au=[...document.querySelectorAll("audio")].some(a=>!a.paused&&a!==(typeof BGM!=="undefined"&&BGM.el));if(Date.now()-lastInput>90000&&!au)return;logAdd("s",15);if(!cx&&SK_OF[id]&&id!=="vocab"&&id!=="grammar")skAdd(SK_OF[id],15);save();},15000);
 (function(){const va=vocabAns;window.vocabAns=function(ok){if(!cur)return;logAdd(srsQ?"rv":"v");if(SK_OF.vocab)skAdd(SK_OF.vocab,20);return va.apply(this,arguments);};
   const or=onResult;window.onResult=function(q,ok,opt){logAdd("q");if(ok)logAdd("ok");if(q&&(q.skill==="grammar"||q.skill==="vocab"))skAdd(SK_OF[q.skill],25);if(q&&q.skill==="vocab"&&String(q.id).startsWith("v-"))srsHit(q.id.slice(2),ok);return or.apply(this,arguments);};
-  const g=go;window.go=function(id){const r=g.apply(this,arguments);if(STUDY_TABS.includes(id)&&id!=="wrong"&&S.lastStudy!==id){S.lastStudy=id;save();}if(id==="vocab"){if(!cur&&!srsQ&&deck.length)vocabStart();srsBar();}return r;};})();
+  const g=go;window.go=function(id){const r=g.apply(this,arguments);{const st=$("#subtabs"),on=st&&st.querySelector("button.on");if(on)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2;}if(STUDY_TABS.includes(id)&&id!=="wrong"&&S.lastStudy!==id){S.lastStudy=id;save();}if(id==="vocab"){if(!cur&&!srsQ&&deck.length)vocabStart();srsBar();}return r;};})();
 document.addEventListener("keydown",e=>{if(!$("#p-vocab").classList.contains("on")||!cur||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT|BUTTON/.test((e.target.tagName||""))||($("#popup")&&$("#popup").style.display==="flex"))return;if(e.key===" "){e.preventDefault();flipCard();}else if(e.key==="1"||e.key==="ArrowLeft")vocabAns(false);else if(e.key==="2"||e.key==="ArrowRight")vocabAns(true);});
 /* ôn đúng hẹn */
 let SRS_MAP=null;function srsMap(){if(!SRS_MAP){SRS_MAP={};vDecks().forEach(d=>{if(d.key!=="my")d.words.forEach(w=>{const o=SRS_MAP[w.w];if(!o||(!o.ex&&w.ex))SRS_MAP[w.w]=w;});});}return SRS_MAP;}
@@ -7261,6 +7272,11 @@ function srsStart(n){const q=srsDue().slice(0,n||20).map(w=>srsMap()[w]);if(!q.l
 function srsNext(){if(srsQ.length){cur=srsQ[0];flipped=false;drawCard();$("#deckInfo").textContent=`🔁 Đang ôn: còn ${srsQ.length} từ`;return;}
   srsQ=null;cur=null;const m=srsDue().length;$("#flash").innerHTML=`<div style="font-size:2rem">✅</div><b>Ôn xong ${srsAll} từ đến hẹn!</b><div class="small muted" style="margin:6px 0">${m?`Còn ${m} từ nữa đến hẹn hôm nay.`:"Từ nào nhớ sẽ được hẹn xa dần: 3, 7, 14, 30 rồi 60 ngày. Từ quên thì mai gặp lại."}</div><div class="row" style="justify-content:center">${m?`<button class="btn sm" onclick="event.stopPropagation();srsStart()">🔁 Ôn tiếp</button>`:""}<button class="btn ${m?"ghost":""} sm" onclick="event.stopPropagation();vocabStart();srsBar()">📚 Học từ mới</button></div>`;$("#deckInfo").textContent="";srsBar();}
 function srsBar(){const b=$("#srsBar");if(!b)return;const n=srsDue().length,m=srsDue(1).length-n;b.innerHTML=srsQ?`<div class="msg small" style="font-style:normal;margin:0 0 8px">🔁 <b>Đang ôn từ đến hẹn.</b> <button class="btn ghost sm" onclick="vocabStart();srsBar()">Thoát, học từ mới</button></div>`:n?`<div class="msg small" style="font-style:normal;margin:0 0 8px">🔁 Hôm nay có <b>${n} từ</b> đến hẹn ôn. <button class="btn sm" onclick="srsStart()">Ôn ngay${n>20?" 20 từ":""}</button></div>`:m?`<div class="small muted" style="margin:0 0 8px">✅ Hôm nay không có từ nào đến hẹn. Mai ôn lại ${m} từ.</div>`:"";}
+/* thẻ gập được ở trang chủ (điện thoại: gập sẵn) */
+function foldApply(){const m=innerWidth<=760;document.querySelectorAll(".foldable").forEach(c=>{const v=(S.fold||{})[c.dataset.fold];c.classList.toggle("folded",m&&(v==null?true:!!v));});}
+function unfold(e){const c=e&&e.closest&&e.closest(".foldable.folded");if(c)c.classList.remove("folded");}
+document.addEventListener("click",e=>{const t=e.target.closest(".foldable>h2");if(!t||innerWidth>760||e.target.closest("button,a,input"))return;const c=t.parentElement,v=c.classList.toggle("folded");S.fold=S.fold||{};S.fold[c.dataset.fold]=v?1:0;save();});
+foldApply();addEventListener("resize",foldApply);{const sv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){unfold(this);return sv.apply(this,arguments);};}
 /* thẻ Hôm nay ở trang chủ */
 function logText(L){const a=[];if(L.v)a.push(`📚 <b>${L.v}</b> lượt thẻ từ`);if(L.rv)a.push(`🔁 ôn <b>${L.rv}</b> từ`);if(L.q)a.push(`✏️ <b>${L.q}</b> câu, đúng ${Math.round((L.ok||0)/L.q*100)}%`);if((L.s||0)>=60)a.push(`⏱ <b>${Math.round(L.s/60)}</b> phút`);return a;}
 function resumeInfo(){const t=S.lastStudy;if(!t)return null;const T=(TABS.find(x=>x[0]===t)||[])[1]||"";
@@ -7268,7 +7284,7 @@ function resumeInfo(){const t=S.lastStudy;if(!t)return null;const T=(TABS.find(x
   if(t==="grammar"){const u=GU.find(x=>x.id===S.lastUnit);return u&&guOpen(u)?{t,l:u.t+guPart(u),u:u.id}:{t,l:T};}return {t,l:T};}
 function resumeGo(){const r=resumeInfo();if(!r)return;go(r.t);if(r.u)setTimeout(()=>{guOpenUnit(r.u);const k=Object.keys(S.guDraft||{}).find(x=>x.startsWith(r.u+":"));if(k)guSection(r.u,k.split(":")[1]);},200);else if(r.t==="vocab")setTimeout(()=>$("#flash").scrollIntoView({behavior:"smooth",block:"center"}),80);}
 function backQuick(){if(srsDue().length)srsStart(10);else if(S.lastStudy)resumeGo();else{go("vocab");}}
-function todayDraw(){const C=$("#todayCard");if(!C)return;const td=dayStr(),K=Object.keys(S.log||{}).filter(k=>k!==td&&logText(S.log[k]).length);const last=K.sort((a,b)=>dayDiff(b,a))[0]||null,L=(S.log||{})[td]||{},now=logText(L);
+function todayDraw(){const C=$("#todayCard");if(!C)return;const td=dayStr(),K=Object.keys(S.log||{}).filter(k=>dayDiff(k,td)>0&&logText(S.log[k]).length);const last=K.sort((a,b)=>dayDiff(a,b))[0]||null,L=(S.log||{})[td]||{},now=logText(L);
   if(!S.sect||(!last&&!now.length&&!Object.keys(S.vbox).length&&!Object.keys(S.guSec||{}).length)){C.style.display="none";return;}
   const gap=last?dayDiff(last,td):0,due=srsDue().length,tm=Object.keys(S.wrong).length,r=resumeInfo(),away=gap>=3&&!now.length;const goal=(S.hpd||1)*60,mi=Math.round((L.s||0)/60);
   C.style.display="";C.innerHTML=`<h2 style="margin-top:0">${away?"🌿 Chào mừng trở lại!":"📒 Hôm nay"}</h2>
