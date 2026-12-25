@@ -158,8 +158,8 @@ Lời giảng và bài tập trong app đều viết mới bằng tiếng Việt
 
 ## Cập nhật: luyện theo từng dạng
 - Mỗi bài trong app có 5 nút luyện riêng theo dạng: Trắc nghiệm · Điền dạng đúng · Tìm lỗi sai · Viết lại câu · Sắp xếp câu. Bấm nút nào thì làm hết câu của dạng đó.
-- Để qua bài: làm **Kiểm tra tổng hợp** 12 câu trộn, đạt ≥ 80%.
-- Ngân hàng hiện có 2.510 câu (mỗi bài 38–57 câu). Ngoài câu soạn tay, app sinh thêm câu từ chính các câu ĐÚNG đã có trong bài, không viết nội dung mới:
+- Để qua bài: làm **hết toàn bộ câu** của bài, đạt ≥ 80% ở **tất cả các dạng**. Nút "Ôn trộn 12 câu" chỉ để tự kiểm tra thêm.
+- Ngân hàng không giới hạn số câu sinh thêm (xem số câu từng bài trong app). Ngoài câu soạn tay, app sinh thêm câu từ chính các câu ĐÚNG đã có trong bài, không viết nội dung mới:
   - **Sắp xếp câu:** xáo trật tự từ của đáp án đúng.
   - **Tìm lỗi sai:** đặt một phương án sai của câu trắc nghiệm vào câu rồi chia câu thành 4 phần.
   - **Viết lại câu cho đúng:** lấy câu sai trong bài tìm lỗi, yêu cầu viết lại cả câu.
