@@ -688,7 +688,7 @@
     return g;
   }
   /* ---------- ảnh động người dùng gửi (lân, Thần Tài, xe tuần lộc): bảng 3x3 khung, mỗi khung 180ms ---------- */
-  const sprSrc = (n) => { try { const e = document.getElementById("data-sheet-" + n); return e ? JSON.parse(e.textContent) : ""; } catch (e) { return ""; } };
+  const sprSrc = (n) => (/^https?:$/.test(location.protocol) ? new URL("assets/fest/" + n + "_sheet.webp", location.href).href : "");
   const sprImg = {};
   function imgSprite(n, wU) {
     const src = sprSrc(n);
@@ -851,7 +851,7 @@
       if (!im) { sl.rotation.y = 0.3; sl.rotation.x = 0.08; }
       const y0 = wy(hdr() + 175) * zf(6);
       add(sl, (t) => {
-        const P = 36, a = ((t + 35) % P) / 14;
+        const P = 36, a = ((t + 27) % P) / 14;
         sl.visible = a <= 1;
         if (!sl.visible) return;
         if (im) { sl.position.set(-hw - 22 + a * (2 * hw + 50), y0 + Math.sin(a * Math.PI) * 2.5 + a * 1.5, 6); sl.rotation.z = Math.cos(a * Math.PI) * 0.05; }

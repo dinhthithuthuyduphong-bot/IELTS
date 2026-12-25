@@ -2255,7 +2255,7 @@ function layerInfo(){const p=curPhase();if(p<0)return {done:true};const fr=skill
 function levelTitle(){const L=layerInfo();if(L.done)return "☁️ Phi Thăng: IELTS 7.5";return `${REALMS[L.p].ic} ${REALMS[L.p].n} Kỳ · tầng ${L.t}`;}
 function layerText(L){return L.full?"Đại viên mãn":L.stage;}
 const TU_MSGS=["Tâm ma lớn nhất của ngươi tên là “mai học”. Nó đang thắng.","Band 7.5 không rơi từ trên trời xuống, mà ngươi thì cứ ngước lên trời chờ.","Người ta học 1 giờ, ngươi lướt điện thoại 1 giờ. Cùng là 1 giờ mà.","Sư phụ nói: “bế quan 5 phút cũng là bế quan”. Ngươi còn chưa làm nổi 5 phút.","Thiên đạo thù cần. Còn ngươi thì thù… việc cần làm.","Đọc lời động viên này mất 5 giây. Học 1 từ mới cũng mất 5 giây. Chọn đi.","Đạo hữu cùng khóa đã lên cảnh giới mới. Ngươi vẫn đang “chuẩn bị tinh thần”."];
-function cheer(){const nag=nagLine();if(nag&&Math.random()<.7)return nag;const L=layerInfo();if(L.done)return "☁️ Đạo hữu đã Phi Thăng! Đăng ký thi IELTS thật thôi!";const nx=REALMS[L.p+1]?REALMS[L.p+1].n+" Kỳ":"Phi Thăng";
+function cheer(){if(S.streak.last&&dayDiff(S.streak.last,dayStr())>=3)return pick(["🌿 Quay lại được là đã thắng một nửa. Làm nhẹ 5 phút thôi, chưa cần học bù.","🌿 Đạo cơ vẫn còn nguyên. Ôn vài từ cũ là nhớ lại nhanh thôi.","🌿 Ai tu luyện cũng có lúc nghỉ. Hôm nay bắt đầu lại từ một bộ thẻ là đủ."]);const nag=nagLine();if(nag&&Math.random()<.7)return nag;const L=layerInfo();if(L.done)return "☁️ Đạo hữu đã Phi Thăng! Đăng ký thi IELTS thật thôi!";const nx=REALMS[L.p+1]?REALMS[L.p+1].n+" Kỳ":"Phi Thăng";
   if(L.stuck)return `⚠️ Gặp bình cảnh! ${SK[L.stuck.k]} mới ${Math.round(L.stuck.f*100)}%, đang kéo chân. Tu luyện thêm ${SK[L.stuck.k]} mới phá được tầng ${L.t+1}.`;
   if(L.full)return `⚡ Đại viên mãn! Lôi kiếp đang tụ trên đỉnh đầu. Hoàn thành điều kiện độ kiếp để đột phá ${nx}!`;
   if(L.t>=7)return `🔥 Cố lên đạo hữu! Đã đến hậu kỳ, sắp vượt lôi kiếp tiến vào ${nx}!`;
@@ -5143,8 +5143,10 @@ function bgmIcon(){const b=$("#musicBtn");if(b){b.textContent=bgmMuted()?"🔇":
 function bgmToggle(){const m=!bgmMuted();try{localStorage.setItem("ieltsMute",m?"1":"0");}catch(e){}bgmIcon();if(m){bgmStop();if(BGM.voEl)try{BGM.voEl.pause();}catch(e){}if(BGM.vo)try{speechSynthesis.cancel();}catch(e){}}else bgmStart(false);}
 /* nhạc lễ hội: 23–25/12 dương lịch → Merry Christmas; 23 tháng Chạp → hết mùng 5 âm lịch → Ngày Xuân Long Phụng Sum Vầy (phát từ giây 23 / giây 3, lặp lại như nhạc nền thường) */
 function bgmFest(){const n=festNow(),m=n.getMonth(),d=n.getDate();if(m===11&&d>=23&&d<=25)return "noel";try{const [ld,lm,,leap]=lunarOf(n);if(!leap&&((lm===12&&ld>=23)||(lm===1&&ld<=5)))return "tet";}catch(e){}return null;}
-function festGif(n){try{const t=document.getElementById("data-gif-"+n);return t?JSON.parse(t.textContent):"";}catch(e){return "";}}
-function bgmSrc(fk){try{const t=document.getElementById(fk?"data-bgm-"+fk:"data-bgm");return t?JSON.parse(t.textContent):"";}catch(e){return "";}}
+/* nhạc và ảnh động lễ hội: không nhúng vào file, chỉ tải khi thật sự dùng. Mở file trực tiếp từ máy thì lấy từ trang web */
+const ASSET=/^https?:$/.test(location.protocol)?new URL("assets/",location.href).href:"https://dinhthithuthuyduphong-bot.github.io/IELTS/assets/";
+function festGif(n){return ASSET+"fest/"+n+".webp";}
+function bgmSrc(fk){return ASSET+(fk?"bgm_"+fk:"bgm")+".mp3";}
 function bgmArm(kind){if(BGM.armed)return;BGM.armed=1;if(kind==="back"&&(S.bgmTip||0)<2)setTimeout(()=>{if(BGM.armed)try{S.bgmTip=(S.bgmTip||0)+1;save();toast("🔔 Chạm màn hình để bật tiếng sư phụ",4000);}catch(e){}},900);const kick=()=>{removeEventListener("pointerdown",kick,true);removeEventListener("keydown",kick,true);BGM.armed=0;bgmStart(kind);};addEventListener("pointerdown",kick,true);addEventListener("keydown",kick,true);}
 /* kind: "new" = vừa hiện bảng Xưng danh, "back" = đã xưng danh, mở app là phát; false = chỉ nhạc. Trình duyệt chặn tự phát thì chờ lần chạm/gõ đầu tiên */
 function bgmStart(kind){if(bgmMuted())return;if(BGM.on){if(kind)bgmVoice(kind);return;}try{const fk=bgmFest();if(BGM.el&&BGM.fk!==fk){try{BGM.el.pause();}catch(e){}BGM.el=null;}if(!BGM.el){const src=(fk&&bgmSrc(fk))||bgmSrc();if(!src)return;BGM.fk=fk&&bgmSrc(fk)?fk:null;BGM.el=new Audio(src);BGM.el.loop=true;BGM.el.volume=0;BGM.el.dataset.bgm="1";}
