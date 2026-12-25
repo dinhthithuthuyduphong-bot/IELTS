@@ -1,0 +1,348 @@
+{
+"lk1": {
+"gap": [
+"Phủ định There isn't / There aren't; câu hỏi Is there"
+],
+"ex": [
+"g|There ___ (be / phủ định) any parks near my flat.|aren't~are not|Phủ định của There are = There aren't (any + N số nhiều).",
+"g|There ___ (be / phủ định) a lift in this old building.|isn't~is not|Phủ định của There is = There isn't.",
+"m|___ there a bank near here?|Is;Are;Has;Does|0|Câu hỏi với there + N số ít: Is there…?"
+]
+},
+"lk3": {
+"gap": [
+"Chính tả V-ing: sitting, lying, running"
+],
+"ex": [
+"g|Please don't stand. Everyone is ___ (sit) down.|sitting~sitting down|sit → sitting: nhân đôi phụ âm cuối (1 âm tiết, nguyên âm + phụ âm).",
+"g|Why is the dog ___ (lie) on my bed?|lying|lie → lying: đổi -ie thành -y + ing.",
+"e|[She is]A [runing]B [in the park]C [right now.]D|B|running|run → running: nhân đôi phụ âm cuối."
+]
+},
+"lk4": {
+"gap": [
+"Chính tả -ed (studied, played); câu hỏi Was/Were"
+],
+"ex": [
+"g|She ___ (study) French at university.|studied|study → studied: phụ âm + y → -ied.",
+"g|We ___ (play) badminton after school yesterday.|played|play → played: nguyên âm + y → chỉ thêm -ed.",
+"m|___ you at home last night?|Were;Was;Did;Are|0|Câu hỏi với to be quá khứ: Were + you…?",
+"e|[Did]A [you]B [were]C [at the party?]D|C|(bỏ were): Were you at the party?|Với to be không mượn did: Were you at the party?"
+]
+},
+"lk9": {
+"gap": [
+"How many; giới từ cuối câu hỏi (What … at?)"
+],
+"ex": [
+"m|___ students are there in your class?|How many;How much;How long;How often|0|How many + N đếm được số nhiều.",
+"g|___ (how / many) languages can you speak? (viết hoa chữ đầu)|How many|How many + danh từ số nhiều đếm được.",
+"o|are / looking / at / what / you|What are you looking at?|Giới từ đứng cuối câu hỏi."
+]
+},
+"lk5": {
+"gap": [
+"a/an theo ÂM (an hour, a university); news/luggage/homework không đếm được"
+],
+"ex": [
+"m|We waited for ___ hour.|an;a;the;(không dùng)|0|an trước ÂM nguyên âm: hour đọc /aʊə/ (h câm).",
+"m|She studies at ___ university in Hanoi.|a;an;the;(không dùng)|0|university đọc /juː/ (âm phụ âm) → a.",
+"m|The news ___ very bad today.|is;are;were;have|0|news là danh từ không đếm được → động từ số ít.",
+"e|[I have]A [two]B [luggages]C [for the flight.]D|C|two bags (luggage không đếm được)|luggage không đếm được, không thêm -s, không đi với số đếm.",
+"e|[My teacher]A [gave us]B [a lot of]C [homeworks.]D|D|homework.|homework không đếm được."
+]
+},
+"lk10": {
+"gap": [
+"between you and me; hers / theirs"
+],
+"ex": [
+"m|This is between you and ___.|me;I;my;mine|0|Sau giới từ dùng tân ngữ: between you and me.",
+"g|That isn't my bag. It's ___ (she).|hers|Đại từ sở hữu đứng một mình: hers.",
+"g|These aren't our seats. They're ___ (they).|theirs|Đại từ sở hữu: theirs."
+]
+},
+"lk6": {
+"gap": [
+"a little (tích cực, không đếm được); few (tiêu cực); a large number of"
+],
+"ex": [
+"m|I have ___ money, so I can buy you a coffee.|a little;a few;little;few|0|a little + không đếm được, nghĩa tích cực (có một ít, đủ dùng).",
+"m|___ people came to the party, so it was quite boring.|Few;A few;Little;A little|0|few + đếm được, nghĩa tiêu cực (rất ít).",
+"g|A large ___ (number/amount) of students study abroad every year.|number|a large number of + N đếm được số nhiều.",
+"g|Could I have ___ (a few/a little) sugar in my tea?|a little|sugar không đếm được → a little."
+]
+},
+"lk7": {
+"gap": [
+"far → further; -y → happiest; trạng từ fast"
+],
+"ex": [
+"g|My home is ___ (far) from the school than yours.|further~farther|far → further/farther.",
+"g|It was the ___ (happy) day of my life.|happiest|-y → -iest: happy → the happiest.",
+"m|He runs very ___.|fast;fastly;faster than;more fast|0|fast vừa là tính từ vừa là trạng từ, không có 'fastly'.",
+"e|[This is]A [the most happy]B [day]C [of my life.]D|B|the happiest|Tính từ 2 âm tiết tận cùng -y: happiest."
+]
+},
+"lk8": {
+"gap": [
+"at night, in + mùa, on my birthday; will cho lời hứa"
+],
+"ex": [
+"m|I can't sleep ___ night.|at;in;on;by|0|at night.",
+"m|We usually go to the beach ___ summer.|in;on;at;by|0|in + mùa.",
+"m|What did you get ___ your birthday?|on;in;at;by|0|on + ngày cụ thể (my birthday).",
+"g|I promise I ___ (not / be) late again. (dùng will)|won't be~will not be|will dùng cho lời hứa."
+]
+},
+"lk11": {
+"gap": [
+"in front of / behind, above / below, past, on the bus"
+],
+"ex": [
+"m|There's a tall tree ___ the house, so we can't see the garden from the street.|in front of;between;along;through|0|in front of = phía trước.",
+"m|The clock is ___ the door, near the ceiling.|above;below;behind;opposite|0|above = cao hơn, không chạm.",
+"m|Go ___ the church and turn left.|past;across;into;through|0|go past = đi ngang qua.",
+"m|I always read ___ the bus.|on;in;by;at|0|on + bus/train/plane (phương tiện công cộng).",
+"g|The car park is ___ (phía sau) the supermarket.|behind|behind = phía sau."
+]
+},
+"tc1": {
+"gap": [
+"so far, recently, yet (câu hỏi)"
+],
+"ex": [
+"m|We have sold 200 tickets so ___.|far;now;yet;already|0|so far = cho tới giờ → hiện tại hoàn thành.",
+"g|Prices ___ (rise) a lot recently.|have risen~'ve risen|recently → hiện tại hoàn thành.",
+"m|___ she called you yet?|Has;Did;Does;Is|0|yet trong câu hỏi → Has + S + V3."
+]
+},
+"tc9": {
+"gap": [
+"Mệnh đề thời gian với once, by the time"
+],
+"ex": [
+"g|Once I ___ (get) my results, I'll tell you.|get~have got~have gotten|Sau once (mệnh đề thời gian) dùng hiện tại.",
+"m|I'll have finished the report by the time you ___.|arrive;will arrive;arrived;are arriving|0|by the time + hiện tại khi nói về tương lai."
+]
+},
+"tc3": {
+"gap": [
+"ought to"
+],
+"ex": [
+"m|You ___ to drink more water. It's good for you.|ought;should;must;have|0|ought to = should (lời khuyên).",
+"g|Students ___ (ought) to read the instructions carefully. (2 từ)|ought to|ought to + V nguyên mẫu."
+]
+},
+"tc6": {
+"gap": [
+"Lược bỏ đại từ quan hệ làm tân ngữ"
+],
+"ex": [
+"m|Câu nào đúng?|The book I read was long.;The book I read it was long.;The book who I read was long.;The book I read which was long.|0|Đại từ quan hệ làm tân ngữ có thể lược bỏ; không lặp tân ngữ 'it'.",
+"o|I / the film / watched / boring / was|The film I watched was boring.|Lược bỏ which/that khi là tân ngữ.",
+"e|[The man]A [I met him]B [yesterday]C [is a pilot.]D|B|I met|Không lặp tân ngữ trong mệnh đề quan hệ."
+]
+},
+"tc7": {
+"gap": [
+"stop/remember + V-ing; finish, consider, keep + V-ing"
+],
+"ex": [
+"m|He stopped ___ ten years ago and feels much healthier now.|smoking;to smoke;smoke;smoked|0|stop + V-ing = thôi hẳn việc đó.",
+"m|I remember ___ this place when I was a child.|visiting;to visit;visit;visited|0|remember + V-ing = nhớ đã làm.",
+"g|Have you finished ___ (write) your essay?|writing|finish + V-ing.",
+"g|We are considering ___ (move) to Da Nang.|moving|consider + V-ing.",
+"g|She kept ___ (ask) the same question.|asking|keep + V-ing."
+]
+},
+"tc12": {
+"gap": [
+"Mức độ fairly/rather/absolutely; so little + N"
+],
+"ex": [
+"e|[The view]A [from the top]B [was]C [very amazing.]D|D|absolutely amazing.|Tính từ tuyệt đối (amazing) dùng absolutely/really, không dùng very.",
+"m|The film was ___ long, but I enjoyed it.|fairly;absolutely;so much;too much|0|fairly = khá (mức nhẹ nhất).",
+"g|She has ___ (so) little time that she never cooks.|so|so + little/few/much/many + N."
+]
+},
+"tc8": {
+"gap": [
+"due to, in spite of, even though, therefore, as a result, nevertheless, whereas"
+],
+"ex": [
+"m|The flight was cancelled ___ the storm.|due to;because;although;so|0|due to + danh từ (= because of).",
+"m|___ the cold weather, we went swimming.|In spite of;Although;Because;However|0|in spite of + danh từ.",
+"m|Prices rose sharply. ___, many families struggled.|As a result;Although;Despite;Whereas|0|As a result, + mệnh đề: chỉ kết quả, đứng đầu câu sau.",
+"m|The flat is small. ___, it is very cheap.|Nevertheless;Because;Despite;Due to|0|Nevertheless = tuy nhiên (đối lập, đầu câu).",
+"g|My brother loves sport, ___ (whereas/despite) I prefer music.|whereas|whereas + mệnh đề: đối lập 2 đối tượng.",
+"g|___ (even though/despite) he was tired, he went to work. (viết hoa chữ đầu, 2 từ)|Even though|even though + mệnh đề.",
+"t|Viết lại, dùng therefore: The bus was late, so I missed the class.|The bus was late. Therefore, I missed the class.~The bus was late; therefore, I missed the class.|Therefore đứng đầu câu sau + dấu phẩy."
+]
+},
+"tc13": {
+"gap": [
+"provided (that)"
+],
+"ex": [
+"m|You can use my laptop ___ you don't install any games.|provided that;in case;unless;so that|0|provided (that) = miễn là.",
+"g|I'll help you ___ (provided) that you help me later. (1 từ)|provided|provided (that) = as long as."
+]
+},
+"kd4": {
+"gap": [
+"Câu điều kiện hỗn hợp HT → QK"
+],
+"ex": [
+"m|If I were more careful, I ___ that mistake yesterday.|wouldn't have made;wouldn't make;won't make;hadn't made|0|Hỗn hợp HT → QK: If + V2/were (tính cách hiện tại), would have + V3 (kết quả quá khứ).",
+"g|If she ___ (be) shy, she would have spoken at the meeting. (phủ định, dạng quá khứ)|weren't~wasn't~were not~was not|Hỗn hợp: tính cách hiện tại → kết quả quá khứ.",
+"t|Viết lại, câu hỗn hợp (bắt đầu bằng If he): He isn't a good driver, so he crashed the car last week.|If he were a better driver, he wouldn't have crashed the car last week.~If he was a better driver, he wouldn't have crashed the car last week.~If he were a good driver, he wouldn't have crashed the car last week.|If + were (hiện tại), would have + V3 (quá khứ)."
+]
+},
+"kd10": {
+"gap": [
+"help + O + V, be made to V, regret to inform, forget to V, mean V-ing, prefer … to, persuade"
+],
+"ex": [
+"g|This app helps me ___ (remember) new words.|remember~to remember|help + O + (to) V.",
+"m|He was made ___ the floor again.|to clean;clean;cleaning;cleaned|0|Bị động của make: be made + to V.",
+"m|We regret ___ you that the flight has been cancelled.|to inform;informing;inform;informed|0|regret to inform = lấy làm tiếc phải báo.",
+"m|I forgot ___ the door, so it was open all night.|to lock;locking;lock;locked|0|forget + to V = quên phải làm (nên chưa làm).",
+"m|Taking this job means ___ to another city.|moving;to move;move;moved|0|mean + V-ing = có nghĩa là.",
+"m|I prefer walking ___ driving.|to;than;from;over|0|prefer V-ing to V-ing.",
+"g|My friend persuaded me ___ (join) the club.|to join|persuade + O + to V."
+]
+},
+"kd5": {
+"gap": [
+"half as … as; compared with; whereas trong so sánh"
+],
+"ex": [
+"m|Coffee sales were ___ high as tea sales.|half as;half;as half;half than|0|half as + adj + as.",
+"m|___ 2010, the figure in 2020 was much higher.|Compared with;Compare with;Comparing to;Compared than|0|Compared with + N: so với.",
+"g|Sales in the north rose, ___ (whereas/despite) sales in the south fell.|whereas|whereas nối 2 mệnh đề đối chiếu."
+]
+},
+"kd6": {
+"gap": [
+"the + N số ít (đại diện); bữa ăn; the figure for"
+],
+"ex": [
+"m|___ smartphone has changed the way we communicate.|The;A;(không dùng);An|0|the + N số ít đếm được để nói đại diện cho cả loài/loại.",
+"m|We usually have ___ dinner at 7 p.m.|(không dùng);the;a;an|0|Bữa ăn không dùng mạo từ.",
+"m|___ figure for 2010 was 20%.|The;A;(không dùng);An|0|the figure for … (cụ thể trong biểu đồ)."
+]
+},
+"kd11": {
+"gap": [
+"either … or"
+],
+"ex": [
+"m|You can pay ___ in cash or by card.|either;both;neither;each|0|either … or: hoặc … hoặc.",
+"g|___ (either) Lan or Minh will collect you. (viết hoa chữ đầu)|Either|either … or."
+]
+},
+"kd12": {
+"gap": [
+"such + N"
+],
+"ex": [
+"m|Governments should introduce tax cuts. ___ policies would help small businesses.|Such;So;This;That|0|such + N (số nhiều) = những (chính sách) như vậy.",
+"g|Some companies offer free lunches. ___ (such) benefits attract young workers. (viết hoa)|Such|Such + danh từ tóm tắt."
+]
+},
+"kd8": {
+"gap": [
+"today → that day, here → there; admit, warn, recommend"
+],
+"ex": [
+"m|\"I'm busy today,\" she said. → She said she was busy ___.|that day;today;the day before;tomorrow|0|today → that day khi tường thuật.",
+"m|\"I live here,\" he said. → He said he lived ___.|there;here;this place;now|0|here → there.",
+"g|He ___ (admit) breaking the window.|admitted|admit + V-ing.",
+"g|The guide warned us ___ (not / swim) in the river.|not to swim|warn + O + not to V.",
+"g|The doctor recommended ___ (drink) more water.|drinking|recommend + V-ing."
+]
+},
+"na1": {
+"gap": [
+"There is evidence that / It is worth noting that"
+],
+"ex": [
+"m|There ___ evidence that sleep improves memory.|is;are;has;have|0|There is evidence that… (evidence không đếm được).",
+"m|It is worth ___ that the data only covers one year.|noting;to note;note;noted|0|It is worth noting that…"
+]
+},
+"na2": {
+"gap": [
+"Hậu tố -ity, -ness"
+],
+"ex": [
+"g|The ___ (popular) of e-books is growing.|popularity|-ity: popular → popularity.",
+"g|Money cannot buy ___ (happy).|happiness|-ness: happy → happiness."
+]
+},
+"na4": {
+"gap": [
+"Only when"
+],
+"ex": [
+"m|Only when I got home ___ that I had lost my wallet.|did I realise;I realised;I did realise;realised I|0|Only when + mệnh đề → đảo ở mệnh đề chính.",
+"t|Viết lại, bắt đầu bằng \"Only when\": I understood the problem only when the teacher explained it.|Only when the teacher explained it did I understand the problem.|Only when … + trợ động từ + S + V."
+]
+},
+"na6": {
+"gap": [
+"to some extent, arguably"
+],
+"ex": [
+"m|I agree with this view to some ___.|extent;degree;level;part|0|to some extent = ở một mức độ nào đó.",
+"m|This is ___ the most important issue today.|arguably;argue;arguing;argued|0|arguably = có thể nói là."
+]
+},
+"na7": {
+"gap": [
+"didn't need to V vs needn't have V3"
+],
+"ex": [
+"m|I ___ take a taxi, so I walked. (không cần và đã không đi taxi)|didn't need to;needn't have;mustn't;shouldn't have|0|didn't need to V = không cần và đã không làm.",
+"m|I ___ a taxi — the station was only five minutes away! (không cần nhưng đã đi)|needn't have taken;didn't need to take;mustn't take;can't have taken|0|needn't have V3 = không cần nhưng đã làm."
+]
+},
+"ht1": {
+"gap": [
+"not to mention, even so, such measures, admittedly"
+],
+"ex": [
+"m|Public transport is cheap, ___ the health benefits of cycling to the station.|not to mention;not mentioning;not to mentioning;to not mention|0|not to mention + N = chưa kể đến.",
+"m|The plan is expensive. ___, it is the best option we have.|Even so;Even if;Even though;So even|0|Even so, = dù vậy (đầu câu).",
+"m|Many cities have banned cars from the centre. ___ have reduced air pollution.|Such measures;Such measure;So measures;This measures|0|Such + N số nhiều tóm tắt ý trước.",
+"g|___ (admitted), the policy has some weaknesses. (viết hoa chữ đầu)|Admittedly|Admittedly, = phải thừa nhận rằng."
+]
+},
+"ht2": {
+"gap": [
+"result from, benefit from, consist of, capable of, beneficial/harmful to, influence on"
+],
+"ex": [
+"m|The disease resulted ___ poor hygiene.|from;in;to;of|0|result from = do (nguyên nhân).",
+"m|Students can benefit ___ studying abroad.|from;of;for;with|0|benefit from.",
+"m|The team consists ___ five members.|of;in;from;with|0|consist of.",
+"m|Robots are capable ___ doing many jobs.|of;to;for;in|0|capable of + V-ing.",
+"g|Exercise is beneficial ___ mental health.|to|beneficial to.",
+"g|Smoking is harmful ___ your lungs.|to|harmful to.",
+"g|Parents have a strong influence ___ their children.|on|influence on."
+]
+},
+"ht4": {
+"gap": [
+"the other / others / other + N"
+],
+"ex": [
+"m|I have two brothers. One lives in Hanoi and ___ lives in Hue.|the other;another;other;others|0|Còn lại một cái trong hai → the other.",
+"m|Some people like coffee; ___ prefer tea.|others;other;the other;another|0|others = other people (đứng một mình).",
+"m|There are ___ ways to solve this problem.|other;another;others;the others|0|other + N số nhiều.",
+"e|[Some students]A [live on campus,]B [while other]C [rent flats.]D|C|while others|other đứng một mình phải là others."
+]
+}
+}

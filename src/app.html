@@ -3440,6 +3440,8 @@ function guDerive(u){const out=[],seenO=new Set(),seenE=new Set();const clean=s=
     else if(f[0]==="t")addO(f[2].split("~")[0],f[3]);});
   return out;}
 GU.forEach(u=>{if(!u._der){u._der=1;u.ex=u.ex.concat(guDerive(u));}});
+/* 🔎 Bổ sung sau rà soát lý thuyết ↔ bài tập (tools/data/grammar_gap.json): nối SAU phần sinh tự động để id câu cũ giữ nguyên */
+(function(){const P=J("data-grammar-gap");if(!P)return;GU.forEach(u=>{const g=P[u.id];if(!g||u._gap)return;u._gap=1;const add=g.ex||[];u.ex=u.ex.concat(add,guDerive({ex:add}));});})();
 const GU_TYPES=[["m","🔘 Trắc nghiệm"],["g","✍️ Điền dạng đúng"],["e","🔎 Tìm lỗi sai"],["t","🔁 Viết lại câu"],["o","🧩 Sắp xếp câu"]];
 function guSecState(u){const sc=S.guSec||{},ks=GU_TYPES.map(x=>x[0]).filter(k=>guByType(u,k).length);const ok=ks.filter(k=>(sc[u.id+":"+k]||0)>=GU_PASS);return {ks,ok,min:Math.min(...ks.map(k=>sc[u.id+":"+k]||0))};}
 function guGrant(u){const st=guSecState(u);if(st.ok.length<st.ks.length)return false;const before=guPassedU(u);S.gu[u.id]=Math.max(S.gu[u.id]||0,st.min);save();if(!before){dailyInc("gu");hearts(15);addXP(20);toast("🧩 Lĩnh ngộ thành công: "+u.t+" (+20 💎)",3500);}guRender();return true;}
