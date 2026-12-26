@@ -39,6 +39,9 @@ def main():
     for tid, fn in (("data-cam-speak", "cam_speaking.json"), ("data-cam-wmodel", "cam_wmodel.json"), ("data-grammar-gap", "grammar_gap.json")):
         if os.path.exists(os.path.join(T, fn)):
             data += tag(tid, json.load(open(os.path.join(T, fn), encoding="utf-8")))
+    # bài đọc + bài nghe thật: tools/build_osqa.py, tools/build_tato.py, tools/build_stories.py
+    for tid, fn in (("data-osqa", "osqa.json"), ("data-tato", "tato.json"), ("data-stories", "stories.json")):
+        data += tag(tid, json.load(open(os.path.join(T, fn), encoding="utf-8")))
     data += tag("data-comm", json.load(open(os.path.join(A, "comm.json"), encoding="utf-8")))
     data += tag("data-story-coffee", json.load(open(os.path.join(A, "story_coffee.json"), encoding="utf-8")))
     data += tag("data-books-meta", meta)

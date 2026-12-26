@@ -17,5 +17,8 @@ python3 tools/build.py                                               # src/app.h
 ## Nguồn & giấy phép
 - Truyện kinh điển: văn bản public domain (Project Gutenberg, qua bản mirror GITenberg)
 - Audio đọc truyện: LibriVox (public domain), phát trực tiếp từ archive.org
+- Reading bài báo thật: [OneStopQA](https://github.com/berzak/onestop-qa) (CC BY-SA 4.0), dựa trên OneStopEnglish; `tools/data/osqa.json` giữ nguyên giấy phép CC BY-SA 4.0
+- Listening truyện: LibriVox đọc *The Aesop for Children*, *Fifty Famous Stories Retold* (public domain), phát từ archive.org; lời truyện: Project Gutenberg
+- Listening câu ngắn: audio Tatoeba, giấy phép ghi theo từng câu. **Phần lớn là CC BY-NC-ND 3.0 (CK): không dùng cho mục đích thương mại.** Nếu bán app thì phải bỏ các câu có NC trong `tools/data/tato.json`
 - Câu song ngữ Giao tiếp: Tatoeba.org (CC BY 2.0 FR), qua ManyThings.org, kèm mã câu gốc
 - Phiên âm: chuyển từ CMU Pronouncing Dictionary
